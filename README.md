@@ -13,7 +13,7 @@ It's built as a single web page and runs as a secure Android app with no interne
 - **PDF and CSV statements.** Pick one or many files at once. PDF statements are read on the device with Mozilla pdf.js, and password-protected PDFs are supported.
 - **Check before saving.** Every import opens a review screen listing the transactions found. Untick anything you don't want, fix a category guess, and choose which account the rows go into.
 - **No duplicates.** Importing the same statement twice never adds a transaction twice. Rows already in your data are marked on the review screen and left unticked, and renamed transactions are still recognised.
-- **Income detected automatically.** Money coming in is sorted into Salary and Side Gig. Transfers, card payments and similar money-in items are left out of income.
+- **Income detected automatically.** Money coming in is sorted into Salary and Side Gig, or into income categories you create. Transfers, card payments and similar money-in items are left out of income.
 - **Refunds offset spending.** A refund isn't counted as income. It reduces spending in the category of what was bought.
 - **Savings interest.** Interest isn't counted as income. Each import says how many interest payments it left out, so you can add them by hand if you want to.
 - **Add by hand.** Enter spending, income or a refund yourself.
@@ -25,13 +25,13 @@ It's built as a single web page and runs as a secure Android app with no interne
 - **Where it went.** Each category's share of spending, shown as a circle, bars or a treemap. Tap a category to see its transactions.
 - **Weekly summary.** Week-by-week spending with your average week marked, and your busiest days of the week.
 - **Week by week.** Recent weeks against your average. Weeks above average show in red and weeks below in green.
-- **Income.** Money in against everything you spent, what was left over and the share of income kept, with a month-by-month graph.
+- **Income.** Money in against everything you spent, what was left over and the share of income spent, in green while you spend less than you earn and red once you reach 100%. A circle chart shows each income type's share of your income, and a month-by-month graph shows income over time.
 - **Date ranges.** 30 days, 3, 6 or 12 months, this year, all time, or any dates you choose.
 - **Category filters.** Show or hide categories across the whole dashboard.
 
 ### Organise your data
 
-- **Categories.** Food, Transport, Entertainment, Subscriptions, Shopping, Bills, Health, Housing, Savings, Investments, Loans, Credit cards and Other, plus up to 30 categories of your own.
+- **Categories.** Food, Transport, Entertainment, Subscriptions, Shopping, Bills, Health, Housing, Savings, Investments, Loans, Credit cards and Other for spending, and Salary and Side Gig for income, plus up to 30 categories of your own for either.
 - **Rename transactions.** Rename one transaction, or every similar one in a single step, for example all the top-ups for a travel card.
 - **Search and filter.** Search the full transaction list, filter it by category and change any transaction's category.
 - **Several accounts.** Keep up to 20 accounts apart, or view them together.
@@ -40,10 +40,12 @@ It's built as a single web page and runs as a secure Android app with no interne
 ### Make it yours
 
 - **Dashboard layout.** Reorder the sections, hide the ones you don't use, and reset to the default order at any time.
-- **Look and feel.** Dark or light theme, four interface sizes, a choice of category colours, markers shown as colours, icons or both, and four app logos.
+- **Look and feel.** Dark or light theme, four interface sizes, markers shown as colours, icons or both, and four app logos.
+- **Category colours.** The default colours were chosen by a computer search so every category looks as different as possible from every other, in both themes and for red-green colour blindness. You can change any of them, and Settings warns you if two become hard to tell apart.
 - **Ten languages.** English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic (right to left) and Hindi.
 - **Currencies.** USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF and SEK.
 - **Export.** Save your dashboard and transactions as a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet.
+- **Built-in FAQ.** The ? button next to Settings opens 51 questions and answers in 13 sections, covering every part of the app and how your data is stored, encrypted and protected, in all ten languages.
 
 ### Private and secure
 
@@ -72,6 +74,14 @@ gradle -p android assembleDebug
 ```
 
 `sync-web.ps1` builds the page (embedding pdf.js and the flag images from [vendor](vendor)), hardens it for offline use and copies it into the app. The APK is written to `android/app/build/outputs/apk/`.
+
+## FAQ text
+
+The FAQ's English text is in [FAQ.md](FAQ.md) and its translations are in [faq](faq), one file per language. After changing any of them, run this to put them into the page; it checks that every language has the same questions and sections:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\faq-to-html.ps1
+```
 
 ## Versions
 

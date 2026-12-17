@@ -1,0 +1,324 @@
+# Wallet Watch: Frequently asked questions
+
+## The basics
+
+### What is Wallet Watch?
+Wallet Watch is a private spending dashboard. You import your bank statements, and it shows where your money goes: spending by category, month by month and week by week, set against your income. You can also track budgets and savings goals.
+
+### Do I need an account or a subscription?
+No. There's no sign-up, no account and no subscription. Wallet Watch is free and works entirely on your phone.
+
+### Does it connect to my bank?
+No. Wallet Watch never connects to your bank or to anything else. You download statements from your bank yourself and choose which ones to import.
+
+### Which phones does it run on?
+Android 11 or newer. It's installed from the APK file on the project's GitHub releases page, and later versions install as updates without losing your data.
+
+### What does the sample data show?
+Until you import your own statements, the dashboard shows made-up figures so you can see how everything works. A "Sample data" note at the top reminds you. Importing your own statements replaces the sample data.
+
+---
+
+## Importing your statements
+
+### What files can I import?
+- **PDF bank statements**, including password-protected ones.
+- **CSV files** downloaded from your bank.
+
+You can pick up to 12 files at a time. Each file can be up to 20 MB.
+
+### How do I import?
+Tap **Import CSV / PDF** at the top of the dashboard and pick your files. On a computer you can also drop files anywhere on the page. For CSV data you can also paste the file's contents into the box under **Use your own data** and tap **Load pasted data**.
+
+### Can I check what's being imported before it's saved?
+Yes. Every import opens a review screen listing the transactions found, and nothing is saved until you confirm. On that screen you can:
+- untick any transaction you don't want;
+- fix a category that was guessed wrong;
+- choose which account the transactions go into;
+- choose **Add to my data** or **Replace my data**.
+
+### What happens with a password-protected PDF?
+Wallet Watch asks for the password. Choose **Open** to read the file, or **Skip this file** to leave it out and carry on with the others. The password is used only to open the file. It's never saved.
+
+### Can I stop an import part-way through?
+Yes. Close the "Reading statements" window, or use your phone's Back gesture. Reading stops straight away and nothing from that import is saved.
+
+### What if I import the same statement twice?
+Wallet Watch recognises transactions that are already in your data, even ones you've renamed. They're marked on the review screen and left unticked, so nothing is added twice.
+
+### Why can't it read some PDFs?
+Statements that are scanned pictures of pages have no text for Wallet Watch to read. Download the statement from your bank as a PDF or CSV instead.
+
+### What does a CSV file need?
+Each transaction needs a date, a description and an amount:
+- a merchant or payee column can stand in for the description;
+- a debit column can stand in for the amount;
+- if the file has a category column, Wallet Watch uses it; otherwise it guesses each category from the description.
+
+### How is income worked out?
+Money coming in is sorted into **Salary** and **Side Gig**, or into income categories you create yourself. Some money coming in isn't counted as income:
+- **Transfers and card payments** are left out of income.
+- **Refunds** aren't income either. Each one reduces spending in the category of what was bought.
+- **Savings interest** is left out. Each import tells you how many interest payments it skipped, so you can add them yourself if you want them counted.
+
+### Can I add transactions by hand?
+Yes. Under **Use your own data**, **Add spending or income** lets you enter spending, income or a refund. You choose its date, description, category and amount, and the account if you have more than one.
+
+---
+
+## Using the dashboard
+
+### How do I choose which dates are shown?
+Use the buttons at the top: **30 days**, **3 months**, **6 months**, **12 months**, **This year** or **All**. You can also type your own start and end dates. Every section of the dashboard updates to match.
+
+### How do I hide or show categories?
+Tap the category chips near the top of the dashboard. A hidden category is left out of every chart and total until you tap it again.
+
+### What does each section show?
+
+**Your spending at a glance**
+Your top four spending categories for the chosen dates, with each one's share of spending and its weekly figure. Beside them are your total spending, your monthly and weekly averages, and your biggest category.
+
+**Goals**
+Your spending budgets and savings goals, each with its progress. See "Goals and budgets" below.
+
+**Monthly spending by category**
+A stacked bar chart for each month:
+- Hover over or tap a month to see its breakdown.
+- Tap a category above the chart to hide or show it.
+- The red dashed line is your income. A switch next to "Income" turns the line on or off.
+
+**Income**
+Money coming in against everything you spent:
+- four boxes: Income, Spent, Left over, and the share of income kept;
+- a circle chart of each income type's share of your income (tap or hover over a slice or a row to highlight it);
+- **Show graph**: a month-by-month income graph;
+- **Show transactions**: your income payments, where you can change each payment's category or create a new income category.
+
+**Where it went**
+Each category's share of your spending. Switch between **Circle**, **Bar** and **Treemap** views, and tap a category to see its transactions.
+
+**Weekly summary**
+Week-by-week spending, with your average week and your income marked. It also shows average spending for each day of the week and how much is left over per week. Weeks run Monday to Sunday.
+
+**Week by week**
+Your most recent full weeks (up to eight), each split by category and compared with your average week:
+- weeks above the average show in red, with how much more you spent;
+- weeks below the average show in green, with how much less you spent.
+
+**Transactions**
+Every transaction in the chosen dates. You can:
+- search the descriptions;
+- filter by category;
+- change any transaction's category;
+- rename a transaction (see below).
+
+### Can I rename a transaction?
+Yes. Rename one transaction, or tick **Also rename similar transactions** to rename every transaction whose description contains the text you choose. For example, you could rename all the top-ups for a travel card in one step.
+
+---
+
+## Categories
+
+### Which categories are built in?
+**Spending:** Food, Transport, Entertainment, Subscriptions, Shopping, Bills, Health, Housing, Savings, Investments, Loans, Credit cards and Other.
+**Income:** Salary and Side Gig.
+
+### Can I make my own categories?
+Yes. You can make up to 30, each with its own name, icon and colour. When you create one you choose whether it's for **Spending** or **Income**. You can add a category from any of these places:
+- **Settings → Your categories → Add category**;
+- the **Add a custom category** link under Where it went;
+- the **Add an income category** link above your income payments;
+- **New income category…** at the end of an income payment's category list. This moves that payment into the new category.
+
+Your own categories appear in every chart, list and export, just like the built-in ones.
+
+### What happens if I delete one of my categories?
+- Its spending moves to **Other**.
+- Its income payments move to **Side Gig**.
+
+Before anything is deleted, you're told how many transactions will move.
+
+---
+
+## Goals and budgets
+
+### What kinds of goals can I set?
+Tap **Set a Goal** to add either kind:
+- **Spending budget:** a limit for a category per week, month or year, one budget per category. It's checked against the week, month or year that contains the end of your selected dates.
+- **Savings goal:** a named target amount with a start date and an optional end date. You can have up to three. Money put into Savings between those dates counts towards them. If you have more than one savings goal, the oldest is filled first.
+
+A thin line on each goal's progress bar shows where you'd be at an even pace. You can edit or delete a goal at any time.
+
+---
+
+## Accounts
+
+### Can I keep different bank accounts apart?
+Yes. You can have up to 20 accounts:
+- add one with the **+** button at the top;
+- choose an account when you import, so its statements stay with it;
+- name each account in Settings.
+
+### Can I see all my accounts together?
+Yes. **Combine accounts** shows them as one, and **Separate accounts** splits them again. You can also show or hide each account.
+
+### What happens if I remove an account?
+Its transactions are deleted along with it. You're asked to confirm first.
+
+---
+
+## Making it yours (Settings)
+
+### What can I change in Settings?
+Open Settings with the gear button at the top of the dashboard.
+
+| Setting | What you can change |
+|---|---|
+| **Language** | English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic (right to left) or Hindi. Dates and amounts follow the language. |
+| **Colour scheme** | **Night** (a deep plum background with bright colours) or **Day** (a soft light background, easy to read in daylight). |
+| **App logo** | Four logos: Watchful wallet, Money dial, WW pulse and Spending lens. On the phone, the logo you choose is also your home-screen icon. |
+| **Interface size** | Small, Default, Large or Extra large text, charts and buttons. |
+| **Dashboard layout** | Move sections up or down, hide sections you don't use, or **Reset order**. You can also rearrange sections straight from the dashboard with the **Arrange sections** button. |
+| **Category markers** | Show categories as colours, icons or both in the chips, keys, tooltips and transaction list. Charts always use colour. |
+| **App lock** | How you unlock the app (see "Security" below). |
+| **Your categories** | Add, edit or delete your own categories. |
+| **Category colours** | Give any category a new colour, from the swatches, the colour wheel or a colour code. The change applies everywhere, in both schemes. If two categories become hard to tell apart, you're warned. **Reset all colours** goes back to the defaults. |
+| **Accounts** | Rename or remove accounts. |
+| **Your data** | **Delete all my data** (see below). |
+
+The **currency** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF or SEK) is chosen under **Use your own data** on the dashboard.
+
+### Why are the category colours the ones they are?
+The default colours were chosen by a computer search so that every category looks as different as possible from every other one, in both schemes. That includes for people with red-green colour blindness. Categories also carry icons and names, so you never have to rely on colour alone.
+
+---
+
+## Exporting
+
+### Can I get my data out of Wallet Watch?
+Yes. Tap **Export** and choose:
+- **What to include:** transactions, charts and goals;
+- **The format:** a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet.
+
+On the phone, Android asks where to save the file.
+
+### Are exported files protected?
+**No.** An exported file is an ordinary file wherever you save it. It isn't encrypted and it isn't covered by the app lock. Treat it like a paper bank statement: keep it somewhere safe, and delete it when you no longer need it.
+
+---
+
+## Data storage and privacy
+
+### Where is my data kept?
+Only on your phone, inside Wallet Watch's own private storage, which other apps can't read. Wallet Watch has no servers, and nothing is ever uploaded.
+
+### Can Wallet Watch send my data anywhere?
+No. The app doesn't have Android's internet permission, so Android itself blocks every connection the app might try to make. As a second safeguard, the page inside the app has a security policy that blocks network requests too. Even the fonts, the PDF reader and the language flags are built into the app, so nothing is downloaded while you use it.
+
+### Is my data included in phone backups?
+No. Cloud backup and phone-to-phone transfer are turned off for Wallet Watch, so your data can't leave the phone in a backup.
+
+**Keep in mind:** because there's no backup, your data isn't copied anywhere else. If you lose or reset your phone, it's gone. Export a copy if you want one, and keep it safe (see "Are exported files protected?").
+
+### What data does Wallet Watch keep?
+- **Imported data:** your transactions, accounts, categories, budgets and goals.
+- **Display settings:** language, scheme, size, layout, markers and colours.
+
+Both are stored encrypted (see the next section).
+
+Your PDF statements themselves aren't kept. Wallet Watch reads the transactions out of them, and the original files stay wherever you picked them from.
+
+### Does Wallet Watch collect analytics or show adverts?
+No. There's no tracking, no analytics, no adverts and no crash reporting.
+
+---
+
+## Encryption
+
+### Is my data encrypted?
+Yes. Everything Wallet Watch saves is encrypted before it's written to storage: your transactions, accounts, categories, budgets, goals and settings.
+
+### How is it encrypted?
+- **The cipher:** AES-256-GCM, a widely used standard. AES-256 keeps the data secret. GCM also detects whether the saved file has been tampered with, so altered data is refused instead of being loaded.
+- **The key:** a 256-bit key created on your phone by the Android Keystore.
+  - The key never leaves the Keystore, so even Wallet Watch never sees the key itself; it can only ask the Keystore to encrypt or decrypt.
+  - On most phones the Keystore is backed by secure hardware, kept apart from the rest of the system.
+  - The key works only while your phone is unlocked. With the phone locked, the data can't be decrypted, even by Wallet Watch.
+- **Fresh randomness for every save:** each save is encrypted with a new random value, so saving the same data twice never produces the same encrypted file.
+
+### Could someone read my data if they copied the files off my phone?
+No. They would get only encrypted data. Without the key, which can't be taken out of your phone's Keystore, it can't be decrypted.
+
+### Is my app code or pattern stored?
+Never. Wallet Watch keeps only a one-way fingerprint of it, and the original can't be worked back out from that:
+- the code or pattern is first run through PBKDF2-SHA256 with a random salt (60,000 rounds), which makes guessing slow;
+- the result is then sealed with HMAC-SHA256, using a second key that lives in the Android Keystore and can't be exported.
+
+So even a copy of the stored fingerprint can't be guessed at on another device.
+
+### How does fingerprint or face unlock stay secure?
+Each unlock is confirmed by your phone's secure hardware. Every prompt releases a one-time key that only a real fingerprint, face or screen-lock check can unlock. Simply faking a "success" message on a tampered phone isn't enough to open the app. If the secure hardware can't check you, Wallet Watch stays locked.
+
+### What happens to the encryption when I delete my data?
+Deleting your data has two steps:
+1. Every copy of the encrypted files is overwritten with random bytes, then deleted.
+2. The encryption key itself is destroyed.
+
+Phone storage can sometimes keep old fragments after a file is overwritten. Once the key is gone, though, any fragment that's left can never be decrypted. If you chose to keep your settings, they're saved again under a brand-new key.
+
+---
+
+## Security
+
+### How do I lock the app?
+Wallet Watch always opens locked. The first time you use it, you choose how to unlock it:
+- **Fingerprint or face**, with your phone's screen lock as a fallback;
+- **A code** just for Wallet Watch, 4 to 8 digits (easy codes like 1234 are refused);
+- **A pattern** just for Wallet Watch, connecting at least 4 dots.
+
+You can change this later in **Settings → App lock**. You'll be asked to confirm it's you first.
+
+### When does it lock again?
+As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock.
+
+### What if someone keeps guessing my code or pattern?
+After 5 wrong tries, each further wrong try brings a wait. The first wait is 30 seconds, and each one after that doubles, up to about 32 minutes. Changing the phone's clock doesn't shorten the wait.
+
+### I forgot my code or pattern. What now?
+Tap **Forgot your code?** or **Forgot your pattern?** on the lock screen:
+- **If your phone has a screen lock:** confirm with it, then choose a new way to unlock. Your data is kept.
+- **If your phone has no screen lock:** the only way back in is to erase your spending data and start again. This can't be undone.
+
+### Can someone take a screenshot of my finances?
+No. Screenshots and screen recording are blocked inside Wallet Watch, and the app shows blank in the recent-apps view. Wallet Watch also hides other apps' floating windows while it's open, so they can't be drawn over it to trick you into tapping something.
+
+### Can other apps or websites get into Wallet Watch?
+No. Only Wallet Watch's own built-in page can run inside the app. Links to other pages and access to other files are blocked. Files you pick for import are read by the app's own code and nothing else.
+
+### How do I delete everything?
+Go to **Settings → Your data → Delete all my data**. This permanently and securely deletes your transactions, accounts, categories and goals, as described in "What happens to the encryption when I delete my data?" You can tick **Also reset my settings** to clear your scheme, size, layout, markers and category colours too. This can't be undone.
+
+Uninstalling Wallet Watch also deletes all its data and keys.
+
+---
+
+## The web version
+
+### Is there a version that runs in a web browser?
+Wallet Watch began as a web page, and that version still works in a browser. However, the phone app's protections don't apply there:
+- there's no app lock;
+- there's no Keystore encryption;
+- there's no screenshot blocking.
+
+In a browser your data stays in that browser's own storage on your computer and isn't sent anywhere, but it isn't encrypted. For real financial data, use the Android app.
+
+---
+
+## Getting help
+
+### Where can I see what changed in each version?
+The version number is at the bottom of Settings. The changelog on the project's GitHub page lists every change in each version.
+
+### Is Wallet Watch open source?
+Yes. The full source code is public on GitHub. It uses two third-party libraries, both built into the app: Mozilla's pdf.js (Apache License 2.0) for reading PDFs, and flag-icons (MIT License) for the language flags.
