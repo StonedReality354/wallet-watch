@@ -12,3 +12,6 @@ local.properties
 *.aab
 *.jks
 *.keystore
+
+# APK copies kept by tools/github-release.ps1, uploaded as GitHub releases
+releases/
