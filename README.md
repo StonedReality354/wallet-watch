@@ -60,7 +60,7 @@ See [android/README.md](android/README.md) for the full security details.
 
 ## Install
 
-Download the APK from the latest [release](../../releases) on the phone and open it. It needs Android 11 or newer. The APK is signed with a development key, so Android asks you to allow installs from that source.
+Download the APK from the latest [release](../../releases) on the phone and open it. It needs Android 11 or newer. Android asks you to allow installs from that source the first time. Each release is a signed, release-ready build, and later releases install as updates without losing your data.
 
 ## Build from source
 

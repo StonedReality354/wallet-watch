@@ -28,8 +28,26 @@ android {
         versionName = appVersionName
     }
 
+    // Release builds are signed with the key in ~/.wallet-watch-signing, kept outside the project so it is never
+    // committed. Without it the release APK comes out unsigned. Every update must be signed with the same key.
+    val signingDir = File(System.getProperty("user.home"), ".wallet-watch-signing")
+    val signingFile = File(signingDir, "signing.properties")
+    if (signingFile.isFile) {
+        val sp = Properties().apply { signingFile.reader(Charsets.UTF_8).use { load(it) } }
+        signingConfigs {
+            create("release") {
+                storeFile = File(signingDir, sp.getProperty("storeFile"))
+                storePassword = sp.getProperty("storePassword")
+                keyAlias = sp.getProperty("keyAlias")
+                keyPassword = sp.getProperty("keyPassword")
+                storeType = "PKCS12"
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

@@ -1,6 +1,7 @@
-# Keeps a copy of the built APK for the current version and, with -Publish, makes a GitHub release for it.
-#   .\tools\github-release.ps1            copy the APK into releases\ (run after each build)
+# Keeps a copy of the signed release APK for the current version and, with -Publish, makes a GitHub release for it.
+#   .\tools\github-release.ps1            check the APK's version and signature, copy it into releases\ (run after each build)
 #   .\tools\github-release.ps1 -Publish   also tag the pushed commit and upload the APK as a GitHub release
+# Only an APK signed with the release key in ~/.wallet-watch-signing is accepted.
 # The release notes are the CHANGELOG.md entries since the last release.
 param([switch]$Publish)
 $ErrorActionPreference = 'Stop'
@@ -10,18 +11,29 @@ foreach ($l in [IO.File]::ReadAllLines((Join-Path $root 'version.properties'))) 
 $name = $ver.versionName; $code = $ver.versionCode
 if ($name -notmatch '^\d+\.\d+\.\d+$') { throw 'version.properties needs versionName=X.Y.Z' }
 
-$built = Join-Path $root "android\app\build\outputs\apk\debug\Wallet-Watch-v$name-debug.apk"
-$keep = Join-Path $root "releases\Wallet-Watch-v$name-debug.apk"
+$tools = Get-ChildItem "$env:USERPROFILE\android-sdk\build-tools" -Directory | Sort-Object { [version]$_.Name } | Select-Object -Last 1
+$built = Join-Path $root "android\app\build\outputs\apk\release\Wallet-Watch-v$name-release.apk"
+$keep = Join-Path $root "releases\Wallet-Watch-v$name.apk"
 if (Test-Path $built) {
-  $aapt = Get-ChildItem "$env:USERPROFILE\android-sdk\build-tools" -Recurse -Filter aapt2.exe | Select-Object -First 1
-  if ($aapt) {
-    $pkg = (& $aapt.FullName dump badging $built | Select-String '^package:').ToString()
-    if ($pkg -notmatch "versionCode='$code'" -or $pkg -notmatch "versionName='$([regex]::Escape($name))'") { throw "the built APK isn't version $name (build $code): $pkg" }
-  }
+  $pkg = (& (Join-Path $tools.FullName 'aapt2.exe') dump badging $built | Select-String '^package:').ToString()
+  if ($pkg -notmatch "versionCode='$code'" -or $pkg -notmatch "versionName='$([regex]::Escape($name))'") { throw "the built APK isn't version $name (build $code): $pkg" }
+
+  # the APK's signing certificate must be the release key's
+  $sdir = Join-Path $env:USERPROFILE '.wallet-watch-signing'
+  $sp = @{}; foreach ($l in [IO.File]::ReadAllLines((Join-Path $sdir 'signing.properties'))) { if ($l -match '^(\w+)=(.*)$') { $sp[$Matches[1]] = $Matches[2] } }
+  $kt = Join-Path $env:JAVA_HOME 'bin\keytool.exe'
+  $want = ((& $kt -list -v -keystore (Join-Path $sdir $sp.storeFile) -storetype PKCS12 -storepass $sp.storePassword -alias $sp.keyAlias | Select-String 'SHA256:').ToString() -replace '.*SHA256:\s*', '' -replace ':', '').Trim().ToLower()
+  $sp = $null
+  $out = & (Join-Path $tools.FullName 'apksigner.bat') verify --print-certs -v $built
+  if ($LASTEXITCODE -ne 0) { throw "the APK's signature doesn't verify" }
+  $got = (($out | Select-String 'Signer.*certificate SHA-256 digest:' | Select-Object -First 1).ToString() -replace '.*digest:\s*', '').Trim().ToLower()
+  if ($got -ne $want) { throw 'the APK is not signed with the release key' }
+  if (-not ($out | Select-String 'Verified using v2 scheme \(APK Signature Scheme v2\): true')) { throw 'the APK has no v2 signature' }
+
   New-Item -ItemType Directory -Force (Split-Path $keep) | Out-Null
   Copy-Item $built $keep -Force
-  Write-Output "Kept $keep"
-} elseif (-not (Test-Path $keep)) { throw "no APK for ${name}: build it first" }
+  Write-Output "Kept $keep (signed with the release key)"
+} elseif (-not (Test-Path $keep)) { throw "no signed release APK for ${name}: build it first" }
 if (-not $Publish) { return }
 
 Push-Location $root
@@ -45,7 +57,7 @@ try {
     if ($prev -and $v -le [version]$prev.Substring(1)) { break }
     [void]$notes.AppendLine($m.Value.TrimEnd()).AppendLine()
   }
-  [void]$notes.AppendLine('Install: download the APK on the phone and open it. It is signed with a development (debug) key, so Android asks to allow installs from this source, and it updates earlier versions built the same way.')
+  [void]$notes.AppendLine('Install: download the APK on the phone and open it. Android asks to allow installs from that source the first time. It installs as an update over any earlier release from this page.')
   $nf = Join-Path ([IO.Path]::GetTempPath()) "wallet-watch-notes-$name.md"
   [IO.File]::WriteAllText($nf, $notes.ToString(), [Text.UTF8Encoding]::new($false))
 

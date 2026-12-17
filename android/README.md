@@ -23,7 +23,9 @@ Wallet Watch as a private, offline Android app. It runs on Android 11 or newer a
 
 Command-line builds put the APKs in `app/build/outputs/apk/`, named `Wallet-Watch-v<version>-<build type>.apk`. The version is set in `../version.properties`.
 
-For an APK to keep: **Build → Generate Signed App Bundle / APK → APK**, create a keystore, and choose **release**. Keep the keystore file and its password safe. You need them to install updates over the top without losing data.
+Release builds are signed with the key in `~/.wallet-watch-signing` (`signing.properties` and the keystore it names), kept outside the project so it is never committed. Without that folder the release APK comes out unsigned. Every update must be signed with the same key, or Android refuses to install it over the old one, so keep a backup of the folder somewhere safe.
+
+`../tools/github-release.ps1` checks the release APK's version and that it is signed with that key, keeps a copy in `../releases/`, and with `-Publish` uploads it as a GitHub release.
 
 ## Changing the dashboard
 
