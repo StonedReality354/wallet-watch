@@ -179,7 +179,7 @@ Apri le Impostazioni con il pulsante a forma di ingranaggio in alto nella dashbo
 
 | Impostazione | Cosa puoi cambiare |
 |---|---|
-| **Lingua** | Inglese, spagnolo, francese, tedesco, italiano, portoghese, olandese, svedese, arabo (da destra a sinistra) o hindi. Date e importi seguono la lingua. |
+| **Lingua** | Una qualsiasi delle lingue dell'app, ognuna mostrata nella propria lingua con una bandiera, oppure **Automatica** per seguire il telefono. Le lingue che si scrivono da destra a sinistra, come l'arabo, sono impaginate così. Date e importi seguono la lingua. |
 | **Schema di colori** | **Notte** (uno sfondo prugna scuro con colori vivaci) o **Giorno** (uno sfondo chiaro e morbido, facile da leggere alla luce del giorno). |
 | **Logo dell’app** | Quattro loghi: Portafoglio vigile, Quadrante del denaro, Impulso WW e Lente sulle spese. Sul telefono, il logo scelto è anche l’icona della schermata Home. |
 | **Dimensione dell’interfaccia** | Testi, grafici e pulsanti in dimensione Piccola, Normale, Grande o Molto grande. |
@@ -324,5 +324,5 @@ In un browser i tuoi dati restano nella memoria di quel browser sul tuo computer
 ### Dove posso vedere cosa è cambiato in ogni versione?
 Il numero di versione si trova in fondo alle Impostazioni. Il registro delle modifiche nella pagina GitHub del progetto elenca tutte le modifiche di ogni versione.
 
-### Wallet Watch è open source?
-Sì. Tutto il codice sorgente è pubblico su GitHub. Usa due librerie di terze parti, entrambe integrate nell’app: pdf.js di Mozilla (licenza Apache 2.0) per leggere i PDF e flag-icons (licenza MIT) per le bandiere delle lingue.
+### Il codice sorgente di Wallet Watch è pubblico?
+Sì. Tutto il codice sorgente è su GitHub con la licenza PolyForm Noncommercial License 1.0.0. Puoi usarlo, modificarlo e condividerlo per uso personale, ricerca e altri scopi non commerciali, ma non venderlo né guadagnarci in nessun altro modo. Usa due librerie di terze parti, entrambe integrate nell’app e con le proprie licenze: pdf.js di Mozilla (licenza Apache 2.0) per leggere i PDF e flag-icons (licenza MIT) per le bandiere delle lingue.

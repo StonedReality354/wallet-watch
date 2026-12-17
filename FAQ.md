@@ -179,7 +179,7 @@ Open Settings with the gear button at the top of the dashboard.
 
 | Setting | What you can change |
 |---|---|
-| **Language** | English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic (right to left) or Hindi. Dates and amounts follow the language. |
+| **Language** | Any of the app's languages, each shown in its own language with a flag, or **Automatic** to follow your phone. Right-to-left languages such as Arabic are laid out right to left. Dates and amounts follow the language. |
 | **Colour scheme** | **Night** (a deep plum background with bright colours) or **Day** (a soft light background, easy to read in daylight). |
 | **App logo** | Four logos: Watchful wallet, Money dial, WW pulse and Spending lens. On the phone, the logo you choose is also your home-screen icon. |
 | **Interface size** | Small, Default, Large or Extra large text, charts and buttons. |
@@ -324,5 +324,5 @@ In a browser your data stays in that browser's own storage on your computer and 
 ### Where can I see what changed in each version?
 The version number is at the bottom of Settings. The changelog on the project's GitHub page lists every change in each version.
 
-### Is Wallet Watch open source?
-Yes. The full source code is public on GitHub. It uses two third-party libraries, both built into the app: Mozilla's pdf.js (Apache License 2.0) for reading PDFs, and flag-icons (MIT License) for the language flags.
+### Is Wallet Watch's source code public?
+Yes. The full source code is on GitHub under the PolyForm Noncommercial License 1.0.0. You're free to use, change and share it for personal use, research and other non-commercial purposes, but not to sell it or make money from it in any other way. It uses two third-party libraries, both built into the app, which keep their own licences: Mozilla's pdf.js (Apache License 2.0) for reading PDFs, and flag-icons (MIT License) for the language flags.

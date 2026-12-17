@@ -1,13 +1,15 @@
 param([string]$File)
 $L = [IO.File]::ReadAllLines($File, [Text.Encoding]::UTF8)
-$start1 = [Array]::IndexOf($L, 'const TR=['); $start2 = [Array]::IndexOf($L, 'const TR2=[')
-function Get-Table($from, $n) {
-  $keys = @{}; $bad = New-Object System.Collections.ArrayList
+# every translation table: const TR=[ ... ]; const TR2=[ ... ]; and so on, each with the English key first
+$starts = @(for ($i = 0; $i -lt $L.Count; $i++) { if ($L[$i] -match '^const (TR\d*)=\[$') { [pscustomobject]@{ name = $Matches[1]; at = $i } } })
+function Get-Table($from) {
+  $keys = [hashtable]::new([StringComparer]::Ordinal); $bad = New-Object System.Collections.ArrayList; $n = 0
   for ($i = $from + 1; $L[$i] -ne '];'; $i++) {
     $s = $L[$i].Trim().TrimEnd(',')
     if ($s -notmatch '^\[') { continue }
     $r = [object[]](ConvertFrom-Json $s)
-    if ($r.Count -ne $n) { [void]$bad.Add("line $($i+1): $($r.Count) columns") }
+    if (-not $n) { $n = $r.Count }
+    if ($r.Count -ne $n) { [void]$bad.Add("line $($i+1): $($r.Count) columns, not $n") }
     $ph = (([regex]::Matches($r[0], '\{\w+\}') | ForEach-Object Value | Sort-Object) -join ',')
     for ($c = 1; $c -lt $r.Count; $c++) {
       if (-not $r[$c]) { [void]$bad.Add("line $($i+1) col ${c}: empty"); continue }
@@ -17,14 +19,21 @@ function Get-Table($from, $n) {
     if ($keys.ContainsKey($r[0])) { [void]$bad.Add("line $($i+1): duplicate '$($r[0])'") }
     $keys[$r[0]] = 1
   }
-  return @{ keys = $keys; bad = $bad }
+  return @{ keys = $keys; bad = $bad; end = $i }
 }
-$a = Get-Table $start1 8; $b = Get-Table $start2 3
-"TR rows: $($a.keys.Count), problems: $($a.bad.Count)"; $a.bad
-"TR2 rows: $($b.keys.Count), problems: $($b.bad.Count)"; $b.bad
-"only in TR: "; $a.keys.Keys | Where-Object { -not $b.keys.ContainsKey($_) }
-"only in TR2: "; $b.keys.Keys | Where-Object { -not $a.keys.ContainsKey($_) }
-$code = ($L[0..($start1-1)] + $L[($start2+1)..($L.Count-1)]) -join "`n"
+$tables = foreach ($s in $starts) { $t = Get-Table $s.at; $t.name = $s.name; $t.at = $s.at; $t }
+$a = $tables[0]
+foreach ($t in $tables) {
+  "$($t.name) rows: $($t.keys.Count), problems: $($t.bad.Count)"; $t.bad
+  if ($t -ne $a) {
+    "only in TR, not $($t.name): "; $a.keys.Keys | Where-Object { -not $t.keys.ContainsKey($_) }
+    "only in $($t.name): "; $t.keys.Keys | Where-Object { -not $a.keys.ContainsKey($_) }
+  }
+}
+$keep = New-Object System.Collections.ArrayList; $skip = @{}
+foreach ($t in $tables) { for ($i = $t.at; $i -le $t.end; $i++) { $skip[$i] = 1 } }
+for ($i = 0; $i -lt $L.Count; $i++) { if (-not $skip.ContainsKey($i)) { [void]$keep.Add($L[$i]) } }
+$code = $keep -join "`n"
 $code = $code.Substring($code.IndexOf('<script>'))
 $lit = "'((?:[^'\\]|\\.)+)'"
 $used = @()

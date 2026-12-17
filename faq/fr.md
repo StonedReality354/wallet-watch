@@ -179,7 +179,7 @@ Ouvrez les Réglages avec le bouton en forme d’engrenage en haut du tableau de
 
 | Réglage | Ce que vous pouvez changer |
 |---|---|
-| **Langue** | Anglais, espagnol, français, allemand, italien, portugais, néerlandais, suédois, arabe (de droite à gauche) ou hindi. Les dates et les montants suivent la langue. |
+| **Langue** | N'importe quelle langue de l'app, chacune affichée dans sa propre langue avec un drapeau, ou **Automatique** pour suivre votre téléphone. Les langues qui s'écrivent de droite à gauche, comme l'arabe, s'affichent dans ce sens. Les dates et les montants suivent la langue. |
 | **Thème de couleurs** | **Nuit** (un fond prune foncé aux couleurs vives) ou **Jour** (un fond clair et doux, facile à lire en plein jour). |
 | **Logo de l’app** | Quatre logos : Portefeuille vigilant, Cadran de l’argent, Pouls WW et Loupe des dépenses. Sur le téléphone, le logo choisi est aussi l’icône de l’écran d’accueil. |
 | **Taille de l’interface** | Textes, graphiques et boutons en taille Petite, Normale, Grande ou Très grande. |
@@ -324,5 +324,5 @@ Dans un navigateur, vos données restent dans le stockage propre à ce navigateu
 ### Où voir ce qui a changé dans chaque version ?
 Le numéro de version figure en bas des Réglages. Le journal des modifications sur la page GitHub du projet liste tous les changements de chaque version.
 
-### Wallet Watch est-il open source ?
-Oui. Tout le code source est public sur GitHub. Il utilise deux bibliothèques tierces, toutes deux intégrées à l’app : pdf.js de Mozilla (licence Apache 2.0) pour lire les PDF, et flag-icons (licence MIT) pour les drapeaux des langues.
+### Le code source de Wallet Watch est-il public ?
+Oui. Tout le code source est sur GitHub sous la licence PolyForm Noncommercial License 1.0.0. Vous pouvez l’utiliser, le modifier et le partager pour un usage personnel, la recherche et d’autres fins non commerciales, mais pas le vendre ni en tirer de l’argent d’une autre manière. Il utilise deux bibliothèques tierces, toutes deux intégrées à l’app et soumises à leur propre licence : pdf.js de Mozilla (licence Apache 2.0) pour lire les PDF, et flag-icons (licence MIT) pour les drapeaux des langues.

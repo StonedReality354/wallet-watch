@@ -1,4 +1,4 @@
-﻿# Builds dist/index.html: the dashboard (index.html) with Mozilla pdf.js (vendor/pdfjs) embedded as inert text,
+# Builds dist/index.html: the dashboard (index.html) with Mozilla pdf.js (vendor/pdfjs) embedded as inert text,
 # which the page starts only when a PDF statement is opened. Publish / package dist/index.html, not index.html.
 $root = $PSScriptRoot
 $html = [IO.File]::ReadAllText((Join-Path $root 'index.html'), [Text.Encoding]::UTF8)
@@ -13,7 +13,7 @@ $out = $html.Replace('<!--PDFJS-->', $block)
 # which never runs anything inside an SVG; each is still checked for scripts and outside links before it goes in.
 if (-not $out.Contains('<!--FLAGS-->')) { throw 'index.html has no <!--FLAGS--> marker' }
 $flags = [ordered]@{}
-foreach ($c in 'gb','es','fr','de','it','pt','nl','se','sa','in') {
+foreach ($c in (Get-ChildItem (Join-Path $root 'vendor\flag-icons') -Filter *.svg | ForEach-Object BaseName)) {
   $svg = [IO.File]::ReadAllText((Join-Path $root "vendor\flag-icons\$c.svg"), [Text.Encoding]::UTF8)
   if ($svg -match '(?i)<script|\son\w+\s*=|javascript:|foreignObject|href\s*=\s*"(?!#)|url\((?!#)') { throw "flag $c.svg has content that is not allowed" }
   $flags[$c] = 'data:image/svg+xml;base64,' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($svg))

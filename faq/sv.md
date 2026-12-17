@@ -179,7 +179,7 @@ Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.
 
 | Inställning | Vad du kan ändra |
 |---|---|
-| **Språk** | Engelska, spanska, franska, tyska, italienska, portugisiska, nederländska, svenska, arabiska (från höger till vänster) eller hindi. Datum och belopp följer språket. |
+| **Språk** | Vilket som helst av appens språk, vart och ett på sitt eget språk med en flagga, eller **Automatiskt** för att följa telefonen. Språk som skrivs från höger till vänster, som arabiska, visas så. Datum och belopp följer språket. |
 | **Färgschema** | **Natt** (en mörk plommonfärgad bakgrund med klara färger) eller **Dag** (en mjuk ljus bakgrund som är lätt att läsa i dagsljus). |
 | **Applogotyp** | Fyra logotyper: Vaksam plånbok, Pengaurtavla, WW-puls och Utgiftslupp. På telefonen är logotypen du väljer också din ikon på hemskärmen. |
 | **Storlek på gränssnittet** | Text, diagram och knappar i Liten, Standard, Stor eller Extra stor. |
@@ -324,5 +324,5 @@ I en webbläsare stannar dina data i den webbläsarens egen lagring på din dato
 ### Var ser jag vad som ändrats i varje version?
 Versionsnumret står längst ner i Inställningar. Ändringsloggen på projektets GitHub-sida listar alla ändringar i varje version.
 
-### Är Wallet Watch öppen källkod?
-Ja. All källkod är offentlig på GitHub. Appen använder två bibliotek från tredje part, båda inbyggda i appen: pdf.js från Mozilla (Apache-licens 2.0) för att läsa PDF-filer och flag-icons (MIT-licens) för språkflaggorna.
+### Är källkoden till Wallet Watch offentlig?
+Ja. All källkod finns på GitHub under PolyForm Noncommercial License 1.0.0. Du får använda, ändra och dela den för personligt bruk, forskning och andra icke-kommersiella syften, men inte sälja den eller tjäna pengar på den på något annat sätt. Appen använder två bibliotek från tredje part, båda inbyggda i appen och med sina egna licenser: pdf.js från Mozilla (Apache-licens 2.0) för att läsa PDF-filer och flag-icons (MIT-licens) för språkflaggorna.

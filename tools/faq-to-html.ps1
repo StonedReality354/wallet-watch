@@ -4,7 +4,7 @@
 # lists, tables and **bold** are kept. Run it after editing any of the files, then build as usual.
 param([string]$Page = (Join-Path $PSScriptRoot '..\index.html'))
 $root = Join-Path $PSScriptRoot '..'
-$langs = 'en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'sv', 'ar', 'hi'
+$langs = 'en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'sv', 'ar', 'hi', 'zh', 'bn', 'ru'
 function Format-Inline([string]$s) {
   $s = $s.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;')
   [regex]::Replace($s, '\*\*(.+?)\*\*', '<strong>$1</strong>')
@@ -64,7 +64,7 @@ foreach ($lang in $langs) {
     Close-List; Close-Table; if ($l -match '^\*\*' -or ($para.Count -eq 1 -and $para[0] -match '^\*\*[^*]+\*\*$')) { Close-Para }; $para += $l.Trim()
   }
   Close-Sec
-  $dir = if ($lang -eq 'ar') { 'rtl' } else { 'ltr' }
+  $dir = if ($lang -in 'ar', 'ur', 'fa', 'he') { 'rtl' } else { 'ltr' }
   [void]$all.Append("<div class=""faqlang"" data-lang=""$lang"" lang=""$lang"" dir=""$dir"" hidden>`n" + $sb.ToString() + "</div>`n")
   $report += "$lang $(([regex]::Matches($sb.ToString(), '<details class="faq"')).Count)/$(([regex]::Matches($sb.ToString(), '<section')).Count)"
 }

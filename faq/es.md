@@ -179,7 +179,7 @@ Abre Ajustes con el botón del engranaje, arriba en el panel.
 
 | Ajuste | Qué puedes cambiar |
 |---|---|
-| **Idioma** | Inglés, español, francés, alemán, italiano, portugués, neerlandés, sueco, árabe (de derecha a izquierda) o hindi. Las fechas y los importes siguen el idioma. |
+| **Idioma** | Cualquiera de los idiomas de la app, cada uno con su propio nombre y bandera, o **Automático** para seguir el de tu teléfono. Los idiomas que se escriben de derecha a izquierda, como el árabe, se muestran así. Las fechas y los importes siguen el idioma. |
 | **Esquema de colores** | **Noche** (un fondo ciruela oscuro con colores vivos) o **Día** (un fondo claro y suave, fácil de leer a la luz del día). |
 | **Logotipo de la app** | Cuatro logotipos: Cartera vigilante, Esfera del dinero, Pulso WW y Lupa de gastos. En el teléfono, el logotipo que elijas también es el icono de la pantalla de inicio. |
 | **Tamaño de la interfaz** | Textos, gráficos y botones en tamaño Pequeño, Normal, Grande o Muy grande. |
@@ -324,5 +324,5 @@ En un navegador, tus datos se quedan en el almacenamiento de ese navegador en tu
 ### ¿Dónde puedo ver qué cambió en cada versión?
 El número de versión está al final de Ajustes. El registro de cambios en la página del proyecto en GitHub recoge todos los cambios de cada versión.
 
-### ¿Wallet Watch es de código abierto?
-Sí. Todo el código fuente es público en GitHub. Usa dos bibliotecas de terceros, ambas incluidas en la app: pdf.js de Mozilla (licencia Apache 2.0) para leer los PDF, y flag-icons (licencia MIT) para las banderas de idioma.
+### ¿El código fuente de Wallet Watch es público?
+Sí. Todo el código fuente está en GitHub bajo la licencia PolyForm Noncommercial License 1.0.0. Puedes usarlo, modificarlo y compartirlo para uso personal, investigación y otros fines no comerciales, pero no venderlo ni ganar dinero con él de ninguna otra forma. Usa dos bibliotecas de terceros, ambas incluidas en la app y con sus propias licencias: pdf.js de Mozilla (licencia Apache 2.0) para leer los PDF, y flag-icons (licencia MIT) para las banderas de idioma.

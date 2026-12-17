@@ -179,7 +179,7 @@ Abra as Definições com o botão da roda dentada no topo do painel.
 
 | Definição | O que pode mudar |
 |---|---|
-| **Idioma** | Inglês, espanhol, francês, alemão, italiano, português, neerlandês, sueco, árabe (da direita para a esquerda) ou hindi. As datas e os valores seguem o idioma. |
+| **Idioma** | Qualquer um dos idiomas da app, cada um apresentado no seu próprio idioma com uma bandeira, ou **Automático** para seguir o telemóvel. Os idiomas escritos da direita para a esquerda, como o árabe, são apresentados nesse sentido. As datas e os valores seguem o idioma. |
 | **Esquema de cores** | **Noite** (um fundo ameixa escuro com cores vivas) ou **Dia** (um fundo claro e suave, fácil de ler à luz do dia). |
 | **Logótipo da app** | Quatro logótipos: Carteira vigilante, Mostrador do dinheiro, Pulso WW e Lupa dos gastos. No telemóvel, o logótipo que escolher é também o ícone do ecrã principal. |
 | **Tamanho da interface** | Textos, gráficos e botões em tamanho Pequeno, Normal, Grande ou Muito grande. |
@@ -324,5 +324,5 @@ Num navegador, os seus dados ficam no armazenamento desse navegador no seu compu
 ### Onde posso ver o que mudou em cada versão?
 O número da versão está no fundo das Definições. O registo de alterações na página do projeto no GitHub lista todas as alterações de cada versão.
 
-### O Wallet Watch é de código aberto?
-Sim. Todo o código-fonte é público no GitHub. Usa duas bibliotecas de terceiros, ambas incluídas na app: o pdf.js da Mozilla (licença Apache 2.0) para ler os PDF, e o flag-icons (licença MIT) para as bandeiras dos idiomas.
+### O código-fonte do Wallet Watch é público?
+Sim. Todo o código-fonte está no GitHub sob a licença PolyForm Noncommercial License 1.0.0. Pode usá-lo, alterá-lo e partilhá-lo para uso pessoal, investigação e outros fins não comerciais, mas não vendê-lo nem ganhar dinheiro com ele de qualquer outra forma. Usa duas bibliotecas de terceiros, ambas incluídas na app e com as suas próprias licenças: o pdf.js da Mozilla (licença Apache 2.0) para ler os PDF, e o flag-icons (licença MIT) para as bandeiras dos idiomas.

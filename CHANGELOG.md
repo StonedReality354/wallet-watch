@@ -2,6 +2,17 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.8.0 (build 11) - 2026-12-17
+
+- Languages, Chinese (Simplified), Bengali and Russian: three new languages, bringing the total to 13. Each covers the whole dashboard, every dialog, message and screen-reader label (all 552 texts), the full FAQ (51 questions in 13 sections), and the Android app's lock, unlock and set-up screens, with Russian using its own plural forms there (1 / 2–4 / 5 or more). Chinese uses Simplified characters. Each language has its flag in Settings, taken from the same flag-icons 7.9.0 package as the other flags, checksum-verified and checked for anything but plain drawing.
+- Languages, numbers: counts inside sentences now use the language's number format (1,234 or 1 234). Languages that write numbers in their own digits, such as Bengali, now use them for counts, percentages, section positions, the transaction-filter counts, the rename length counter, the build number and the percentages in PDF and picture exports, as well as amounts and dates. Every other language looks exactly as before.
+- Languages, dates: dates in the import review and in a category's transaction list now put the year where the language puts it (2026年11月25日 in Chinese, 25 нояб. 2026 г. in Russian). Before, the year was always added at the end.
+- Languages, more to come: each set of languages now has its own translation table, so many more can be added. Right-to-left layout, in the page, the FAQ and the Android lock screens, now covers Arabic, Urdu, Persian and Hebrew, and the device's language is matched more reliably, including older codes some phones still report (iw, in, no, tl).
+- Licence: Wallet Watch is now released under the PolyForm Noncommercial License 1.0.0 instead of the MIT License. The code is free to use, change and share for personal use, research and other non-commercial purposes, but may not be sold or used to make money in any other way; anyone sharing it must keep the copyright notice. Versions up to 1.7.0 were released under the MIT License. The README explains the licence, and its use-at-your-own-risk notice now comes straight after the introduction.
+- FAQ (all languages): "Is Wallet Watch open source?" is now "Is Wallet Watch's source code public?", and its answer explains the non-commercial licence. The language row in What can I change in Settings? now describes every language and the Automatic choice instead of listing ten by name.
+- Layout: on wider screens the date-range buttons size to their labels, so a longer label such as "12 месяцев" no longer wraps onto two lines.
+- Build tools: the web build includes every flag in vendor/flag-icons automatically, the translation check covers every translation table, and the FAQ builder handles every new language.
+
 ## 1.7.0 (build 10) - 2026-12-17
 
 - Import, Excel: Excel workbooks (.xlsx and .xlsm), a download many banks offer in place of CSV, can now be imported. They're opened on the device with the browser's own decompression, so no new library was added. Every sheet with a date column and an amount (or money out) column is read the same way as a CSV file, so a workbook that keeps spending and income, or each month, on its own sheet is read whole, and other sheets such as summaries and charts are passed over. Real date cells are read as dates, including workbooks that use the 1904 date system.

@@ -146,7 +146,7 @@ class MainActivity : AppCompatActivity() {
         }) else this
         ui.tr = tx
         lockHost.layoutDirection =
-            if (tx.getString(R.string.lang_code) == "ar") View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+            if (tx.getString(R.string.lang_code) in RTL_LANGS) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
     }
 
     private val assetLoader by lazy {
@@ -909,7 +909,8 @@ class MainActivity : AppCompatActivity() {
             "application/vnd.oasis.opendocument.spreadsheet"
         )
         const val PICKER_GRACE_MS = 2 * 60 * 1000L
-        val LANGS = setOf("en", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi")
+        val LANGS = setOf("en", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi", "zh", "bn", "ru")
+        val RTL_LANGS = setOf("ar", "ur", "fa", "he")
         val LOGOS = listOf("A", "B", "C", "D")
         val NIGHT = "#1A0F1F".toColorInt()
         val ROSE = "#7CC4FF".toColorInt()

@@ -179,7 +179,7 @@ Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung g
 
 | Einstellung | Was du ändern kannst |
 |---|---|
-| **Sprache** | Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Niederländisch, Schwedisch, Arabisch (von rechts nach links) oder Hindi. Datum und Beträge folgen der Sprache. |
+| **Sprache** | Jede Sprache der App, jeweils in ihrer eigenen Sprache und mit Flagge, oder **Automatisch**, um deinem Telefon zu folgen. Sprachen, die von rechts nach links geschrieben werden, wie Arabisch, werden auch so dargestellt. Datum und Beträge folgen der Sprache. |
 | **Farbschema** | **Nacht** (ein dunkler Pflaumenhintergrund mit kräftigen Farben) oder **Tag** (ein sanfter heller Hintergrund, bei Tageslicht gut lesbar). |
 | **App-Logo** | Vier Logos: Wachsames Portemonnaie, Geld-Zifferblatt, WW-Puls und Ausgabenlupe. Auf dem Handy ist das gewählte Logo auch dein Startbildschirm-Symbol. |
 | **Größe der Oberfläche** | Text, Diagramme und Schaltflächen in Klein, Standard, Groß oder Sehr groß. |
@@ -324,5 +324,5 @@ Im Browser bleiben deine Daten im Speicher dieses Browsers auf deinem Computer u
 ### Wo sehe ich, was sich in jeder Version geändert hat?
 Die Versionsnummer steht unten in den Einstellungen. Das Änderungsprotokoll auf der GitHub-Seite des Projekts listet alle Änderungen jeder Version auf.
 
-### Ist Wallet Watch Open Source?
-Ja. Der gesamte Quellcode ist öffentlich auf GitHub. Die App nutzt zwei Bibliotheken von Drittanbietern, beide in die App eingebaut: pdf.js von Mozilla (Apache License 2.0) zum Lesen von PDFs und flag-icons (MIT-Lizenz) für die Sprachflaggen.
+### Ist der Quellcode von Wallet Watch öffentlich?
+Ja. Der gesamte Quellcode steht auf GitHub unter der PolyForm Noncommercial License 1.0.0. Du darfst ihn für den persönlichen Gebrauch, für Forschung und für andere nicht-kommerzielle Zwecke nutzen, ändern und weitergeben, aber nicht verkaufen oder auf andere Weise damit Geld verdienen. Die App nutzt zwei Bibliotheken von Drittanbietern, beide in die App eingebaut und mit ihren eigenen Lizenzen: pdf.js von Mozilla (Apache License 2.0) zum Lesen von PDFs und flag-icons (MIT-Lizenz) für die Sprachflaggen.

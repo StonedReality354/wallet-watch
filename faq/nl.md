@@ -179,7 +179,7 @@ Open Instellingen met de tandwielknop bovenaan het dashboard.
 
 | Instelling | Wat je kunt wijzigen |
 |---|---|
-| **Taal** | Engels, Spaans, Frans, Duits, Italiaans, Portugees, Nederlands, Zweeds, Arabisch (van rechts naar links) of Hindi. Datums en bedragen volgen de taal. |
+| **Taal** | Elke taal van de app, elk in de eigen taal met een vlag, of **Automatisch** om je telefoon te volgen. Talen die van rechts naar links worden geschreven, zoals Arabisch, worden ook zo weergegeven. Datums en bedragen volgen de taal. |
 | **Kleurenschema** | **Nacht** (een donkere pruimkleurige achtergrond met heldere kleuren) of **Dag** (een zachte lichte achtergrond, goed leesbaar bij daglicht). |
 | **App-logo** | Vier logo’s: Waakzame portemonnee, Geldwijzerplaat, WW-hartslag en Uitgavenloep. Op de telefoon is het gekozen logo ook je pictogram op het startscherm. |
 | **Grootte van de weergave** | Tekst, grafieken en knoppen in Klein, Standaard, Groot of Extra groot. |
@@ -324,5 +324,5 @@ In een browser blijven je gegevens in de opslag van die browser op je computer e
 ### Waar zie ik wat er in elke versie is veranderd?
 Het versienummer staat onderaan Instellingen. Het wijzigingslogboek op de GitHub-pagina van het project geeft alle wijzigingen per versie.
 
-### Is Wallet Watch open source?
-Ja. Alle broncode is openbaar op GitHub. Het gebruikt twee bibliotheken van derden, die allebei in de app zijn ingebouwd: pdf.js van Mozilla (Apache License 2.0) voor het lezen van PDF’s, en flag-icons (MIT-licentie) voor de taalvlaggen.
+### Is de broncode van Wallet Watch openbaar?
+Ja. Alle broncode staat op GitHub onder de PolyForm Noncommercial License 1.0.0. Je mag hem gebruiken, aanpassen en delen voor persoonlijk gebruik, onderzoek en andere niet-commerciële doeleinden, maar niet verkopen of er op een andere manier geld mee verdienen. Het gebruikt twee bibliotheken van derden, die allebei in de app zijn ingebouwd en hun eigen licentie houden: pdf.js van Mozilla (Apache License 2.0) voor het lezen van PDF’s, en flag-icons (MIT-licentie) voor de taalvlaggen.
