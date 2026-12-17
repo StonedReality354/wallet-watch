@@ -2,6 +2,17 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.5.0 (build 7) - 2026-12-17
+
+- Security: fingerprint, face and screen-lock unlocking is now confirmed by the phone's secure hardware. Each prompt releases a one-time key that only a real fingerprint, face or screen lock can unlock, so a faked "success" on a tampered phone can no longer open the app. This covers unlocking, switching to fingerprint unlock, confirming before changing the app lock, and resetting a forgotten code with the screen lock. It fixes the "Insecure local authentication" warning from GitHub code scanning.
+- Security: if the phone's secure hardware can't check a fingerprint or screen lock, the app stays locked and says so.
+- Importing: up to 12 files can be imported at once, up from 6, on the phone and in the browser. The Import button's tooltip, the import help and the drop banner say 12 in every language.
+- Top expenses: shows the top 4 categories instead of 3, as one column on phones, two by two on medium screens and four across on wide screens.
+- Week by week: a new Average week row at the top shows the average of the weeks listed, with its bar and text in white, and a dashed line on every week's bar marks the average.
+- Week by week: a new column shows each week's spending in dollars above (+, red) or below (−, green) the average week, next to the percentage. Narrow screens show short amounts such as +$1.2K.
+- Week by week: only full weeks are listed. The list covers the last 8 weeks of your date range; a partial week among them is left out and not replaced by an older week, so you see 7 weeks when the current week is unfinished.
+- Week by week: the average and every difference are now worked out from just the weeks listed, so they match what you see. The Weekly summary's Average week box still covers every full week in your range.
+
 ## 1.4.0 (build 6) - 2026-12-17
 
 - Weekly summary: a new Left over per week box shows average weekly income minus the average week's spending, in green when money is left and red when spending is higher.

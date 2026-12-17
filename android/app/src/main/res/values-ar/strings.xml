@@ -9,6 +9,7 @@
     <string name="unlock">فتح القفل</string>
     <string name="no_lock_title">اضبط قفلًا للشاشة</string>
     <string name="no_lock">اضبط قفلًا للشاشة (رقم سري أو نمط أو كلمة مرور أو مقاييس حيوية) على هذا الهاتف لاستخدام تطبيق Wallet Watch. فهو يحمي بياناتك المالية.</string>
+    <string name="auth_unavailable">تعذّر على العتاد الآمن في هاتفك التحقق من بصمتك أو قفل الشاشة. حاول مرة أخرى.</string>
     <string name="open_settings">فتح إعدادات الأمان</string>
     <string name="draw_pattern">ارسم النمط</string>
     <string name="enter_code">أدخل الرمز</string>

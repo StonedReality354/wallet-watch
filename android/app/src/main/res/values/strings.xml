@@ -9,6 +9,7 @@
     <string name="unlock">Unlock</string>
     <string name="no_lock_title">Set up a screen lock</string>
     <string name="no_lock">Set up a screen lock (PIN, pattern, password or biometrics) on this phone to use Wallet Watch. It protects your financial data.</string>
+    <string name="auth_unavailable">Your phone’s secure hardware couldn’t check your fingerprint or screen lock. Try again.</string>
     <string name="open_settings">Open security settings</string>
     <string name="draw_pattern">Draw your pattern</string>
     <string name="enter_code">Enter your code</string>

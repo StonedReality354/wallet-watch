@@ -9,6 +9,7 @@
     <string name="unlock">Entsperren</string>
     <string name="no_lock_title">Richte eine Bildschirmsperre ein</string>
     <string name="no_lock">Richte auf diesem Telefon eine Bildschirmsperre ein (PIN, Muster, Passwort oder Biometrie), um Wallet Watch zu nutzen. Sie schützt deine Finanzdaten.</string>
+    <string name="auth_unavailable">Die sichere Hardware des Telefons konnte deinen Fingerabdruck oder deine Displaysperre nicht prüfen. Versuche es noch einmal.</string>
     <string name="open_settings">Sicherheitseinstellungen öffnen</string>
     <string name="draw_pattern">Zeichne dein Muster</string>
     <string name="enter_code">Gib deinen Code ein</string>

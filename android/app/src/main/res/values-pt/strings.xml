@@ -9,6 +9,7 @@
     <string name="unlock">Desbloquear</string>
     <string name="no_lock_title">Configure um bloqueio de ecrã</string>
     <string name="no_lock">Configure um bloqueio de ecrã (PIN, padrão, palavra-passe ou biometria) neste telemóvel para usar Wallet Watch. Protege os seus dados financeiros.</string>
+    <string name="auth_unavailable">O hardware seguro do telemóvel não conseguiu verificar a sua impressão digital ou o bloqueio de ecrã. Tente novamente.</string>
     <string name="open_settings">Abrir definições de segurança</string>
     <string name="draw_pattern">Desenhe o seu padrão</string>
     <string name="enter_code">Introduza o seu código</string>

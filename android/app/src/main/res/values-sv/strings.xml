@@ -9,6 +9,7 @@
     <string name="unlock">Lås upp</string>
     <string name="no_lock_title">Ställ in ett skärmlås</string>
     <string name="no_lock">Ställ in ett skärmlås (pinkod, mönster, lösenord eller biometri) på telefonen för att använda Wallet Watch. Det skyddar dina ekonomiska data.</string>
+    <string name="auth_unavailable">Telefonens säkra hårdvara kunde inte kontrollera ditt fingeravtryck eller skärmlås. Försök igen.</string>
     <string name="open_settings">Öppna säkerhetsinställningar</string>
     <string name="draw_pattern">Rita ditt mönster</string>
     <string name="enter_code">Ange din kod</string>

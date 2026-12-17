@@ -9,6 +9,7 @@
     <string name="unlock">Ontgrendelen</string>
     <string name="no_lock_title">Stel een schermvergrendeling in</string>
     <string name="no_lock">Stel een schermvergrendeling in (pincode, patroon, wachtwoord of biometrie) op deze telefoon om Wallet Watch te gebruiken. Die beschermt je financiële gegevens.</string>
+    <string name="auth_unavailable">De beveiligde hardware van je telefoon kon je vingerafdruk of schermvergrendeling niet controleren. Probeer het opnieuw.</string>
     <string name="open_settings">Beveiligingsinstellingen openen</string>
     <string name="draw_pattern">Teken je patroon</string>
     <string name="enter_code">Voer je code in</string>

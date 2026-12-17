@@ -17,6 +17,9 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.provider.Settings
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
+import android.security.keystore.KeyProperties
 import android.util.Base64
 import android.text.SpannableString
 import android.text.Spanned
@@ -72,8 +75,13 @@ import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
+import java.security.KeyStore
+import java.security.SecureRandom
 import java.util.Locale
 import java.util.concurrent.Executors
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
 
 class MainActivity : AppCompatActivity() {
 
@@ -627,13 +635,51 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * A cipher whose Keystore key works only after the secure hardware itself confirms a strong biometric or
+     * the screen lock, once per use. A prompt counts as passed only if this cipher then works, so a faked
+     * "success" callback without a real authentication can't unlock the app.
+     */
+    private fun authCipher(): Cipher? = try {
+        val ks = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
+        fun create(): SecretKey = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE).run {
+            init(
+                KeyGenParameterSpec.Builder(AUTH_ALIAS, KeyProperties.PURPOSE_ENCRYPT)
+                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                    .setKeySize(256)
+                    .setUserAuthenticationRequired(true)
+                    .setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL)
+                    .build()
+            )
+            generateKey()
+        }
+        val key = (ks.getEntry(AUTH_ALIAS, null) as? KeyStore.SecretKeyEntry)?.secretKey ?: create()
+        val cipher = Cipher.getInstance(AUTH_TRANSFORM)
+        try {
+            cipher.init(Cipher.ENCRYPT_MODE, key)
+        } catch (e: KeyPermanentlyInvalidatedException) {
+            ks.deleteEntry(AUTH_ALIAS) // a fingerprint was added or removed; the new key needs the same proof
+            cipher.init(Cipher.ENCRYPT_MODE, create())
+        }
+        cipher
+    } catch (e: Exception) {
+        null
+    }
+
     private fun systemPrompt(title: String, subtitle: String, authenticators: Int, onOk: () -> Unit, onErr: () -> Unit) {
+        val cipher = authCipher()
+        if (cipher == null) { toast(s(R.string.auth_unavailable)); onErr(); return }
         authInProgress = true
         val prompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this),
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     authInProgress = false
-                    if (onScreen) onOk() else lock()
+                    val proven = try {
+                        val c = result.cryptoObject?.cipher
+                        c != null && c.doFinal(ByteArray(32).also { SecureRandom().nextBytes(it) }).isNotEmpty()
+                    } catch (e: Exception) { false }
+                    if (!onScreen) lock() else if (proven) onOk() else onErr()
                 }
 
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
@@ -644,7 +690,7 @@ class MainActivity : AppCompatActivity() {
         val info = BiometricPrompt.PromptInfo.Builder()
             .setTitle(title).setSubtitle(subtitle).setAllowedAuthenticators(authenticators)
         if (authenticators and DEVICE_CREDENTIAL == 0) info.setNegativeButtonText(s(R.string.cancel))
-        prompt.authenticate(info.build())
+        prompt.authenticate(info.build(), BiometricPrompt.CryptoObject(cipher))
     }
 
     // ---------- web view ----------
@@ -839,9 +885,12 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val PAGE_URL = "https://appassets.androidplatform.net/assets/index.html"
+        const val ANDROID_KEYSTORE = "AndroidKeyStore"
+        const val AUTH_ALIAS = "unlock_proof_key"
+        const val AUTH_TRANSFORM = "AES/GCM/NoPadding"
         const val MAX_FILE_BYTES = 20 * 1024 * 1024
         const val MAX_TOTAL_BYTES = 40L * 1024 * 1024
-        const val MAX_FILES = 6
+        const val MAX_FILES = 12
         const val MAX_EXPORT_B64 = 64 * 1024 * 1024
         val EXPORT_TYPES = setOf(
             "image/png", "application/pdf", "text/csv",

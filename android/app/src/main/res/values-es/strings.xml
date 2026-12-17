@@ -9,6 +9,7 @@
     <string name="unlock">Desbloquear</string>
     <string name="no_lock_title">Configura un bloqueo de pantalla</string>
     <string name="no_lock">Configura un bloqueo de pantalla (PIN, patrón, contraseña o biometría) en este teléfono para usar Wallet Watch. Protege tus datos financieros.</string>
+    <string name="auth_unavailable">El hardware seguro del teléfono no pudo comprobar tu huella o tu bloqueo de pantalla. Inténtalo de nuevo.</string>
     <string name="open_settings">Abrir ajustes de seguridad</string>
     <string name="draw_pattern">Dibuja tu patrón</string>
     <string name="enter_code">Introduce tu código</string>

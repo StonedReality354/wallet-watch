@@ -9,6 +9,7 @@
     <string name="unlock">Déverrouiller</string>
     <string name="no_lock_title">Configurez un verrouillage de l’écran</string>
     <string name="no_lock">Configurez un verrouillage de l’écran (code, schéma, mot de passe ou biométrie) sur ce téléphone pour utiliser Wallet Watch. Il protège vos données financières.</string>
+    <string name="auth_unavailable">Le matériel sécurisé du téléphone n’a pas pu vérifier votre empreinte ou votre verrouillage d’écran. Réessayez.</string>
     <string name="open_settings">Ouvrir les réglages de sécurité</string>
     <string name="draw_pattern">Tracez votre schéma</string>
     <string name="enter_code">Saisissez votre code</string>

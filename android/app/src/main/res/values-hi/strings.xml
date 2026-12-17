@@ -9,6 +9,7 @@
     <string name="unlock">अनलॉक करें</string>
     <string name="no_lock_title">स्क्रीन लॉक सेट करें</string>
     <string name="no_lock">Wallet Watch इस्तेमाल करने के लिए इस फ़ोन पर स्क्रीन लॉक (PIN, पैटर्न, पासवर्ड या बायोमेट्रिक्स) सेट करें। यह आपके वित्तीय डेटा की सुरक्षा करता है।</string>
+    <string name="auth_unavailable">आपके फ़ोन का सुरक्षित हार्डवेयर आपके फ़िंगरप्रिंट या स्क्रीन लॉक की जाँच नहीं कर सका। फिर से कोशिश करें।</string>
     <string name="open_settings">सुरक्षा सेटिंग्स खोलें</string>
     <string name="draw_pattern">अपना पैटर्न बनाएँ</string>
     <string name="enter_code">अपना कोड डालें</string>

@@ -185,7 +185,7 @@ html:not(.arranging) .blk.off{display:none}
 .dayswrap{container-type:inline-size}
 @container (max-width:250px){.days{grid-template-columns:minmax(0,1fr);height:auto;gap:5px}.day{flex-direction:row;height:auto;justify-content:flex-start;gap:8px}.day .dyn{order:-1;flex:none;width:3.2em}.day b{flex:none;height:12px;max-width:none;width:calc((100% - 3.2em - 5em - 16px) * var(--r));border-radius:0;border-start-end-radius:4px;border-end-end-radius:4px}.day .dyv{order:1;flex:none;width:5em;margin-inline-start:auto;text-align:end;white-space:nowrap}}
 .panel:has(>#weeks){container-type:inline-size}
-.weeks{display:grid;grid-template-columns:max-content minmax(28px,1fr) max-content max-content;gap:10px 12px;margin-top:14px;align-items:center}
+.weeks{display:grid;grid-template-columns:max-content minmax(28px,1fr) max-content max-content max-content;gap:10px 12px;margin-top:14px;align-items:center}
 .wk{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:14px;white-space:nowrap}
 .wk.part{opacity:.6}
 .ipanel{margin:8px 0;container-type:inline-size}
@@ -224,8 +224,8 @@ html:not(.arranging) .blk.off{display:none}
 @container (max-width:420px){.weeks{column-gap:8px}.wk{font-size:13px}.wk .dl{font-size:12px}}
 .wk .wst,.wk .tc{display:none}
 @container (max-width:300px){.weeks{column-gap:6px}.wk{font-size:12px}.wk .dl{font-size:11px}.wk .wr,.wk .tf{display:none}.wk .wst,.wk .tc{display:inline}}
-@container (max-width:220px){.weeks{column-gap:4px;grid-template-columns:max-content minmax(10px,1fr) max-content max-content}.wk{font-size:11px}.wk .dl{font-size:10px}}
-.wk .s{display:flex;height:16px;gap:2px}
+@container (max-width:220px){.weeks{column-gap:4px;grid-template-columns:max-content minmax(10px,1fr) max-content max-content max-content}.wk{font-size:11px}.wk .dl{font-size:10px}}
+.wk .s{display:flex;height:16px;gap:2px;position:relative}.wk:not(.wavg) .s::after{content:"";position:absolute;top:-3px;bottom:-3px;inset-inline-start:var(--avg);border-inline-start:1.5px dashed var(--ink);opacity:.55;pointer-events:none}.wavg{color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--line)}.wavg .s i{background:var(--ink);border-radius:4px}
 .wk .s i{display:block;height:100%}
 .wk .s i:first-child{border-radius:4px 0 0 4px}.wk .s i:last-child{border-radius:0 4px 4px 0}.wk .s i:only-child{border-radius:4px}
 .wk .tot{text-align:end;font-variant-numeric:tabular-nums}
@@ -378,7 +378,7 @@ h2.headline b{font-weight:600}
 .irange::before,.irange::after{content:"";flex:1 1 24px;border-top:1px solid color-mix(in srgb,var(--mute) 40%,transparent)}
 .irange[hidden]{display:none}
 .t3l{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-.top3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.top3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}@media(min-width:480px){.top3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){.top3{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .top3 li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;background:var(--panel);border-radius:12px;padding:10px 12px;color:var(--ink)}
 .top3 .mk{--s:12px;--si:22px;grid-row:span 2}
 .top3 .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
@@ -616,7 +616,7 @@ svg.chart,#donut{direction:ltr}
     <input type="date" id="from" aria-label="From date"><span aria-hidden="true">–</span><input type="date" id="to" aria-label="To date">
   </div>
   <div class="acts">
-  <label class="btn pri" for="file" title="Import CSV exports or PDF bank statements, up to 6 at a time">Import CSV / PDF</label>
+  <label class="btn pri" for="file" title="Import CSV exports or PDF bank statements, up to 12 at a time">Import CSV / PDF</label>
   <input type="file" id="file" accept=".csv,.tsv,.txt,.pdf,text/csv,application/pdf" multiple class="hide">
   <button class="btn" id="expbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Export</button>
   </div>
@@ -741,7 +741,7 @@ svg.chart,#donut{direction:ltr}
 <details id="paste">
   <summary>Use your own data <button type="button" class="addcatlink" id="ihelptog" aria-expanded="true" aria-controls="importhelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="hd">Hide help</span><span class="sh">Show help</span></button></summary>
   <div id="importhelp">
-  <p><span>Use the Import CSV / PDF button above to add up to 6 files at a time.</span> <span id="dropnote">You can also drop files anywhere on this page.</span></p>
+  <p><span>Use the Import CSV / PDF button above to add up to 12 files at a time.</span> <span id="dropnote">You can also drop files anywhere on this page.</span></p>
   <p class="ph"><b>PDF bank statements</b></p>
   <ul class="hl">
     <li>Pick one or more statements.</li>
@@ -864,7 +864,7 @@ svg.chart,#donut{direction:ltr}
 </div>
 
 <div id="tip" role="tooltip"></div>
-<div id="drop">Drop up to 6 CSV or PDF statements to import</div>
+<div id="drop">Drop up to 12 CSV or PDF statements to import</div>
 <dialog id="pdfdlg" aria-labelledby="pdftitle">
   <h2 id="pdftitle">Reading statement</h2>
   <p class="sub" id="pdfsum" role="status"></p>
@@ -1703,7 +1703,7 @@ function pdfCommit(replace){
 $('#pdfadd').onclick=()=>pdfCommit(false);
 $('#pdfreplace').onclick=()=>pdfCommit(true);
 const isPdf=f=>f.type==='application/pdf'||!/^text\//.test(f.type)&&/\.pdf$/i.test(f.name);
-const MAX_FILES=6;
+const MAX_FILES=12;
 /* One CSV on its own is imported straight away; anything else is read in turn and checked in the dialog before it's saved.
    At most MAX_FILES are read per upload; extra counts files the app already left out. */
 async function importPicked(list,extra=0){let files=[...list];if(!files.length)return;
@@ -1878,7 +1878,7 @@ function render(){
   const noneMsg=!none?'':hiddenAll?t('All accounts are hidden. Turn one on to see its data.'):combined()?t('The accounts shown have nothing imported yet.'):t('Nothing imported into {a} yet',{a:acctName(acctById(active))});
   $('#headline').textContent=noneMsg;$('#headline').hidden=!none;$('#irange').innerHTML=none?'':`<b>${esc(rangeTxt)}</b>`;$('#irange').hidden=none;fitRange();
   $('#lede').innerHTML=none?(hiddenAll?'':esc(t('Import PDF or CSV statements to fill this account.'))):vis.length?
-    `<span class="t3l">${esc(t('Top expenses'))}</span><ol class="top3">${ranked.slice(0,3).map(c=>`<li data-c="${c.k}">${mk(c.k)}<span class="n">${esc(cn(c.k))}</span><b>${m0(by[c.k])}</b><span class="p">${esc(t('{p}% · about {w} a week',{p:Math.round(by[c.k]/total*100),w:m0(by[c.k]/days*7)}))}</span></li>`).join('')}</ol>`:
+    `<span class="t3l">${esc(t('Top expenses'))}</span><ol class="top3">${ranked.slice(0,4).map(c=>`<li data-c="${c.k}">${mk(c.k)}<span class="n">${esc(cn(c.k))}</span><b>${m0(by[c.k])}</b><span class="p">${esc(t('{p}% · about {w} a week',{p:Math.round(by[c.k]/total*100),w:m0(by[c.k]/days*7)}))}</span></li>`).join('')}</ol>`:
     esc(t('No spending in this range')+'. '+t('Try a wider range or show more categories.'));
 
   const months=Math.max(days/30.44,1),weeks=Math.max(days/7,1);
@@ -2044,11 +2044,13 @@ function weekly(){
   const wd=[1,2,3,4,5,6,0].map(d=>new Date(2026,10,1+d)),dfull=wd.map(d=>d.toLocaleDateString(LOC,{weekday:'long'})),names=dayShorts(wd);
   $('#days').innerHTML=total?per.map((v,i)=>`<div class="day${i===ti?' top':''}" title="${esc(t('{d}: {v} on average',{d:dfull[i],v:m2(v)}))}"><span class="dyv">${v<1e3?m0(v):mc(v)}</span><b style="--h:${Math.max(2,v/pm*70)}px;--r:${Math.max(.02,v/pm)}"></b><span class="dyn">${esc(names[i])}</span></div>`).join(''):'';
   // recent weeks list
-  const recent=wrows.slice(-8).reverse(),wm=Math.max(...recent.map(w=>w.total),1);
-  $('#weeks').innerHTML=total?recent.map(w=>{const d=avg?(w.total-avg)/avg*100:0;
+  const recent=wrows.slice(-8).filter(w=>!w.partial).reverse(),ra=recent.reduce((a,w)=>a+w.total,0)/Math.max(recent.length,1),wm=Math.max(...recent.map(w=>w.total),ra,1),ap=ra/wm*100;
+  $('#weeks').style.setProperty('--avg',ap+'%');
+  const avgRow=ra?`<div class="wk wavg"><div><span class="wr">${esc(t('Average week'))}</span><span class="wst">${esc(t('Average'))}</span></div><div class="s"><i style="width:${ap}%"></i></div><div class="tot"><span class="tf">${m0(ra)}</span><span class="tc">${mc(ra)}</span></div><div class="dl dd"></div><div class="dl"></div></div>`:'';
+  $('#weeks').innerHTML=total&&recent.length?avgRow+recent.map(w=>{const d=ra?(w.total-ra)/ra*100:0;
     const segs=CATS.filter(c=>w.by[c.k]>0).map(c=>`<i style="width:${w.by[c.k]/wm*100}%;background:${c.c}" title="${esc(cn(c.k))}: ${m2(w.by[c.k])}"></i>`).join('');
     const pw=w.partial?esc(capFirst(t('partial week'))):'';
-    return `<div class="wk${w.partial?' part':''}" data-k="${w.key}"${pw?` title="${pw}"`:''}><div><span class="wr">${esc(wkRange(w.start,w.end))}</span><span class="wst">${esc(dlabel(w.start,{day:"numeric",month:"numeric"}))}</span>${pw?`<span class="sr">, ${pw}</span>`:''}</div><div class="s">${segs}</div><div class="tot"><span class="tf">${m0(w.total)}</span><span class="tc">${mc(w.total)}</span></div><div class="dl ${w.partial?'':d>=0?'up':'down'}">${w.partial?PWI:(d>=0?'▲':'▼')+Math.abs(Math.round(d))+'%'}</div></div>`}).join('')+(recent.some(w=>w.partial)?`<p class="wkkey">${PWI}<span>${esc(capFirst(t('partial week')))}</span></p>`:''):`<p class="empty">${t('No weeks with spending in this range')}</p>`;
+    return `<div class="wk${w.partial?' part':''}" data-k="${w.key}"${pw?` title="${pw}"`:''}><div><span class="wr">${esc(wkRange(w.start,w.end))}</span><span class="wst">${esc(dlabel(w.start,{day:"numeric",month:"numeric"}))}</span>${pw?`<span class="sr">, ${pw}</span>`:''}</div><div class="s">${segs}</div><div class="tot"><span class="tf">${m0(w.total)}</span><span class="tc">${mc(w.total)}</span></div><div class="dl dd ${w.partial?'':w.total>=ra?'up':'down'}">${w.partial?'':`<span class="tf">${w.total>=ra?'+':'−'}${m0(Math.abs(w.total-ra))}</span><span class="tc">${w.total>=ra?'+':'−'}${mc(Math.abs(w.total-ra))}</span>`}</div><div class="dl ${w.partial?'':d>=0?'up':'down'}">${w.partial?PWI:(d>=0?'▲':'▼')+Math.abs(Math.round(d))+'%'}</div></div>`}).join('')+(recent.some(w=>w.partial)?`<p class="wkkey">${PWI}<span>${esc(capFirst(t('partial week')))}</span></p>`:''):`<p class="empty">${t('No weeks with spending in this range')}</p>`;
 }
 function drawWeekly(){
   const svg=$('#wchart'),{wrows,wavg,total}=cache;const W=svg.clientWidth||500,H=svg.clientHeight||220;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -2335,7 +2337,7 @@ const TR=[
 ["Filters","Filtros","Filtres","Filter","Filtri","Filtros","Filters","Filter"],
 ["From date","Desde","Date de début","Von","Dal","De","Vanaf","Från"],
 ["To date","Hasta","Date de fin","Bis","Al","Até","Tot","Till"],
-["Import CSV exports or PDF bank statements, up to 6 at a time","Importa archivos CSV o extractos bancarios en PDF, hasta 6 a la vez","Importer des exports CSV ou des relevés bancaires PDF, jusqu’à 6 à la fois","CSV-Exporte oder PDF-Kontoauszüge importieren, bis zu 6 auf einmal","Importa file CSV o estratti conto PDF, fino a 6 alla volta","Importar ficheiros CSV ou extratos bancários em PDF, até 6 de cada vez","Importeer CSV-exports of PDF-bankafschriften, tot 6 tegelijk","Importera CSV-filer eller kontoutdrag i PDF, upp till 6 åt gången"],
+["Import CSV exports or PDF bank statements, up to 12 at a time","Importa archivos CSV o extractos bancarios en PDF, hasta 12 a la vez","Importer des exports CSV ou des relevés bancaires PDF, jusqu’à 12 à la fois","CSV-Exporte oder PDF-Kontoauszüge importieren, bis zu 12 auf einmal","Importa file CSV o estratti conto PDF, fino a 12 alla volta","Importar ficheiros CSV ou extratos bancários em PDF, até 12 de cada vez","Importeer CSV-exports of PDF-bankafschriften, tot 12 tegelijk","Importera CSV-filer eller kontoutdrag i PDF, upp till 12 åt gången"],
 ["Import CSV / PDF","Importar CSV / PDF","Importer CSV / PDF","CSV / PDF importieren","Importa CSV / PDF","Importar CSV / PDF","CSV / PDF importeren","Importera CSV / PDF"],
 ["30 days","30 días","30 jours","30 Tage","30 giorni","30 dias","30 dagen","30 dagar"],
 ["3 months","3 meses","3 mois","3 Monate","3 mesi","3 meses","3 maanden","3 månader"],
@@ -2434,7 +2436,7 @@ const TR=[
 ["Use your own data","Usa tus propios datos","Utiliser vos propres données","Eigene Daten verwenden","Usa i tuoi dati","Usar os seus próprios dados","Je eigen gegevens gebruiken","Använd dina egna data"],
 ["Hide help","Ocultar ayuda","Masquer l’aide","Hilfe ausblenden","Nascondi la guida","Ocultar ajuda","Hulp verbergen","Dölj hjälpen"],
 ["Show help","Mostrar ayuda","Afficher l’aide","Hilfe anzeigen","Mostra la guida","Mostrar ajuda","Hulp tonen","Visa hjälpen"],
-["Use the Import CSV / PDF button above to add up to 6 files at a time.","Usa el botón Importar CSV / PDF de arriba para añadir hasta 6 archivos a la vez.","Utilisez le bouton Importer CSV / PDF ci-dessus pour ajouter jusqu’à 6 fichiers à la fois.","Mit der Schaltfläche CSV / PDF importieren oben fügst du bis zu 6 Dateien auf einmal hinzu.","Usa il pulsante Importa CSV / PDF qui sopra per aggiungere fino a 6 file alla volta.","Use o botão Importar CSV / PDF acima para adicionar até 6 ficheiros de cada vez.","Gebruik de knop CSV / PDF importeren hierboven om tot 6 bestanden tegelijk toe te voegen.","Använd knappen Importera CSV / PDF ovan för att lägga till upp till 6 filer åt gången."],
+["Use the Import CSV / PDF button above to add up to 12 files at a time.","Usa el botón Importar CSV / PDF de arriba para añadir hasta 12 archivos a la vez.","Utilisez le bouton Importer CSV / PDF ci-dessus pour ajouter jusqu’à 12 fichiers à la fois.","Mit der Schaltfläche CSV / PDF importieren oben fügst du bis zu 12 Dateien auf einmal hinzu.","Usa il pulsante Importa CSV / PDF qui sopra per aggiungere fino a 12 file alla volta.","Use o botão Importar CSV / PDF acima para adicionar até 12 ficheiros de cada vez.","Gebruik de knop CSV / PDF importeren hierboven om tot 12 bestanden tegelijk toe te voegen.","Använd knappen Importera CSV / PDF ovan för att lägga till upp till 12 filer åt gången."],
 ["You can also drop files anywhere on this page.","También puedes soltar archivos en cualquier parte de esta página.","Vous pouvez aussi déposer des fichiers n’importe où sur cette page.","Du kannst Dateien auch irgendwo auf dieser Seite ablegen.","Puoi anche trascinare i file in un punto qualsiasi di questa pagina.","Também pode largar ficheiros em qualquer parte desta página.","Je kunt bestanden ook ergens op deze pagina neerzetten.","Du kan också släppa filer var som helst på den här sidan."],
 ["PDF bank statements","Extractos bancarios en PDF","Relevés bancaires PDF","PDF-Kontoauszüge","Estratti conto PDF","Extratos bancários em PDF","PDF-bankafschriften","PDF-kontoutdrag"],
 ["Pick one or more statements.","Elige uno o varios extractos.","Choisissez un ou plusieurs relevés.","Wähle einen oder mehrere Auszüge.","Scegli uno o più estratti conto.","Escolha um ou vários extratos.","Kies een of meer afschriften.","Välj ett eller flera kontoutdrag."],
@@ -2577,7 +2579,7 @@ const TR=[
 ["All your data was deleted.","Se han borrado todos tus datos.","Toutes vos données ont été supprimées.","Alle deine Daten wurden gelöscht.","Tutti i tuoi dati sono stati eliminati.","Todos os seus dados foram apagados.","Al je gegevens zijn gewist.","All din data har raderats."],
 ["Your data was removed, but the secure wipe didn’t fully finish. Try Delete all my data again.","Tus datos se eliminaron, pero el borrado seguro no terminó del todo. Vuelve a pulsar Borrar todos mis datos.","Vos données ont été retirées, mais l’effacement sécurisé ne s’est pas terminé. Réessayez Supprimer toutes mes données.","Deine Daten wurden entfernt, aber das sichere Löschen wurde nicht ganz abgeschlossen. Versuche „Alle meine Daten löschen“ erneut.","I tuoi dati sono stati rimossi, ma la cancellazione sicura non è terminata del tutto. Riprova Elimina tutti i miei dati.","Os seus dados foram removidos, mas a eliminação segura não terminou. Tente de novo Apagar todos os meus dados.","Je gegevens zijn verwijderd, maar het veilig wissen is niet helemaal klaar. Probeer Al mijn gegevens wissen opnieuw.","Din data togs bort, men den säkra raderingen slutfördes inte helt. Försök med Radera all min data igen."],
 // PDF import
-["Drop up to 6 CSV or PDF statements to import","Suelta hasta 6 archivos CSV o extractos en PDF para importarlos","Déposez jusqu’à 6 fichiers CSV ou relevés PDF à importer","Lege bis zu 6 CSV-Dateien oder PDF-Auszüge zum Importieren ab","Rilascia fino a 6 file CSV o estratti conto PDF da importare","Largue até 6 ficheiros CSV ou extratos em PDF para importar","Sleep tot 6 CSV- of PDF-afschriften hierheen om te importeren","Släpp upp till 6 CSV-filer eller kontoutdrag i PDF för att importera"],
+["Drop up to 12 CSV or PDF statements to import","Suelta hasta 12 archivos CSV o extractos en PDF para importarlos","Déposez jusqu’à 12 fichiers CSV ou relevés PDF à importer","Lege bis zu 12 CSV-Dateien oder PDF-Auszüge zum Importieren ab","Rilascia fino a 12 file CSV o estratti conto PDF da importare","Largue até 12 ficheiros CSV ou extratos em PDF para importar","Sleep tot 12 CSV- of PDF-afschriften hierheen om te importeren","Släpp upp till 12 CSV-filer eller kontoutdrag i PDF för att importera"],
 ["Reading statement","Leyendo el extracto","Lecture du relevé","Auszug wird gelesen","Lettura dell’estratto conto","A ler o extrato","Afschrift lezen","Läser kontoutdrag"],
 ["Reading statements","Leyendo los extractos","Lecture des relevés","Auszüge werden gelesen","Lettura degli estratti conto","A ler os extratos","Afschriften lezen","Läser kontoutdrag"],
 ["Reading…","Leyendo…","Lecture…","Wird gelesen…","Lettura…","A ler…","Lezen…","Läser…"],
@@ -2850,7 +2852,7 @@ const TR2=[
 ["Filters","عوامل التصفية","फ़िल्टर"],
 ["From date","من تاريخ","इस तारीख से"],
 ["To date","إلى تاريخ","इस तारीख तक"],
-["Import CSV exports or PDF bank statements, up to 6 at a time","استيراد ملفات CSV أو كشوف حساب بنكية بصيغة PDF، حتى 6 ملفات في المرة","CSV फ़ाइलें या PDF बैंक स्टेटमेंट इम्पोर्ट करें, एक बार में 6 तक"],
+["Import CSV exports or PDF bank statements, up to 12 at a time","استيراد ملفات CSV أو كشوف حساب بنكية بصيغة PDF، حتى 12 ملفًا في المرة","CSV फ़ाइलें या PDF बैंक स्टेटमेंट इम्पोर्ट करें, एक बार में 12 तक"],
 ["Import CSV / PDF","استيراد CSV / PDF","CSV / PDF इम्पोर्ट करें"],
 ["30 days","30 يومًا","30 दिन"],
 ["3 months","3 أشهر","3 महीने"],
@@ -2942,7 +2944,7 @@ const TR2=[
 ["Use your own data","استخدم بياناتك","अपना डेटा इस्तेमाल करें"],
 ["Hide help","إخفاء المساعدة","मदद छिपाएँ"],
 ["Show help","إظهار المساعدة","मदद दिखाएँ"],
-["Use the Import CSV / PDF button above to add up to 6 files at a time.","استخدم زر «استيراد CSV / PDF» في الأعلى لإضافة حتى 6 ملفات في المرة الواحدة.","एक बार में 6 तक फ़ाइलें जोड़ने के लिए ऊपर दिए गए «CSV / PDF इम्पोर्ट करें» बटन का उपयोग करें।"],
+["Use the Import CSV / PDF button above to add up to 12 files at a time.","استخدم زر «استيراد CSV / PDF» في الأعلى لإضافة حتى 12 ملفًا في المرة الواحدة.","एक बार में 12 तक फ़ाइलें जोड़ने के लिए ऊपर दिए गए «CSV / PDF इम्पोर्ट करें» बटन का उपयोग करें।"],
 ["You can also drop files anywhere on this page.","يمكنك أيضًا إفلات الملفات في أي مكان على هذه الصفحة.","आप फ़ाइलें इस पेज पर कहीं भी छोड़ भी सकते हैं।"],
 ["PDF bank statements","كشوف الحساب بصيغة PDF","PDF बैंक स्टेटमेंट"],
 ["Pick one or more statements.","اختر كشفًا واحدًا أو أكثر.","एक या अधिक स्टेटमेंट चुनें।"],
@@ -3083,7 +3085,7 @@ const TR2=[
 ["Names restored.","استُعيدت الأسماء.","नाम वापस कर दिए गए।"],
 ["All your data was deleted.","حُذفت كل بياناتك.","आपका सारा डेटा मिटा दिया गया।"],
 ["Your data was removed, but the secure wipe didn’t fully finish. Try Delete all my data again.","أُزيلت بياناتك، لكن المسح الآمن لم يكتمل تمامًا. جرّب «حذف كل بياناتي» مرة أخرى.","आपका डेटा हटा दिया गया, पर सुरक्षित मिटाना पूरी तरह खत्म नहीं हुआ। “मेरा सारा डेटा मिटाएँ” फिर से आज़माएँ।"],
-["Drop up to 6 CSV or PDF statements to import","أفلت حتى 6 ملفات CSV أو كشوف PDF لاستيرادها","इम्पोर्ट करने के लिए 6 तक CSV या PDF स्टेटमेंट यहाँ छोड़ें"],
+["Drop up to 12 CSV or PDF statements to import","أفلت حتى 12 ملفًا بصيغة CSV أو PDF لاستيرادها","इम्पोर्ट करने के लिए 12 तक CSV या PDF स्टेटमेंट यहाँ छोड़ें"],
 ["Reading statement","جارٍ قراءة الكشف","स्टेटमेंट पढ़ा जा रहा है"],
 ["Reading statements","جارٍ قراءة الكشوف","स्टेटमेंट पढ़े जा रहे हैं"],
 ["Reading…","جارٍ القراءة…","पढ़ा जा रहा है…"],
