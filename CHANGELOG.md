@@ -2,6 +2,13 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.3.0 (build 5) - 2026-12-17
+
+- Monthly spending by category: a switch next to the Income key shows or hides the income line, and the choice is remembered.
+- Monthly spending by category and Weekly summary: the income line is a plain red dashed line, without the dark outline.
+- Weekly summary: the chart key fits on one line and reads Income and Weekly average.
+- The example in the CSV paste box uses a made-up name instead of a real company.
+
 ## 1.2.1 (build 4) - 2026-12-17
 
 - Week by week: increases over the average week are shown in red.
