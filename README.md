@@ -1,5 +1,7 @@
 # Wallet Watch
 
+*** This is a vibe coded app using Claude Opus 5.5 ***
+
 Wallet Watch is a private spending dashboard. Import your bank statements and it shows where your money goes: spending by category, month by month and week by week, set against your income, with budgets and savings goals to track.
 
 It's built as a single web page and runs as a secure Android app with no internet access. Your statements are read on the device, and the data never leaves it.
