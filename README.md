@@ -108,7 +108,11 @@ The version is set in [version.properties](version.properties) and shown at the 
 
 ## Licence
 
-Wallet Watch is released under the [MIT License](LICENSE). You're free to use, copy, change and share the code, including in forks and your own projects, as long as you keep the copyright notice and the licence text with it, which credits this project. The licence comes with no warranty; see [Use at your own risk](#use-at-your-own-risk).
+Wallet Watch is released under the [PolyForm Noncommercial License 1.0.0](LICENSE). You're free to use, copy, change and share the code, including in forks, for personal use, research, study, hobby projects and other non-commercial purposes. Charities, schools and other non-commercial organisations may use it too.
+
+You may not sell Wallet Watch or any version of it, or use it to make money in any other way, for example by charging for it, putting adverts in it or using it in a paid product or service. Anyone who shares the code must pass on the licence and its copyright notice, which credits this project.
+
+The licence comes with no warranty; see [Use at your own risk](#use-at-your-own-risk). Versions released before this change were published under the MIT License.
 
 The third-party code below keeps its own licences.
 
