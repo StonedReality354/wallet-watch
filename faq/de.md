@@ -24,11 +24,14 @@ Bis du deine eigenen Auszüge importierst, zeigt die Übersicht erfundene Zahlen
 ### Welche Dateien kann ich importieren?
 - **PDF-Kontoauszüge**, auch passwortgeschützte.
 - **CSV-Dateien**, die du bei deiner Bank heruntergeladen hast.
+- **Excel-Dateien** (.xlsx), die du bei deiner Bank heruntergeladen hast. Eine alte .xls-Datei musst du vorher als .xlsx oder CSV speichern.
+- **OFX-, QFX- und QBO-Dateien**, der Download, den viele Banken für Quicken, QuickBooks oder Microsoft Money anbieten. Datum, Betrag und ob Geld ein- oder ausgeht werden genau aus diesen Dateien gelesen.
+- **QIF-Dateien**, das ältere Quicken-Format, das viele Banken noch anbieten.
 
 Du kannst bis zu 12 Dateien auf einmal auswählen. Jede Datei darf bis zu 20 MB groß sein.
 
 ### Wie importiere ich?
-Tippe oben in der Übersicht auf **CSV / PDF importieren** und wähle deine Dateien aus. Am Computer kannst du Dateien auch irgendwo auf der Seite ablegen. CSV-Daten kannst du außerdem in das Feld unter **Eigene Daten verwenden** einfügen und dann auf **Eingefügte Daten laden** tippen.
+Tippe oben in der Übersicht auf **Auszüge importieren** und wähle deine Dateien aus. Am Computer kannst du Dateien auch irgendwo auf der Seite ablegen. CSV-, OFX- oder QIF-Daten kannst du außerdem in das Feld unter **Eigene Daten verwenden** einfügen und dann auf **Eingefügte Daten laden** tippen.
 
 ### Kann ich prüfen, was importiert wird, bevor es gespeichert wird?
 Ja. Jeder Import öffnet eine Prüfansicht mit den gefundenen Buchungen, und nichts wird gespeichert, bevor du bestätigst. In dieser Ansicht kannst du:
@@ -47,13 +50,14 @@ Ja. Schließe das Fenster „Auszüge werden gelesen“ oder nutze die Zurück-G
 Wallet Watch erkennt Buchungen, die schon in deinen Daten sind, auch umbenannte. Sie sind in der Prüfansicht markiert und abgewählt, sodass nichts doppelt hinzukommt.
 
 ### Warum kann die App manche PDFs nicht lesen?
-Gescannte Auszüge, also Bilder von Seiten, enthalten keinen Text, den Wallet Watch lesen kann. Lade den Auszug stattdessen als PDF oder CSV bei deiner Bank herunter.
+Gescannte Auszüge, also Bilder von Seiten, enthalten keinen Text, den Wallet Watch lesen kann. Lade den Auszug stattdessen als PDF-, CSV-, Excel-, OFX- oder QIF-Datei bei deiner Bank herunter.
 
-### Was braucht eine CSV-Datei?
+### Was braucht eine CSV- oder Excel-Datei?
 Jede Buchung braucht ein Datum, eine Beschreibung und einen Betrag:
 - eine Spalte für Händler oder Empfänger kann die Beschreibung ersetzen;
 - eine Spalte für Abbuchungen kann den Betrag ersetzen;
-- hat die Datei eine Kategoriespalte, verwendet Wallet Watch sie; sonst errät es jede Kategorie aus der Beschreibung.
+- hat die Datei eine Kategoriespalte, verwendet Wallet Watch sie; sonst errät es jede Kategorie aus der Beschreibung;
+- in einer Excel-Datei wird jedes Tabellenblatt mit diesen Spalten gelesen, und Zeilen über den Spaltennamen werden übersprungen.
 
 ### Wie werden Einnahmen ermittelt?
 Eingehendes Geld wird in **Gehalt** und **Nebenjob** eingeordnet oder in Einnahmenkategorien, die du selbst anlegst. Manches eingehende Geld zählt nicht als Einnahme:
@@ -161,7 +165,7 @@ Ja. Du kannst bis zu 20 Konten haben:
 - gib jedem Konto in den Einstellungen einen Namen.
 
 ### Kann ich alle meine Konten zusammen sehen?
-Ja. **Konten zusammenführen** zeigt sie als eines, und **Konten trennen** teilt sie wieder auf. Du kannst auch jedes Konto ein- oder ausblenden.
+Ja. **Konten zusammenführen** zeigt sie als eines, und **Konten trennen** teilt sie wieder auf. Du kannst auch jedes Konto ein- oder ausblenden. Sind deine Konten in verschiedenen Währungen, fragt das Zusammenführen nach einem Wechselkurs für jede und zeigt alles zu diesen Kursen in einer Währung. Was in jedem Konto gespeichert ist, bleibt unverändert, und mit **Kurse ändern** kannst du die Kurse anpassen. Um ein Konto in einer anderen Währung zu sehen, nutze die Kopier-Schaltfläche neben seinem Namen: Wähle die Währung, gib den Kurs ein, und eine Kopie des Kontos mit allen umgerechneten Beträgen wird erstellt. Das Original bleibt unverändert.
 
 ### Was passiert, wenn ich ein Konto entferne?
 Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung gebeten.
@@ -187,7 +191,7 @@ Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung g
 | **Konten** | Benenne Konten um oder entferne sie. |
 | **Deine Daten** | **Alle meine Daten löschen** (siehe unten). |
 
-Die **Währung** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF oder SEK) wählst du unter **Eigene Daten verwenden** in der Übersicht.
+Jede Währung der Welt kann verwendet werden. Ein Import stellt sie ein, wenn die Datei zeigt, in welcher Währung sie ist (eine OFX-Datei, eine Währungsspalte, eine Währung im Spaltennamen oder im Zahlenformat oder Symbole wie € oder ₹ neben den Beträgen). Du kannst die **Währung** auch unter **Eigene Daten verwenden** in der Übersicht wählen. Enthält ein Import Auszüge in mehreren Währungen oder in einer anderen Währung als deine Daten, bietet die Prüfansicht an, sie umzurechnen: Wähle die Währung, die verwendet werden soll, und gib für jede andere den Kurs ein, zum Beispiel den deiner Bank. Kurse werden nicht online abgerufen. Werden deine Daten in eine neue Währung umgerechnet, werden auch Budgets und Ziele umgerechnet, und der zuletzt verwendete Kurs wird beim nächsten Mal vorgeschlagen. Wählst du **Nicht umrechnen**, kommen die Beträge in jeder anderen Währung in ein eigenes Konto in dieser Währung, sodass verschiedene Währungen nie zusammengezählt werden. Budgets und Ziele bleiben in deiner Hauptwährung.
 
 ### Warum haben die Kategorien genau diese Farben?
 Die Standardfarben wurden per Computersuche so gewählt, dass jede Kategorie sich in beiden Schemata so deutlich wie möglich von allen anderen unterscheidet, auch für Menschen mit Rot-Grün-Sehschwäche. Kategorien haben außerdem Symbole und Namen, sodass du dich nie allein auf die Farbe verlassen musst.
@@ -227,7 +231,7 @@ Nein. Cloud-Backup und Übertragung von Handy zu Handy sind für Wallet Watch au
 
 Beides wird verschlüsselt gespeichert (siehe nächster Abschnitt).
 
-Deine PDF-Auszüge selbst werden nicht aufbewahrt. Wallet Watch liest die Buchungen aus ihnen aus, und die Originaldateien bleiben dort, wo du sie ausgewählt hast.
+Die Dateien deiner Auszüge selbst werden nicht aufbewahrt. Wallet Watch liest die Buchungen aus ihnen aus, und die Originaldateien bleiben dort, wo du sie ausgewählt hast.
 
 ### Sammelt Wallet Watch Nutzungsdaten oder zeigt Werbung?
 Nein. Es gibt kein Tracking, keine Nutzungsstatistiken, keine Werbung und keine Absturzberichte.

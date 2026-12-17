@@ -24,11 +24,14 @@ Finché non importi i tuoi estratti conto, la dashboard mostra cifre inventate p
 ### Quali file posso importare?
 - **Estratti conto PDF**, anche quelli protetti da password.
 - **File CSV** scaricati dalla tua banca.
+- **File Excel** (.xlsx) scaricati dalla tua banca. Un vecchio file .xls va prima salvato come .xlsx o CSV.
+- **File OFX, QFX e QBO**, il download che molte banche offrono per Quicken, QuickBooks o Microsoft Money. Date, importi e soldi in entrata o in uscita vengono letti esattamente da questi file.
+- **File QIF**, il vecchio formato di Quicken che molte banche offrono ancora.
 
 Puoi scegliere fino a 12 file alla volta. Ogni file può arrivare a 20 MB.
 
 ### Come importo?
-Tocca **Importa CSV / PDF** in alto nella dashboard e scegli i tuoi file. Su un computer puoi anche trascinare i file in un punto qualsiasi della pagina. Per i dati CSV puoi anche incollare il contenuto del file nella casella sotto **Usa i tuoi dati** e toccare **Carica i dati incollati**.
+Tocca **Importa estratti conto** in alto nella dashboard e scegli i tuoi file. Su un computer puoi anche trascinare i file in un punto qualsiasi della pagina. Per i dati CSV, OFX o QIF puoi anche incollare il contenuto del file nella casella sotto **Usa i tuoi dati** e toccare **Carica i dati incollati**.
 
 ### Posso controllare cosa viene importato prima che sia salvato?
 Sì. Ogni importazione apre una schermata di verifica con le transazioni trovate, e non viene salvato nulla finché non confermi. In quella schermata puoi:
@@ -47,13 +50,14 @@ Sì. Chiudi la finestra «Lettura degli estratti conto» oppure usa il gesto Ind
 Wallet Watch riconosce le transazioni già presenti nei tuoi dati, anche quelle che hai rinominato. Vengono segnalate nella schermata di verifica e lasciate deselezionate, quindi nulla viene aggiunto due volte.
 
 ### Perché non riesce a leggere alcuni PDF?
-Gli estratti conto scansionati, cioè immagini di pagine, non contengono testo che Wallet Watch possa leggere. Scarica invece l’estratto conto dalla tua banca in PDF o CSV.
+Gli estratti conto scansionati, cioè immagini di pagine, non contengono testo che Wallet Watch possa leggere. Scarica invece l’estratto conto dalla tua banca in PDF, CSV, Excel, OFX o QIF.
 
-### Cosa deve contenere un file CSV?
+### Cosa deve contenere un file CSV o Excel?
 Ogni transazione ha bisogno di una data, una descrizione e un importo:
 - una colonna esercente o beneficiario può fare da descrizione;
 - una colonna addebiti può fare da importo;
-- se il file ha una colonna categoria, Wallet Watch la usa; altrimenti indovina ogni categoria dalla descrizione.
+- se il file ha una colonna categoria, Wallet Watch la usa; altrimenti indovina ogni categoria dalla descrizione;
+- in un file Excel viene letto ogni foglio con queste colonne, e le righe sopra i nomi delle colonne vengono saltate.
 
 ### Come vengono calcolate le entrate?
 Il denaro in arrivo viene diviso tra **Stipendio** e **Lavoro extra**, oppure nelle categorie di entrate che crei tu. Parte del denaro in arrivo non conta come entrata:
@@ -161,7 +165,7 @@ Sì. Puoi avere fino a 20 conti:
 - dai un nome a ogni conto nelle Impostazioni.
 
 ### Posso vedere tutti i miei conti insieme?
-Sì. **Unisci i conti** li mostra come uno solo, e **Separa i conti** li divide di nuovo. Puoi anche mostrare o nascondere ogni conto.
+Sì. **Unisci i conti** li mostra come uno solo, e **Separa i conti** li divide di nuovo. Puoi anche mostrare o nascondere ogni conto. Se i tuoi conti sono in valute diverse, unirli ti chiede un tasso di cambio per ciascuna e mostra tutto in una sola valuta a quei tassi. Ciò che è salvato in ogni conto non cambia, e **Modifica tassi** ti permette di aggiornarli. Per vedere un conto in un’altra valuta, usa il pulsante di copia accanto al suo nome: scegli la valuta, inserisci il tasso e viene creata una copia del conto con tutti gli importi convertiti. L’originale resta com’era.
 
 ### Cosa succede se rimuovo un conto?
 Le sue transazioni vengono eliminate insieme al conto. Prima ti viene chiesto di confermare.
@@ -187,7 +191,7 @@ Apri le Impostazioni con il pulsante a forma di ingranaggio in alto nella dashbo
 | **Conti** | Rinomina o rimuovi i conti. |
 | **I tuoi dati** | **Elimina tutti i miei dati** (vedi sotto). |
 
-La **valuta** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF o SEK) si sceglie in **Usa i tuoi dati**, nella dashboard.
+Si può usare qualsiasi valuta del mondo. Un'importazione la imposta quando il file indica in quale valuta è (un file OFX, una colonna della valuta, una valuta nel nome di una colonna o nel formato dei numeri, oppure simboli come € o ₹ accanto agli importi). Puoi anche scegliere la **valuta** in **Usa i tuoi dati**, nella dashboard. Se un'importazione contiene estratti in più valute, o in una valuta diversa da quella dei tuoi dati, la schermata di controllo propone di convertirli: scegli la valuta da usare e inserisci il tasso per ciascuna delle altre, ad esempio quello applicato dalla tua banca. I tassi non vengono cercati online. Convertire i tuoi dati in una nuova valuta converte anche budget e obiettivi, e la volta successiva ti viene proposto l'ultimo tasso usato. Se scegli **Non convertire**, gli importi in ogni altra valuta vanno in un conto a sé, in quella valuta, così valute diverse non vengono mai sommate. Budget e obiettivi restano nella tua valuta principale.
 
 ### Perché le categorie hanno proprio questi colori?
 I colori predefiniti sono stati scelti con una ricerca al computer perché ogni categoria appaia il più diversa possibile da tutte le altre, in entrambi gli schemi, anche per chi ha un daltonismo rosso-verde. Le categorie hanno anche icone e nomi, quindi non devi mai affidarti al solo colore.
@@ -227,7 +231,7 @@ No. Il backup nel cloud e il trasferimento da un telefono all’altro sono disat
 
 Entrambi sono archiviati cifrati (vedi la sezione successiva).
 
-I tuoi estratti conto PDF non vengono conservati. Wallet Watch ne legge le transazioni, e i file originali restano dove li hai scelti.
+I file dei tuoi estratti conto non vengono conservati. Wallet Watch ne legge le transazioni, e i file originali restano dove li hai scelti.
 
 ### Wallet Watch raccoglie statistiche o mostra pubblicità?
 No. Niente tracciamento, niente statistiche d’uso, niente pubblicità e niente segnalazioni di arresti anomali.

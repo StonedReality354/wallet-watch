@@ -24,11 +24,14 @@ Tot je je eigen afschriften importeert, toont het dashboard verzonnen bedragen, 
 ### Welke bestanden kan ik importeren?
 - **PDF-bankafschriften**, ook als ze met een wachtwoord zijn beveiligd.
 - **CSV-bestanden** die je bij je bank hebt gedownload.
+- **Excel-bestanden** (.xlsx) die je bij je bank hebt gedownload. Een oud .xls-bestand moet je eerst opslaan als .xlsx of CSV.
+- **OFX-, QFX- en QBO-bestanden**, de download die veel banken aanbieden voor Quicken, QuickBooks of Microsoft Money. Datums, bedragen en of geld binnenkomt of uitgaat worden precies uit deze bestanden gelezen.
+- **QIF-bestanden**, het oudere Quicken-formaat dat veel banken nog aanbieden.
 
 Je kunt tot 12 bestanden tegelijk kiezen. Elk bestand mag tot 20 MB groot zijn.
 
 ### Hoe importeer ik?
-Tik bovenaan het dashboard op **CSV / PDF importeren** en kies je bestanden. Op een computer kun je bestanden ook ergens op de pagina neerzetten. CSV-gegevens kun je ook plakken in het vak onder **Je eigen gegevens gebruiken** en daarna op **Geplakte gegevens laden** tikken.
+Tik bovenaan het dashboard op **Afschriften importeren** en kies je bestanden. Op een computer kun je bestanden ook ergens op de pagina neerzetten. CSV-, OFX- of QIF-gegevens kun je ook plakken in het vak onder **Je eigen gegevens gebruiken** en daarna op **Geplakte gegevens laden** tikken.
 
 ### Kan ik controleren wat er wordt geïmporteerd voordat het wordt opgeslagen?
 Ja. Elke import opent een controlescherm met de gevonden transacties, en er wordt niets opgeslagen tot je bevestigt. Op dat scherm kun je:
@@ -47,13 +50,14 @@ Ja. Sluit het venster ‘Afschriften lezen’ of gebruik het terug-gebaar van je
 Wallet Watch herkent transacties die al in je gegevens staan, ook als je ze hebt hernoemd. Ze zijn gemarkeerd op het controlescherm en staan uitgevinkt, dus er komt niets dubbel bij.
 
 ### Waarom kan het sommige PDF’s niet lezen?
-Gescande afschriften, dus afbeeldingen van pagina’s, bevatten geen tekst die Wallet Watch kan lezen. Download het afschrift in plaats daarvan als PDF of CSV bij je bank.
+Gescande afschriften, dus afbeeldingen van pagina’s, bevatten geen tekst die Wallet Watch kan lezen. Download het afschrift in plaats daarvan als PDF-, CSV-, Excel-, OFX- of QIF-bestand bij je bank.
 
-### Wat moet er in een CSV-bestand staan?
+### Wat moet er in een CSV- of Excel-bestand staan?
 Elke transactie heeft een datum, een omschrijving en een bedrag nodig:
 - een kolom met winkel of begunstigde kan als omschrijving dienen;
 - een kolom met afschrijvingen kan als bedrag dienen;
-- als het bestand een categoriekolom heeft, gebruikt Wallet Watch die; anders raadt het elke categorie aan de hand van de omschrijving.
+- als het bestand een categoriekolom heeft, gebruikt Wallet Watch die; anders raadt het elke categorie aan de hand van de omschrijving;
+- in een Excel-bestand wordt elk werkblad met deze kolommen gelezen, en rijen boven de kolomnamen worden overgeslagen.
 
 ### Hoe worden inkomsten bepaald?
 Binnenkomend geld wordt ingedeeld bij **Salaris** en **Bijbaan**, of bij inkomstencategorieën die je zelf maakt. Niet al het binnenkomende geld telt als inkomsten:
@@ -161,7 +165,7 @@ Ja. Je kunt tot 20 rekeningen hebben:
 - geef elke rekening een naam in Instellingen.
 
 ### Kan ik al mijn rekeningen samen zien?
-Ja. **Rekeningen samenvoegen** toont ze als één geheel, en **Rekeningen scheiden** splitst ze weer. Je kunt ook elke rekening tonen of verbergen.
+Ja. **Rekeningen samenvoegen** toont ze als één geheel, en **Rekeningen scheiden** splitst ze weer. Je kunt ook elke rekening tonen of verbergen. Staan je rekeningen in verschillende valuta, dan vraagt samenvoegen om een wisselkoers voor elke valuta en toont alles in één valuta tegen die koersen. Wat in elke rekening is opgeslagen verandert niet, en met **Koersen wijzigen** pas je de koersen aan. Om een rekening in een andere valuta te zien, gebruik je de kopieerknop naast de naam: kies de valuta, vul de koers in, en er wordt een kopie van de rekening gemaakt met alle bedragen omgerekend. Het origineel blijft zoals het was.
 
 ### Wat gebeurt er als ik een rekening verwijder?
 De transacties ervan worden mee verwijderd. Je wordt eerst gevraagd om te bevestigen.
@@ -187,7 +191,7 @@ Open Instellingen met de tandwielknop bovenaan het dashboard.
 | **Rekeningen** | Hernoem of verwijder rekeningen. |
 | **Je gegevens** | **Al mijn gegevens wissen** (zie hieronder). |
 
-De **valuta** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF of SEK) kies je onder **Je eigen gegevens gebruiken** op het dashboard.
+Elke valuta ter wereld kan worden gebruikt. Een import stelt die in als het bestand laat zien in welke valuta het is (een OFX-bestand, een valutakolom, een valuta in een kolomnaam of getalnotatie, of symbolen zoals € of ₹ naast de bedragen). Je kunt de **valuta** ook kiezen onder **Je eigen gegevens gebruiken** op het dashboard. Bevat een import afschriften in meer dan één valuta, of in een andere valuta dan je gegevens, dan biedt het controlescherm aan ze om te rekenen: kies de valuta die je wilt gebruiken en vul voor elke andere de koers in, bijvoorbeeld die van je bank. Koersen worden niet online opgezocht. Als je gegevens naar een nieuwe valuta worden omgerekend, worden ook je budgetten en doelen omgerekend, en de laatst gebruikte koers wordt de volgende keer voorgesteld. Kies je **Niet omrekenen**, dan gaan bedragen in elke andere valuta naar een eigen rekening in die valuta, zodat verschillende valuta nooit bij elkaar worden opgeteld. Budgetten en doelen blijven in je hoofdvaluta.
 
 ### Waarom hebben de categorieën deze kleuren?
 De standaardkleuren zijn met een computerzoektocht gekozen, zodat elke categorie er zo verschillend mogelijk uitziet van alle andere, in beide schema’s, ook voor mensen met rood-groenkleurenblindheid. Categorieën hebben ook pictogrammen en namen, dus je hoeft nooit alleen op kleur te vertrouwen.
@@ -227,7 +231,7 @@ Nee. Cloudback-up en overzetten van telefoon naar telefoon staan uit voor Wallet
 
 Beide worden versleuteld opgeslagen (zie het volgende onderdeel).
 
-Je PDF-afschriften zelf worden niet bewaard. Wallet Watch leest de transacties eruit, en de originele bestanden blijven staan waar je ze hebt gekozen.
+De bestanden van je afschriften zelf worden niet bewaard. Wallet Watch leest de transacties eruit, en de originele bestanden blijven staan waar je ze hebt gekozen.
 
 ### Verzamelt Wallet Watch statistieken of toont het advertenties?
 Nee. Geen tracking, geen gebruiksstatistieken, geen advertenties en geen crashrapporten.

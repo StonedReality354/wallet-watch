@@ -10,7 +10,9 @@ It's built as a single web page and runs as a secure Android app with no interne
 
 ### Import your statements
 
-- **PDF and CSV statements.** Pick one or many files at once. PDF statements are read on the device with Mozilla pdf.js, and password-protected PDFs are supported.
+- **PDF, CSV, Excel, OFX and QIF statements.** Pick one or many files at once. PDF statements are read on the device with Mozilla pdf.js, and password-protected PDFs are supported.
+- **OFX, QFX and QBO files.** The download many banks offer for Quicken, QuickBooks or Microsoft Money is read exactly: dates, amounts, money in or out and the currency come straight from the file. Both the older SGML files and the newer XML ones work, for bank and credit card accounts. The transaction type helps sort income, so interest is left out and a direct deposit counts as pay.
+- **Excel and QIF files.** Excel workbooks (.xlsx) are opened on the device and every sheet of transactions is read, even with an account name or period above the column names. Files banks call .xls that are really a web page table or Excel 2003 XML work too. QIF, the older Quicken format, is read with money in and out taken straight from the file, and its categories are used.
 - **Check before saving.** Every import opens a review screen listing the transactions found. Untick anything you don't want, fix a category guess, and choose which account the rows go into.
 - **No duplicates.** Importing the same statement twice never adds a transaction twice. Rows already in your data are marked on the review screen and left unticked, and renamed transactions are still recognised.
 - **Income detected automatically.** Money coming in is sorted into Salary and Side Gig, or into income categories you create. Transfers, card payments and similar money-in items are left out of income.
@@ -34,7 +36,7 @@ It's built as a single web page and runs as a secure Android app with no interne
 - **Categories.** Food, Transport, Entertainment, Subscriptions, Shopping, Bills, Health, Housing, Savings, Investments, Loans, Credit cards and Other for spending, and Salary and Side Gig for income, plus up to 30 categories of your own for either.
 - **Rename transactions.** Rename one transaction, or every similar one in a single step, for example all the top-ups for a travel card.
 - **Search and filter.** Search the full transaction list, filter it by category and change any transaction's category.
-- **Several accounts.** Keep up to 20 accounts apart, or view them together.
+- **Several accounts.** Keep up to 20 accounts apart, or view them together. Each account has its own currency; accounts in different currencies are combined at exchange rates you enter, without changing what's saved in them. Any account can be copied into another currency at a rate you enter, to see it in that currency.
 - **Goals.** Set spending budgets for a category by week, month or year, and savings goals with a target and dates.
 
 ### Make it yours
@@ -43,7 +45,8 @@ It's built as a single web page and runs as a secure Android app with no interne
 - **Look and feel.** Dark or light theme, four interface sizes, markers shown as colours, icons or both, and four app logos.
 - **Category colours.** The default colours were chosen by a computer search so every category looks as different as possible from every other, in both themes and for red-green colour blindness. You can change any of them, and Settings warns you if two become hard to tell apart.
 - **Ten languages.** English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic (right to left) and Hindi.
-- **Currencies.** USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF and SEK.
+- **Every currency.** All 160-plus currencies in use worldwide, each named in the app's language and shown with its own sign and decimal places. Imports set the currency when the file shows it: an OFX file, a currency column, a currency in a column name or a spreadsheet's number format, or symbols and codes next to the amounts.
+- **Currency conversion.** When an import has statements in more than one currency, or in a different currency from your data, the review screen offers to convert them. Choose the currency to use and type the rate for each of the others; rates are never looked up online. Converting your data to a new currency also converts its budgets and goals, and the last rate used for each pair is remembered. Choose not to convert and each currency goes into an account of its own, so different currencies are never added together.
 - **Export.** Save your dashboard and transactions as a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet.
 - **Built-in FAQ.** The ? button next to Settings opens 51 questions and answers in 13 sections, covering every part of the app and how your data is stored, encrypted and protected, in all ten languages.
 
@@ -89,7 +92,7 @@ The version is set in [version.properties](version.properties) and shown at the 
 
 ## Test data
 
-[dummy-data](dummy-data) has 12 months of made-up bank statements (October 2025 to September 2026), each as a CSV and a PDF, for trying the app out. Every name in them is fictional.
+[dummy-data](dummy-data) has 12 months of made-up bank statements (October 2025 to September 2026), each as a CSV, a PDF, an OFX, a QIF and an Excel file, for trying the app out. `tools/make-dummy-statements.ps1` makes them. Every name in them is fictional.
 
 ## Third-party code
 

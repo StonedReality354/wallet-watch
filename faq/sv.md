@@ -24,11 +24,14 @@ Tills du importerar dina egna kontoutdrag visar översikten påhittade siffror s
 ### Vilka filer kan jag importera?
 - **PDF-kontoutdrag**, även lösenordsskyddade.
 - **CSV-filer** som du laddat ner från din bank.
+- **Excel-filer** (.xlsx) som du laddat ner från din bank. En gammal .xls-fil behöver först sparas som .xlsx eller CSV.
+- **OFX-, QFX- och QBO-filer**, den nedladdning som många banker erbjuder för Quicken, QuickBooks eller Microsoft Money. Datum, belopp och om pengar kommer in eller går ut läses exakt från de här filerna.
+- **QIF-filer**, det äldre Quicken-formatet som många banker fortfarande erbjuder.
 
 Du kan välja upp till 12 filer åt gången. Varje fil får vara upp till 20 MB.
 
 ### Hur importerar jag?
-Tryck på **Importera CSV / PDF** högst upp i översikten och välj dina filer. På en dator kan du också släppa filer var som helst på sidan. CSV-data kan du också klistra in i rutan under **Använd dina egna data** och sedan trycka på **Läs in inklistrade data**.
+Tryck på **Importera kontoutdrag** högst upp i översikten och välj dina filer. På en dator kan du också släppa filer var som helst på sidan. CSV-, OFX- eller QIF-data kan du också klistra in i rutan under **Använd dina egna data** och sedan trycka på **Läs in inklistrade data**.
 
 ### Kan jag kontrollera vad som importeras innan det sparas?
 Ja. Varje import öppnar en granskningsvy med de transaktioner som hittats, och inget sparas förrän du bekräftar. I den vyn kan du:
@@ -47,13 +50,14 @@ Ja. Stäng fönstret ”Läser kontoutdrag” eller använd telefonens bakåtges
 Wallet Watch känner igen transaktioner som redan finns i dina data, även sådana du har bytt namn på. De markeras i granskningsvyn och lämnas avbockade, så inget läggs till två gånger.
 
 ### Varför kan appen inte läsa vissa PDF-filer?
-Inskannade kontoutdrag, alltså bilder av sidor, innehåller ingen text som Wallet Watch kan läsa. Ladda i stället ner kontoutdraget som PDF eller CSV från din bank.
+Inskannade kontoutdrag, alltså bilder av sidor, innehåller ingen text som Wallet Watch kan läsa. Ladda i stället ner kontoutdraget som PDF-, CSV-, Excel-, OFX- eller QIF-fil från din bank.
 
-### Vad behöver en CSV-fil?
+### Vad behöver en CSV- eller Excel-fil?
 Varje transaktion behöver ett datum, en beskrivning och ett belopp:
 - en kolumn för butik eller mottagare kan ersätta beskrivningen;
 - en kolumn för uttag kan ersätta beloppet;
-- om filen har en kategorikolumn använder Wallet Watch den; annars gissas varje kategori utifrån beskrivningen.
+- om filen har en kategorikolumn använder Wallet Watch den; annars gissas varje kategori utifrån beskrivningen;
+- i en Excel-fil läses varje blad med de här kolumnerna, och rader ovanför kolumnnamnen hoppas över.
 
 ### Hur räknas inkomster ut?
 Pengar som kommer in sorteras som **Lön** och **Extraknäck**, eller i inkomstkategorier som du skapar själv. En del pengar som kommer in räknas inte som inkomst:
@@ -161,7 +165,7 @@ Ja. Du kan ha upp till 20 konton:
 - namnge varje konto i Inställningar.
 
 ### Kan jag se alla mina konton tillsammans?
-Ja. **Slå ihop konton** visar dem som ett, och **Dela upp konton** delar upp dem igen. Du kan också visa eller dölja varje konto.
+Ja. **Slå ihop konton** visar dem som ett, och **Dela upp konton** delar upp dem igen. Du kan också visa eller dölja varje konto. Om dina konton är i olika valutor ber sammanslagningen om en växelkurs för var och en och visar allt i en valuta med de kurserna. Det som sparats på varje konto ändras inte, och med **Ändra kurser** kan du uppdatera kurserna. För att se ett konto i en annan valuta, använd kopieringsknappen bredvid dess namn: välj valuta, ange kursen, så skapas en kopia av kontot med alla belopp omräknade. Originalet förblir som det var.
 
 ### Vad händer om jag tar bort ett konto?
 Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.
@@ -187,7 +191,7 @@ Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.
 | **Konton** | Byt namn på eller ta bort konton. |
 | **Dina data** | **Radera all min data** (se nedan). |
 
-**Valutan** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF eller SEK) väljer du under **Använd dina egna data** i översikten.
+Alla världens valutor kan användas. En import ställer in valutan när filen visar vilken valuta den är i (en OFX-fil, en valutakolumn, en valuta i ett kolumnnamn eller talformat, eller symboler som € eller ₹ bredvid beloppen). Du kan också välja **valutan** under **Använd dina egna data** i översikten. Om en import har kontoutdrag i mer än en valuta, eller i en annan valuta än dina data, erbjuder granskningsvyn att räkna om dem: välj valutan som ska användas och ange kursen för var och en av de andra, till exempel den som din bank använde. Kurserna hämtas inte på nätet. När dina data räknas om till en ny valuta räknas även budgetar och mål om, och den senaste kursen du använde föreslås nästa gång. Om du väljer **Räkna inte om** hamnar beloppen i varje annan valuta på ett eget konto i den valutan, så olika valutor läggs aldrig ihop. Budgetar och mål stannar i din huvudvaluta.
 
 ### Varför har kategorierna just de här färgerna?
 Standardfärgerna valdes med en datorsökning så att varje kategori ser så olik alla andra ut som möjligt, i båda schemana, även för personer med röd-grön färgblindhet. Kategorierna har också ikoner och namn, så du behöver aldrig förlita dig på enbart färg.
@@ -227,7 +231,7 @@ Nej. Säkerhetskopiering till molnet och överföring mellan telefoner är avst�
 
 Båda lagras krypterade (se nästa avsnitt).
 
-Själva PDF-kontoutdragen sparas inte. Wallet Watch läser ut transaktionerna ur dem, och originalfilerna ligger kvar där du valde dem.
+Själva filerna med kontoutdrag sparas inte. Wallet Watch läser ut transaktionerna ur dem, och originalfilerna ligger kvar där du valde dem.
 
 ### Samlar Wallet Watch in statistik eller visar annonser?
 Nej. Ingen spårning, ingen användningsstatistik, inga annonser och inga kraschrapporter.

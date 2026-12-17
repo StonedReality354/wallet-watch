@@ -153,6 +153,85 @@ function Write-StatementPdf([string]$path, [datetime]$ms, [object[]]$rows, [doub
     $bal
 }
 
+function Get-OfxType([string]$desc, [double]$amt) {
+    if ($desc -match '^PAYROLL') { 'DIRECTDEP' } elseif ($desc -match 'interest') { 'INT' } elseif ($desc -match '^Transfer') { 'XFER' }
+    elseif ($desc -match '^ATM') { 'ATM' } elseif ($desc -match '^POS') { 'POS' } elseif ($amt -gt 0) { 'CREDIT' } else { 'DEBIT' }
+}
+
+function Write-StatementOfx([string]$path, [datetime]$ms, [object[]]$rows, [double]$closing) {
+    $esc = { param($s) $s -replace '&', '&amp;' -replace '<', '&lt;' -replace '>', '&gt;' }
+    $end = $ms.AddMonths(1).AddDays(-1)
+    $o = [System.Collections.Generic.List[string]]::new()
+    $o.AddRange([string[]]@('OFXHEADER:100', 'DATA:OFXSGML', 'VERSION:102', 'SECURITY:NONE', 'ENCODING:USASCII', 'CHARSET:1252', 'COMPRESSION:NONE', 'OLDFILEUID:NONE', 'NEWFILEUID:NONE', ''))
+    $o.AddRange([string[]]@('<OFX>', '<SIGNONMSGSRSV1><SONRS><STATUS><CODE>0<SEVERITY>INFO</STATUS>', ('<DTSERVER>' + $end.ToString('yyyyMMdd', $inv) + '120000<LANGUAGE>ENG</SONRS></SIGNONMSGSRSV1>')))
+    $o.AddRange([string[]]@('<BANKMSGSRSV1><STMTTRNRS><TRNUID>1<STATUS><CODE>0<SEVERITY>INFO</STATUS>', '<STMTRS><CURDEF>USD', '<BANKACCTFROM><BANKID>000000000<ACCTID>00001234<ACCTTYPE>CHECKING</BANKACCTFROM>'))
+    $o.Add('<BANKTRANLIST><DTSTART>' + $ms.ToString('yyyyMMdd', $inv) + '<DTEND>' + $end.ToString('yyyyMMdd', $inv))
+    $i = 0
+    foreach ($r in $rows) {
+        $i++
+        $nm = if ($r.Desc.Length -gt 32) { $r.Desc.Substring(0, 32) } else { $r.Desc }
+        $o.Add('<STMTTRN><TRNTYPE>' + (Get-OfxType $r.Desc $r.Amt) + '<DTPOSTED>' + $r.D.ToString('yyyyMMdd', $inv) + '<TRNAMT>' + $r.Amt.ToString('0.00', $inv) + '<FITID>' + $r.D.ToString('yyyyMMdd', $inv) + $i.ToString('000', $inv))
+        $o.Add('<NAME>' + (& $esc $nm) + $(if ($nm -ne $r.Desc) { '<MEMO>' + (& $esc $r.Desc) } else { '' }) + '</STMTTRN>')
+    }
+    $o.Add('</BANKTRANLIST><LEDGERBAL><BALAMT>' + $closing.ToString('0.00', $inv) + '<DTASOF>' + $end.ToString('yyyyMMdd', $inv) + '</LEDGERBAL></STMTRS></STMTTRNRS></BANKMSGSRSV1></OFX>')
+    [System.IO.File]::WriteAllText($path, ($o -join "`r`n") + "`r`n", [System.Text.Encoding]::GetEncoding(1252))
+}
+
+function Write-StatementQif([string]$path, [object[]]$rows) {
+    $o = [System.Collections.Generic.List[string]]::new()
+    $o.Add('!Type:Bank')
+    foreach ($r in $rows) { $o.AddRange([string[]]@(('D' + $r.D.ToString('MM/dd/yyyy', $inv)), ('T' + $r.Amt.ToString('#,##0.00', $inv)), ('P' + $r.Desc), '^')) }
+    [System.IO.File]::WriteAllText($path, ($o -join "`r`n") + "`r`n", [System.Text.UTF8Encoding]::new($false))
+}
+
+Add-Type -AssemblyName System.IO.Compression
+function Write-Zip([string]$path, [System.Collections.Specialized.OrderedDictionary]$files) {
+    $fs = [System.IO.File]::Create($path)
+    try {
+        $zip = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.ZipArchiveMode]::Create)
+        foreach ($k in $files.Keys) {
+            $e = $zip.CreateEntry($k, [System.IO.Compression.CompressionLevel]::Optimal)
+            $e.LastWriteTime = [DateTimeOffset]::new(2026, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+            $w = New-Object System.IO.StreamWriter($e.Open(), [System.Text.UTF8Encoding]::new($false))
+            $w.Write($files[$k]); $w.Dispose()
+        }
+        $zip.Dispose()
+    } finally { $fs.Dispose() }
+}
+
+function Write-StatementXlsx([string]$path, [datetime]$ms, [object[]]$rows, [double]$opening) {
+    $strs = [System.Collections.Generic.List[string]]::new(); $idx = @{}
+    $si = { param($s) if (-not $idx.ContainsKey($s)) { $idx[$s] = $strs.Count; $strs.Add($s) }; $idx[$s] }
+    $sb = [System.Text.StringBuilder]::new()
+    $text = { param($ref, $s) [void]$sb.Append('<c r="' + $ref + '" t="s"><v>' + (& $si $s) + '</v></c>') }
+    $numc = { param($ref, $v, $style) [void]$sb.Append('<c r="' + $ref + '" s="' + $style + '"><v>' + $v.ToString('0.##', $inv) + '</v></c>') }
+    $end = $ms.AddMonths(1).AddDays(-1)
+    [void]$sb.Append('<row r="1">'); & $text 'A1' 'Everyday account'; [void]$sb.Append('</row>')
+    [void]$sb.Append('<row r="2">'); & $text 'A2' ('Statement ' + $ms.ToString('d MMMM yyyy', $inv) + ' to ' + $end.ToString('d MMMM yyyy', $inv)); [void]$sb.Append('</row>')
+    [void]$sb.Append('<row r="4">'); $c = 0; foreach ($h in 'Date', 'Description', 'Money out', 'Money in', 'Balance') { & $text ([string][char](65 + $c) + '4') $h; $c++ }; [void]$sb.Append('</row>')
+    $n = 5; $bal = $opening
+    foreach ($r in $rows) {
+        $bal = [math]::Round($bal + $r.Amt, 2)
+        [void]$sb.Append('<row r="' + $n + '">')
+        & $numc "A$n" ([double]($r.D - [datetime]'1899-12-30').Days) 1
+        & $text "B$n" $r.Desc
+        if ($r.Amt -lt 0) { & $numc "C$n" (-$r.Amt) 2 } else { & $numc "D$n" $r.Amt 2 }
+        & $numc "E$n" $bal 2
+        [void]$sb.Append('</row>'); $n++
+    }
+    $ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    $files = [ordered]@{
+        '[Content_Types].xml' = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>'
+        '_rels/.rels' = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'
+        'xl/workbook.xml' = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ' + $ns + ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Transactions" sheetId="1" r:id="rId1"/></sheets></workbook>'
+        'xl/_rels/workbook.xml.rels' = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>'
+        'xl/styles.xml' = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ' + $ns + '><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>'
+        'xl/worksheets/sheet1.xml' = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ' + $ns + '><cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="40" customWidth="1"/><col min="3" max="5" width="12" customWidth="1"/></cols><sheetData>' + $sb.ToString() + '</sheetData></worksheet>'
+        'xl/sharedStrings.xml' = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><sst ' + $ns + ' count="' + $strs.Count + '" uniqueCount="' + $strs.Count + '">' + (($strs | ForEach-Object { '<si><t>' + [System.Security.SecurityElement]::Escape($_) + '</t></si>' }) -join '') + '</sst>'
+    }
+    Write-Zip $path $files
+}
+
 $q = { param($s) if ($s -match '[",]') { '"' + ($s -replace '"', '""') + '"' } else { $s } }
 $first = [datetime]::ParseExact($Start, 'yyyy-MM-dd', $inv)
 $balance = $OpeningBalance
@@ -163,6 +242,9 @@ for ($m = 0; $m -lt $Months; $m++) {
     $csv = @('Date,Description,Amount') + ($rows | ForEach-Object { '{0},{1},{2}' -f $_.D.ToString('yyyy-MM-dd', $inv), (& $q $_.Desc), $_.Amt.ToString('0.00', $inv) })
     [System.IO.File]::WriteAllLines((Join-Path $OutDir "$name.csv"), $csv, [System.Text.UTF8Encoding]::new($false))
     $closing = Write-StatementPdf (Join-Path $OutDir "$name.pdf") $ms $rows $balance
+    Write-StatementOfx (Join-Path $OutDir "$name.ofx") $ms $rows $closing
+    Write-StatementQif (Join-Path $OutDir "$name.qif") $rows
+    Write-StatementXlsx (Join-Path $OutDir "$name.xlsx") $ms $rows $balance
     $spent = ($rows | Where-Object { $_.Amt -lt 0 } | Measure-Object Amt -Sum).Sum
     '{0}: {1} transactions, out {2}, opening {3}, closing {4}' -f $name, $rows.Count, (Format-Money (-$spent)), (Format-Money $balance), (Format-Money $closing)
     $balance = $closing

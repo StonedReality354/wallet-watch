@@ -24,11 +24,14 @@ Hasta que importas tus propios extractos, el panel muestra cifras inventadas par
 ### ¿Qué archivos puedo importar?
 - **Extractos bancarios en PDF**, también los protegidos con contraseña.
 - **Archivos CSV** descargados de tu banco.
+- **Archivos de Excel** (.xlsx) descargados de tu banco. Un archivo .xls antiguo hay que guardarlo antes como .xlsx o CSV.
+- **Archivos OFX, QFX y QBO**, la descarga que muchos bancos ofrecen para Quicken, QuickBooks o Microsoft Money. Las fechas, los importes y el dinero que entra o sale se leen exactamente de estos archivos.
+- **Archivos QIF**, el formato antiguo de Quicken que muchos bancos aún ofrecen.
 
 Puedes elegir hasta 12 archivos a la vez. Cada archivo puede ocupar hasta 20 MB.
 
 ### ¿Cómo importo?
-Toca **Importar CSV / PDF** arriba en el panel y elige tus archivos. En un ordenador también puedes soltar los archivos en cualquier parte de la página. Con datos CSV también puedes pegar el contenido del archivo en el cuadro de **Usa tus propios datos** y tocar **Cargar datos pegados**.
+Toca **Importar extractos** arriba en el panel y elige tus archivos. En un ordenador también puedes soltar los archivos en cualquier parte de la página. Con datos CSV, OFX o QIF también puedes pegar el contenido del archivo en el cuadro de **Usa tus propios datos** y tocar **Cargar datos pegados**.
 
 ### ¿Puedo revisar lo que se importa antes de guardarlo?
 Sí. Cada importación abre una pantalla de revisión con los movimientos encontrados, y no se guarda nada hasta que confirmas. En esa pantalla puedes:
@@ -47,13 +50,14 @@ Sí. Cierra la ventana «Leyendo los extractos» o usa el gesto Atrás del telé
 Wallet Watch reconoce los movimientos que ya están en tus datos, incluso los que has renombrado. Aparecen marcados en la pantalla de revisión y sin seleccionar, así que nada se añade dos veces.
 
 ### ¿Por qué no puede leer algunos PDF?
-Los extractos escaneados, que son imágenes de páginas, no tienen texto que Wallet Watch pueda leer. Descarga el extracto de tu banco en PDF o CSV.
+Los extractos escaneados, que son imágenes de páginas, no tienen texto que Wallet Watch pueda leer. Descarga el extracto de tu banco en PDF, CSV, Excel, OFX o QIF.
 
-### ¿Qué necesita un archivo CSV?
+### ¿Qué necesita un archivo CSV o de Excel?
 Cada movimiento necesita una fecha, una descripción y un importe:
 - una columna de comercio o beneficiario puede hacer de descripción;
 - una columna de cargos puede hacer de importe;
-- si el archivo tiene una columna de categoría, Wallet Watch la usa; si no, adivina cada categoría a partir de la descripción.
+- si el archivo tiene una columna de categoría, Wallet Watch la usa; si no, adivina cada categoría a partir de la descripción;
+- en un archivo de Excel se lee cada hoja con estas columnas, y se omiten las filas por encima de los nombres de columna.
 
 ### ¿Cómo se calculan los ingresos?
 El dinero que entra se clasifica en **Salario** y **Trabajo extra**, o en las categorías de ingresos que tú crees. Parte del dinero que entra no cuenta como ingreso:
@@ -161,7 +165,7 @@ Sí. Puedes tener hasta 20 cuentas:
 - pon nombre a cada cuenta en Ajustes.
 
 ### ¿Puedo ver todas mis cuentas juntas?
-Sí. **Combinar cuentas** las muestra como una sola, y **Separar cuentas** las vuelve a separar. También puedes mostrar u ocultar cada cuenta.
+Sí. **Combinar cuentas** las muestra como una sola, y **Separar cuentas** las vuelve a separar. También puedes mostrar u ocultar cada cuenta. Si tus cuentas están en monedas distintas, al combinarlas se te pide un tipo de cambio para cada una y todo se muestra en una sola moneda con esos tipos. Lo guardado en cada cuenta no cambia, y **Cambiar tipos de cambio** te permite actualizarlos. Para ver una cuenta en otra moneda, usa el botón de copiar junto a su nombre: elige la moneda, escribe el tipo de cambio y se crea una copia de la cuenta con todos los importes convertidos. La original no cambia.
 
 ### ¿Qué pasa si elimino una cuenta?
 Sus movimientos se borran con ella. Antes se te pide que lo confirmes.
@@ -187,7 +191,7 @@ Abre Ajustes con el botón del engranaje, arriba en el panel.
 | **Cuentas** | Cambia el nombre de las cuentas o elimínalas. |
 | **Tus datos** | **Borrar todos mis datos** (ver más abajo). |
 
-La **moneda** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF o SEK) se elige en **Usa tus propios datos**, en el panel.
+Se puede usar cualquier moneda del mundo. Una importación la fija cuando el archivo indica en qué moneda está (un archivo OFX, una columna de moneda, una moneda en el nombre de una columna o en el formato de número, o símbolos como € o ₹ junto a los importes). También puedes elegir la **moneda** en **Usa tus propios datos**, en el panel. Si una importación trae extractos en más de una moneda, o en una moneda distinta de la de tus datos, la pantalla de revisión ofrece convertirlos: elige la moneda que quieres usar y escribe el tipo de cambio de cada una de las demás, por ejemplo el que aplicó tu banco. Los tipos de cambio no se buscan en internet. Al convertir tus datos a otra moneda también se convierten tus presupuestos y objetivos, y la próxima vez se te ofrece el último tipo que usaste. Si eliges **No convertir**, los importes en cada otra moneda van a una cuenta propia, en esa moneda, así que nunca se suman monedas distintas. Los presupuestos y objetivos siguen en tu moneda principal.
 
 ### ¿Por qué los colores de las categorías son los que son?
 Los colores predeterminados se eligieron con una búsqueda por ordenador para que cada categoría se vea lo más distinta posible de todas las demás, en ambos esquemas, también para personas con daltonismo rojo-verde. Las categorías llevan además iconos y nombres, así que nunca dependes solo del color.
@@ -227,7 +231,7 @@ No. La copia de seguridad en la nube y la transferencia entre teléfonos están 
 
 Ambos se guardan cifrados (consulta la siguiente sección).
 
-Tus extractos en PDF no se guardan. Wallet Watch lee los movimientos que contienen, y los archivos originales se quedan donde los elegiste.
+Los archivos de tus extractos no se guardan. Wallet Watch lee los movimientos que contienen, y los archivos originales se quedan donde los elegiste.
 
 ### ¿Recoge Wallet Watch estadísticas de uso o muestra anuncios?
 No. No hay seguimiento, ni estadísticas de uso, ni anuncios, ni informes de errores.

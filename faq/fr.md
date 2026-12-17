@@ -24,11 +24,14 @@ Tant que vous n’avez pas importé vos propres relevés, le tableau de bord aff
 ### Quels fichiers puis-je importer ?
 - **Relevés bancaires PDF**, y compris ceux protégés par mot de passe.
 - **Fichiers CSV** téléchargés auprès de votre banque.
+- **Fichiers Excel** (.xlsx) téléchargés auprès de votre banque. Un ancien fichier .xls doit d’abord être enregistré au format .xlsx ou CSV.
+- **Fichiers OFX, QFX et QBO**, le téléchargement que de nombreuses banques proposent pour Quicken, QuickBooks ou Microsoft Money. Les dates, les montants et le sens de chaque opération sont lus exactement dans ces fichiers.
+- **Fichiers QIF**, l’ancien format de Quicken que de nombreuses banques proposent encore.
 
 Vous pouvez choisir jusqu’à 12 fichiers à la fois. Chaque fichier peut faire jusqu’à 20 Mo.
 
 ### Comment importer ?
-Touchez **Importer CSV / PDF** en haut du tableau de bord et choisissez vos fichiers. Sur un ordinateur, vous pouvez aussi déposer les fichiers n’importe où sur la page. Pour des données CSV, vous pouvez aussi coller le contenu du fichier dans la zone sous **Utiliser vos propres données** puis toucher **Charger les données collées**.
+Touchez **Importer des relevés** en haut du tableau de bord et choisissez vos fichiers. Sur un ordinateur, vous pouvez aussi déposer les fichiers n’importe où sur la page. Pour des données CSV, OFX ou QIF, vous pouvez aussi coller le contenu du fichier dans la zone sous **Utiliser vos propres données** puis toucher **Charger les données collées**.
 
 ### Puis-je vérifier ce qui est importé avant l’enregistrement ?
 Oui. Chaque importation ouvre un écran de vérification qui liste les transactions trouvées, et rien n’est enregistré avant votre confirmation. Sur cet écran, vous pouvez :
@@ -47,13 +50,14 @@ Oui. Fermez la fenêtre « Lecture des relevés » ou utilisez le geste Retour d
 Wallet Watch reconnaît les transactions déjà présentes dans vos données, même celles que vous avez renommées. Elles sont signalées sur l’écran de vérification et laissées décochées, donc rien n’est ajouté deux fois.
 
 ### Pourquoi certains PDF ne sont-ils pas lus ?
-Les relevés numérisés, qui sont des images de pages, ne contiennent pas de texte que Wallet Watch puisse lire. Téléchargez plutôt le relevé en PDF ou en CSV auprès de votre banque.
+Les relevés numérisés, qui sont des images de pages, ne contiennent pas de texte que Wallet Watch puisse lire. Téléchargez plutôt le relevé en PDF, CSV, Excel, OFX ou QIF auprès de votre banque.
 
-### Que doit contenir un fichier CSV ?
+### Que doit contenir un fichier CSV ou Excel ?
 Chaque transaction a besoin d’une date, d’un libellé et d’un montant :
 - une colonne commerçant ou bénéficiaire peut servir de libellé ;
 - une colonne débit peut servir de montant ;
-- si le fichier a une colonne catégorie, Wallet Watch l’utilise ; sinon, il devine chaque catégorie à partir du libellé.
+- si le fichier a une colonne catégorie, Wallet Watch l’utilise ; sinon, il devine chaque catégorie à partir du libellé ;
+- dans un fichier Excel, chaque feuille comportant ces colonnes est lue, et les lignes au-dessus des noms de colonnes sont ignorées.
 
 ### Comment les revenus sont-ils calculés ?
 L’argent qui arrive est classé en **Salaire** et **Activité annexe**, ou dans les catégories de revenus que vous créez vous-même. Une partie de l’argent qui arrive ne compte pas comme revenu :
@@ -161,7 +165,7 @@ Oui. Vous pouvez avoir jusqu’à 20 comptes :
 - nommez chaque compte dans les Réglages.
 
 ### Puis-je voir tous mes comptes ensemble ?
-Oui. **Combiner les comptes** les affiche comme un seul, et **Séparer les comptes** les sépare de nouveau. Vous pouvez aussi afficher ou masquer chaque compte.
+Oui. **Combiner les comptes** les affiche comme un seul, et **Séparer les comptes** les sépare de nouveau. Vous pouvez aussi afficher ou masquer chaque compte. Si vos comptes sont dans des devises différentes, les combiner vous demande un taux de change pour chacun et affiche tout dans une seule devise à ces taux. Ce qui est enregistré dans chaque compte ne change pas, et **Modifier les taux** vous permet de les mettre à jour. Pour voir un compte dans une autre devise, utilisez le bouton de copie à côté de son nom : choisissez la devise, saisissez le taux, et une copie du compte est créée avec tous les montants convertis. L'original reste tel quel.
 
 ### Que se passe-t-il si je supprime un compte ?
 Ses transactions sont supprimées avec lui. On vous demande d’abord de confirmer.
@@ -187,7 +191,7 @@ Ouvrez les Réglages avec le bouton en forme d’engrenage en haut du tableau de
 | **Comptes** | Renommez ou supprimez des comptes. |
 | **Vos données** | **Supprimer toutes mes données** (voir plus bas). |
 
-La **devise** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF ou SEK) se choisit sous **Utiliser vos propres données**, sur le tableau de bord.
+Toutes les devises du monde peuvent être utilisées. Une importation la définit quand le fichier indique sa devise (un fichier OFX, une colonne de devise, une devise dans le nom d'une colonne ou dans le format des nombres, ou des symboles comme € ou ₹ à côté des montants). Vous pouvez aussi choisir la **devise** sous **Utiliser vos propres données**, sur le tableau de bord. Si une importation contient des relevés dans plusieurs devises, ou dans une autre devise que vos données, l'écran de vérification propose de les convertir : choisissez la devise à utiliser et saisissez le taux de chacune des autres, par exemple celui appliqué par votre banque. Les taux ne sont pas recherchés en ligne. Convertir vos données dans une nouvelle devise convertit aussi vos budgets et vos objectifs, et le dernier taux utilisé vous est proposé la fois suivante. Si vous choisissez **Ne pas convertir**, les montants dans chaque autre devise vont dans un compte à part, dans cette devise : des devises différentes ne sont jamais additionnées. Les budgets et objectifs restent dans votre devise principale.
 
 ### Pourquoi les couleurs des catégories sont-elles celles-ci ?
 Les couleurs par défaut ont été choisies par une recherche informatique pour que chaque catégorie paraisse aussi différente que possible de toutes les autres, dans les deux thèmes, y compris pour les personnes daltoniennes (rouge-vert). Les catégories ont aussi des icônes et des noms, vous ne dépendez donc jamais de la seule couleur.
@@ -227,7 +231,7 @@ Non. La sauvegarde dans le cloud et le transfert d’un téléphone à l’autre
 
 Les deux sont stockés chiffrés (voir la section suivante).
 
-Vos relevés PDF eux-mêmes ne sont pas conservés. Wallet Watch en extrait les transactions, et les fichiers d’origine restent là où vous les avez choisis.
+Les fichiers de vos relevés eux-mêmes ne sont pas conservés. Wallet Watch en extrait les transactions, et les fichiers d’origine restent là où vous les avez choisis.
 
 ### Wallet Watch collecte-t-il des statistiques ou affiche-t-il des publicités ?
 Non. Pas de suivi, pas de statistiques d’utilisation, pas de publicités et pas de rapports de plantage.

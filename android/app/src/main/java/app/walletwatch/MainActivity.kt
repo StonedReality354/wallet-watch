@@ -157,7 +157,7 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * Picked files are read here, off the main thread; the page itself never gets file access.
-     * CSVs go to the page as text, PDFs as base64 for the page's on-device PDF reader. At most
+     * Text files (CSV, OFX, QIF) go to the page as text; PDFs and binary spreadsheets go as base64 for the page's own readers. At most
      * [MAX_FILES] are read per pick; the page is told how many were left out.
      */
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris: List<Uri> ->
@@ -177,8 +177,8 @@ class MainActivity : AppCompatActivity() {
                     if (bytes == null) { failed++; continue }
                     if (total + bytes.size > MAX_TOTAL_BYTES) { tooMuch = true; break }
                     total += bytes.size
-                    if (isPdf(bytes)) {
-                        files.put(JSONObject().put("name", displayName(uri) ?: "statement.pdf")
+                    if (isPdf(bytes) || isBinarySheet(bytes)) {
+                        files.put(JSONObject().put("name", displayName(uri) ?: if (isPdf(bytes)) "statement.pdf" else "statement.xlsx")
                             .put("b64", Base64.encodeToString(bytes, Base64.NO_WRAP)))
                     } else {
                         files.put(JSONObject().put("name", displayName(uri) ?: "statement.csv")
@@ -243,6 +243,14 @@ class MainActivity : AppCompatActivity() {
     private fun isPdf(b: ByteArray): Boolean {
         val head = String(b, 0, minOf(b.size, 1024), Charsets.ISO_8859_1)
         return head.contains("%PDF-")
+    }
+
+    /** A zip (an .xlsx workbook) or the old Office format (an .xls file, or a workbook locked with a password). */
+    private fun isBinarySheet(b: ByteArray): Boolean {
+        if (b.size < 4) return false
+        val zip = b[0] == 0x50.toByte() && b[1] == 0x4B.toByte() && b[2] == 3.toByte() && b[3] == 4.toByte()
+        val ole = b[0] == 0xD0.toByte() && b[1] == 0xCF.toByte() && b[2] == 0x11.toByte() && b[3] == 0xE0.toByte()
+        return zip || ole
     }
 
     /** UTF-16 with a byte order mark, else UTF-8, else Windows-1252 (common in older bank exports). */
@@ -741,7 +749,10 @@ class MainActivity : AppCompatActivity() {
                 if (!unlocked) return true
                 pickingFile = true
                 try {
-                    pickFile.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/pdf", "application/octet-stream"))
+                    pickFile.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/pdf",
+                        "application/x-ofx", "application/ofx", "application/vnd.intu.qfx", "application/x-qfx", "application/vnd.intu.qbo", "application/x-qbo",
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel.sheet.macroEnabled.12", "application/qif", "application/x-qif",
+                        "application/octet-stream"))
                 } catch (e: ActivityNotFoundException) {
                     pickingFile = false
                     toast(s(R.string.file_unreadable))

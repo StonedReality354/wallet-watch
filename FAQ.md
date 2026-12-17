@@ -24,11 +24,14 @@ Until you import your own statements, the dashboard shows made-up figures so you
 ### What files can I import?
 - **PDF bank statements**, including password-protected ones.
 - **CSV files** downloaded from your bank.
+- **Excel files** (.xlsx) downloaded from your bank. An old .xls file needs saving as .xlsx or CSV first.
+- **OFX, QFX and QBO files**, the download many banks offer for Quicken, QuickBooks or Microsoft Money. Dates, amounts and money in or out are read exactly from these files.
+- **QIF files**, the older Quicken format many banks still offer.
 
 You can pick up to 12 files at a time. Each file can be up to 20 MB.
 
 ### How do I import?
-Tap **Import CSV / PDF** at the top of the dashboard and pick your files. On a computer you can also drop files anywhere on the page. For CSV data you can also paste the file's contents into the box under **Use your own data** and tap **Load pasted data**.
+Tap **Import statements** at the top of the dashboard and pick your files. On a computer you can also drop files anywhere on the page. For CSV, OFX or QIF data you can also paste the file's contents into the box under **Use your own data** and tap **Load pasted data**.
 
 ### Can I check what's being imported before it's saved?
 Yes. Every import opens a review screen listing the transactions found, and nothing is saved until you confirm. On that screen you can:
@@ -47,13 +50,14 @@ Yes. Close the "Reading statements" window, or use your phone's Back gesture. Re
 Wallet Watch recognises transactions that are already in your data, even ones you've renamed. They're marked on the review screen and left unticked, so nothing is added twice.
 
 ### Why can't it read some PDFs?
-Statements that are scanned pictures of pages have no text for Wallet Watch to read. Download the statement from your bank as a PDF or CSV instead.
+Statements that are scanned pictures of pages have no text for Wallet Watch to read. Download the statement from your bank as a PDF, CSV, Excel, OFX or QIF file instead.
 
-### What does a CSV file need?
+### What does a CSV or Excel file need?
 Each transaction needs a date, a description and an amount:
 - a merchant or payee column can stand in for the description;
 - a debit column can stand in for the amount;
-- if the file has a category column, Wallet Watch uses it; otherwise it guesses each category from the description.
+- if the file has a category column, Wallet Watch uses it; otherwise it guesses each category from the description;
+- in an Excel file, every sheet with these columns is read, and rows above the column names are skipped.
 
 ### How is income worked out?
 Money coming in is sorted into **Salary** and **Side Gig**, or into income categories you create yourself. Some money coming in isn't counted as income:
@@ -161,7 +165,7 @@ Yes. You can have up to 20 accounts:
 - name each account in Settings.
 
 ### Can I see all my accounts together?
-Yes. **Combine accounts** shows them as one, and **Separate accounts** splits them again. You can also show or hide each account.
+Yes. **Combine accounts** shows them as one, and **Separate accounts** splits them again. You can also show or hide each account. If your accounts are in different currencies, combining them asks you for an exchange rate for each one and shows everything in one currency at those rates. What's saved in each account doesn't change, and **Change rates** lets you update the rates. To see an account in another currency, use the copy button next to its name: choose the currency, enter the rate, and a copy of the account is made with every amount converted. The original stays as it was.
 
 ### What happens if I remove an account?
 Its transactions are deleted along with it. You're asked to confirm first.
@@ -187,7 +191,7 @@ Open Settings with the gear button at the top of the dashboard.
 | **Accounts** | Rename or remove accounts. |
 | **Your data** | **Delete all my data** (see below). |
 
-The **currency** (USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF or SEK) is chosen under **Use your own data** on the dashboard.
+Any world currency can be used. An import sets it when the file shows which currency it's in (an OFX file, a currency column, a currency in a column name or number format, or symbols such as € or ₹ next to the amounts). You can also choose the **currency** under **Use your own data** on the dashboard. If an import has statements in more than one currency, or in a different currency from your data, the review screen offers to convert them: choose the currency to use and enter the rate for each of the others, for example the one your bank used. Rates aren't looked up online. Converting your data to a new currency also converts your budgets and goals, and the last rate you used is offered next time. If you choose **Don't convert**, the amounts in each other currency go into an account of their own, in that currency, so different currencies are never added together. Budgets and goals stay in your main currency.
 
 ### Why are the category colours the ones they are?
 The default colours were chosen by a computer search so that every category looks as different as possible from every other one, in both schemes. That includes for people with red-green colour blindness. Categories also carry icons and names, so you never have to rely on colour alone.
@@ -227,7 +231,7 @@ No. Cloud backup and phone-to-phone transfer are turned off for Wallet Watch, so
 
 Both are stored encrypted (see the next section).
 
-Your PDF statements themselves aren't kept. Wallet Watch reads the transactions out of them, and the original files stay wherever you picked them from.
+Your statement files themselves aren't kept. Wallet Watch reads the transactions out of them, and the original files stay wherever you picked them from.
 
 ### Does Wallet Watch collect analytics or show adverts?
 No. There's no tracking, no analytics, no adverts and no crash reporting.
