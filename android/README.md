@@ -1,6 +1,6 @@
 # Wallet Watch — Android app
 
-Wallet Watch as a private, offline Android app. It runs on Android 11 or newer and targets Android 16 (API 36).
+Wallet Watch as a private, offline Android app. It runs on Android 11 or newer and targets Android 17 (API 37).
 
 ## Security
 
@@ -21,7 +21,7 @@ Wallet Watch as a private, offline Android app. It runs on Android 11 or newer a
 3. Plug in your phone with USB debugging on (Settings → About phone → tap Build number 7 times, then Developer options → USB debugging).
 4. Press **Run ▶**.
 
-Command-line builds put the APKs in `app/build/outputs/apk/`, named `Wallet-Watch-v<version>-<build type>.apk`. The version is set at the top of `app/build.gradle.kts`.
+Command-line builds put the APKs in `app/build/outputs/apk/`, named `Wallet-Watch-v<version>-<build type>.apk`. The version is set in `../version.properties`.
 
 For an APK to keep: **Build → Generate Signed App Bundle / APK → APK**, create a keystore, and choose **release**. Keep the keystore file and its password safe. You need them to install updates over the top without losing data.
 

@@ -1,0 +1,87 @@
+# Wallet Watch
+
+Wallet Watch is a private spending dashboard. Import your bank statements and it shows where your money goes: spending by category, month by month and week by week, set against your income, with budgets and savings goals to track.
+
+It's built as a single web page and runs as a secure Android app with no internet access. Your statements are read on the device, and the data never leaves it.
+
+## Features
+
+### Import your statements
+
+- **PDF and CSV statements.** Pick one or many files at once. PDF statements are read on the device with Mozilla pdf.js, and password-protected PDFs are supported.
+- **Check before saving.** Every import opens a review screen listing the transactions found. Untick anything you don't want, fix a category guess, and choose which account the rows go into.
+- **No duplicates.** Importing the same statement twice never adds a transaction twice. Rows already in your data are marked on the review screen and left unticked, and renamed transactions are still recognised.
+- **Income detected automatically.** Money coming in is sorted into Salary and Side Gig. Transfers, card payments and similar money-in items are left out of income.
+- **Refunds offset spending.** A refund isn't counted as income. It reduces spending in the category of what was bought.
+- **Savings interest.** Interest isn't counted as income. Each import says how many interest payments it left out, so you can add them by hand if you want to.
+- **Add by hand.** Enter spending, income or a refund yourself.
+
+### See where your money goes
+
+- **At a glance.** The top expenses for the dates you choose, with each one's share of spending and a weekly figure, plus totals and averages per month and per week.
+- **Monthly spending by category.** A stacked bar chart, with income drawn as a dashed line. Hover or tap a month for its breakdown.
+- **Where it went.** Each category's share of spending, shown as a circle, bars or a treemap. Tap a category to see its transactions.
+- **Weekly summary.** Week-by-week spending with your average week marked, and your busiest days of the week.
+- **Week by week.** Recent weeks against your average. Weeks above average show in red and weeks below in green.
+- **Income.** Money in against everything you spent, what was left over and the share of income kept, with a month-by-month graph.
+- **Date ranges.** 30 days, 3, 6 or 12 months, this year, all time, or any dates you choose.
+- **Category filters.** Show or hide categories across the whole dashboard.
+
+### Organise your data
+
+- **Categories.** Food, Transport, Entertainment, Subscriptions, Shopping, Bills, Health, Housing, Savings, Investments, Loans, Credit cards and Other, plus up to 30 categories of your own.
+- **Rename transactions.** Rename one transaction, or every similar one in a single step, for example all the top-ups for a travel card.
+- **Search and filter.** Search the full transaction list, filter it by category and change any transaction's category.
+- **Several accounts.** Keep up to 20 accounts apart, or view them together.
+- **Goals.** Set spending budgets for a category by week, month or year, and savings goals with a target and dates.
+
+### Make it yours
+
+- **Dashboard layout.** Reorder the sections, hide the ones you don't use, and reset to the default order at any time.
+- **Look and feel.** Dark or light theme, four interface sizes, a choice of category colours, markers shown as colours, icons or both, and four app logos.
+- **Ten languages.** English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic (right to left) and Hindi.
+- **Currencies.** USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF and SEK.
+- **Export.** Save your dashboard and transactions as a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet.
+
+### Private and secure
+
+The Android app is designed so your financial data stays yours:
+
+- **No internet.** The app doesn't ask for internet access, so Android blocks every connection.
+- **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it.
+- **Encrypted storage.** Your data is encrypted with AES-256-GCM using a key held in the Android Keystore.
+- **No screenshots.** Screenshots and screen recording are blocked, and the app is blanked in the recent-apps view.
+- **No backups.** Cloud backup and device-to-device transfer are turned off, so your data can't leave in a backup.
+- **Delete everything.** Settings has one button to wipe all your data.
+
+See [android/README.md](android/README.md) for the full security details.
+
+## Install
+
+Download the APK from the latest [release](../../releases) on the phone and open it. It needs Android 11 or newer. The APK is signed with a development key, so Android asks you to allow installs from that source.
+
+## Build from source
+
+You need the Android SDK and Gradle. The dashboard is [index.html](index.html); the Android app is in [android](android).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File android\sync-web.ps1
+gradle -p android assembleDebug
+```
+
+`sync-web.ps1` builds the page (embedding pdf.js and the flag images from [vendor](vendor)), hardens it for offline use and copies it into the app. The APK is written to `android/app/build/outputs/apk/`.
+
+## Versions
+
+The version is set in [version.properties](version.properties) and shown at the bottom of Settings. Every change gets a new version, made with `tools/bump-version.ps1`, and [CHANGELOG.md](CHANGELOG.md) lists what changed in each one.
+
+## Test data
+
+[dummy-data](dummy-data) has 12 months of made-up bank statements (October 2025 to September 2026), each as a CSV and a PDF, for trying the app out. Every name in them is fictional.
+
+## Third-party code
+
+- [pdf.js](https://github.com/mozilla/pdf.js) by Mozilla, Apache License 2.0
+- [flag-icons](https://github.com/lipis/flag-icons), MIT License
+
+Both are bundled in [vendor](vendor) with their licences, so the app never loads anything from the internet.
