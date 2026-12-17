@@ -6,6 +6,18 @@ Wallet Watch is a private spending dashboard. Import your bank statements and it
 
 It's built as a single web page and runs as a secure Android app with no internet access. Your statements are read on the device, and the data never leaves it.
 
+## Use at your own risk
+
+Wallet Watch is a free, personal project. It is provided "as is", without any warranty, and you install and use it entirely at your own risk.
+
+- **There may be bugs.** The app is tested before each release, but it may still have bugs we don't know about. Calculations, imports, currency conversions or charts could be wrong in some cases, and a statement may be read incorrectly or only in part.
+- **Check the figures that matter.** Wallet Watch is a tool to help you see where your money goes. It is not financial, tax or legal advice. Before you rely on a total, a budget or a converted amount, check it against your bank's own statements. Exchange rates are the ones you type in; they are never looked up.
+- **Keep your own copies.** Your data is stored only on your device, with no cloud backup. Uninstalling the app, clearing its data, resetting your phone or using Delete all my data removes it for good, and nobody, including us, can recover it. Keep your original statements, and use Export to save a copy of anything you want to keep.
+- **Security has limits.** Your data is encrypted, the app is locked, and the app has no internet access. Even so, no software can promise to be free of security flaws, and a phone that is rooted, infected or unlocked by someone else may not keep your data safe.
+- **Updates.** Later versions are built to keep your data, but we can't guarantee that every update will work on every device.
+
+By installing or using Wallet Watch you accept these risks. If you find a bug, please [open an issue](../../issues) so it can be fixed.
+
 ## Features
 
 ### Import your statements
@@ -62,18 +74,6 @@ The Android app is designed so your financial data stays yours:
 - **Delete everything.** Settings has one button to wipe all your data.
 
 See [android/README.md](android/README.md) for the full security details.
-
-## Use at your own risk
-
-Wallet Watch is a free, personal project. It is provided "as is", without any warranty, and you install and use it entirely at your own risk.
-
-- **There may be bugs.** The app is tested before each release, but it may still have bugs we don't know about. Calculations, imports, currency conversions or charts could be wrong in some cases, and a statement may be read incorrectly or only in part.
-- **Check the figures that matter.** Wallet Watch is a tool to help you see where your money goes. It is not financial, tax or legal advice. Before you rely on a total, a budget or a converted amount, check it against your bank's own statements. Exchange rates are the ones you type in; they are never looked up.
-- **Keep your own copies.** Your data is stored only on your device, with no cloud backup. Uninstalling the app, clearing its data, resetting your phone or using Delete all my data removes it for good, and nobody, including us, can recover it. Keep your original statements, and use Export to save a copy of anything you want to keep.
-- **Security has limits.** Your data is encrypted, the app is locked, and the app has no internet access. Even so, no software can promise to be free of security flaws, and a phone that is rooted, infected or unlocked by someone else may not keep your data safe.
-- **Updates.** Later versions are built to keep your data, but we can't guarantee that every update will work on every device.
-
-By installing or using Wallet Watch you accept these risks. If you find a bug, please [open an issue](../../issues) so it can be fixed.
 
 ## Install
 
