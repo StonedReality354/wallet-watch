@@ -174,7 +174,7 @@ html:not(.arranging) .blk.off{display:none}
 #rnex li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #buddlg .addcatlink{margin:-10px 0 -4px}.chips .addcatlink{margin:0;align-self:center}.addcatlink[hidden]{display:none}.addcatlink:hover{text-decoration:underline}.addcatlink:focus-visible{outline:2px solid var(--rosei);outline-offset:2px}
 @container (max-width:250px){.cr{grid-template-columns:minmax(0,1fr)}.cr .a{text-align:start;padding-inline-start:26px}}
-.wstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.wstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.wstats.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ws{background:var(--panel2);border-radius:12px;padding:10px 12px}
 .ws .k{color:var(--mute);font-size:13px}.ws .v{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:500}
 .ws .d{color:var(--mute);font-size:12px}
@@ -255,7 +255,7 @@ details p{color:var(--mute);font-size:14px;margin-top:8px}
 textarea{width:100%;min-height:140px;margin-top:10px;font:13px/1.5 ui-monospace,Consolas,monospace}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 #msg{font-size:14px;color:var(--down)}#msg.err{color:var(--rosei)}
-#paste{container-type:inline-size}
+#paste{container-type:inline-size}#paste .ph{margin:14px 0 4px}#paste .hl{margin:0 0 6px;padding-inline-start:20px;color:var(--mute);font-size:14px}#paste .ph b{color:var(--ink)}#ihelptog{margin:0 0 0 10px;margin-inline:10px 0;padding:0 4px;min-height:28px;vertical-align:middle;font-weight:600}#paste:not([open]) #ihelptog{display:none}#ihelptog[aria-expanded=true] .sh,#ihelptog[aria-expanded=false] .hd{display:none}#ihelptog[aria-expanded=false] svg{transform:rotate(180deg)}#paste .hl li{margin:3px 0}
 .mhead{margin:20px 0 0;font-size:15px}
 .manual{display:grid;gap:10px;margin-top:10px;grid-template-columns:minmax(0,1fr);align-items:start}
 .manual .fld input,.manual .fld select{width:100%;min-width:0;box-sizing:border-box;height:40px}
@@ -557,7 +557,7 @@ svg.chart,#donut{direction:ltr}
 .schemes .scheme b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.blk.half.pair{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{position:static}}
 @media(max-height:560px){.bar{position:static}}
-@media(max-width:600px){.donutbox{grid-template-columns:minmax(0,1fr);justify-items:center}.cl{width:100%}.wstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#mchart{height:280px}.kpi .v{font-size:28px}}
+@media(max-width:600px){.donutbox{grid-template-columns:minmax(0,1fr);justify-items:center}.cl{width:100%}.wstats,.wstats.n4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#mchart{height:280px}.kpi .v{font-size:28px}}
 @container (max-width:400px){.kpi{padding:14px 16px}.kpi .v{font-size:24px}}
 @container (max-width:300px){.kpis{grid-template-columns:minmax(0,1fr);gap:8px}.kpi{padding:12px 14px}.kpi .v{font-size:24px;overflow-wrap:anywhere}}
 @media(max-width:600px){table{font-size:13px}}
@@ -739,8 +739,23 @@ svg.chart,#donut{direction:ltr}
 </div>
 
 <details id="paste">
-  <summary>Use your own data</summary>
-  <p>Use Import CSV / PDF above, or drop files anywhere on this page. <b>PDF statements:</b> Pick one or several; the transactions found are shown for you to check before anything is saved. Scanned (image-only) PDFs can’t be read. <b>CSV:</b> Export transactions from your bank, then import the file or paste it here. The page looks for a date column, a description (or merchant / payee) column and an amount (or debit) column. A category column is used if present; otherwise categories are guessed from the description. <span id="staysnote">Your data stays in this browser.</span></p>
+  <summary>Use your own data <button type="button" class="addcatlink" id="ihelptog" aria-expanded="true" aria-controls="importhelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="hd">Hide help</span><span class="sh">Show help</span></button></summary>
+  <div id="importhelp">
+  <p><span>Use the Import CSV / PDF button above to add up to 6 files at a time.</span> <span id="dropnote">You can also drop files anywhere on this page.</span></p>
+  <p class="ph"><b>PDF bank statements</b></p>
+  <ul class="hl">
+    <li>Pick one or more statements.</li>
+    <li>Before anything is saved, you’ll see the transactions found and can check them.</li>
+    <li>Scanned statements (pictures of pages) can’t be read.</li>
+  </ul>
+  <p class="ph"><b>CSV files</b></p>
+  <ul class="hl">
+    <li>Download your transactions from your bank as a CSV file. Import the file, or copy its contents into the box below.</li>
+    <li>Each transaction needs a date, a description and an amount. A merchant or payee column can stand in for the description, and a debit column for the amount.</li>
+    <li>If there’s a category column, it’s used. If not, categories are guessed from each description.</li>
+  </ul>
+  </div>
+  <p id="staysnote">Your data stays in this browser.</p>
   <textarea id="csv" placeholder="Date,Description,Amount&#10;2026-12-01,Grocery store,-54.20&#10;2026-12-02,Quickride taxi,-18.40"></textarea>
   <div class="row">
     <button class="btn pri" id="load">Load pasted data</button>
@@ -1277,7 +1292,7 @@ const SWATCHES=['#338ced','#1b64be','#14b8c4','#00a888','#0aac23','#7cb518','#d2
 const SKEY='spend-dash-settings',HEX=/^#[0-9a-f]{6}$/i;
 const SIZES=[[0.85,'Small'],[1,'Default'],[1.15,'Large'],[1.3,'Extra large']];
 const MARKS=[['colors','Colours'],['icons','Icons'],['both','Both']];
-let settings={scheme:'dark',colors:{},size:1,markers:'both',order:null,hide:[],where:'circle',logo:'A',minc:true},openPal='';
+let settings={scheme:'dark',colors:{},size:1,markers:'both',order:null,hide:[],where:'circle',logo:'A',minc:true,ihelp:true},openPal='';
 const LOGOS=[['A','Watchful wallet'],['B','Money dial'],['C','WW pulse'],['D','Spending lens']];
 const LOGOART={A:'<rect x="28" y="22" width="56" height="26" rx="6" fill="#5fd3b4" transform="rotate(-8 56 35)"/><rect x="16" y="36" width="88" height="60" rx="14" fill="#7cc4ff"/><rect x="60" y="52" width="44" height="28" rx="14" fill="#24162b"/><path d="M68 66 Q82 54 96 66 Q82 78 68 66Z" fill="#fff"/><circle cx="82" cy="66" r="6" fill="#5fd3b4"/><circle cx="82" cy="66" r="2.6" fill="#1a0f1f"/>',
   B:'<rect x="53" y="12" width="14" height="10" rx="3" fill="#7cc4ff"/><circle cx="60" cy="64" r="40" fill="#24162b" stroke="#7cc4ff" stroke-width="6"/><path d="M60 31v5M93 64h-5M60 97v-5M27 64h5" stroke="#8f7aa8" stroke-width="3" stroke-linecap="round"/><path d="M38 80 52 66 62 74 81 53M71 51h12v12" fill="none" stroke="#5fd3b4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -1301,9 +1316,10 @@ function renderLayout(){const n=settings.order.length;
   $('#layout').innerHTML=settings.order.map((k,i)=>{const b=BLOCKS.find(x=>x[0]===k);
     const on=!settings.hide.includes(k);return `<li data-k="${k}" class="${k!==DEF_ORDER[i]?'moved':''}${on?'':' off'}"><span class="num">${i+1}</span><span class="ln">${t(b[1])}<small>${on?t(b[2]):t('Hidden from the dashboard')}</small></span><label class="vis" title="${esc(t(on?'Hide':'Show'))}"><input type="checkbox" role="switch" data-vis="${k}"${on?' checked':''} aria-label="${esc(t('Show {x} on the dashboard',{x:t(b[1])}))}">${EYE(on)}</label><button data-mv="-1" data-i="${i}" aria-label="${esc(t('Move {x} up',{x:t(b[1])}))}"${i===0?' disabled':''}>${ARROW('M12 19V5M5 12l7-7 7 7')}</button><button data-mv="1" data-i="${i}" aria-label="${esc(t('Move {x} down',{x:t(b[1])}))}"${i===n-1?' disabled':''}>${ARROW('M12 5v14M19 12l-7 7-7-7')}</button></li>`}).join('');
   $('#resetlayout').disabled=settings.order.join()===DEF_ORDER.join()}function loadSettings(){try{const S=window.SecureStore,s=JSON.parse((S&&S.loadSettings?S.loadSettings():localStorage.getItem(SKEY))||'null');if(!s)return;
-  settings.scheme=s.scheme==='light'?'light':'dark';settings.size=SIZES.some(z=>z[0]===s.size)?s.size:1;if(Array.isArray(s.order)&&s.order.join()!==OLD_ORDER.join()){const o=[...new Set(s.order.filter(k=>DEF_ORDER.includes(k)))];for(const k of DEF_ORDER)if(!o.includes(k)){const prev=DEF_ORDER.slice(0,DEF_ORDER.indexOf(k)).reverse().find(x=>o.includes(x));o.splice(prev?o.indexOf(prev)+1:0,0,k)}settings.order=o}settings.hide=Array.isArray(s.hide)?[...new Set(s.hide.filter(k=>DEF_ORDER.includes(k)))]:[];settings.minc=s.minc!==false;settings.markers=MARKS.some(m=>m[0]===s.markers)?s.markers:'both';settings.where=['bar','tree'].includes(s.where)?s.where:['pie','line'].includes(s.where)?'bar':'circle';if(LANGS.some(l=>l[0]===s.lang))settings.lang=s.lang;settings.logo=LOGOART[s.logo]?s.logo:'A';settings.colors={};if(s.colors)for(const o in RENAMED)if(s.colors[o]&&!s.colors[RENAMED[o]])s.colors[RENAMED[o]]=s.colors[o];for(const k in DEF.dark)if(s.colors&&HEX.test(s.colors[k]||''))settings.colors[k]=s.colors[k]}catch(e){}}
+  settings.scheme=s.scheme==='light'?'light':'dark';settings.size=SIZES.some(z=>z[0]===s.size)?s.size:1;if(Array.isArray(s.order)&&s.order.join()!==OLD_ORDER.join()){const o=[...new Set(s.order.filter(k=>DEF_ORDER.includes(k)))];for(const k of DEF_ORDER)if(!o.includes(k)){const prev=DEF_ORDER.slice(0,DEF_ORDER.indexOf(k)).reverse().find(x=>o.includes(x));o.splice(prev?o.indexOf(prev)+1:0,0,k)}settings.order=o}settings.hide=Array.isArray(s.hide)?[...new Set(s.hide.filter(k=>DEF_ORDER.includes(k)))]:[];settings.minc=s.minc!==false;settings.ihelp=s.ihelp!==false;settings.markers=MARKS.some(m=>m[0]===s.markers)?s.markers:'both';settings.where=['bar','tree'].includes(s.where)?s.where:['pie','line'].includes(s.where)?'bar':'circle';if(LANGS.some(l=>l[0]===s.lang))settings.lang=s.lang;settings.logo=LOGOART[s.logo]?s.logo:'A';settings.colors={};if(s.colors)for(const o in RENAMED)if(s.colors[o]&&!s.colors[RENAMED[o]])s.colors[RENAMED[o]]=s.colors[o];for(const k in DEF.dark)if(s.colors&&HEX.test(s.colors[k]||''))settings.colors[k]=s.colors[k]}catch(e){}}
 function saveSettings(){const S=window.SecureStore,j=JSON.stringify(settings);try{if(S&&S.saveSettings)S.saveSettings(j);else localStorage.setItem(SKEY,j)}catch(e){}}
-function applySettings(){document.documentElement.dataset.scheme=settings.scheme;document.documentElement.dataset.markers=settings.markers;if(!settings.order)settings.order=DEF_ORDER.slice();applyOrder();
+function setIHelp(){$('#ihelptog').setAttribute('aria-expanded',settings.ihelp);$('#importhelp').hidden=!settings.ihelp}
+function applySettings(){setIHelp();document.documentElement.dataset.scheme=settings.scheme;document.documentElement.dataset.markers=settings.markers;if(!settings.order)settings.order=DEF_ORDER.slice();applyOrder();
   for(const id of ['dash','settings'])document.getElementById(id).style.zoom=settings.size===1?'':settings.size;
   for(const c of [...CATS,...INCATS]){c.c=c.u?c.own:settings.colors[c.k]||DEF[settings.scheme][c.k];CC[c.k]=c.c}
   try{if(window.AppUi)window.AppUi.setScheme(settings.scheme==='light')}catch(e){}applyLogo()}
@@ -1337,7 +1353,7 @@ function setLang(code){const L=LANGS.find(l=>l[0]===code)||LANGS[0];LANG=L[0];LO
   const i=LANGS.indexOf(L),[src,col]=i<8?[TR,i]:[TR2,i-7];TRD=i?Object.fromEntries(src.filter(r=>r[col]).map(r=>[r[0],r[col]])):{};
   document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';translateStatic();
   const tg=$('#txtoggle');tg.textContent=tg.getAttribute('aria-expanded')==='true'?t('Hide transactions'):t('Show transactions');itgLabels();renderLogos();
-  $('#staysnote').textContent=t(window.SecureStore?'Your data is encrypted and stays on this phone.':'Your data stays in this browser.');
+  $('#dropnote').hidden=!!window.SecureStore;$('#staysnote').textContent=t(window.SecureStore?'Your data is encrypted and stays on this phone.':'Your data stays in this browser.');
   if(F0)setCur(cur);if(accounts.length)renderAccts()}
 function deviceLangs(){try{if(window.AppUi&&AppUi.getDeviceLanguages){const a=JSON.parse(AppUi.getDeviceLanguages());if(Array.isArray(a)&&a.length)return a}}catch(e){}return navigator.languages||[navigator.language||'en']}
 /* tells the app which language its own screens (lock, code and pattern) should use: '' means the phone's */
@@ -2019,7 +2035,11 @@ function weekly(){
   const hi=base.reduce((b,w)=>w.total>b.total?w:b,base[0]||{total:0}),lo=base.reduce((b,w)=>w.total<b.total?w:b,base[0]||{total:0});
   const wr=w=>w&&w.start?`${dlabel(w.start)} – ${dlabel(w.end)}`:'';
   $('#wsub').textContent=tn(wrows.length,'{n} week in range, Monday to Sunday.','{n} weeks in range, Monday to Sunday.')+(wrows.some(w=>w.partial)?' '+t('Partial weeks at the edges are faded and left out of the average.'):'');
-  $('#wstats').innerHTML=total?[[t('Average week'),m0(avg),tn(full.length,'{n} full week','{n} full weeks')],[t('Biggest week'),m0(hi.total),wr(hi)],[t('Lightest week'),m0(lo.total),wr(lo)]].map(([k,v,d])=>`<div class="ws"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join(''):'';
+  const wi=base.reduce((a,w)=>a+(w.ia||0),0)/Math.max(base.length,1),left=wi-avg,lp=wi>0?Math.round(Math.abs(left)/wi*100):0;
+  const boxes=[[t('Average week'),m0(avg),tn(full.length,'{n} full week','{n} full weeks')],[t('Biggest week'),m0(hi.total),wr(hi)],[t('Lightest week'),m0(lo.total),wr(lo)]];
+  if(wi>0)boxes.push(left>=0?[t('Left over per week'),m0(left),t('{p}% of income',{p:lp}),'down']:[t('Left over per week'),t('{v} over',{v:m0(-left)}),t('Spending is {p}% above income',{p:lp}),'up']);
+  $('#wstats').classList.toggle('n4',boxes.length===4);
+  $('#wstats').innerHTML=total?boxes.map(([k,v,d,c])=>`<div class="ws"><div class="k">${k}</div><div class="v${c?' '+c:''}">${v}</div><div class="d">${d}</div></div>`).join(''):'';
   const per=dowT.map((t,i)=>dowN[i]?t/dowN[i]:0),pm=Math.max(...per,1),ti=per.indexOf(Math.max(...per));
   const wd=[1,2,3,4,5,6,0].map(d=>new Date(2026,10,1+d)),dfull=wd.map(d=>d.toLocaleDateString(LOC,{weekday:'long'})),names=dayShorts(wd);
   $('#days').innerHTML=total?per.map((v,i)=>`<div class="day${i===ti?' top':''}" title="${esc(t('{d}: {v} on average',{d:dfull[i],v:m2(v)}))}"><span class="dyv">${v<1e3?m0(v):mc(v)}</span><b style="--h:${Math.max(2,v/pm*70)}px;--r:${Math.max(.02,v/pm)}"></b><span class="dyn">${esc(names[i])}</span></div>`).join(''):'';
@@ -2115,6 +2135,7 @@ $('#from').onchange=onDate;$('#to').onchange=onDate;
 $('#chips').onclick=e=>{if(e.target.closest('[data-addcat]')){catFrom='chips';catNew='';openCat('');return}const b=e.target.closest('.chip');if(!b||b.disabled)return;
   if(b.dataset.all){const on=b.dataset.all==='1',ks=[...$('#chips').querySelectorAll('[data-c]')].map(x=>x.dataset.c);ks.forEach(k=>on?hidden.delete(k):hidden.add(k));render();$(`#chips [data-all="${on?0:1}"]`)?.focus();return}
   const k=b.dataset.c;hidden.has(k)?hidden.delete(k):hidden.add(k);render()};
+$('#ihelptog').onclick=e=>{e.preventDefault();e.stopPropagation();settings.ihelp=!settings.ihelp;saveSettings();setIHelp()};
 $('#mincsw').onchange=e=>{settings.minc=e.target.checked;saveSettings();drawMonthly()};
 $('#mchart').onpointermove=hoverMonthly;$('#mchart').onpointerdown=hoverMonthly;$('#mchart').onpointerleave=()=>{$('#mchart').classList.remove('dim');hideTip()};
 $('#ichart').onpointermove=hoverIncome;$('#ichart').onpointerdown=hoverIncome;$('#ichart').onpointerleave=()=>{$('#ichart').classList.remove('dim');hideTip()};
@@ -2366,6 +2387,10 @@ const TR=[
 ["Average week","Semana media","Semaine moyenne","Durchschnittswoche","Settimana media","Semana média","Gemiddelde week","Snittvecka"],
 ["Biggest week","Semana más alta","Semaine la plus chère","Teuerste Woche","Settimana più cara","Semana mais alta","Duurste week","Dyraste veckan"],
 ["Lightest week","Semana más baja","Semaine la plus légère","Günstigste Woche","Settimana più leggera","Semana mais baixa","Zuinigste week","Billigaste veckan"],
+["Left over per week","Restante por semana","Reste par semaine","Übrig pro Woche","Avanzato a settimana","Sobra por semana","Over per week","Över per vecka"],
+["{p}% of income","{p}% de los ingresos","{p} % des revenus","{p} % der Einnahmen","{p}% delle entrate","{p}% dos rendimentos","{p}% van inkomsten","{p} % av inkomsterna"],
+["{v} over","{v} de más","{v} de trop","{v} zu viel","{v} in più","{v} a mais","{v} te veel","{v} för mycket"],
+["Spending is {p}% above income","El gasto supera los ingresos en un {p}%","Les dépenses dépassent les revenus de {p} %","Ausgaben liegen {p} % über den Einnahmen","La spesa supera le entrate del {p}%","Os gastos excedem os rendimentos em {p}%","Uitgaven liggen {p}% boven inkomsten","Utgifterna är {p} % högre än inkomsterna"],
 ["{n} full week","{n} semana completa","{n} semaine complète","{n} volle Woche","{n} settimana completa","{n} semana completa","{n} volledige week","{n} hel vecka"],
 ["{n} full weeks","{n} semanas completas","{n} semaines complètes","{n} volle Wochen","{n} settimane complete","{n} semanas completas","{n} volledige weken","{n} hela veckor"],
 ["Bar chart of weekly spending totals","Gráfico de barras del gasto semanal","Histogramme des dépenses par semaine","Balkendiagramm der Wochenausgaben","Grafico a barre della spesa settimanale","Gráfico de barras da despesa semanal","Staafdiagram van de uitgaven per week","Stapeldiagram över utgifter per vecka"],
@@ -2407,11 +2432,18 @@ const TR=[
 ["matching “{q}”","que coinciden con “{q}”","correspondant à « {q} »","passend zu „{q}“","corrispondenti a “{q}”","que correspondem a “{q}”","die overeenkomen met ‘{q}’","som matchar ”{q}”"],
 // your own data
 ["Use your own data","Usa tus propios datos","Utiliser vos propres données","Eigene Daten verwenden","Usa i tuoi dati","Usar os seus próprios dados","Je eigen gegevens gebruiken","Använd dina egna data"],
-["Use Import CSV / PDF above, or drop files anywhere on this page.","Usa Importar CSV / PDF arriba o suelta los archivos en cualquier parte de esta página.","Utilisez Importer CSV / PDF ci-dessus, ou déposez des fichiers n’importe où sur cette page.","Nutze oben „CSV / PDF importieren“ oder ziehe Dateien irgendwo auf diese Seite.","Usa Importa CSV / PDF qui sopra, oppure trascina i file in un punto qualsiasi della pagina.","Use Importar CSV / PDF acima, ou largue ficheiros em qualquer ponto desta página.","Gebruik CSV / PDF importeren hierboven, of sleep bestanden ergens op deze pagina.","Använd Importera CSV / PDF ovan eller släpp filer var som helst på sidan."],
-["PDF statements:","Extractos en PDF:","Relevés PDF :","PDF-Auszüge:","Estratti conto PDF:","Extratos em PDF:","PDF-afschriften:","Kontoutdrag i PDF:"],
-["Pick one or several; the transactions found are shown for you to check before anything is saved. Scanned (image-only) PDFs can’t be read.","Elige uno o varios; verás los movimientos encontrados para revisarlos antes de guardar nada. Los PDF escaneados (solo imagen) no se pueden leer.","Choisissez-en un ou plusieurs ; les transactions trouvées vous sont présentées pour vérification avant tout enregistrement. Les PDF numérisés (image seule) ne peuvent pas être lus.","Wähle einen oder mehrere; die gefundenen Buchungen werden dir zur Prüfung gezeigt, bevor etwas gespeichert wird. Gescannte PDFs (nur Bild) können nicht gelesen werden.","Scegline uno o più; le transazioni trovate ti vengono mostrate da controllare prima di salvare. I PDF scansionati (solo immagine) non si possono leggere.","Escolha um ou vários; as transações encontradas são mostradas para verificar antes de guardar. PDF digitalizados (só imagem) não podem ser lidos.","Kies er één of meer; de gevonden transacties worden getoond zodat je ze kunt controleren voordat er iets wordt opgeslagen. Gescande PDF’s (alleen afbeelding) kunnen niet worden gelezen.","Välj ett eller flera; transaktionerna som hittas visas så att du kan kontrollera dem innan något sparas. Skannade PDF-filer (bara bild) kan inte läsas."],
-["CSV:","CSV:","CSV :","CSV:","CSV:","CSV:","CSV:","CSV:"],
-["Export transactions from your bank, then import the file or paste it here. The page looks for a date column, a description (or merchant / payee) column and an amount (or debit) column. A category column is used if present; otherwise categories are guessed from the description.","Exporta los movimientos desde tu banco e importa el archivo o pégalo aquí. La página busca una columna de fecha, una de descripción (o comercio / beneficiario) y una de importe (o cargo). Si hay una columna de categoría, se usa; si no, la categoría se deduce de la descripción.","Exportez les transactions depuis votre banque, puis importez le fichier ou collez-le ici. La page cherche une colonne de date, une colonne de libellé (ou commerçant / bénéficiaire) et une colonne de montant (ou débit). Une colonne de catégorie est utilisée si elle existe ; sinon, les catégories sont devinées à partir du libellé.","Exportiere die Buchungen aus deiner Bank und importiere die Datei oder füge sie hier ein. Gesucht werden eine Datumsspalte, eine Beschreibungsspalte (oder Händler / Empfänger) und eine Betragsspalte (oder Soll). Eine Kategoriespalte wird verwendet, falls vorhanden; sonst werden Kategorien aus der Beschreibung erraten.","Esporta le transazioni dalla tua banca, poi importa il file o incollalo qui. La pagina cerca una colonna data, una colonna descrizione (o esercente / beneficiario) e una colonna importo (o addebito). Se c’è una colonna categoria viene usata; altrimenti le categorie vengono dedotte dalla descrizione.","Exporte as transações do seu banco e depois importe o ficheiro ou cole-o aqui. A página procura uma coluna de data, uma de descrição (ou comerciante / beneficiário) e uma de valor (ou débito). Se existir uma coluna de categoria, é usada; caso contrário, as categorias são deduzidas da descrição.","Exporteer de transacties uit je bank en importeer het bestand of plak het hier. De pagina zoekt naar een datumkolom, een omschrijvingskolom (of winkel / begunstigde) en een bedragkolom (of af). Een categoriekolom wordt gebruikt als die er is; anders worden categorieën uit de omschrijving afgeleid.","Exportera transaktionerna från din bank och importera filen eller klistra in den här. Sidan letar efter en datumkolumn, en beskrivningskolumn (eller handlare / mottagare) och en beloppskolumn (eller uttag). En kategorikolumn används om den finns; annars gissas kategorin utifrån beskrivningen."],
+["Hide help","Ocultar ayuda","Masquer l’aide","Hilfe ausblenden","Nascondi la guida","Ocultar ajuda","Hulp verbergen","Dölj hjälpen"],
+["Show help","Mostrar ayuda","Afficher l’aide","Hilfe anzeigen","Mostra la guida","Mostrar ajuda","Hulp tonen","Visa hjälpen"],
+["Use the Import CSV / PDF button above to add up to 6 files at a time.","Usa el botón Importar CSV / PDF de arriba para añadir hasta 6 archivos a la vez.","Utilisez le bouton Importer CSV / PDF ci-dessus pour ajouter jusqu’à 6 fichiers à la fois.","Mit der Schaltfläche CSV / PDF importieren oben fügst du bis zu 6 Dateien auf einmal hinzu.","Usa il pulsante Importa CSV / PDF qui sopra per aggiungere fino a 6 file alla volta.","Use o botão Importar CSV / PDF acima para adicionar até 6 ficheiros de cada vez.","Gebruik de knop CSV / PDF importeren hierboven om tot 6 bestanden tegelijk toe te voegen.","Använd knappen Importera CSV / PDF ovan för att lägga till upp till 6 filer åt gången."],
+["You can also drop files anywhere on this page.","También puedes soltar archivos en cualquier parte de esta página.","Vous pouvez aussi déposer des fichiers n’importe où sur cette page.","Du kannst Dateien auch irgendwo auf dieser Seite ablegen.","Puoi anche trascinare i file in un punto qualsiasi di questa pagina.","Também pode largar ficheiros em qualquer parte desta página.","Je kunt bestanden ook ergens op deze pagina neerzetten.","Du kan också släppa filer var som helst på den här sidan."],
+["PDF bank statements","Extractos bancarios en PDF","Relevés bancaires PDF","PDF-Kontoauszüge","Estratti conto PDF","Extratos bancários em PDF","PDF-bankafschriften","PDF-kontoutdrag"],
+["Pick one or more statements.","Elige uno o varios extractos.","Choisissez un ou plusieurs relevés.","Wähle einen oder mehrere Auszüge.","Scegli uno o più estratti conto.","Escolha um ou vários extratos.","Kies een of meer afschriften.","Välj ett eller flera kontoutdrag."],
+["Before anything is saved, you’ll see the transactions found and can check them.","Antes de guardar nada, verás los movimientos encontrados y podrás revisarlos.","Avant tout enregistrement, vous verrez les opérations trouvées et pourrez les vérifier.","Bevor etwas gespeichert wird, siehst du die gefundenen Umsätze und kannst sie prüfen.","Prima di salvare, vedrai i movimenti trovati e potrai controllarli.","Antes de guardar, verá as transações encontradas e poderá verificá-las.","Voordat er iets wordt opgeslagen, zie je de gevonden transacties en kun je ze controleren.","Innan något sparas ser du de transaktioner som hittades och kan kontrollera dem."],
+["Scanned statements (pictures of pages) can’t be read.","Los extractos escaneados (imágenes de páginas) no se pueden leer.","Les relevés numérisés (images de pages) ne peuvent pas être lus.","Gescannte Auszüge (Bilder von Seiten) können nicht gelesen werden.","Gli estratti conto scansionati (immagini di pagine) non possono essere letti.","Os extratos digitalizados (imagens de páginas) não podem ser lidos.","Gescande afschriften (afbeeldingen van pagina’s) kunnen niet worden gelezen.","Skannade kontoutdrag (bilder av sidor) kan inte läsas."],
+["CSV files","Archivos CSV","Fichiers CSV","CSV-Dateien","File CSV","Ficheiros CSV","CSV-bestanden","CSV-filer"],
+["Download your transactions from your bank as a CSV file. Import the file, or copy its contents into the box below.","Descarga tus movimientos del banco como archivo CSV. Importa el archivo o copia su contenido en el cuadro de abajo.","Téléchargez vos opérations depuis votre banque au format CSV. Importez le fichier ou copiez son contenu dans la zone ci-dessous.","Lade deine Umsätze bei deiner Bank als CSV-Datei herunter. Importiere die Datei oder kopiere ihren Inhalt in das Feld unten.","Scarica i movimenti dalla tua banca come file CSV. Importa il file o copia il suo contenuto nel riquadro qui sotto.","Descarregue as suas transações do banco como ficheiro CSV. Importe o ficheiro ou copie o conteúdo para a caixa abaixo.","Download je transacties bij je bank als CSV-bestand. Importeer het bestand of kopieer de inhoud naar het vak hieronder.","Ladda ner dina transaktioner från banken som en CSV-fil. Importera filen eller kopiera innehållet till rutan nedan."],
+["Each transaction needs a date, a description and an amount. A merchant or payee column can stand in for the description, and a debit column for the amount.","Cada movimiento necesita una fecha, una descripción y un importe. Una columna de comercio o beneficiario puede sustituir a la descripción, y una de cargo al importe.","Chaque opération doit avoir une date, une description et un montant. Une colonne commerçant ou bénéficiaire peut remplacer la description, et une colonne débit le montant.","Jeder Umsatz braucht ein Datum, eine Beschreibung und einen Betrag. Eine Spalte für Händler oder Empfänger kann die Beschreibung ersetzen, eine Lastschrift-Spalte den Betrag.","Ogni movimento richiede una data, una descrizione e un importo. Una colonna esercente o beneficiario può sostituire la descrizione, e una colonna addebito l’importo.","Cada transação precisa de uma data, uma descrição e um valor. Uma coluna de comerciante ou beneficiário pode substituir a descrição, e uma de débito o valor.","Elke transactie heeft een datum, een omschrijving en een bedrag nodig. Een kolom voor winkel of begunstigde kan de omschrijving vervangen, en een debetkolom het bedrag.","Varje transaktion behöver ett datum, en beskrivning och ett belopp. En kolumn för butik eller mottagare kan ersätta beskrivningen, och en debetkolumn beloppet."],
+["If there’s a category column, it’s used. If not, categories are guessed from each description.","Si hay una columna de categoría, se usa. Si no, las categorías se deducen de cada descripción.","S’il y a une colonne de catégorie, elle est utilisée. Sinon, les catégories sont devinées à partir de chaque description.","Gibt es eine Kategoriespalte, wird sie verwendet. Sonst werden die Kategorien aus der Beschreibung erraten.","Se c’è una colonna categoria, viene usata. Altrimenti le categorie vengono dedotte da ogni descrizione.","Se houver uma coluna de categoria, é usada. Caso contrário, as categorias são deduzidas de cada descrição.","Als er een categoriekolom is, wordt die gebruikt. Zo niet, dan worden categorieën uit elke omschrijving geraden.","Finns en kategorikolumn används den. Annars gissas kategorierna utifrån varje beskrivning."],
 ["Your data stays in this browser.","Tus datos se quedan en este navegador.","Vos données restent dans ce navigateur.","Deine Daten bleiben in diesem Browser.","I tuoi dati restano in questo browser.","Os seus dados ficam neste navegador.","Je gegevens blijven in deze browser.","Dina data stannar i den här webbläsaren."],
 ["Your data is encrypted and stays on this phone.","Tus datos están cifrados y se quedan en este teléfono.","Vos données sont chiffrées et restent sur ce téléphone.","Deine Daten sind verschlüsselt und bleiben auf diesem Telefon.","I tuoi dati sono cifrati e restano su questo telefono.","Os seus dados estão encriptados e ficam neste telemóvel.","Je gegevens zijn versleuteld en blijven op deze telefoon.","Dina data är krypterade och stannar på den här telefonen."],
 ["Load pasted data","Cargar datos pegados","Charger les données collées","Eingefügte Daten laden","Carica i dati incollati","Carregar dados colados","Geplakte gegevens laden","Läs in inklistrade data"],
@@ -2866,6 +2898,10 @@ const TR2=[
 ["Average week","متوسط الأسبوع","औसत सप्ताह"],
 ["Biggest week","الأسبوع الأعلى","सबसे महँगा सप्ताह"],
 ["Lightest week","الأسبوع الأقل","सबसे हल्का सप्ताह"],
+["Left over per week","المتبقي في الأسبوع","प्रति सप्ताह बचा"],
+["{p}% of income","{p}% من الدخل","आय का {p}%"],
+["{v} over","{v} زيادة","{v} अधिक"],
+["Spending is {p}% above income","الإنفاق أعلى من الدخل بنسبة {p}%","खर्च आय से {p}% अधिक है"],
 ["{n} full week","أسابيع كاملة: {n}","{n} पूरा सप्ताह"],
 ["{n} full weeks","أسابيع كاملة: {n}","{n} पूरे सप्ताह"],
 ["Bar chart of weekly spending totals","مخطط أعمدة لإجمالي الإنفاق الأسبوعي","साप्ताहिक कुल खर्च का बार चार्ट"],
@@ -2904,11 +2940,18 @@ const TR2=[
 ["in {c}","في {c}","{c} में"],
 ["matching “{q}”","المطابقة لـ «{q}»","“{q}” से मेल खाते"],
 ["Use your own data","استخدم بياناتك","अपना डेटा इस्तेमाल करें"],
-["Use Import CSV / PDF above, or drop files anywhere on this page.","استخدم «استيراد CSV / PDF» في الأعلى، أو أفلت الملفات في أي مكان على هذه الصفحة.","ऊपर “CSV / PDF इम्पोर्ट करें” का इस्तेमाल करें, या फ़ाइलें इस पेज पर कहीं भी छोड़ें।"],
-["PDF statements:","كشوف PDF:","PDF स्टेटमेंट:"],
-["Pick one or several; the transactions found are shown for you to check before anything is saved. Scanned (image-only) PDFs can’t be read.","اختر ملفًا أو أكثر؛ ستظهر لك المعاملات التي عُثر عليها لمراجعتها قبل حفظ أي شيء. لا يمكن قراءة ملفات PDF الممسوحة ضوئيًا (صور فقط).","एक या कई चुनें; मिले लेन-देन कुछ भी सहेजे जाने से पहले जाँचने के लिए आपको दिखाए जाते हैं। स्कैन किए गए (केवल चित्र वाले) PDF पढ़े नहीं जा सकते।"],
-["CSV:","CSV:","CSV:"],
-["Export transactions from your bank, then import the file or paste it here. The page looks for a date column, a description (or merchant / payee) column and an amount (or debit) column. A category column is used if present; otherwise categories are guessed from the description.","صدّر المعاملات من بنكك، ثم استورد الملف أو الصقه هنا. تبحث الصفحة عن عمود للتاريخ وعمود للوصف (أو التاجر / المستفيد) وعمود للمبلغ (أو المدين). يُستخدم عمود الفئة إن وُجد؛ وإلا تُخمَّن الفئات من الوصف.","अपने बैंक से लेन-देन एक्सपोर्ट करें, फिर फ़ाइल इम्पोर्ट करें या यहाँ पेस्ट करें। पेज तारीख का कॉलम, विवरण (या व्यापारी / प्राप्तकर्ता) का कॉलम और राशि (या डेबिट) का कॉलम ढूँढता है। श्रेणी का कॉलम हो तो उसका इस्तेमाल होता है; नहीं तो श्रेणियाँ विवरण से अनुमानित की जाती हैं।"],
+["Hide help","إخفاء المساعدة","मदद छिपाएँ"],
+["Show help","إظهار المساعدة","मदद दिखाएँ"],
+["Use the Import CSV / PDF button above to add up to 6 files at a time.","استخدم زر «استيراد CSV / PDF» في الأعلى لإضافة حتى 6 ملفات في المرة الواحدة.","एक बार में 6 तक फ़ाइलें जोड़ने के लिए ऊपर दिए गए «CSV / PDF इम्पोर्ट करें» बटन का उपयोग करें।"],
+["You can also drop files anywhere on this page.","يمكنك أيضًا إفلات الملفات في أي مكان على هذه الصفحة.","आप फ़ाइलें इस पेज पर कहीं भी छोड़ भी सकते हैं।"],
+["PDF bank statements","كشوف الحساب بصيغة PDF","PDF बैंक स्टेटमेंट"],
+["Pick one or more statements.","اختر كشفًا واحدًا أو أكثر.","एक या अधिक स्टेटमेंट चुनें।"],
+["Before anything is saved, you’ll see the transactions found and can check them.","قبل حفظ أي شيء، سترى المعاملات التي عُثر عليها ويمكنك مراجعتها.","कुछ भी सहेजे जाने से पहले, आपको मिले हुए लेन-देन दिखेंगे और आप उन्हें जाँच सकेंगे।"],
+["Scanned statements (pictures of pages) can’t be read.","لا يمكن قراءة الكشوف الممسوحة ضوئيًا (صور الصفحات).","स्कैन किए गए स्टेटमेंट (पेजों की तस्वीरें) पढ़े नहीं जा सकते।"],
+["CSV files","ملفات CSV","CSV फ़ाइलें"],
+["Download your transactions from your bank as a CSV file. Import the file, or copy its contents into the box below.","نزّل معاملاتك من البنك كملف CSV. استورد الملف، أو انسخ محتواه في المربع أدناه.","अपने बैंक से अपने लेन-देन CSV फ़ाइल के रूप में डाउनलोड करें। फ़ाइल इम्पोर्ट करें, या उसकी सामग्री नीचे वाले बॉक्स में कॉपी करें।"],
+["Each transaction needs a date, a description and an amount. A merchant or payee column can stand in for the description, and a debit column for the amount.","تحتاج كل معاملة إلى تاريخ ووصف ومبلغ. يمكن لعمود التاجر أو المستفيد أن يحل محل الوصف، ولعمود الخصم أن يحل محل المبلغ.","हर लेन-देन के लिए तारीख़, विवरण और राशि चाहिए। विवरण की जगह व्यापारी या प्राप्तकर्ता का कॉलम, और राशि की जगह डेबिट कॉलम भी चल सकता है।"],
+["If there’s a category column, it’s used. If not, categories are guessed from each description.","إذا وُجد عمود للفئة فسيُستخدم، وإلا فستُخمَّن الفئات من وصف كل معاملة.","अगर श्रेणी का कॉलम है, तो उसका उपयोग होता है। नहीं तो श्रेणियाँ हर विवरण से अनुमानित की जाती हैं।"],
 ["Your data stays in this browser.","تبقى بياناتك في هذا المتصفح.","आपका डेटा इसी ब्राउज़र में रहता है।"],
 ["Your data is encrypted and stays on this phone.","بياناتك مشفّرة وتبقى على هذا الهاتف.","आपका डेटा एन्क्रिप्टेड है और इसी फ़ोन पर रहता है।"],
 ["Load pasted data","تحميل البيانات الملصقة","पेस्ट किया डेटा लोड करें"],

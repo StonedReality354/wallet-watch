@@ -2,6 +2,12 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.4.0 (build 6) - 2026-12-17
+
+- Weekly summary: a new Left over per week box shows average weekly income minus the average week's spending, in green when money is left and red when spending is higher.
+- Use your own data: the import help is rewritten as short lists for PDF statements and CSV files, mentions the 6-file limit, and no longer tells phone users to drop files on the page.
+- Use your own data: a Hide help link next to the heading hides the import help, and the choice is remembered.
+
 ## 1.3.0 (build 5) - 2026-12-17
 
 - Monthly spending by category: a switch next to the Income key shows or hides the income line, and the choice is remembered.
