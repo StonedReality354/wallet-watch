@@ -1,0 +1,14 @@
+# made by build-web.ps1 and android/sync-web.ps1
+dist/
+android/app/src/main/assets/index.html
+
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore

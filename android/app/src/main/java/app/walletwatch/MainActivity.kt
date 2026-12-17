@@ -1,0 +1,859 @@
+package app.walletwatch
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.content.res.Resources
+import android.graphics.Color
+import android.graphics.Typeface
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.SystemClock
+import android.provider.OpenableColumns
+import android.provider.Settings
+import android.util.Base64
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebStorage
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
+import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import androidx.core.graphics.toColorInt
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModel
+import androidx.webkit.WebViewAssetLoader
+import app.walletwatch.LockStore.Companion.BIOMETRIC
+import app.walletwatch.LockStore.Companion.PATTERN
+import app.walletwatch.LockStore.Companion.PIN
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.nio.charset.Charset
+import java.nio.charset.CodingErrorAction
+import java.util.Locale
+import java.util.concurrent.Executors
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var root: FrameLayout
+    private lateinit var web: WebView
+    private lateinit var lockHost: FrameLayout
+    private lateinit var ui: LockUi
+    private lateinit var lockStore: LockStore
+    private lateinit var store: SecureStore
+    private val worker = Executors.newSingleThreadExecutor()
+
+    @Volatile private var unlocked = false
+        set(v) { field = v; pageBack.isEnabled = v }
+    private var pageLoaded = false
+    private var webGone = false
+    private var authInProgress = false
+    private var pickingFile = false
+    private var stoppedAt = 0L
+    private var lightScheme = false
+    private var countdown: Runnable? = null
+    private var splash: View? = null
+    private val endSplash = Runnable { finishSplash() }
+
+    /** Back cancels a lock change in progress; otherwise the system handles it (with predictive back). */
+    private val backDuringChange = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = finishChange(false)
+    }
+
+    private var changeFlow = false
+        set(v) { field = v; backDuringChange.isEnabled = v }
+
+    /**
+     * While unlocked, Back (the gesture or the button) goes to the page: it closes a dialog, leaves Settings,
+     * or on the dashboard asks whether to exit or lock. Before the page can answer, Back works as usual.
+     */
+    private val pageBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            web.evaluateJavascript("typeof appBack==='function'&&appBack()===true") { r ->
+                if (r != "true" && unlocked && !isFinishing) systemBack()
+            }
+        }
+    }
+
+    private fun systemBack() {
+        pageBack.isEnabled = false
+        onBackPressedDispatcher.onBackPressed()
+        pageBack.isEnabled = unlocked
+    }
+
+    /**
+     * Language of the native screens: a code from the page's Settings, or empty to follow the phone.
+     * It is kept in plain preferences because the lock screen needs it before anything is decrypted.
+     */
+    private val uiPrefs by lazy { getSharedPreferences("ui", MODE_PRIVATE) }
+    private var tx: Context = this
+    private fun s(id: Int, vararg a: Any): String = tx.getString(id, *a)
+
+    private fun refreshLang() {
+        val code = uiPrefs.getString("lang", "").orEmpty()
+        tx = if (code in LANGS) createConfigurationContext(Configuration(resources.configuration).apply {
+            setLocale(Locale.forLanguageTag(code))
+        }) else this
+        ui.tr = tx
+        lockHost.layoutDirection =
+            if (tx.getString(R.string.lang_code) == "ar") View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+    }
+
+    private val assetLoader by lazy {
+        WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+    }
+
+    /**
+     * Picked files are read here, off the main thread; the page itself never gets file access.
+     * CSVs go to the page as text, PDFs as base64 for the page's on-device PDF reader. At most
+     * [MAX_FILES] are read per pick; the page is told how many were left out.
+     */
+    private val pickFile = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris: List<Uri> ->
+        pickingFile = false
+        if (uris.isEmpty() || !unlocked) return@registerForActivityResult
+        val picked = uris.take(MAX_FILES)
+        val leftOut = uris.size - picked.size
+        worker.execute {
+            val files = JSONArray()
+            var failed = 0
+            var tooLarge = false
+            var tooMuch = false
+            var total = 0L
+            for (uri in picked) {
+                try {
+                    val bytes = contentResolver.openInputStream(uri)?.use { readLimited(it) }
+                    if (bytes == null) { failed++; continue }
+                    if (total + bytes.size > MAX_TOTAL_BYTES) { tooMuch = true; break }
+                    total += bytes.size
+                    if (isPdf(bytes)) {
+                        files.put(JSONObject().put("name", displayName(uri) ?: "statement.pdf")
+                            .put("b64", Base64.encodeToString(bytes, Base64.NO_WRAP)))
+                    } else {
+                        files.put(JSONObject().put("name", displayName(uri) ?: "statement.csv")
+                            .put("text", decodeText(bytes)))
+                    }
+                } catch (e: FileTooLarge) {
+                    tooLarge = true
+                    failed++
+                } catch (e: Exception) {
+                    failed++
+                }
+            }
+            runOnUiThread {
+                if (!unlocked || isDestroyed) return@runOnUiThread
+                when {
+                    tooMuch -> toast(s(R.string.too_much_data))
+                    tooLarge -> toast(s(R.string.file_too_large, MAX_FILE_BYTES / 1024 / 1024))
+                }
+                when {
+                    files.length() > 0 -> web.evaluateJavascript("window.importFilesFromApp($files, $leftOut)", null)
+                    failed > 0 && !tooLarge && !tooMuch -> toast(s(R.string.file_unreadable))
+                }
+            }
+        }
+    }
+
+    /**
+     * Bytes the page asked to export, held only until the user picks where to save them. Kept in a
+     * ViewModel so a restart while the Save dialog is open (font size, display size or language changed) keeps them.
+     */
+    class ExportHolder : ViewModel() { var bytes: ByteArray? = null }
+    private val exportHolder: ExportHolder by viewModels()
+    private var pendingExport: ByteArray?
+        get() = exportHolder.bytes
+        set(v) { exportHolder.bytes = v }
+
+    private val saveFile = registerForActivityResult(SaveDocument()) { uri: Uri? ->
+        pickingFile = false
+        val bytes = pendingExport
+        pendingExport = null
+        if (uri == null || bytes == null) return@registerForActivityResult
+        worker.execute {
+            val ok = try {
+                contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) } != null
+            } catch (e: Exception) { false }
+            runOnUiThread { if (!isDestroyed) toast(s(if (ok) R.string.export_saved else R.string.export_failed)) }
+        }
+    }
+
+    private class SaveDocument : ActivityResultContract<Array<String>, Uri?>() {
+        override fun createIntent(context: Context, input: Array<String>) =
+            Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(input[1]).putExtra(Intent.EXTRA_TITLE, input[0])
+
+        override fun parseResult(resultCode: Int, intent: Intent?): Uri? =
+            if (resultCode == Activity.RESULT_OK) intent?.data else null
+    }
+
+    private fun exportName(name: String): String =
+        name.replace(Regex("[^A-Za-z0-9._-]"), "_").trimStart('.').take(80).ifEmpty { "wallet-watch" }
+
+    private fun isPdf(b: ByteArray): Boolean {
+        val head = String(b, 0, minOf(b.size, 1024), Charsets.ISO_8859_1)
+        return head.contains("%PDF-")
+    }
+
+    /** UTF-16 with a byte order mark, else UTF-8, else Windows-1252 (common in older bank exports). */
+    private fun decodeText(b: ByteArray): String {
+        val bom16 = b.size >= 2 && ((b[0] == 0xFF.toByte() && b[1] == 0xFE.toByte()) || (b[0] == 0xFE.toByte() && b[1] == 0xFF.toByte()))
+        if (bom16) return String(b, Charsets.UTF_16)
+        return try {
+            Charsets.UTF_8.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
+                .decode(ByteBuffer.wrap(b)).toString()
+        } catch (e: CharacterCodingException) {
+            String(b, Charset.forName("windows-1252"))
+        }
+    }
+
+    private fun displayName(uri: Uri): String? = try {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    } catch (e: Exception) { null }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        super.onCreate(savedInstanceState)
+
+        // Hide the app from screenshots, screen recording and the recent-apps preview.
+        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+
+        lockStore = LockStore(applicationContext)
+        // Other apps' windows can't be drawn over this one, and touches through any that remain are ignored.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) window.setHideOverlayWindows(true)
+        root = FrameLayout(this).apply { filterTouchesWhenObscured = true }
+        web = WebView(this).apply { visibility = View.INVISIBLE; setBackgroundColor(NIGHT) }
+        lockHost = FrameLayout(this).apply { setBackgroundColor(NIGHT); isClickable = true }
+        ui = LockUi(this, lockHost)
+        refreshLang()
+        root.addView(web, FrameLayout.LayoutParams(-1, -1))
+        root.addView(lockHost, FrameLayout.LayoutParams(-1, -1))
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val b = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime()
+            )
+            v.setPadding(b.left, b.top, b.right, b.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+        setContentView(root)
+        applyBars(false)
+        setupWebView()
+        onBackPressedDispatcher.addCallback(this, pageBack)
+        onBackPressedDispatcher.addCallback(this, backDuringChange)
+        showSplash()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Left in the file picker too long: lock before anything is shown again.
+        if (unlocked && pickingFile && SystemClock.elapsedRealtime() - stoppedAt > PICKER_GRACE_MS) lock()
+        if (!unlocked && !authInProgress && splash == null) startUnlock()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (isChangingConfigurations) return
+        // Lock as soon as the app leaves the screen, except for the file picker and the system unlock prompt.
+        if (pickingFile || authInProgress) stoppedAt = SystemClock.elapsedRealtime() else lock()
+    }
+
+    override fun onDestroy() {
+        if (!webGone) web.destroy()
+        worker.shutdown()
+        super.onDestroy()
+    }
+
+    private val onScreen get() = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+
+    // ---------- loading screen ----------
+
+    /** The default logo and the app name, shown for [SPLASH_MS] before the app lock starts. */
+    private fun showSplash() {
+        val dp = resources.displayMetrics.density
+        val name = getString(R.string.app_name)
+        val label = SpannableString(name).apply {
+            val gap = name.lastIndexOf(' ')
+            if (gap > 0) setSpan(ForegroundColorSpan(ROSE), gap + 1, name.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.ic_logo_a_fg)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        val title = TextView(this).apply {
+            text = label
+            setTextColor(Color.WHITE)
+            textSize = 32f
+            letterSpacing = -0.01f
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            gravity = Gravity.CENTER
+            translationY = 96 * dp
+        }
+        val size = (240 * dp).toInt()
+        splash = FrameLayout(this).apply {
+            setBackgroundColor(NIGHT)
+            isClickable = true
+            addView(logo, FrameLayout.LayoutParams(size, size, Gravity.CENTER))
+            addView(title, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
+        }.also {
+            addContentView(it, ViewGroup.LayoutParams(-1, -1))
+            it.postDelayed(endSplash, SPLASH_MS)
+        }
+    }
+
+    private fun finishSplash() {
+        val v = splash ?: return
+        splash = null
+        v.removeCallbacks(endSplash)
+        v.animate().alpha(0f).setDuration(250).withEndAction { (v.parent as? ViewGroup)?.removeView(v) }
+        if (onScreen && !unlocked && !authInProgress) startUnlock()
+    }
+
+    // ---------- lock state ----------
+
+    private fun showLockLayer() {
+        stopCountdown()
+        applyBars(false)
+        web.visibility = View.INVISIBLE
+        lockHost.visibility = View.VISIBLE
+    }
+
+    private fun hideLockLayer() {
+        stopCountdown()
+        applyBars(lightScheme)
+        lockHost.visibility = View.GONE
+        ui.clear()
+        web.visibility = View.VISIBLE
+    }
+
+    private fun lock() {
+        unlocked = false
+        changeFlow = false
+        showLockLayer()
+        showLockedMessage()
+        // The page's timers and work stop until the next unlock.
+        web.onPause()
+        web.pauseTimers()
+    }
+
+    private fun onUnlocked() {
+        if (!onScreen) { lock(); return }
+        unlocked = true
+        web.resumeTimers()
+        web.onResume()
+        hideLockLayer()
+        if (!pageLoaded) {
+            pageLoaded = true
+            web.loadUrl(PAGE_URL) // data is only decrypted after the first unlock
+        }
+    }
+
+    private fun showLockedMessage() = ui.showMessage(
+        s(R.string.locked_title), s(R.string.locked_body), s(R.string.unlock) to { startUnlock() }
+    )
+
+    private fun deviceSecure() =
+        BiometricManager.from(this).canAuthenticate(BIOMETRIC_STRONG or DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS
+
+    private fun biometricAvailable() =
+        BiometricManager.from(this).canAuthenticate(BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
+
+    // ---------- unlocking ----------
+
+    private fun startUnlock() {
+        showLockLayer()
+        val m = lockStore.method
+        when {
+            m == null -> showChooser(firstRun = true)
+            m == BIOMETRIC -> biometricUnlock()
+            else -> secretUnlock(m)
+        }
+    }
+
+    private fun biometricUnlock() {
+        if (!deviceSecure()) {
+            ui.showMessage(s(R.string.no_lock_title), s(R.string.no_lock), s(R.string.open_settings) to { openSecuritySettings() })
+            return
+        }
+        systemPrompt(s(R.string.unlock_title), s(R.string.unlock_subtitle),
+            BIOMETRIC_STRONG or DEVICE_CREDENTIAL, onOk = { onUnlocked() }, onErr = { showLockedMessage() })
+    }
+
+    private fun openSecuritySettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+        } catch (e: ActivityNotFoundException) {
+            try { startActivity(Intent(Settings.ACTION_SETTINGS)) } catch (_: ActivityNotFoundException) { }
+        }
+    }
+
+    private fun secretUnlock(m: String) {
+        lateinit var entry: LockUi.Entry
+        entry = ui.showEntry(
+            m, s(if (m == PATTERN) R.string.draw_pattern else R.string.enter_code), s(R.string.unlock_title),
+            listOf(s(if (m == PATTERN) R.string.forgot_pattern else R.string.forgot_code) to { forgot(m) })
+        ) { secret -> check(m, entry, secret) { onUnlocked() } }
+        if (lockStore.lockoutRemainingMs() > 0) startCountdown(entry)
+    }
+
+    /** Verifies [secret] off the main thread, then runs [onOk] or shows what went wrong. */
+    private fun check(m: String, entry: LockUi.Entry, secret: String, onOk: () -> Unit) {
+        if (lockStore.lockoutRemainingMs() > 0) { startCountdown(entry); return }
+        entry.setEnabled(false); entry.setStatus(s(R.string.checking))
+        worker.execute {
+            val ok = lockStore.verify(secret)
+            runOnUiThread {
+                if (!entry.isCurrent) return@runOnUiThread // the screen changed (e.g. the app was locked) meanwhile
+                entry.setEnabled(true)
+                when {
+                    ok -> onOk()
+                    lockStore.lockoutRemainingMs() > 0 ->
+                        { entry.fail(s(if (m == PATTERN) R.string.wrong_pattern else R.string.wrong_code)); startCountdown(entry) }
+                    lockStore.attemptsLeft() <= 2 -> lockStore.attemptsLeft().let { n ->
+                        entry.fail(tx.resources.getQuantityString(
+                            if (m == PATTERN) R.plurals.wrong_pattern_left else R.plurals.wrong_code_left, n, n))
+                    }
+                    else -> entry.fail(s(if (m == PATTERN) R.string.wrong_pattern_retry else R.string.wrong_code_retry))
+                }
+            }
+        }
+    }
+
+    private fun startCountdown(entry: LockUi.Entry) {
+        stopCountdown()
+        entry.setEnabled(false)
+        val tick = object : Runnable {
+            override fun run() {
+                if (!entry.isCurrent) { countdown = null; return }
+                val left = lockStore.lockoutRemainingMs()
+                if (left <= 0) { entry.setEnabled(true); entry.setStatus(""); countdown = null; return }
+                val secs = ((left + 999) / 1000).toInt()
+                entry.setStatus(
+                    s(R.string.too_many,
+                        if (secs >= 60) s(R.string.time_min_sec, secs / 60, secs % 60) else s(R.string.time_sec, secs)), true
+                )
+                lockHost.postDelayed(this, 1000)
+            }
+        }
+        countdown = tick
+        lockHost.postDelayed(tick, 1100) // let the "wrong" message show first
+    }
+
+    private fun stopCountdown() { countdown?.let { lockHost.removeCallbacks(it) }; countdown = null }
+
+    private fun forgot(m: String) {
+        val title = s(if (m == PATTERN) R.string.forgot_pattern else R.string.forgot_code)
+        if (deviceSecure()) {
+            ui.showMessage(
+                title, s(R.string.forgot_body_secure),
+                s(R.string.use_screen_lock) to {
+                    systemPrompt(s(R.string.reset_lock_title), s(R.string.reset_lock_sub), DEVICE_CREDENTIAL,
+                        onOk = { lockStore.clearAll(); showChooser(firstRun = false) },
+                        onErr = { secretUnlock(m) })
+                },
+                s(R.string.back) to { secretUnlock(m) }
+            )
+        } else {
+            ui.showMessage(
+                title, s(R.string.forgot_body_nolock),
+                s(R.string.erase_start_again) to { confirmErase(m) },
+                s(R.string.back) to { secretUnlock(m) }
+            )
+        }
+    }
+
+    private fun confirmErase(m: String) {
+        AlertDialog.Builder(this)
+            .setTitle(s(R.string.erase_title))
+            .setMessage(s(R.string.erase_body))
+            .setNegativeButton(s(R.string.cancel)) { _, _ -> secretUnlock(m) }
+            .setPositiveButton(s(R.string.erase)) { _, _ ->
+                store.wipeNow(keepSettings = false) // overwrite, delete and destroy the key
+                web.loadUrl("about:blank")
+                clearWebData()
+                lockStore.clearAll()
+                uiPrefs.edit { clear() }; refreshLang()
+                pageLoaded = false // the page is loaded afresh, so nothing old stays in memory
+                showChooser(firstRun = true)
+            }
+            .setOnCancelListener { secretUnlock(m) }
+            .create()
+            .apply {
+                window?.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) window?.setHideOverlayWindows(true)
+                show()
+                window?.decorView?.filterTouchesWhenObscured = true
+            }
+    }
+
+    // ---------- choosing and setting up a method ----------
+
+    private fun showChooser(firstRun: Boolean) {
+        ui.showChooser(
+            s(R.string.choose_title),
+            (if (firstRun) s(R.string.choose_intro) + " " else "") + s(R.string.choose_body),
+            biometricAvailable(), null,
+            onPick = { m -> setupMethod(m, onDone = { onUnlocked() }, onCancel = { showChooser(firstRun) }) },
+            onCancel = null
+        )
+    }
+
+    private fun setupMethod(m: String, onDone: () -> Unit, onCancel: () -> Unit) {
+        if (m == BIOMETRIC) {
+            systemPrompt(s(R.string.bio_setup_title), s(R.string.bio_setup_sub), BIOMETRIC_STRONG,
+                onOk = { lockStore.setBiometric(); onDone() }, onErr = onCancel)
+            return
+        }
+        val pin = m == PIN
+        lateinit var first: LockUi.Entry
+        first = ui.showEntry(
+            m, s(if (pin) R.string.create_code else R.string.draw_new_pattern),
+            s(if (pin) R.string.code_hint else R.string.pattern_hint),
+            listOf(s(R.string.cancel) to onCancel)
+        ) { s1 ->
+            if (pin && isWeakCode(s1)) { first.fail(s(R.string.weak_code)); return@showEntry }
+            lateinit var second: LockUi.Entry
+            second = ui.showEntry(
+                m, s(if (pin) R.string.enter_again else R.string.draw_again), s(R.string.make_sure),
+                listOf(s(R.string.start_over) to { setupMethod(m, onDone, onCancel) }, s(R.string.cancel) to onCancel)
+            ) { s2 ->
+                if (s2 != s1) {
+                    second.fail(s(if (pin) R.string.codes_no_match else R.string.patterns_no_match))
+                    lockHost.postDelayed({ if (second.isCurrent) setupMethod(m, onDone, onCancel) }, 900)
+                    return@showEntry
+                }
+                second.setEnabled(false); second.setStatus(s(R.string.saving))
+                worker.execute {
+                    lockStore.setSecret(m, s1)
+                    runOnUiThread { if (second.isCurrent) onDone() }
+                }
+            }
+        }
+    }
+
+    private fun isWeakCode(c: String): Boolean {
+        if (c.all { it == c[0] }) return true
+        val d = c.map { it - '0' }
+        val up = d.zipWithNext().all { (a, b) -> b == (a + 1) % 10 }
+        val down = d.zipWithNext().all { (a, b) -> b == (a + 9) % 10 }
+        return up || down
+    }
+
+    // ---------- changing the method from Settings ----------
+
+    private fun changeLock(target: String) {
+        if (!unlocked || changeFlow || target !in listOf(BIOMETRIC, PIN, PATTERN)) return
+        if (target == BIOMETRIC && !biometricAvailable()) {
+            toast(s(R.string.opt_bio_off)); return
+        }
+        changeFlow = true
+        showLockLayer()
+        verifyCurrent(
+            onOk = { setupMethod(target, onDone = { finishChange(true) }, onCancel = { finishChange(false) }) },
+            onCancel = { finishChange(false) }
+        )
+    }
+
+    private fun verifyCurrent(onOk: () -> Unit, onCancel: () -> Unit) {
+        val m = lockStore.method ?: BIOMETRIC
+        if (m == BIOMETRIC) {
+            if (!deviceSecure()) { onOk(); return }
+            systemPrompt(s(R.string.confirm_title), s(R.string.confirm_sub),
+                BIOMETRIC_STRONG or DEVICE_CREDENTIAL, onOk = onOk, onErr = onCancel)
+            return
+        }
+        lateinit var entry: LockUi.Entry
+        entry = ui.showEntry(
+            m, s(if (m == PATTERN) R.string.draw_current_pattern else R.string.enter_current_code),
+            s(R.string.confirm_body),
+            listOf(s(R.string.cancel) to onCancel)
+        ) { secret -> check(m, entry, secret, onOk) }
+        if (lockStore.lockoutRemainingMs() > 0) startCountdown(entry)
+    }
+
+    private fun finishChange(changed: Boolean) {
+        if (!changeFlow) return
+        changeFlow = false
+        if (!onScreen) { lock(); return }
+        hideLockLayer()
+        if (changed) {
+            val m = JSONObject.quote(lockStore.method ?: BIOMETRIC)
+            web.evaluateJavascript("window.onLockChanged&&window.onLockChanged($m)", null)
+            toast(s(R.string.lock_updated))
+        }
+    }
+
+    private fun systemPrompt(title: String, subtitle: String, authenticators: Int, onOk: () -> Unit, onErr: () -> Unit) {
+        authInProgress = true
+        val prompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this),
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    authInProgress = false
+                    if (onScreen) onOk() else lock()
+                }
+
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    authInProgress = false
+                    if (onScreen) onErr() else lock()
+                }
+            })
+        val info = BiometricPrompt.PromptInfo.Builder()
+            .setTitle(title).setSubtitle(subtitle).setAllowedAuthenticators(authenticators)
+        if (authenticators and DEVICE_CREDENTIAL == 0) info.setNegativeButtonText(s(R.string.cancel))
+        prompt.authenticate(info.build())
+    }
+
+    // ---------- web view ----------
+
+    @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
+    private fun setupWebView() {
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = false // nothing is kept in unencrypted browser storage
+            allowFileAccess = false
+            allowContentAccess = false
+            javaScriptCanOpenWindowsAutomatically = false
+            setSupportMultipleWindows(false)
+            setGeolocationEnabled(false)
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            cacheMode = WebSettings.LOAD_NO_CACHE
+        }
+        store = SecureStore(applicationContext) { unlocked }
+        web.addJavascriptInterface(store, "SecureStore")
+        web.addJavascriptInterface(AppUi(), "AppUi")
+
+        web.webViewClient = object : WebViewClient() {
+            // Serve only the bundled page; refuse every other request.
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse =
+                assetLoader.shouldInterceptRequest(request.url)
+                    ?: WebResourceResponse("text/plain", "utf-8", 403, "Blocked", emptyMap(), null)
+
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+
+            // The page's process stopped (out of memory, or a crash): start the app again, locked.
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                if (view !== web || webGone) return true
+                webGone = true
+                unlocked = false
+                root.removeView(web)
+                web.destroy()
+                recreate()
+                return true
+            }
+        }
+
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(
+                view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams
+            ): Boolean {
+                callback.onReceiveValue(null) // the page never gets file access; the app reads the files itself
+                if (!unlocked) return true
+                pickingFile = true
+                try {
+                    pickFile.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/pdf", "application/octet-stream"))
+                } catch (e: ActivityNotFoundException) {
+                    pickingFile = false
+                    toast(s(R.string.file_unreadable))
+                }
+                return true
+            }
+        }
+    }
+
+    private fun readLimited(input: InputStream): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        var total = 0
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            total += n
+            if (total > MAX_FILE_BYTES) throw FileTooLarge()
+            out.write(buf, 0, n)
+        }
+        return out.toByteArray()
+    }
+
+    /** What the page may ask of the app. */
+    inner class AppUi {
+        @JavascriptInterface
+        fun setScheme(light: Boolean) = runOnUiThread {
+            lightScheme = light
+            if (unlocked && !changeFlow) applyBars(light)
+        }
+
+        @JavascriptInterface
+        fun getLockMethod(): String = lockStore.method ?: BIOMETRIC
+
+        @JavascriptInterface
+        fun biometricAvailable(): Boolean = this@MainActivity.biometricAvailable()
+
+        /** Confirms the current method, then sets up [method]. */
+        @JavascriptInterface
+        fun changeLock(method: String) = runOnUiThread { this@MainActivity.changeLock(method) }
+
+        /** Closes the app; leaving it locks it as usual. */
+        @JavascriptInterface
+        fun exitApp() = runOnUiThread { if (unlocked && !changeFlow) finish() }
+
+        /** Locks the app now, as when it is left. */
+        @JavascriptInterface
+        fun lockApp() = runOnUiThread { if (unlocked && !changeFlow) lock() }
+
+        /** A supported language code for the native screens, or "" to follow the phone. */
+        @JavascriptInterface
+        fun setLanguage(code: String) = runOnUiThread {
+            val c = if (code in LANGS) code else ""
+            if (uiPrefs.getString("lang", "") != c) { uiPrefs.edit { putString("lang", c) }; refreshLang() }
+        }
+
+        /** Shows the chosen logo on the home screen. */
+        @JavascriptInterface
+        fun setLogo(key: String) {
+            if (unlocked && key in LOGOS) applyLauncherLogo(key)
+        }
+
+        /** The phone's languages, most preferred first. */
+        @JavascriptInterface
+        fun getDeviceLanguages(): String {
+            val l = Resources.getSystem().configuration.locales
+            return JSONArray((0 until l.size()).map { l[it].toLanguageTag() }).toString()
+        }
+
+        /** Opens the system's Save dialog for a file the page made; only the listed types are accepted. */
+        @JavascriptInterface
+        fun saveFile(name: String, mime: String, b64: String) {
+            val bytes = if (mime in EXPORT_TYPES && b64.length <= MAX_EXPORT_B64) {
+                try { Base64.decode(b64, Base64.DEFAULT) } catch (e: IllegalArgumentException) { null }
+            } else null
+            runOnUiThread {
+                if (!unlocked || changeFlow) return@runOnUiThread
+                if (bytes == null || bytes.isEmpty()) { toast(s(R.string.export_failed)); return@runOnUiThread }
+                pendingExport = bytes
+                pickingFile = true
+                try {
+                    saveFile.launch(arrayOf(exportName(name), mime))
+                } catch (e: ActivityNotFoundException) {
+                    pickingFile = false
+                    pendingExport = null
+                    toast(s(R.string.export_failed))
+                }
+            }
+        }
+
+        /** After SecureStore.wipe: clears everything the web view may hold and reloads the page. */
+        @JavascriptInterface
+        fun clearWebData() = runOnUiThread {
+            if (!unlocked) return@runOnUiThread
+            this@MainActivity.clearWebData()
+            web.reload()
+        }
+    }
+
+    /** Each logo has its own launcher entry; only the chosen one stays enabled. */
+    @Synchronized
+    private fun applyLauncherLogo(key: String) {
+        val pm = packageManager
+        val prefix = MainActivity::class.java.name.substringBeforeLast('.')
+        fun entry(k: String) = ComponentName(this, "$prefix.Logo$k")
+        fun shown(k: String) = when (pm.getComponentEnabledSetting(entry(k))) {
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+            PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> k == LOGOS.first()
+            else -> false
+        }
+        if (LOGOS.all { shown(it) == (it == key) }) return
+        pm.setComponentEnabledSetting(entry(key), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
+        for (k in LOGOS) if (k != key && shown(k)) {
+            pm.setComponentEnabledSetting(entry(k), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
+        }
+    }
+
+    private fun clearWebData() {
+        web.clearCache(true)
+        web.clearFormData()
+        web.clearHistory()
+        WebStorage.getInstance().deleteAllData()
+        CookieManager.getInstance().removeAllCookies(null)
+        cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+    }
+
+    /** Background behind the status and navigation bars, and light or dark bar icons. */
+    private fun applyBars(light: Boolean) {
+        val bg = if (light) DAY else NIGHT
+        root.setBackgroundColor(bg)
+        web.setBackgroundColor(bg)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = light
+            isAppearanceLightNavigationBars = light
+        }
+    }
+
+    private class FileTooLarge : Exception()
+
+    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+
+    private companion object {
+        const val PAGE_URL = "https://appassets.androidplatform.net/assets/index.html"
+        const val MAX_FILE_BYTES = 20 * 1024 * 1024
+        const val MAX_TOTAL_BYTES = 40L * 1024 * 1024
+        const val MAX_FILES = 6
+        const val MAX_EXPORT_B64 = 64 * 1024 * 1024
+        val EXPORT_TYPES = setOf(
+            "image/png", "application/pdf", "text/csv",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/vnd.oasis.opendocument.spreadsheet"
+        )
+        const val PICKER_GRACE_MS = 2 * 60 * 1000L
+        val LANGS = setOf("en", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi")
+        val LOGOS = listOf("A", "B", "C", "D")
+        val NIGHT = "#1A0F1F".toColorInt()
+        val ROSE = "#7CC4FF".toColorInt()
+        const val SPLASH_MS = 4000L
+        val DAY = "#F7F2F9".toColorInt()
+    }
+}
