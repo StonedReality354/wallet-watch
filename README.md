@@ -63,6 +63,18 @@ The Android app is designed so your financial data stays yours:
 
 See [android/README.md](android/README.md) for the full security details.
 
+## Use at your own risk
+
+Wallet Watch is a free, personal project. It is provided "as is", without any warranty, and you install and use it entirely at your own risk.
+
+- **There may be bugs.** The app is tested before each release, but it may still have bugs we don't know about. Calculations, imports, currency conversions or charts could be wrong in some cases, and a statement may be read incorrectly or only in part.
+- **Check the figures that matter.** Wallet Watch is a tool to help you see where your money goes. It is not financial, tax or legal advice. Before you rely on a total, a budget or a converted amount, check it against your bank's own statements. Exchange rates are the ones you type in; they are never looked up.
+- **Keep your own copies.** Your data is stored only on your device, with no cloud backup. Uninstalling the app, clearing its data, resetting your phone or using Delete all my data removes it for good, and nobody, including us, can recover it. Keep your original statements, and use Export to save a copy of anything you want to keep.
+- **Security has limits.** Your data is encrypted, the app is locked, and the app has no internet access. Even so, no software can promise to be free of security flaws, and a phone that is rooted, infected or unlocked by someone else may not keep your data safe.
+- **Updates.** Later versions are built to keep your data, but we can't guarantee that every update will work on every device.
+
+By installing or using Wallet Watch you accept these risks. If you find a bug, please [open an issue](../../issues) so it can be fixed.
+
 ## Install
 
 Download the APK from the latest [release](../../releases) on the phone and open it. It needs Android 11 or newer. Android asks you to allow installs from that source the first time. Each release is a signed, release-ready build, and later releases install as updates without losing your data.
@@ -93,6 +105,12 @@ The version is set in [version.properties](version.properties) and shown at the 
 ## Test data
 
 [dummy-data](dummy-data) has 12 months of made-up bank statements (October 2025 to September 2026), each as a CSV, a PDF, an OFX, a QIF and an Excel file, for trying the app out. `tools/make-dummy-statements.ps1` makes them. Every name in them is fictional.
+
+## Licence
+
+Wallet Watch is released under the [MIT License](LICENSE). You're free to use, copy, change and share the code, including in forks and your own projects, as long as you keep the copyright notice and the licence text with it, which credits this project. The licence comes with no warranty; see [Use at your own risk](#use-at-your-own-risk).
+
+The third-party code below keeps its own licences.
 
 ## Third-party code
 
