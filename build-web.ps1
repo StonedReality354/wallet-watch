@@ -19,7 +19,7 @@ foreach ($c in 'gb','es','fr','de','it','pt','nl','se','sa','in') {
   $flags[$c] = 'data:image/svg+xml;base64,' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($svg))
 }
 $fjson = ($flags | ConvertTo-Json -Compress)
-$flic = '<!-- flag-icons 7.8.0 (c) Panayiotis Lipiridis and contributors, MIT License: https://github.com/lipis/flag-icons/blob/main/LICENSE -->'
+$flic = '<!-- flag-icons 7.9.0 (c) Panayiotis Lipiridis and contributors, MIT License: https://github.com/lipis/flag-icons/blob/main/LICENSE -->'
 $out = $out.Replace('<!--FLAGS-->', "$flic`n<script type=`"application/json`" id=`"flagdata`">$fjson</script>")
 # The version comes from version.properties, the same file the Android build reads, so the page and the APK always agree.
 $ver = @{}

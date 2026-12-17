@@ -1631,11 +1631,16 @@ const pdfDlg=()=>$('#pdfdlg');let pdfFound=[],pdfCur=null,pdfOnly=true;
 function askPassword(name,wrong){return new Promise(res=>{const d=$('#pwdlg'),i=$('#pwin');
   $('#pwmsg').textContent=wrong?t('That password didn’t open “{f}”. Try again.',{f:name}):t('“{f}” is protected with a password. It is used only to open the file on this device and isn’t saved.',{f:name});
   i.value='';d.returnValue='';d.showModal();i.focus();
-  d.onclose=()=>{const v=d.returnValue==='ok'?i.value:null;i.value='';res(v)}})}
-$('#pwskip').onclick=()=>$('#pwdlg').close('skip');
-$('#pwform').onsubmit=e=>{e.preventDefault();$('#pwdlg').close('ok')};
+  let done=false;pwEnd=v=>{if(done)return;done=true;pwEnd=null;i.value='';res(v)};
+  d.onclose=()=>pwEnd&&pwEnd(d.returnValue==='ok'?i.value:null)})}
+/* Open and Skip answer straight away; closing the dialog any other way (Back, Escape) counts as Skip */
+let pwEnd=null;
+$('#pwskip').onclick=()=>{pwEnd&&pwEnd(null);$('#pwdlg').close('skip')};
+$('#pwform').onsubmit=e=>{e.preventDefault();const v=$('#pwin').value;pwEnd&&pwEnd(v);$('#pwdlg').close('ok')};
 /* files: [{name, bytes:Uint8Array}] for PDFs, [{name, text}] for CSVs; note: said first, e.g. files left out over the limit */
-async function importFiles(files,note){
+/* closing the dialog while files are still being read stops the reading, so nothing more is asked or shown */
+let importRun=0;
+async function importFiles(files,note){const run=++importRun;
   const d=pdfDlg(),sum=$('#pdfsum');pdfFound=[];pdfCur=null;pdfOnly=files.every(f=>f.bytes);
   $('#pdfrows').innerHTML='';$('#pdfint').hidden=true;$('#pdfdup').hidden=true;$('#pdftools').hidden=true;$('#pdfacts').hidden=true;$('#pdfclosebar').hidden=true;
   $('#pdftitle').textContent=files.length>1?t('Reading statements'):t('Reading statement');sum.className='sub';sum.textContent=t('Reading…');
@@ -1647,10 +1652,10 @@ async function importFiles(files,note){
       catch(e){notes.push(f.name+': '+e.message)}
       continue}
     let pw,wrong=false,res=null;
-    for(;;){try{res=await pdfLines(f.bytes.slice(),pw);break}
-      catch(e){if(e&&e.name==='PasswordException'){if(pw!==undefined)wrong=true;pw=await askPassword(f.name,wrong);if(pw==null){notes.push(t('{f}: skipped (needs a password)',{f:f.name}));break}continue}
+    for(;;){try{res=await pdfLines(f.bytes.slice(),pw);if(run!==importRun)return;break}
+      catch(e){if(e&&e.name==='PasswordException'){if(pw!==undefined)wrong=true;if(run!==importRun)return;pw=await askPassword(f.name,wrong);if(run!==importRun)return;if(pw==null){notes.push(t('{f}: skipped (needs a password)',{f:f.name}));break}continue}
         notes.push(e&&e.message&&/Invalid PDF|PDF header/i.test(e.message)?t('{f}: not a valid PDF',{f:f.name}):t('{f}: couldn’t be read',{f:f.name}));break}}
-    if(!res)continue;
+    if(run!==importRun)return;if(!res)continue;
     if(res.chars<20){notes.push(t('{f}: no text found. It looks like a scanned image, which can’t be read; download the statement from online banking instead.',{f:f.name}));continue}
     const r=parseStatement(res.lines);skipped+=r.skipped-r.interest.length;for(const x of r.interest)interest.add(dupKey(x));if(r.cur&&!pdfCur)pdfCur=r.cur;
     if(!r.spend.length&&!r.inc.length){notes.push(t('{f}: no spending or income found',{f:f.name}));continue}
@@ -1689,7 +1694,8 @@ function pdfTotal(){const on=[...$('#pdfrows').querySelectorAll('input:checked')
 $('#pdfrows').onchange=e=>{const i=e.target.dataset.i;if(i===undefined)return;if(e.target.tagName==='INPUT')e.target.dataset.u=1;if(e.target.tagName==='SELECT')pdfFound[+i].cat=e.target.value;pdfTotal()};
 $('#pdfall').onchange=e=>{$('#pdfrows').querySelectorAll('input').forEach(c=>{c.checked=e.target.checked;c.dataset.u=1});pdfTotal()};
 $('#pdfcancel').onclick=$('#pdfclose').onclick=()=>pdfDlg().close();
-pdfDlg().addEventListener('close',()=>{pdfFound=[];$('#pdfrows').innerHTML=''});
+pdfDlg().addEventListener('cancel',()=>{importRun++});
+pdfDlg().addEventListener('close',()=>{importRun++;pdfFound=[];$('#pdfrows').innerHTML=''});
 function pdfCommit(replace){
   const pick=[...$('#pdfrows').querySelectorAll(replace?'input:checked,.pdup input[data-def="1"]:not([data-u])':'input:checked')].map(c=>pdfFound[+c.dataset.i]);if(!pick.length)return;
   const a=acctById($('#pdfacct').value)||acctById(active),fresh=replace||!imported||!a.tx.length&&!a.inc.length,only=accounts.every(x=>x===a||!x.tx.length&&!x.inc.length);let dup=0;
