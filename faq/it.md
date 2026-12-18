@@ -181,7 +181,6 @@ Apri le Impostazioni con il pulsante a forma di ingranaggio in alto nella dashbo
 |---|---|
 | **Lingua** | Una qualsiasi delle lingue dell'app, ognuna mostrata nella propria lingua con una bandiera, oppure **Automatica** per seguire il telefono. Le lingue che si scrivono da destra a sinistra, come l'arabo, sono impaginate così. Date e importi seguono la lingua. |
 | **Schema di colori** | **Notte** (uno sfondo prugna scuro con colori vivaci) o **Giorno** (uno sfondo chiaro e morbido, facile da leggere alla luce del giorno). |
-| **Logo dell’app** | Quattro loghi: Portafoglio vigile, Quadrante del denaro, Impulso WW e Lente sulle spese. Sul telefono, il logo scelto è anche l’icona della schermata Home. |
 | **Dimensione dell’interfaccia** | Testi, grafici e pulsanti in dimensione Piccola, Normale, Grande o Molto grande. |
 | **Layout della dashboard** | Sposta le sezioni in su o in giù, nascondi quelle che non usi o tocca **Ripristina ordine**. Puoi anche riordinare le sezioni direttamente dalla dashboard con il pulsante **Riordina le sezioni**. |
 | **Simboli delle categorie** | Mostra le categorie con colori, icone o entrambi nelle etichette, nelle legende, nei suggerimenti e nell’elenco delle transazioni. I grafici usano sempre il colore. |
@@ -189,7 +188,9 @@ Apri le Impostazioni con il pulsante a forma di ingranaggio in alto nella dashbo
 | **Le tue categorie** | Aggiungi, modifica o elimina le tue categorie. |
 | **Colori delle categorie** | Dai un nuovo colore a qualsiasi categoria, scegliendolo tra i campioni, dalla ruota dei colori o con un codice colore. La modifica vale ovunque, in entrambi gli schemi. Se due categorie diventano difficili da distinguere, ricevi un avviso. **Ripristina tutti i colori** torna ai colori predefiniti. |
 | **Conti** | Rinomina o rimuovi i conti. |
+| **Logo dell’app** | Quattro loghi: Portafoglio vigile, Quadrante del denaro, Impulso WW e Lente sulle spese. Sul telefono, il logo scelto è anche l’icona della schermata Home. Ognuno è disponibile a colori e monocromatico; se scegli un logo monocromatico, la schermata Home mostra la sua versione a colori. |
 | **I tuoi dati** | **Elimina tutti i miei dati** (vedi sotto). |
+| **Ripristina app** | Riporta tutte le impostazioni ai valori predefiniti e rimuove le categorie che hai aggiunto (il loro contenuto passa in categorie predefinite). Transazioni, conti e obiettivi vengono conservati. |
 
 Si può usare qualsiasi valuta del mondo. Un'importazione la imposta quando il file indica in quale valuta è (un file OFX, una colonna della valuta, una valuta nel nome di una colonna o nel formato dei numeri, oppure simboli come € o ₹ accanto agli importi). Puoi anche scegliere la **valuta** in **Usa i tuoi dati**, nella dashboard. Se un'importazione contiene estratti in più valute, o in una valuta diversa da quella dei tuoi dati, la schermata di controllo propone di convertirli: scegli la valuta da usare e inserisci il tasso per ciascuna delle altre, ad esempio quello applicato dalla tua banca. I tassi non vengono cercati online. Convertire i tuoi dati in una nuova valuta converte anche budget e obiettivi, e la volta successiva ti viene proposto l'ultimo tasso usato. Se scegli **Non convertire**, gli importi in ogni altra valuta vanno in un conto a sé, in quella valuta, così valute diverse non vengono mai sommate. Budget e obiettivi restano nella tua valuta principale.
 

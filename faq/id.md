@@ -181,7 +181,6 @@ Buka Pengaturan dengan tombol roda gigi di bagian atas dasbor.
 |---|---|
 | **Bahasa** | Bahasa mana pun di aplikasi, masing-masing ditampilkan dalam bahasanya sendiri dengan bendera, atau **Otomatis** untuk mengikuti ponsel Anda. Bahasa yang ditulis dari kanan ke kiri, seperti bahasa Arab, ditata dari kanan ke kiri. Tanggal dan jumlah mengikuti bahasa. |
 | **Skema warna** | **Malam** (latar ungu plum gelap dengan warna cerah) atau **Siang** (latar terang yang lembut, mudah dibaca di siang hari). |
-| **Logo aplikasi** | Empat logo: Dompet waspada, Dial uang, Denyut WW, dan Lensa pengeluaran. Di ponsel, logo yang Anda pilih juga menjadi ikon layar beranda. |
 | **Ukuran tampilan** | Teks, grafik, dan tombol berukuran Kecil, Bawaan, Besar, atau Sangat besar. |
 | **Tata letak dasbor** | Pindahkan bagian ke atas atau ke bawah, sembunyikan bagian yang tidak Anda pakai, atau **Atur ulang urutan**. Anda juga bisa menata ulang bagian langsung dari dasbor dengan tombol **Atur bagian**. |
 | **Penanda kategori** | Tampilkan kategori sebagai warna, ikon, atau keduanya di chip, keterangan, tooltip, dan daftar transaksi. Grafik selalu memakai warna. |
@@ -189,7 +188,9 @@ Buka Pengaturan dengan tombol roda gigi di bagian atas dasbor.
 | **Kategori Anda** | Tambah, ubah, atau hapus kategori Anda sendiri. |
 | **Warna kategori** | Beri kategori mana pun warna baru, dari contoh warna, roda warna, atau kode warna. Perubahan berlaku di mana-mana, di kedua skema. Jika dua kategori menjadi sulit dibedakan, Anda diberi peringatan. **Atur ulang semua warna** mengembalikan warna bawaan. |
 | **Rekening** | Ganti nama atau hapus rekening. |
+| **Logo aplikasi** | Empat logo: Dompet waspada, Dial uang, Denyut WW, dan Lensa pengeluaran. Di ponsel, logo yang Anda pilih juga menjadi ikon layar beranda. Masing-masing tersedia berwarna dan monokrom; jika Anda memilih logo monokrom, layar beranda menampilkan versi berwarnanya. |
 | **Data Anda** | **Hapus semua data saya** (lihat di bawah). |
+| **Atur ulang aplikasi** | Mengembalikan semua pengaturan ke default dan menghapus kategori yang Anda tambahkan (isinya pindah ke kategori bawaan). Transaksi, rekening, dan target Anda tetap disimpan. |
 
 Mata uang dunia mana pun bisa dipakai. Impor menetapkannya jika file menunjukkan mata uangnya (file OFX, kolom mata uang, mata uang di nama kolom atau format angka, atau simbol seperti € atau ₹ di samping jumlah). Anda juga bisa memilih **mata uang** di bawah **Gunakan data Anda sendiri** di dasbor. Jika sebuah impor memuat rekening koran dalam lebih dari satu mata uang, atau dalam mata uang yang berbeda dari data Anda, layar tinjauan menawarkan untuk mengonversinya: pilih mata uang yang dipakai dan masukkan kurs untuk masing-masing mata uang lainnya, misalnya kurs yang dipakai bank Anda. Kurs tidak dicari secara online. Mengonversi data Anda ke mata uang baru juga mengonversi anggaran dan target Anda, dan kurs terakhir yang Anda pakai ditawarkan lagi lain kali. Jika Anda memilih **Jangan konversi**, jumlah dalam setiap mata uang lain masuk ke rekeningnya sendiri, dalam mata uang tersebut, sehingga mata uang berbeda tidak pernah dijumlahkan. Anggaran dan target tetap dalam mata uang utama Anda.
 

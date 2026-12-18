@@ -181,7 +181,6 @@ Open Instellingen met de tandwielknop bovenaan het dashboard.
 |---|---|
 | **Taal** | Elke taal van de app, elk in de eigen taal met een vlag, of **Automatisch** om je telefoon te volgen. Talen die van rechts naar links worden geschreven, zoals Arabisch, worden ook zo weergegeven. Datums en bedragen volgen de taal. |
 | **Kleurenschema** | **Nacht** (een donkere pruimkleurige achtergrond met heldere kleuren) of **Dag** (een zachte lichte achtergrond, goed leesbaar bij daglicht). |
-| **App-logo** | Vier logo’s: Waakzame portemonnee, Geldwijzerplaat, WW-hartslag en Uitgavenloep. Op de telefoon is het gekozen logo ook je pictogram op het startscherm. |
 | **Grootte van de weergave** | Tekst, grafieken en knoppen in Klein, Standaard, Groot of Extra groot. |
 | **Indeling van het dashboard** | Verplaats onderdelen omhoog of omlaag, verberg onderdelen die je niet gebruikt, of tik op **Volgorde herstellen**. Je kunt onderdelen ook direct op het dashboard verplaatsen met de knop **Onderdelen ordenen**. |
 | **Categorietekens** | Toon categorieën als kleuren, pictogrammen of allebei in de labels, legenda’s, tooltips en de transactielijst. Grafieken gebruiken altijd kleur. |
@@ -189,7 +188,9 @@ Open Instellingen met de tandwielknop bovenaan het dashboard.
 | **Je categorieën** | Voeg eigen categorieën toe, bewerk of verwijder ze. |
 | **Categoriekleuren** | Geef elke categorie een nieuwe kleur, uit de stalen, met het kleurenwiel of met een kleurcode. De wijziging geldt overal, in beide schema’s. Als twee categorieën moeilijk te onderscheiden worden, krijg je een waarschuwing. **Alle kleuren herstellen** zet de standaardkleuren terug. |
 | **Rekeningen** | Hernoem of verwijder rekeningen. |
+| **App-logo** | Vier logo’s: Waakzame portemonnee, Geldwijzerplaat, WW-hartslag en Uitgavenloep. Op de telefoon is het gekozen logo ook je pictogram op het startscherm. Elk is er in kleur en in monochroom; kies je een monochroom logo, dan toont het startscherm de kleurversie ervan. |
 | **Je gegevens** | **Al mijn gegevens wissen** (zie hieronder). |
+| **App resetten** | Zet alle instellingen terug naar de standaard en verwijdert de categorieën die je hebt toegevoegd (de inhoud gaat naar ingebouwde categorieën). Je transacties, rekeningen en doelen blijven bewaard. |
 
 Elke valuta ter wereld kan worden gebruikt. Een import stelt die in als het bestand laat zien in welke valuta het is (een OFX-bestand, een valutakolom, een valuta in een kolomnaam of getalnotatie, of symbolen zoals € of ₹ naast de bedragen). Je kunt de **valuta** ook kiezen onder **Je eigen gegevens gebruiken** op het dashboard. Bevat een import afschriften in meer dan één valuta, of in een andere valuta dan je gegevens, dan biedt het controlescherm aan ze om te rekenen: kies de valuta die je wilt gebruiken en vul voor elke andere de koers in, bijvoorbeeld die van je bank. Koersen worden niet online opgezocht. Als je gegevens naar een nieuwe valuta worden omgerekend, worden ook je budgetten en doelen omgerekend, en de laatst gebruikte koers wordt de volgende keer voorgesteld. Kies je **Niet omrekenen**, dan gaan bedragen in elke andere valuta naar een eigen rekening in die valuta, zodat verschillende valuta nooit bij elkaar worden opgeteld. Budgetten en doelen blijven in je hoofdvaluta.
 

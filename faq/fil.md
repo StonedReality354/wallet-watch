@@ -181,7 +181,6 @@ Buksan ang Mga setting gamit ang gear button sa itaas ng dashboard.
 |---|---|
 | **Wika** | Alinman sa mga wika ng app, bawat isa ipinapakita sa sarili nitong wika na may watawat, o **Awtomatiko** para sundan ang telepono mo. Ang mga wikang isinusulat mula kanan pakaliwa gaya ng Arabic ay inaayos mula kanan pakaliwa. Sumusunod sa wika ang mga petsa at halaga. |
 | **Kulay na tema** | **Gabi** (madilim na plum na background na may matitingkad na kulay) o **Araw** (malambot at maliwanag na background, madaling basahin sa liwanag ng araw). |
-| **Logo ng app** | Apat na logo: Mapagbantay na pitaka, Dial ng pera, WW pulso at Lente ng gastos. Sa telepono, ang logong pinili mo ay siya ring icon sa home screen. |
 | **Laki ng interface** | Text, mga chart at mga button sa Maliit, Default, Malaki o Napakalaki. |
 | **Layout ng dashboard** | Ilipat pataas o pababa ang mga seksyon, itago ang mga hindi mo ginagamit, o **I-reset ang pagkakasunod**. Puwede mo ring ayusin muli ang mga seksyon nang direkta mula sa dashboard gamit ang button na **Ayusin ang mga seksyon**. |
 | **Mga marka ng kategorya** | Ipakita ang mga kategorya bilang kulay, icon o pareho sa mga chip, legend, tooltip at listahan ng transaksyon. Laging gumagamit ng kulay ang mga chart. |
@@ -189,7 +188,9 @@ Buksan ang Mga setting gamit ang gear button sa itaas ng dashboard.
 | **Iyong mga kategorya** | Magdagdag, mag-edit o magbura ng sarili mong mga kategorya. |
 | **Mga kulay ng kategorya** | Bigyan ng bagong kulay ang anumang kategorya mula sa mga swatch, color wheel o color code. Nalalapat ang pagbabago saanman, sa parehong tema. Babalaan ka kung mahihirapang makilala ang dalawang kategorya. Ibinabalik ng **I-reset ang lahat ng kulay** ang mga default na kulay. |
 | **Mga account** | Palitan ang pangalan ng mga account o alisin ang mga ito. |
+| **Logo ng app** | Apat na logo: Mapagbantay na pitaka, Dial ng pera, WW pulso at Lente ng gastos. Sa telepono, ang logong pinili mo ay siya ring icon sa home screen. May kulay at monochrome na bersiyon ang bawat isa; kapag monochrome ang pinili mo, ang may kulay na bersiyon ang nasa home screen. |
 | **Ang iyong data** | **Burahin lahat ng data ko** (tingnan sa ibaba). |
+| **I-reset ang app** | Ibinabalik ang bawat setting sa default at inaalis ang mga kategoryang idinagdag mo (lilipat ang laman nila sa mga built-in na kategorya). Mananatili ang iyong mga transaksyon, account at layunin. |
 
 Magagamit ang anumang pera sa mundo. Itinatakda ito ng import kapag ipinapakita ng file kung anong pera ang gamit nito (isang OFX file, column ng pera, pera sa pangalan ng column o sa format ng numero, o mga simbolo gaya ng € o ₹ sa tabi ng mga halaga). Puwede mo ring piliin ang **Pera** sa ilalim ng **Gamitin ang sarili mong data** sa dashboard. Kung ang isang import ay may mga statement sa higit sa isang pera, o sa ibang pera kaysa sa data mo, mag-aalok ang review screen na i-convert ang mga ito: piliin ang perang gagamitin at maglagay ng rate para sa bawat isa pa, halimbawa ang ginamit ng bangko mo. Hindi hinahanap online ang mga rate. Ang pag-convert ng data mo sa bagong pera ay nagko-convert din sa mga budget at layunin mo, at imumungkahi sa susunod ang huling rate na ginamit mo. Kung pipiliin mo ang **Huwag i-convert**, ang mga halaga sa bawat ibang pera ay mapupunta sa sarili nilang account sa perang iyon, kaya hindi kailanman pinagsasama-sama ang magkakaibang pera. Nananatili sa pangunahing pera mo ang mga budget at layunin.
 

@@ -181,7 +181,6 @@ A Beállításokat az irányítópult tetején lévő fogaskerék gombbal nyitha
 |---|---|
 | **Nyelv** | Az alkalmazás bármely nyelvét, mindegyik a saját nyelvén zászlóval megjelenítve, vagy az **Automatikus** lehetőséget, hogy a telefonodat kövesse. A jobbról balra írt nyelvek, például az arab, jobbról balra rendeződnek. A dátumok és az összegek a nyelvet követik. |
 | **Színséma** | **Éjszaka** (sötét szilvaszínű háttér élénk színekkel) vagy **Nappal** (lágy, világos háttér, nappali fényben is jól olvasható). |
-| **Alkalmazáslogó** | Négy logó: Éber pénztárca, Pénztárcsa, WW-pulzus és Kiadáslencse. Telefonon a választott logó a kezdőképernyő ikonja is. |
 | **Felület mérete** | Szöveg, grafikonok és gombok Kicsi, Alapértelmezett, Nagy vagy Nagyon nagy méretben. |
 | **Irányítópult elrendezése** | Mozgasd a szakaszokat fel vagy le, rejtsd el, amelyeket nem használsz, vagy válaszd a **Sorrend visszaállítása** lehetőséget. A **Szakaszok elrendezése** gombbal közvetlenül az irányítópulton is átrendezheted a szakaszokat. |
 | **Kategóriajelölők** | A kategóriákat színként, ikonként vagy mindkettőként jelenítheted meg a gombokon, jelmagyarázatokban, elemleírásokban és a tranzakciólistában. A grafikonok mindig színeket használnak. |
@@ -189,7 +188,9 @@ A Beállításokat az irányítópult tetején lévő fogaskerék gombbal nyitha
 | **Saját kategóriáid** | Saját kategóriák hozzáadása, szerkesztése vagy törlése. |
 | **Kategóriaszínek** | Adj bármely kategóriának új színt mintákból, színkörből vagy színkódból. A változás mindenhol érvényes, mindkét sémában. Figyelmeztetést kapsz, ha két kategória nehezen megkülönböztethetővé válik. A **Minden szín visszaállítása** visszahozza az alapértelmezett színeket. |
 | **Számlák** | Számlák átnevezése vagy eltávolítása. |
+| **Alkalmazáslogó** | Négy logó: Éber pénztárca, Pénztárcsa, WW-pulzus és Kiadáslencse. Telefonon a választott logó a kezdőképernyő ikonja is. Mindegyik színes és egyszínű változatban is elérhető; ha egyszínű logót választasz, a kezdőképernyőn a színes változata látszik. |
 | **Az adataid** | **Minden adatom törlése** (lásd lent). |
+| **Alkalmazás visszaállítása** | Minden beállítást alapértelmezettre állít, és törli a hozzáadott kategóriákat (tartalmuk beépített kategóriákba kerül). A tranzakciók, számlák és célok megmaradnak. |
 
 A világ bármely pénzneme használható. Az importálás beállítja, ha a fájl jelzi a pénznemét (OFX-fájl, pénznemoszlop, pénznem egy oszlop nevében vagy a számformátumban, illetve az összegek melletti szimbólumok, például € vagy ₹). Az irányítópulton a **Saját adatok használata** alatt a **Pénznem** is kiválasztható. Ha egy importálás több pénznemű kivonatot tartalmaz, vagy az adataidtól eltérő pénznemet, az ellenőrző képernyő felajánlja az átváltást: válaszd ki a használandó pénznemet, és adj meg árfolyamot a többihez, például azt, amelyet a bankod alkalmazott. Az árfolyamokat nem keresi meg az interneten. Ha az adataidat új pénznemre váltod át, a költségkereteid és céljaid is átváltásra kerülnek, a legutóbb használt árfolyamot pedig legközelebb felajánlja. Ha a **Nincs átváltás** lehetőséget választod, a többi pénznemben lévő összegek külön számlára kerülnek az adott pénznemben, így a különböző pénznemek soha nem adódnak össze. A költségkeretek és a célok a fő pénznemedben maradnak.
 

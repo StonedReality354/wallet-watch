@@ -181,7 +181,6 @@ Otwórz Ustawienia przyciskiem z kołem zębatym u góry pulpitu.
 |---|---|
 | **Język** | Dowolny język aplikacji, każdy pokazany we własnym języku z flagą, albo **Automatycznie**, aby był zgodny z telefonem. Języki pisane od prawej do lewej, takie jak arabski, mają układ od prawej do lewej. Daty i kwoty są zgodne z językiem. |
 | **Motyw kolorów** | **Noc** (ciemne śliwkowe tło z jaskrawymi kolorami) lub **Dzień** (łagodne jasne tło, czytelne w świetle dziennym). |
-| **Logo aplikacji** | Cztery loga: Czujny portfel, Pokrętło pieniędzy, Puls WW i Soczewka wydatków. Na telefonie wybrane logo jest też ikoną na ekranie głównym. |
 | **Rozmiar interfejsu** | Tekst, wykresy i przyciski w rozmiarze Mały, Domyślny, Duży lub Bardzo duży. |
 | **Układ pulpitu** | Przesuwaj sekcje w górę lub w dół, ukrywaj nieużywane albo wybierz **Przywróć kolejność**. Sekcje możesz też porządkować bezpośrednio na pulpicie przyciskiem **Uporządkuj sekcje**. |
 | **Znaczniki kategorii** | Pokazuj kategorie jako kolory, ikony lub jedno i drugie na przyciskach, w legendach, podpowiedziach i na liście transakcji. Wykresy zawsze używają kolorów. |
@@ -189,7 +188,9 @@ Otwórz Ustawienia przyciskiem z kołem zębatym u góry pulpitu.
 | **Twoje kategorie** | Dodawaj, edytuj lub usuwaj własne kategorie. |
 | **Kolory kategorii** | Nadaj dowolnej kategorii nowy kolor z próbek, koła kolorów lub kodu koloru. Zmiana obowiązuje wszędzie, w obu motywach. Otrzymasz ostrzeżenie, jeśli dwie kategorie staną się trudne do odróżnienia. **Przywróć wszystkie kolory** przywraca kolory domyślne. |
 | **Konta** | Zmieniaj nazwy kont lub je usuwaj. |
+| **Logo aplikacji** | Cztery loga: Czujny portfel, Pokrętło pieniędzy, Puls WW i Soczewka wydatków. Na telefonie wybrane logo jest też ikoną na ekranie głównym. Każde jest dostępne w kolorze i w wersji monochromatycznej; jeśli wybierzesz logo monochromatyczne, ekran główny pokaże jego wersję kolorową. |
 | **Twoje dane** | **Usuń wszystkie moje dane** (zobacz niżej). |
+| **Zresetuj aplikację** | Przywraca domyślne ustawienia i usuwa dodane przez Ciebie kategorie (ich zawartość trafia do kategorii wbudowanych). Transakcje, konta i cele zostają. |
 
 Można używać dowolnej waluty świata. Import ustawia ją, gdy plik wskazuje swoją walutę (plik OFX, kolumna waluty, waluta w nazwie kolumny lub formacie liczb albo symbole takie jak € czy ₹ obok kwot). Możesz też wybrać **Waluta** w sekcji **Użyj własnych danych** na pulpicie. Jeśli import zawiera wyciągi w więcej niż jednej walucie albo w walucie innej niż Twoje dane, ekran przeglądu zaproponuje przeliczenie: wybierz walutę docelową i wpisz kurs dla każdej pozostałej, na przykład kurs zastosowany przez bank. Kursy nie są wyszukiwane w internecie. Przeliczenie danych na nową walutę przelicza też budżety i cele, a ostatnio użyty kurs zostanie zaproponowany następnym razem. Jeśli wybierzesz **Nie przeliczaj**, kwoty w każdej innej walucie trafią na osobne konto w tej walucie, więc różne waluty nigdy nie są sumowane razem. Budżety i cele pozostają w Twojej walucie głównej.
 

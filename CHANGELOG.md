@@ -2,6 +2,18 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.10.0 (build 14) - 2026-12-18
+
+- Settings, collapsible sections: every section except Language, Your data and Reset App now folds away under its heading and starts closed, so the page is much shorter. Each heading has a chevron that turns when the section is open, and works as an expand/collapse button for screen readers and keyboards. Buttons beside a heading (Reset order, Add category, Reset colours) stay in view while the section is closed, and Add category opens Your categories so the new category can be seen.
+- Settings, Reset App: a new button at the bottom of the page puts every setting back to how it was when the app was first opened: language (back to Automatic), colour scheme, interface size, app logo, dashboard order and hidden sections, category markers, category colours and the import help. It also removes the categories you added: their transactions move to Other and their income payments to Side Gig, as when one is deleted, and their budgets go with them. Transactions, accounts, goals and the app lock are kept. It first asks "Reset the app?", says what will be lost and that it can't be undone, and starts with Cancel focused. Translated into all 39 languages.
+- App logos, monochrome: each of the four logos now also comes in monochrome, the same artwork inverted in dark greys on a light grey tile. Settings shows all eight as two 2x2 grids, Colour and Monochrome, side by side. A monochrome logo is used next to the app name only; the phone's home-screen icon and the browser tab icon use the colour version of the same logo. The Colour and Monochrome headings are translated into all 39 languages.
+- Settings, Colour scheme and Interface size: the two are now one box, side by side on the same row at every screen size with a divider between them, opening and closing together. The Night and Day cards are smaller, in a 1x2 grid, and the four sizes sit in a 2x2 grid. The layout mirrors in right-to-left languages.
+- Settings, Language: after Automatic, only the first six languages are listed (English, Español, Français, Deutsch, Italiano, Português). The other 33 are behind a More toggle centred under the Automatic tile, and Fewer hides them again; both are translated into all 39 languages. If your chosen language is one of the hidden ones, the list starts open so your choice is visible. The arrow keys move only through the languages on show.
+- Settings, Dashboard layout: Reset order is now an icon-only button (a counter-clockwise arrow) beside the heading, on phones too. Screen readers still announce "Reset order", which also shows as a tooltip, and it is greyed out while the order is the default.
+- Settings, Your data: the section is hidden while the dashboard shows sample data, and appears once you have data of your own, from an import or a transaction added by hand.
+- Settings, order: App logo now comes after Accounts, and Reset App is last, after Your data.
+- FAQ (all languages): the "What can I change in Settings?" table follows the new order of the page, the App logo row mentions the monochrome versions and that the home screen always shows the colour one, and there is a new Reset App row.
+
 ## 1.9.1 (build 13) - 2026-12-18
 
 - Fix, amounts in the language's own digits: the amount, budget, goal and exchange-rate boxes now accept the digits of every script the app's languages use. Before, only Arabic-Indic and Persian digits worked, so typing ৫০০ in Bengali, ५०० in Marathi or Hindi, or full-width digits (５００) from a Japanese, Chinese or Korean keyboard was turned down as not an amount. Amounts in imported files are read the same way.
@@ -148,4 +160,32 @@ Each version of Wallet Watch and what changed in it, newest first.
 
 ## 1.1.0 (build 2)
 
-- Versions up to this one weren't recorded in this file.
+The first recorded version, covering everything built up to this point. The app was already a complete private spending dashboard: a single web page that also runs as a secure, offline Android app.
+
+- Import, PDF and CSV statements: pick one or many files at once. PDF statements are read on the device with Mozilla pdf.js, and password-protected PDFs are supported. Nothing is uploaded anywhere.
+- Import, review before saving: every import opens a review screen listing the transactions found. Untick anything you don't want, fix a category guess, and choose which account the rows go into.
+- Import, income: money coming in is sorted into Salary and Side Gig. Transfers, card payments and similar money-in items are left out of income. (Refunds still counted as income in this version.)
+- Add by hand: enter spending or income yourself.
+- Sample data: until you import anything, the dashboard shows made-up sample data so you can see how it works.
+- Dashboard, Top expenses: your biggest spending categories for the chosen dates, each with its share of spending and a weekly figure, plus totals and averages per month and per week.
+- Dashboard, Monthly spending: a stacked bar chart by category, with income drawn as a dashed line. Hover or tap a month for its breakdown.
+- Dashboard, Where it went: each category's share of spending, shown as a circle, bars or a treemap. Tap a category to see its transactions.
+- Dashboard, Weekly summary: week-by-week spending with your average week marked, and your busiest days of the week.
+- Dashboard, Week by week: recent weeks set against your average week.
+- Dashboard, Income: money in against everything you spent, what was left over and the share of income kept, with a month-by-month graph.
+- Dashboard, dates and filters: 30 days, 3, 6 or 12 months, this year, all time or any dates you choose, and buttons to show or hide each category across the whole dashboard.
+- Categories: Food, Transport, Entertainment, Subscriptions, Shopping, Bills, Health, Housing, Savings, Investments, Loans, Credit cards and Other, plus up to 30 categories of your own, each with an icon and colour.
+- Transactions: search the full list, filter it by category, and change any transaction's category. Rename one transaction, or every similar one in one step, such as all the top-ups for a travel card.
+- Accounts: keep up to 20 accounts apart, rename or remove them, or view them together.
+- Goals: spending budgets for a category by week, month or year, and savings goals with a target and dates.
+- Settings, Dashboard layout: reorder the dashboard's sections and reset to the default order.
+- Settings, look and feel: a dark Night and a light Day colour scheme, four interface sizes, category markers shown as colours, icons or both, a colour of your choice for any category, and four app logos (on the phone, the chosen logo is also the home-screen icon).
+- Languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic (right to left) and Hindi, each with its flag, or Automatic to follow the device.
+- Currencies: USD, EUR, GBP, CAD, AUD, NZD, INR, JPY, CHF and SEK.
+- Export: save the dashboard and transactions as a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet.
+- Your data: one button deletes everything you've imported, with an option to reset your settings too.
+- Android app, no internet: the app doesn't ask for internet access, so Android blocks every connection, and the page has a Content Security Policy that blocks requests as well. The web view loads only the bundled page; navigation, file access and content access are blocked, and web debugging is off in release builds.
+- Android app, app lock: it opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app, and locks again as soon as you leave it. The code or pattern is never stored, only a keyed hash whose key can't leave the phone's Keystore, and repeated wrong tries bring waits of up to about 32 minutes that changing the clock can't shorten.
+- Android app, encrypted storage: your data is encrypted with AES-256-GCM using a key held in the Android Keystore (hardware-backed on most phones), usable only while the phone is unlocked. Nothing is kept in plain browser storage.
+- Android app, privacy: screenshots and screen recording are blocked and the app is blanked in the recent-apps view, and cloud backup and phone-to-phone transfer are turned off.
+- Android app, requirements: Android 11 or newer, built for the latest Android, with release builds shrunk by R8.

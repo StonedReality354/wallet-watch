@@ -181,7 +181,6 @@ Dens transaktioner slettes sammen med den. Du bliver bedt om at bekræfte først
 |---|---|
 | **Sprog** | Et hvilket som helst af appens sprog, hvert vist på sit eget sprog med et flag, eller **Automatisk** for at følge din telefon. Sprog, der skrives fra højre mod venstre, som arabisk, vises fra højre mod venstre. Datoer og beløb følger sproget. |
 | **Farvetema** | **Nat** (mørk blommefarvet baggrund med klare farver) eller **Dag** (blød lys baggrund, nem at læse i dagslys). |
-| **App-logo** | Fire logoer: Årvågen pung, Pengeskive, WW-puls og Forbrugslinse. På en telefon er det valgte logo også ikonet på startskærmen. |
 | **Grænsefladens størrelse** | Tekst, diagrammer og knapper i størrelsen Lille, Standard, Stor eller Ekstra stor. |
 | **Oversigtens layout** | Flyt sektioner op eller ned, skjul dem, du ikke bruger, eller vælg **Nulstil rækkefølge**. Med knappen **Arrangér sektioner** kan du også ændre sektionernes rækkefølge direkte i oversigten. |
 | **Kategorimærker** | Vis kategorier som farver, ikoner eller begge dele på knapper, forklaringer, værktøjstip og i transaktionslisten. Diagrammer bruger altid farver. |
@@ -189,7 +188,9 @@ Dens transaktioner slettes sammen med den. Du bliver bedt om at bekræfte først
 | **Dine kategorier** | Tilføj, redigér eller slet dine egne kategorier. |
 | **Kategorifarver** | Giv en hvilken som helst kategori en ny farve fra farveprøver, et farvehjul eller en farvekode. Ændringen gælder overalt, i begge temaer. Du får en advarsel, hvis to kategorier bliver svære at skelne. **Nulstil alle farver** henter standardfarverne tilbage. |
 | **Konti** | Omdøb eller fjern konti. |
+| **App-logo** | Fire logoer: Årvågen pung, Pengeskive, WW-puls og Forbrugslinse. På en telefon er det valgte logo også ikonet på startskærmen. Hvert findes i farve og ensfarvet; vælger du et ensfarvet logo, viser startskærmen farveudgaven. |
 | **Dine data** | **Slet alle mine data** (se nedenfor). |
+| **Nulstil appen** | Sætter alle indstillinger tilbage til standard og fjerner de kategorier, du har tilføjet (indholdet flyttes til indbyggede kategorier). Dine transaktioner, konti og mål bevares. |
 
 Enhver valuta i verden kan bruges. Importen angiver den, når filen viser, hvilken valuta den er i (en OFX-fil, en valutakolonne, valutaen i et kolonnenavn eller i talformatet eller symboler som € eller ₹ ved beløbene). Du kan også vælge **Valuta** under **Brug dine egne data** i oversigten. Hvis en import indeholder kontoudtog i mere end én valuta eller i en anden valuta end dine data, tilbyder gennemgangsskærmen at omregne dem: vælg den valuta, der skal bruges, og indtast en kurs for hver af de andre, for eksempel den din bank brugte. Kurser slås ikke op online. Omregning af dine data til en ny valuta omregner også dine budgetter og mål, og den kurs, du sidst brugte, foreslås næste gang. Hvis du vælger **Omregn ikke**, går beløb i hver anden valuta til en separat konto i den valuta, så forskellige valutaer aldrig lægges sammen. Budgetter og mål forbliver i din hovedvaluta.
 

@@ -181,7 +181,6 @@ Transaksjonene på den slettes sammen med den. Du blir bedt om å bekrefte førs
 |---|---|
 | **Språk** | Hvilket som helst av appens språk, hvert vist på sitt eget språk med et flagg, eller **Automatisk** for å følge telefonen din. Språk som skrives fra høyre mot venstre, som arabisk, vises fra høyre mot venstre. Datoer og beløp følger språket. |
 | **Fargetema** | **Natt** (mørk plommefarget bakgrunn med klare farger) eller **Dag** (myk lys bakgrunn, lett å lese i dagslys). |
-| **Applogo** | Fire logoer: Årvåken lommebok, Pengeskive, WW-puls og Forbrukslinse. På en telefon er logoen du velger, også ikonet på startskjermen. |
 | **Størrelse på grensesnittet** | Tekst, diagrammer og knapper i størrelsen Liten, Standard, Stor eller Ekstra stor. |
 | **Oppsett av oversikten** | Flytt seksjoner opp eller ned, skjul dem du ikke bruker, eller velg **Tilbakestill rekkefølge**. Med knappen **Ordne seksjoner** kan du også endre rekkefølgen på seksjonene direkte i oversikten. |
 | **Kategorimerker** | Vis kategorier som farger, ikoner eller begge deler på knapper, i forklaringer, verktøytips og i transaksjonslisten. Diagrammer bruker alltid farger. |
@@ -189,7 +188,9 @@ Transaksjonene på den slettes sammen med den. Du blir bedt om å bekrefte førs
 | **Kategoriene dine** | Legg til, rediger eller slett dine egne kategorier. |
 | **Kategorifarger** | Gi en hvilken som helst kategori en ny farge fra fargeprøver, et fargehjul eller en fargekode. Endringen gjelder overalt, i begge temaene. Du får en advarsel hvis to kategorier blir vanskelige å skille fra hverandre. **Tilbakestill alle farger** henter tilbake standardfargene. |
 | **Kontoer** | Gi kontoer nytt navn eller fjern dem. |
+| **Applogo** | Fire logoer: Årvåken lommebok, Pengeskive, WW-puls og Forbrukslinse. På en telefon er logoen du velger, også ikonet på startskjermen. Hver finnes i farger og ensfarget; velger du en ensfarget logo, viser startskjermen fargeversjonen. |
 | **Dataene dine** | **Slett alle dataene mine** (se nedenfor). |
+| **Tilbakestill appen** | Setter alle innstillinger tilbake til standard og fjerner kategoriene du har lagt til (innholdet flyttes til innebygde kategorier). Transaksjonene, kontoene og målene dine beholdes. |
 
 Hvilken som helst valuta i verden kan brukes. Importen setter den når filen viser hvilken valuta den er i (en OFX-fil, en valutakolonne, valutaen i et kolonnenavn eller i tallformatet, eller symboler som € eller ₹ ved beløpene). Du kan også velge **Valuta** under **Bruk dine egne data** i oversikten. Hvis en import inneholder kontoutskrifter i mer enn én valuta, eller i en annen valuta enn dataene dine, tilbyr gjennomgangsskjermen å regne dem om: velg valutaen som skal brukes, og skriv inn en kurs for hver av de andre, for eksempel den banken din brukte. Kurser slås ikke opp på nettet. Omregning av dataene dine til en ny valuta regner også om budsjettene og målene dine, og kursen du sist brukte, foreslås neste gang. Hvis du velger **Ikke konverter**, går beløp i hver annen valuta til en egen konto i den valutaen, så ulike valutaer legges aldri sammen. Budsjetter og mål forblir i hovedvalutaen din.
 

@@ -181,7 +181,6 @@ Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.
 |---|---|
 | **Språk** | Vilket som helst av appens språk, vart och ett på sitt eget språk med en flagga, eller **Automatiskt** för att följa telefonen. Språk som skrivs från höger till vänster, som arabiska, visas så. Datum och belopp följer språket. |
 | **Färgschema** | **Natt** (en mörk plommonfärgad bakgrund med klara färger) eller **Dag** (en mjuk ljus bakgrund som är lätt att läsa i dagsljus). |
-| **Applogotyp** | Fyra logotyper: Vaksam plånbok, Pengaurtavla, WW-puls och Utgiftslupp. På telefonen är logotypen du väljer också din ikon på hemskärmen. |
 | **Storlek på gränssnittet** | Text, diagram och knappar i Liten, Standard, Stor eller Extra stor. |
 | **Översiktens layout** | Flytta avsnitt uppåt eller nedåt, dölj avsnitt du inte använder, eller tryck på **Återställ ordning**. Du kan också ordna om avsnitten direkt i översikten med knappen **Ordna avsnitt**. |
 | **Kategorimärken** | Visa kategorier som färger, ikoner eller båda i etiketterna, förklaringarna, informationsrutorna och transaktionslistan. Diagram använder alltid färg. |
@@ -189,7 +188,9 @@ Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.
 | **Dina kategorier** | Lägg till, redigera eller ta bort dina egna kategorier. |
 | **Kategorifärger** | Ge vilken kategori som helst en ny färg, från färgrutorna, färghjulet eller en färgkod. Ändringen gäller överallt, i båda schemana. Om två kategorier blir svåra att skilja åt får du en varning. **Återställ alla färger** går tillbaka till standardfärgerna. |
 | **Konton** | Byt namn på eller ta bort konton. |
+| **Applogotyp** | Fyra logotyper: Vaksam plånbok, Pengaurtavla, WW-puls och Utgiftslupp. På telefonen är logotypen du väljer också din ikon på hemskärmen. Var och en finns i färg och i monokrom; väljer du en monokrom logotyp visar hemskärmen dess färgversion. |
 | **Dina data** | **Radera all min data** (se nedan). |
+| **Återställ appen** | Återställer alla inställningar till standard och tar bort kategorierna du har lagt till (innehållet flyttas till inbyggda kategorier). Dina transaktioner, konton och mål sparas. |
 
 Alla världens valutor kan användas. En import ställer in valutan när filen visar vilken valuta den är i (en OFX-fil, en valutakolumn, en valuta i ett kolumnnamn eller talformat, eller symboler som € eller ₹ bredvid beloppen). Du kan också välja **valutan** under **Använd dina egna data** i översikten. Om en import har kontoutdrag i mer än en valuta, eller i en annan valuta än dina data, erbjuder granskningsvyn att räkna om dem: välj valutan som ska användas och ange kursen för var och en av de andra, till exempel den som din bank använde. Kurserna hämtas inte på nätet. När dina data räknas om till en ny valuta räknas även budgetar och mål om, och den senaste kursen du använde föreslås nästa gång. Om du väljer **Räkna inte om** hamnar beloppen i varje annan valuta på ett eget konto i den valutan, så olika valutor läggs aldrig ihop. Budgetar och mål stannar i din huvudvaluta.
 

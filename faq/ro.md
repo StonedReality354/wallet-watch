@@ -181,7 +181,6 @@ Deschide Setările cu butonul cu roată dințată din partea de sus a tabloului.
 |---|---|
 | **Limbă** | Orice limbă a aplicației, fiecare afișată în propria limbă cu un steag, sau **Automat** ca să urmeze telefonul. Limbile scrise de la dreapta la stânga, precum araba, sunt așezate de la dreapta la stânga. Datele și sumele urmează limba. |
 | **Schemă de culori** | **Noapte** (fundal întunecat de culoarea prunei, cu culori vii) sau **Zi** (fundal deschis și blând, ușor de citit la lumina zilei). |
-| **Sigla aplicației** | Patru sigle: Portofel atent, Cadranul banilor, Puls WW și Lupa cheltuielilor. Pe telefon, sigla aleasă este și pictograma de pe ecranul principal. |
 | **Dimensiunea interfeței** | Text, grafice și butoane în dimensiunea Mică, Implicită, Mare sau Foarte mare. |
 | **Aspectul tabloului** | Mută secțiunile în sus sau în jos, ascunde-le pe cele pe care nu le folosești sau alege **Resetează ordinea**. Butonul **Aranjează secțiunile** îți permite și să reordonezi secțiunile direct pe tablou. |
 | **Marcaje de categorie** | Afișează categoriile ca culori, pictograme sau ambele pe butoane, legende, indicații și în lista de tranzacții. Graficele folosesc întotdeauna culori. |
@@ -189,7 +188,9 @@ Deschide Setările cu butonul cu roată dințată din partea de sus a tabloului.
 | **Categoriile tale** | Adaugă, editează sau șterge propriile categorii. |
 | **Culorile categoriilor** | Dă oricărei categorii o culoare nouă din mostre, o roată de culori sau un cod de culoare. Schimbarea se aplică peste tot, în ambele scheme. Primești un avertisment dacă două categorii devin greu de deosebit. **Resetează toate culorile** readuce culorile implicite. |
 | **Conturi** | Redenumește sau elimină conturi. |
+| **Sigla aplicației** | Patru sigle: Portofel atent, Cadranul banilor, Puls WW și Lupa cheltuielilor. Pe telefon, sigla aleasă este și pictograma de pe ecranul principal. Fiecare există color și monocrom; dacă alegeți o siglă monocromă, ecranul principal arată versiunea ei color. |
 | **Datele tale** | **Șterge toate datele mele** (vezi mai jos). |
+| **Resetează aplicația** | Readuce toate setările la valorile implicite și elimină categoriile adăugate (conținutul lor trece în categorii predefinite). Tranzacțiile, conturile și obiectivele se păstrează. |
 
 Se poate folosi orice monedă din lume. Importul o setează când fișierul arată în ce monedă este (un fișier OFX, o coloană de monedă, moneda în numele unei coloane sau în formatul numerelor ori simboluri precum € sau ₹ lângă sume). Poți alege și **Monedă** sub **Folosește datele tale** pe tablou. Dacă un import conține extrase în mai multe monede sau într-o monedă diferită de datele tale, ecranul de verificare îți oferă să le convertești: alege moneda de folosit și introdu un curs pentru fiecare dintre celelalte, de exemplu cel aplicat de bancă. Cursurile nu sunt căutate online. Convertirea datelor într-o monedă nouă convertește și bugetele și obiectivele, iar ultimul curs folosit este propus data viitoare. Dacă alegi **Nu converti**, sumele în fiecare altă monedă merg într-un cont separat în acea monedă, așa că monedele diferite nu se adună niciodată împreună. Bugetele și obiectivele rămân în moneda ta principală.
 

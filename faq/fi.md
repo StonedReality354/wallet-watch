@@ -181,7 +181,6 @@ Avaa asetukset kojelaudan yläreunan hammasrataspainikkeella.
 |---|---|
 | **Kieli** | Mikä tahansa sovelluksen kielistä, kukin omalla kielellään lipun kanssa, tai **Automaattinen**, jolloin kieli seuraa puhelintasi. Oikealta vasemmalle kirjoitettavat kielet, kuten arabia, asetellaan oikealta vasemmalle. Päivämäärät ja summat noudattavat kieltä. |
 | **Väriteema** | **Yö** (tumma luumunvärinen tausta ja kirkkaat värit) tai **Päivä** (pehmeä vaalea tausta, helppo lukea päivänvalossa). |
-| **Sovelluksen logo** | Neljä logoa: Valpas lompakko, Rahavalitsin, WW-pulssi ja Kulutuslinssi. Puhelimessa valitsemasi logo on myös aloitusnäytön kuvake. |
 | **Käyttöliittymän koko** | Teksti, kaaviot ja painikkeet kokoina Pieni, Oletus, Suuri tai Erittäin suuri. |
 | **Kojelaudan asettelu** | Siirrä osioita ylös tai alas, piilota ne, joita et käytä, tai valitse **Palauta järjestys**. **Järjestä osiot** -painikkeella voit myös järjestää osiot suoraan kojelaudalla. |
 | **Luokkamerkit** | Näytä luokat väreinä, kuvakkeina tai molempina painikkeissa, selitteissä, työkaluvihjeissä ja tapahtumaluettelossa. Kaaviot käyttävät aina värejä. |
@@ -189,7 +188,9 @@ Avaa asetukset kojelaudan yläreunan hammasrataspainikkeella.
 | **Omat luokkasi** | Lisää, muokkaa tai poista omia luokkiasi. |
 | **Luokkien värit** | Anna mille tahansa luokalle uusi väri värimalleista, väriympyrästä tai värikoodista. Muutos koskee kaikkia näkymiä molemmissa teemoissa. Saat varoituksen, jos kahta luokkaa on vaikea erottaa toisistaan. **Palauta kaikki värit** palauttaa oletusvärit. |
 | **Tilit** | Nimeä tilejä uudelleen tai poista niitä. |
+| **Sovelluksen logo** | Neljä logoa: Valpas lompakko, Rahavalitsin, WW-pulssi ja Kulutuslinssi. Puhelimessa valitsemasi logo on myös aloitusnäytön kuvake. Jokainen on saatavilla värillisenä ja yksivärisenä; jos valitset yksivärisen logon, aloitusnäyttö näyttää sen värillisen version. |
 | **Tietosi** | **Poista kaikki tietoni** (katso alempana). |
+| **Palauta sovellus** | Palauttaa kaikki asetukset oletuksiin ja poistaa lisäämäsi luokat (niiden sisältö siirtyy valmiisiin luokkiin). Tapahtumat, tilit ja tavoitteet säilyvät. |
 
 Mitä tahansa maailman valuuttaa voi käyttää. Tuonti asettaa sen, kun tiedostosta käy ilmi sen valuutta (OFX-tiedosto, valuuttasarake, valuutta sarakkeen nimessä tai lukumuodossa tai summien vieressä olevat symbolit, kuten € tai ₹). Voit myös valita **Valuutta** kohdan **Käytä omia tietojasi** alta kojelaudalla. Jos tuonnissa on tiliotteita useammassa kuin yhdessä valuutassa tai eri valuutassa kuin tietosi, tarkistusnäkymä tarjoaa niiden muuntamista: valitse käytettävä valuutta ja anna kurssi kullekin muulle, esimerkiksi pankkisi käyttämä kurssi. Kursseja ei haeta verkosta. Kun muunnat tietosi uuteen valuuttaan, myös budjettisi ja tavoitteesi muunnetaan, ja viimeksi käyttämääsi kurssia ehdotetaan seuraavalla kerralla. Jos valitset **Älä muunna**, kunkin muun valuutan summat menevät omalle tililleen kyseisessä valuutassa, joten eri valuuttoja ei koskaan lasketa yhteen. Budjetit ja tavoitteet pysyvät päävaluutassasi.
 

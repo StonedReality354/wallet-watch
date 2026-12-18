@@ -54,7 +54,8 @@ By installing or using Wallet Watch you accept these risks. If you find a bug, p
 ### Make it yours
 
 - **Dashboard layout.** Reorder the sections, hide the ones you don't use, and reset to the default order at any time.
-- **Look and feel.** Dark or light theme, four interface sizes, markers shown as colours, icons or both, and four app logos.
+- **Reset App.** One button puts every setting back to its default and removes the categories you added, keeping your transactions, accounts and goals.
+- **Look and feel.** Dark or light theme, four interface sizes, markers shown as colours, icons or both, and four app logos, each in colour or monochrome. Settings sections fold away under their headings.
 - **Category colours.** The default colours were chosen by a computer search so every category looks as different as possible from every other, in both themes and for red-green colour blindness. You can change any of them, and Settings warns you if two become hard to tell apart.
 - **Thirty-nine languages.** English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic, Hindi, Chinese (Simplified), Bengali, Russian, Urdu, Indonesian, Japanese, Marathi, Telugu, Turkish, Tamil, Vietnamese, Korean, Persian, Swahili, Filipino, Malay, Thai, Gujarati, Punjabi, Polish, Ukrainian, Romanian, Greek, Hungarian, Czech, Hebrew, Danish, Finnish and Norwegian Bokmål. Arabic, Urdu, Persian and Hebrew read right to left, and each language writes dates, numbers and amounts its own way.
 - **Every currency.** All 160-plus currencies in use worldwide, each named in the app's language and shown with its own sign and decimal places. Imports set the currency when the file shows it: an OFX file, a currency column, a currency in a column name or a spreadsheet's number format, or symbols and codes next to the amounts.

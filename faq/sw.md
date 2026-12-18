@@ -181,7 +181,6 @@ Fungua Mipangilio kwa kitufe cha gia juu ya dashibodi.
 |---|---|
 | **Lugha** | Lugha yoyote ya programu, kila moja ikionyeshwa kwa lugha yake yenyewe pamoja na bendera, au **Otomatiki** kufuata simu yako. Lugha zinazoandikwa kutoka kulia kwenda kushoto kama Kiarabu hupangwa kutoka kulia kwenda kushoto. Tarehe na kiasi hufuata lugha. |
 | **Mpangilio wa rangi** | **Usiku** (mandharinyuma ya zambarau iliyokolea yenye rangi angavu) au **Mchana** (mandharinyuma laini yenye mwanga, rahisi kusoma mchana). |
-| **Nembo ya programu** | Nembo nne: Pochi makini, Saa ya pesa, Mapigo ya WW na Lenzi ya matumizi. Kwenye simu, nembo unayochagua pia ndiyo aikoni ya skrini ya kwanza. |
 | **Ukubwa wa kiolesura** | Maandishi, chati na vitufe katika Ndogo, Chaguomsingi, Kubwa au Kubwa sana. |
 | **Mpangilio wa dashibodi** | Sogeza sehemu juu au chini, ficha sehemu usizotumia, au **Rejesha mpangilio**. Unaweza pia kupanga upya sehemu moja kwa moja kutoka dashibodi kwa kitufe cha **Panga sehemu**. |
 | **Alama za aina** | Onyesha aina kama rangi, aikoni au vyote viwili kwenye vibonye, vielelezo, vidokezo na orodha ya miamala. Chati hutumia rangi kila wakati. |
@@ -189,7 +188,9 @@ Fungua Mipangilio kwa kitufe cha gia juu ya dashibodi.
 | **Aina zako** | Ongeza, hariri au futa aina zako mwenyewe. |
 | **Rangi za aina** | Ipe aina yoyote rangi mpya kutoka sampuli, gurudumu la rangi au msimbo wa rangi. Mabadiliko yanatumika kila mahali, katika mipangilio yote miwili. Unaonywa ikiwa aina mbili zitakuwa vigumu kutofautisha. **Rejesha rangi zote** inarudisha rangi chaguomsingi. |
 | **Akaunti** | Badilisha majina ya akaunti au uziondoe. |
+| **Nembo ya programu** | Nembo nne: Pochi makini, Saa ya pesa, Mapigo ya WW na Lenzi ya matumizi. Kwenye simu, nembo unayochagua pia ndiyo aikoni ya skrini ya kwanza. Kila moja ipo kwa rangi na kwa rangi moja; ukichagua nembo ya rangi moja, skrini ya kwanza huonyesha toleo lake la rangi. |
 | **Data yako** | **Futa data yangu yote** (tazama hapa chini). |
+| **Weka upya programu** | Hurudisha kila mpangilio kwenye chaguo-msingi na kuondoa aina ulizoongeza (vilivyomo huhamia aina zilizojengewa ndani). Miamala, akaunti na malengo yako yanahifadhiwa. |
 
 Sarafu yoyote duniani inaweza kutumika. Uletaji huiweka ikiwa faili inaonyesha iko katika sarafu gani (faili ya OFX, safu ya sarafu, sarafu katika jina la safu au muundo wa namba, au alama kama € au ₹ kando ya kiasi). Unaweza pia kuchagua **Sarafu** chini ya **Tumia data yako mwenyewe** kwenye dashibodi. Ikiwa uletaji una taarifa katika sarafu zaidi ya moja, au katika sarafu tofauti na data yako, skrini ya ukaguzi inajitolea kuzibadilisha: chagua sarafu ya kutumia na uingize kiwango kwa kila nyingine, kwa mfano kile benki yako ilichotumia. Viwango havitafutwi mtandaoni. Kubadilisha data yako kwenda sarafu mpya pia hubadilisha bajeti na malengo yako, na kiwango ulichotumia mwisho hupendekezwa wakati ujao. Ukichagua **Usibadilishe**, kiasi katika kila sarafu nyingine huenda kwenye akaunti yake yenyewe katika sarafu hiyo, kwa hivyo sarafu tofauti hazijumlishwi pamoja kamwe. Bajeti na malengo hubaki katika sarafu yako kuu.
 

@@ -181,7 +181,6 @@ Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung g
 |---|---|
 | **Sprache** | Jede Sprache der App, jeweils in ihrer eigenen Sprache und mit Flagge, oder **Automatisch**, um deinem Telefon zu folgen. Sprachen, die von rechts nach links geschrieben werden, wie Arabisch, werden auch so dargestellt. Datum und Beträge folgen der Sprache. |
 | **Farbschema** | **Nacht** (ein dunkler Pflaumenhintergrund mit kräftigen Farben) oder **Tag** (ein sanfter heller Hintergrund, bei Tageslicht gut lesbar). |
-| **App-Logo** | Vier Logos: Wachsames Portemonnaie, Geld-Zifferblatt, WW-Puls und Ausgabenlupe. Auf dem Handy ist das gewählte Logo auch dein Startbildschirm-Symbol. |
 | **Größe der Oberfläche** | Text, Diagramme und Schaltflächen in Klein, Standard, Groß oder Sehr groß. |
 | **Aufbau der Übersicht** | Verschiebe Bereiche nach oben oder unten, blende ungenutzte aus oder tippe auf **Reihenfolge zurücksetzen**. Du kannst Bereiche auch direkt in der Übersicht mit der Schaltfläche **Bereiche anordnen** umsortieren. |
 | **Kategoriezeichen** | Zeige Kategorien als Farben, Symbole oder beides in den Chips, Legenden, Infofenstern und der Buchungsliste. Diagramme nutzen immer Farbe. |
@@ -189,7 +188,9 @@ Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung g
 | **Deine Kategorien** | Füge eigene Kategorien hinzu, bearbeite oder lösche sie. |
 | **Kategoriefarben** | Gib jeder Kategorie eine neue Farbe, aus den Farbfeldern, dem Farbkreis oder per Farbcode. Die Änderung gilt überall, in beiden Schemata. Werden zwei Kategorien schwer unterscheidbar, wirst du gewarnt. **Alle Farben zurücksetzen** stellt die Standardfarben wieder her. |
 | **Konten** | Benenne Konten um oder entferne sie. |
+| **App-Logo** | Vier Logos: Wachsames Portemonnaie, Geld-Zifferblatt, WW-Puls und Ausgabenlupe. Auf dem Handy ist das gewählte Logo auch dein Startbildschirm-Symbol. Jedes gibt es farbig und einfarbig; wählst du ein einfarbiges Logo, zeigt der Startbildschirm seine farbige Version. |
 | **Deine Daten** | **Alle meine Daten löschen** (siehe unten). |
+| **App zurücksetzen** | Setzt alle Einstellungen auf den Standard zurück und entfernt die Kategorien, die du hinzugefügt hast (ihr Inhalt kommt in vorgegebene Kategorien). Deine Buchungen, Konten und Ziele bleiben erhalten. |
 
 Jede Währung der Welt kann verwendet werden. Ein Import stellt sie ein, wenn die Datei zeigt, in welcher Währung sie ist (eine OFX-Datei, eine Währungsspalte, eine Währung im Spaltennamen oder im Zahlenformat oder Symbole wie € oder ₹ neben den Beträgen). Du kannst die **Währung** auch unter **Eigene Daten verwenden** in der Übersicht wählen. Enthält ein Import Auszüge in mehreren Währungen oder in einer anderen Währung als deine Daten, bietet die Prüfansicht an, sie umzurechnen: Wähle die Währung, die verwendet werden soll, und gib für jede andere den Kurs ein, zum Beispiel den deiner Bank. Kurse werden nicht online abgerufen. Werden deine Daten in eine neue Währung umgerechnet, werden auch Budgets und Ziele umgerechnet, und der zuletzt verwendete Kurs wird beim nächsten Mal vorgeschlagen. Wählst du **Nicht umrechnen**, kommen die Beträge in jeder anderen Währung in ein eigenes Konto in dieser Währung, sodass verschiedene Währungen nie zusammengezählt werden. Budgets und Ziele bleiben in deiner Hauptwährung.
 

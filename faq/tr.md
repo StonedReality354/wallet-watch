@@ -181,7 +181,6 @@ Ayarlar'ı panonun üstündeki dişli düğmesinden açın.
 |---|---|
 | **Dil** | Uygulamanın dillerinden herhangi biri, her biri kendi dilinde ve bayrağıyla gösterilir; ya da telefonunuzu izlemesi için **Otomatik**. Arapça gibi sağdan sola yazılan diller sağdan sola yerleşir. Tarihler ve tutarlar dile uyar. |
 | **Renk düzeni** | **Gece** (canlı renklerle koyu mürdüm bir arka plan) veya **Gündüz** (gün ışığında kolay okunan yumuşak, açık bir arka plan). |
-| **Uygulama logosu** | Dört logo: Tetikte cüzdan, Para kadranı, WW nabzı ve Harcama merceği. Telefonda seçtiğiniz logo aynı zamanda ana ekran simgesi olur. |
 | **Arayüz boyutu** | Metin, grafikler ve düğmeler için Küçük, Varsayılan, Büyük veya Çok büyük. |
 | **Pano düzeni** | Bölümleri yukarı veya aşağı taşıyın, kullanmadıklarınızı gizleyin ya da **Sırayı sıfırla**. **Bölümleri düzenle** düğmesiyle bölümleri doğrudan panodan da yeniden düzenleyebilirsiniz. |
 | **Kategori işaretleri** | Çiplerde, açıklamalarda, ipuçlarında ve işlem listesinde kategorileri renk, simge veya ikisi birden olarak gösterin. Grafikler her zaman renk kullanır. |
@@ -189,7 +188,9 @@ Ayarlar'ı panonun üstündeki dişli düğmesinden açın.
 | **Kategorileriniz** | Kendi kategorilerinizi ekleyin, düzenleyin veya silin. |
 | **Kategori renkleri** | Herhangi bir kategoriye örneklerden, renk çarkından veya bir renk kodundan yeni bir renk verin. Değişiklik her yerde, her iki düzende de geçerli olur. İki kategorinin ayırt edilmesi zorlaşırsa uyarılırsınız. **Tüm renkleri sıfırla** varsayılan renkleri geri getirir. |
 | **Hesaplar** | Hesapları yeniden adlandırın veya kaldırın. |
+| **Uygulama logosu** | Dört logo: Tetikte cüzdan, Para kadranı, WW nabzı ve Harcama merceği. Telefonda seçtiğiniz logo aynı zamanda ana ekran simgesi olur. Her biri renkli ve tek renk olarak sunulur; tek renk bir logo seçerseniz ana ekran onun renkli sürümünü gösterir. |
 | **Verileriniz** | **Tüm verilerimi sil** (aşağıya bakın). |
+| **Uygulamayı sıfırla** | Tüm ayarları varsayılana döndürür ve eklediğiniz kategorileri kaldırır (içerikleri yerleşik kategorilere geçer). İşlemleriniz, hesaplarınız ve hedefleriniz korunur. |
 
 Dünyadaki herhangi bir para birimi kullanılabilir. Dosya hangi para biriminde olduğunu gösteriyorsa (bir OFX dosyası, bir para birimi sütunu, sütun adında veya sayı biçiminde para birimi ya da tutarların yanında € veya ₹ gibi simgeler) içe aktarma onu ayarlar. Panoda **Kendi verilerinizi kullanın** altında **Para birimi**'ni de seçebilirsiniz. Bir içe aktarmada birden fazla para biriminde ekstre varsa veya verilerinizden farklı bir para birimindeyse, inceleme ekranı bunları dönüştürmeyi önerir: kullanılacak para birimini seçin ve diğerlerinin her biri için bir kur girin, örneğin bankanızın uyguladığı kur. Kurlar internette aranmaz. Verilerinizi yeni bir para birimine dönüştürmek bütçelerinizi ve hedeflerinizi de dönüştürür; en son kullandığınız kur bir dahaki sefere önerilir. **Dönüştürme**'yi seçerseniz, diğer her para birimindeki tutarlar o para biriminde kendi hesabına gider; böylece farklı para birimleri asla birbirine eklenmez. Bütçeler ve hedefler ana para biriminizde kalır.
 

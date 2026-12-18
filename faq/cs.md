@@ -181,7 +181,6 @@ Nastavení otevřete tlačítkem s ozubeným kolem v horní části přehledu.
 |---|---|
 | **Jazyk** | Kterýkoli jazyk aplikace, každý zobrazený ve vlastním jazyce s vlajkou, nebo **Automaticky**, aby odpovídal telefonu. Jazyky psané zprava doleva, jako je arabština, mají rozvržení zprava doleva. Data a částky se řídí jazykem. |
 | **Barevné schéma** | **Noc** (tmavé švestkové pozadí s živými barvami) nebo **Den** (jemné světlé pozadí, dobře čitelné za denního světla). |
-| **Logo aplikace** | Čtyři loga: Bdělá peněženka, Peněžní ciferník, Puls WW a Čočka výdajů. V telefonu je zvolené logo také ikonou na domovské obrazovce. |
 | **Velikost rozhraní** | Text, grafy a tlačítka ve velikosti Malá, Výchozí, Velká nebo Velmi velká. |
 | **Rozvržení přehledu** | Posouvejte sekce nahoru nebo dolů, skryjte ty, které nepoužíváte, nebo zvolte **Obnovit pořadí**. Tlačítkem **Uspořádat sekce** můžete sekce přeuspořádat také přímo v přehledu. |
 | **Značky kategorií** | Zobrazujte kategorie jako barvy, ikony nebo obojí na tlačítkách, v legendách, popiscích a v seznamu transakcí. Grafy vždy používají barvy. |
@@ -189,7 +188,9 @@ Nastavení otevřete tlačítkem s ozubeným kolem v horní části přehledu.
 | **Vaše kategorie** | Přidávejte, upravujte nebo mažte vlastní kategorie. |
 | **Barvy kategorií** | Dejte kterékoli kategorii novou barvu ze vzorků, barevného kola nebo kódu barvy. Změna platí všude, v obou schématech. Dostanete varování, pokud by dvě kategorie byly těžko rozlišitelné. **Obnovit všechny barvy** vrátí výchozí barvy. |
 | **Účty** | Přejmenujte nebo odstraňte účty. |
+| **Logo aplikace** | Čtyři loga: Bdělá peněženka, Peněžní ciferník, Puls WW a Čočka výdajů. V telefonu je zvolené logo také ikonou na domovské obrazovce. Každé je barevné i jednobarevné; když zvolíte jednobarevné logo, domovská obrazovka ukazuje jeho barevnou verzi. |
 | **Vaše data** | **Smazat všechna moje data** (viz níže). |
+| **Obnovit aplikaci** | Vrátí všechna nastavení na výchozí a odebere přidané kategorie (jejich obsah se přesune do vestavěných kategorií). Transakce, účty a cíle zůstanou. |
 
 Lze použít jakoukoli měnu světa. Import ji nastaví, když soubor ukazuje, v jaké měně je (soubor OFX, sloupec měny, měna v názvu sloupce nebo ve formátu čísel, případně symboly jako € nebo ₹ u částek). V přehledu můžete také zvolit **Měna** v části **Použít vlastní data**. Pokud import obsahuje výpisy ve více měnách nebo v jiné měně než vaše data, kontrolní obrazovka nabídne jejich převod: zvolte měnu, kterou chcete použít, a zadejte kurz pro každou z ostatních, například ten, který použila vaše banka. Kurzy se nevyhledávají online. Převod vašich dat do nové měny převede také vaše rozpočty a cíle a naposledy použitý kurz bude příště nabídnut. Pokud zvolíte **Nepřevádět**, částky v každé jiné měně půjdou na vlastní účet v této měně, takže se různé měny nikdy nesčítají dohromady. Rozpočty a cíle zůstávají ve vaší hlavní měně.
 

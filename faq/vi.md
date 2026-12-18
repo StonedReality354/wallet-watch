@@ -181,7 +181,6 @@ Mở Cài đặt bằng nút bánh răng ở đầu bảng điều khiển.
 |---|---|
 | **Ngôn ngữ** | Bất kỳ ngôn ngữ nào của ứng dụng, mỗi ngôn ngữ hiển thị bằng chính ngôn ngữ đó kèm lá cờ, hoặc **Tự động** để theo điện thoại của bạn. Các ngôn ngữ viết từ phải sang trái như tiếng Ả Rập được bố trí từ phải sang trái. Ngày và số tiền theo ngôn ngữ. |
 | **Bảng màu** | **Đêm** (nền mận sẫm với màu sắc rực rỡ) hoặc **Ngày** (nền sáng dịu, dễ đọc dưới ánh sáng ban ngày). |
-| **Logo ứng dụng** | Bốn logo: Ví cảnh giác, Mặt số tiền, Nhịp WW và Kính chi tiêu. Trên điện thoại, logo bạn chọn cũng là biểu tượng trên màn hình chính. |
 | **Cỡ giao diện** | Chữ, biểu đồ và nút ở cỡ Nhỏ, Mặc định, Lớn hoặc Rất lớn. |
 | **Bố cục bảng điều khiển** | Di chuyển các phần lên hoặc xuống, ẩn những phần bạn không dùng, hoặc **Đặt lại thứ tự**. Bạn cũng có thể sắp xếp lại các phần ngay trên bảng điều khiển bằng nút **Sắp xếp các phần**. |
 | **Dấu danh mục** | Hiển thị danh mục bằng màu, biểu tượng hoặc cả hai trên các nút, chú giải, chú thích và danh sách giao dịch. Biểu đồ luôn dùng màu. |
@@ -189,7 +188,9 @@ Mở Cài đặt bằng nút bánh răng ở đầu bảng điều khiển.
 | **Danh mục của bạn** | Thêm, sửa hoặc xóa danh mục riêng của bạn. |
 | **Màu danh mục** | Đặt màu mới cho bất kỳ danh mục nào từ các mẫu màu, bánh xe màu hoặc mã màu. Thay đổi áp dụng ở mọi nơi, trong cả hai bảng màu. Bạn sẽ được cảnh báo nếu hai danh mục trở nên khó phân biệt. **Đặt lại tất cả màu** khôi phục màu mặc định. |
 | **Tài khoản** | Đổi tên hoặc xóa tài khoản. |
+| **Logo ứng dụng** | Bốn logo: Ví cảnh giác, Mặt số tiền, Nhịp WW và Kính chi tiêu. Trên điện thoại, logo bạn chọn cũng là biểu tượng trên màn hình chính. Mỗi logo có bản màu và bản đơn sắc; nếu bạn chọn logo đơn sắc, màn hình chính sẽ hiện bản màu của logo đó. |
 | **Dữ liệu của bạn** | **Xóa toàn bộ dữ liệu của tôi** (xem bên dưới). |
+| **Đặt lại ứng dụng** | Đưa mọi cài đặt về mặc định và xóa các danh mục bạn đã thêm (nội dung của chúng chuyển về danh mục có sẵn). Giao dịch, tài khoản và mục tiêu của bạn vẫn được giữ. |
 
 Có thể dùng bất kỳ tiền tệ nào trên thế giới. Khi nhập, ứng dụng tự đặt tiền tệ nếu tệp cho biết nó dùng tiền tệ nào (tệp OFX, cột tiền tệ, tiền tệ trong tên cột hoặc định dạng số, hoặc ký hiệu như € hay ₹ cạnh số tiền). Bạn cũng có thể chọn **Tiền tệ** trong **Dùng dữ liệu của bạn** trên bảng điều khiển. Nếu một lần nhập có sao kê bằng nhiều tiền tệ, hoặc bằng tiền tệ khác với dữ liệu của bạn, màn hình xem lại sẽ đề nghị quy đổi: chọn tiền tệ sẽ dùng và nhập tỷ giá cho từng tiền tệ còn lại, ví dụ tỷ giá ngân hàng của bạn đã áp dụng. Tỷ giá không được tra cứu trực tuyến. Quy đổi dữ liệu sang tiền tệ mới cũng quy đổi ngân sách và mục tiêu của bạn, và tỷ giá bạn dùng lần cuối sẽ được gợi ý vào lần sau. Nếu bạn chọn **Không quy đổi**, số tiền bằng mỗi tiền tệ khác sẽ vào tài khoản riêng của nó bằng chính tiền tệ đó, nên các tiền tệ khác nhau không bao giờ bị cộng chung. Ngân sách và mục tiêu vẫn ở tiền tệ chính của bạn.
 

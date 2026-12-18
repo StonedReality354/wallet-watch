@@ -181,7 +181,6 @@ Abra as Definições com o botão da roda dentada no topo do painel.
 |---|---|
 | **Idioma** | Qualquer um dos idiomas da app, cada um apresentado no seu próprio idioma com uma bandeira, ou **Automático** para seguir o telemóvel. Os idiomas escritos da direita para a esquerda, como o árabe, são apresentados nesse sentido. As datas e os valores seguem o idioma. |
 | **Esquema de cores** | **Noite** (um fundo ameixa escuro com cores vivas) ou **Dia** (um fundo claro e suave, fácil de ler à luz do dia). |
-| **Logótipo da app** | Quatro logótipos: Carteira vigilante, Mostrador do dinheiro, Pulso WW e Lupa dos gastos. No telemóvel, o logótipo que escolher é também o ícone do ecrã principal. |
 | **Tamanho da interface** | Textos, gráficos e botões em tamanho Pequeno, Normal, Grande ou Muito grande. |
 | **Disposição do painel** | Suba ou desça secções, oculte as que não usa ou toque em **Repor ordem**. Também pode reorganizar as secções diretamente no painel com o botão **Organizar secções**. |
 | **Marcadores de categoria** | Mostre as categorias com cores, ícones ou ambos nas etiquetas, legendas, dicas e lista de transações. Os gráficos usam sempre cor. |
@@ -189,7 +188,9 @@ Abra as Definições com o botão da roda dentada no topo do painel.
 | **As suas categorias** | Adicione, edite ou elimine as suas próprias categorias. |
 | **Cores das categorias** | Dê uma nova cor a qualquer categoria, a partir das amostras, da roda de cores ou de um código de cor. A alteração aplica-se em todo o lado, nos dois esquemas. Se duas categorias ficarem difíceis de distinguir, é avisado. **Repor todas as cores** volta às cores predefinidas. |
 | **Contas** | Mude o nome das contas ou remova-as. |
+| **Logótipo da app** | Quatro logótipos: Carteira vigilante, Mostrador do dinheiro, Pulso WW e Lupa dos gastos. No telemóvel, o logótipo que escolher é também o ícone do ecrã principal. Cada um existe a cores e monocromático; se escolher um logótipo monocromático, o ecrã principal mostra a versão a cores. |
 | **Os seus dados** | **Apagar todos os meus dados** (ver abaixo). |
+| **Repor app** | Repõe todas as definições predefinidas e remove as categorias que adicionou (o seu conteúdo passa para categorias predefinidas). As suas transações, contas e objetivos são mantidos. |
 
 Pode ser usada qualquer moeda do mundo. Uma importação define-a quando o ficheiro indica em que moeda está (um ficheiro OFX, uma coluna de moeda, uma moeda no nome de uma coluna ou no formato dos números, ou símbolos como € ou ₹ junto aos valores). Também pode escolher a **moeda** em **Usar os seus próprios dados**, no painel. Se uma importação tiver extratos em mais de uma moeda, ou numa moeda diferente da dos seus dados, o ecrã de verificação oferece-se para os converter: escolha a moeda a usar e introduza a taxa de cada uma das outras, por exemplo a que o seu banco aplicou. As taxas não são procuradas online. Converter os seus dados para uma nova moeda também converte os orçamentos e objetivos, e da próxima vez é-lhe sugerida a última taxa usada. Se escolher **Não converter**, os valores em cada outra moeda vão para uma conta própria, nessa moeda, para que moedas diferentes nunca sejam somadas. Os orçamentos e objetivos ficam na sua moeda principal.
 

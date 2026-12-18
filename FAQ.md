@@ -181,7 +181,6 @@ Open Settings with the gear button at the top of the dashboard.
 |---|---|
 | **Language** | Any of the app's languages, each shown in its own language with a flag, or **Automatic** to follow your phone. Right-to-left languages such as Arabic are laid out right to left. Dates and amounts follow the language. |
 | **Colour scheme** | **Night** (a deep plum background with bright colours) or **Day** (a soft light background, easy to read in daylight). |
-| **App logo** | Four logos: Watchful wallet, Money dial, WW pulse and Spending lens. On the phone, the logo you choose is also your home-screen icon. |
 | **Interface size** | Small, Default, Large or Extra large text, charts and buttons. |
 | **Dashboard layout** | Move sections up or down, hide sections you don't use, or **Reset order**. You can also rearrange sections straight from the dashboard with the **Arrange sections** button. |
 | **Category markers** | Show categories as colours, icons or both in the chips, keys, tooltips and transaction list. Charts always use colour. |
@@ -189,7 +188,9 @@ Open Settings with the gear button at the top of the dashboard.
 | **Your categories** | Add, edit or delete your own categories. |
 | **Category colours** | Give any category a new colour, from the swatches, the colour wheel or a colour code. The change applies everywhere, in both schemes. If two categories become hard to tell apart, you're warned. **Reset all colours** goes back to the defaults. |
 | **Accounts** | Rename or remove accounts. |
+| **App logo** | Four logos: Watchful wallet, Money dial, WW pulse and Spending lens. On the phone, the logo you choose is also your home-screen icon. Each comes in colour and in monochrome; if you choose a monochrome logo, the home screen shows its colour version. |
 | **Your data** | **Delete all my data** (see below). |
+| **Reset App** | Put every setting back to its default and remove the categories you added (their entries move to built-in categories). Your transactions, accounts and goals are kept. |
 
 Any world currency can be used. An import sets it when the file shows which currency it's in (an OFX file, a currency column, a currency in a column name or number format, or symbols such as € or ₹ next to the amounts). You can also choose the **currency** under **Use your own data** on the dashboard. If an import has statements in more than one currency, or in a different currency from your data, the review screen offers to convert them: choose the currency to use and enter the rate for each of the others, for example the one your bank used. Rates aren't looked up online. Converting your data to a new currency also converts your budgets and goals, and the last rate you used is offered next time. If you choose **Don't convert**, the amounts in each other currency go into an account of their own, in that currency, so different currencies are never added together. Budgets and goals stay in your main currency.
 

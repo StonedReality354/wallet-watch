@@ -181,7 +181,6 @@ Buka Tetapan dengan butang gear di bahagian atas papan pemuka.
 |---|---|
 | **Bahasa** | Mana-mana bahasa aplikasi, setiap satu ditunjukkan dalam bahasanya sendiri dengan bendera, atau **Automatik** untuk mengikut telefon anda. Bahasa yang ditulis dari kanan ke kiri seperti bahasa Arab disusun dari kanan ke kiri. Tarikh dan jumlah mengikut bahasa. |
 | **Skema warna** | **Malam** (latar ungu plum gelap dengan warna terang) atau **Siang** (latar cerah yang lembut, mudah dibaca di bawah cahaya siang). |
-| **Logo aplikasi** | Empat logo: Dompet berjaga, Dail wang, Nadi WW dan Kanta perbelanjaan. Pada telefon, logo yang anda pilih juga menjadi ikon skrin utama. |
 | **Saiz antara muka** | Teks, carta dan butang dalam saiz Kecil, Lalai, Besar atau Sangat besar. |
 | **Susun atur papan pemuka** | Alihkan bahagian ke atas atau ke bawah, sembunyikan bahagian yang tidak anda gunakan, atau **Tetapkan semula susunan**. Anda juga boleh menyusun semula bahagian terus dari papan pemuka dengan butang **Susun bahagian**. |
 | **Penanda kategori** | Tunjukkan kategori sebagai warna, ikon atau kedua-duanya pada cip, petunjuk, petua alat dan senarai transaksi. Carta sentiasa menggunakan warna. |
@@ -189,7 +188,9 @@ Buka Tetapan dengan butang gear di bahagian atas papan pemuka.
 | **Kategori anda** | Tambah, edit atau padam kategori anda sendiri. |
 | **Warna kategori** | Beri mana-mana kategori warna baharu daripada sampel, roda warna atau kod warna. Perubahan terpakai di semua tempat, dalam kedua-dua skema. Anda diberi amaran jika dua kategori menjadi sukar dibezakan. **Tetapkan semula semua warna** memulihkan warna lalai. |
 | **Akaun** | Namakan semula atau alih keluar akaun. |
+| **Logo aplikasi** | Empat logo: Dompet berjaga, Dail wang, Nadi WW dan Kanta perbelanjaan. Pada telefon, logo yang anda pilih juga menjadi ikon skrin utama. Setiap satu ada versi berwarna dan monokrom; jika anda memilih logo monokrom, skrin utama memaparkan versi berwarnanya. |
 | **Data anda** | **Padam semua data saya** (lihat di bawah). |
+| **Tetapkan semula apl** | Mengembalikan setiap tetapan kepada lalai dan membuang kategori yang anda tambah (kandungannya berpindah ke kategori terbina dalam). Transaksi, akaun dan matlamat anda disimpan. |
 
 Mana-mana mata wang di dunia boleh digunakan. Import menetapkannya apabila fail menunjukkan mata wangnya (fail OFX, lajur mata wang, mata wang dalam nama lajur atau format nombor, atau simbol seperti € atau ₹ di sebelah jumlah). Anda juga boleh memilih **Mata wang** di bawah **Gunakan data anda sendiri** pada papan pemuka. Jika import mempunyai penyata dalam lebih daripada satu mata wang, atau dalam mata wang yang berbeza daripada data anda, skrin semakan menawarkan untuk menukarnya: pilih mata wang yang akan digunakan dan masukkan kadar bagi setiap yang lain, contohnya kadar yang digunakan oleh bank anda. Kadar tidak dicari dalam talian. Menukar data anda ke mata wang baharu juga menukar belanjawan dan matlamat anda, dan kadar yang terakhir anda gunakan dicadangkan pada kali seterusnya. Jika anda memilih **Jangan tukar**, jumlah dalam setiap mata wang lain dimasukkan ke dalam akaun tersendiri dalam mata wang itu, jadi mata wang yang berbeza tidak sekali-kali dijumlahkan bersama. Belanjawan dan matlamat kekal dalam mata wang utama anda.
 
