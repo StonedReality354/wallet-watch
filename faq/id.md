@@ -80,7 +80,7 @@ Ketuk chip kategori di dekat bagian atas dasbor. Kategori yang disembunyikan tid
 
 ### Apa yang ditunjukkan setiap bagian?
 
-**Ringkasan pengeluaran Anda**
+**Pengeluaran teratas**
 Empat kategori pengeluaran teratas Anda untuk tanggal yang dipilih, dengan porsi masing-masing dan angka mingguannya. Di sampingnya ada total pengeluaran, rata-rata bulanan dan mingguan, serta kategori terbesar Anda.
 
 **Target**
@@ -175,7 +175,7 @@ Transaksinya ikut terhapus. Anda diminta mengonfirmasi lebih dulu.
 ## Menyesuaikan sesuai keinginan (Pengaturan)
 
 ### Apa saja yang bisa saya ubah di Pengaturan?
-Buka Pengaturan dengan tombol roda gigi di bagian atas dasbor.
+Buka Pengaturan dengan tombol roda gigi di menu (tiga titik) di bagian atas dasbor.
 
 | Pengaturan | Yang bisa Anda ubah |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch selalu terbuka dalam keadaan terkunci. Saat pertama kali memakainya
 Anda bisa mengubahnya nanti di **Pengaturan → Kunci aplikasi**. Anda akan diminta mengonfirmasi bahwa itu Anda lebih dulu.
 
 ### Kapan aplikasi terkunci lagi?
-Segera setelah Anda meninggalkan aplikasi: berpindah aplikasi, ke layar beranda, atau mematikan layar. Aplikasi tetap tidak terkunci sebentar saat Anda memilih file untuk diimpor atau memilih tempat menyimpan ekspor. Hal yang sama berlaku selama daftar berbagi terbuka. Saat Anda menekan Kembali di dasbor, Anda ditanya apakah ingin **Keluar** dari aplikasi atau **Kunci**, yang membiarkannya tetap terbuka di balik kunci.
+Segera setelah Anda meninggalkan aplikasi: berpindah aplikasi, ke layar beranda, atau mematikan layar. Aplikasi tetap tidak terkunci sebentar saat Anda memilih file untuk diimpor atau memilih tempat menyimpan ekspor. Hal yang sama berlaku selama daftar berbagi terbuka. Saat Anda menekan Kembali di dasbor, Anda ditanya apakah ingin **Keluar** dari aplikasi atau **Kunci**, yang membiarkannya tetap terbuka di balik kunci. Anda juga bisa langsung menguncinya dengan tombol gembok di bagian atas dasbor.
 
 ### Bagaimana jika seseorang terus menebak kode atau pola saya?
 Setelah 5 kali salah, setiap percobaan salah berikutnya disertai waktu tunggu. Tunggu pertama 30 detik, dan setiap tunggu berikutnya berlipat dua, hingga sekitar 32 menit. Mengubah jam ponsel tidak memperpendek waktu tunggu.

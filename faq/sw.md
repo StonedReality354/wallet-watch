@@ -80,7 +80,7 @@ Gusa vibonye vya aina karibu na juu ya dashibodi. Aina iliyofichwa huachwa nje y
 
 ### Kila sehemu inaonyesha nini?
 
-**Matumizi yako kwa mtazamo mmoja**
+**Matumizi makubwa**
 Aina zako nne za juu za matumizi kwa tarehe ulizochagua, kila moja ikiwa na sehemu yake ya matumizi na kiasi chake cha kila wiki. Kando yake kuna jumla ya matumizi yako, wastani wa kila mwezi na kila wiki, na aina yako kubwa zaidi.
 
 **Malengo**
@@ -175,7 +175,7 @@ Miamala yake inafutwa pamoja nayo. Unaombwa kuthibitisha kwanza.
 ## Ifanye iwe yako (Mipangilio)
 
 ### Ninaweza kubadilisha nini katika Mipangilio?
-Fungua Mipangilio kwa kitufe cha gia juu ya dashibodi.
+Fungua Mipangilio kwa kitufe cha gia kwenye menyu (vitone vitatu) juu ya dashibodi.
 
 | Mpangilio | Unachoweza kubadilisha |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch hufunguka ikiwa imefungwa kila wakati. Unapoitumia mara ya kwanza, 
 Unaweza kubadilisha hili baadaye katika **Mipangilio → Kufuli ya programu**. Utaombwa kuthibitisha kuwa ni wewe kwanza.
 
 ### Inajifunga tena lini?
-Mara tu unapoiacha programu: kuhamia programu nyingine, kwenda skrini ya kwanza au kuzima skrini. Inabaki wazi kwa muda mfupi unapochagua faili za kuleta au mahali pa kuhifadhi uhamishaji. Vivyo hivyo wakati orodha ya kushiriki iko wazi. Ukitumia kurudi nyuma kwenye dashibodi, unaulizwa kama unataka **Ondoka** kwenye programu au **Funga**, jambo linaloiacha wazi nyuma ya kufuli.
+Mara tu unapoiacha programu: kuhamia programu nyingine, kwenda skrini ya kwanza au kuzima skrini. Inabaki wazi kwa muda mfupi unapochagua faili za kuleta au mahali pa kuhifadhi uhamishaji. Vivyo hivyo wakati orodha ya kushiriki iko wazi. Ukitumia kurudi nyuma kwenye dashibodi, unaulizwa kama unataka **Ondoka** kwenye programu au **Funga**, jambo linaloiacha wazi nyuma ya kufuli. Unaweza pia kuifunga mara moja kwa kitufe cha kufuli juu ya dashibodi.
 
 ### Itakuwaje mtu akiendelea kukisia msimbo au mchoro wangu?
 Baada ya majaribio 5 yasiyo sahihi, kila jaribio lisilo sahihi linalofuata linaleta muda wa kusubiri. Kusubiri kwa kwanza ni sekunde 30, na kila kunakofuata huongezeka mara mbili, hadi takriban dakika 32. Kubadilisha saa ya simu hakupunguzi muda wa kusubiri.

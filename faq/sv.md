@@ -80,7 +80,7 @@ Tryck på kategorietiketterna högst upp i översikten. En dold kategori uteslut
 
 ### Vad visar varje avsnitt?
 
-**Dina utgifter i korthet**
+**Största utgifter**
 Dina fyra största utgiftskategorier under de valda datumen, var och en med sin andel av utgifterna och sitt belopp per vecka. Bredvid finns dina totala utgifter, dina snitt per månad och per vecka och din största kategori.
 
 **Mål**
@@ -175,7 +175,7 @@ Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.
 ## Gör den till din (Inställningar)
 
 ### Vad kan jag ändra i Inställningar?
-Öppna Inställningar med kugghjulsknappen högst upp i översikten.
+Öppna Inställningar med kugghjulsknappen i menyn (tre prickar) högst upp i översikten.
 
 | Inställning | Vad du kan ändra |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch öppnas alltid låst. Första gången väljer du hur du ska låsa u
 Du kan ändra det senare under **Inställningar → Applås**. Du ombeds först bekräfta att det är du.
 
 ### När låses den igen?
-Så fort du lämnar appen: när du byter app, går till hemskärmen eller stänger av skärmen. Den förblir upplåst en kort stund medan du väljer filer att importera eller var en export ska sparas. Detsamma gäller medan delningslistan är öppen. När du använder Bakåt i översikten får du frågan om du vill **Avsluta** appen eller **Lås** den, vilket håller den öppen bakom låset.
+Så fort du lämnar appen: när du byter app, går till hemskärmen eller stänger av skärmen. Den förblir upplåst en kort stund medan du väljer filer att importera eller var en export ska sparas. Detsamma gäller medan delningslistan är öppen. När du använder Bakåt i översikten får du frågan om du vill **Avsluta** appen eller **Lås** den, vilket håller den öppen bakom låset. Du kan också låsa den direkt med hänglåsknappen högst upp i översikten.
 
 ### Vad händer om någon hela tiden gissar på min kod eller mitt mönster?
 Efter 5 felaktiga försök följs varje nytt fel av en väntetid. Den första väntetiden är 30 sekunder, och varje följande fördubblas, upp till cirka 32 minuter. Att ändra telefonens klocka förkortar inte väntetiden.

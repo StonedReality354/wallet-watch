@@ -34,7 +34,7 @@ By installing or using Wallet Watch you accept these risks. If you find a bug, p
 
 ### See where your money goes
 
-- **At a glance.** The top expenses for the dates you choose, with each one's share of spending and a weekly figure, plus totals and averages per month and per week.
+- **Top expenses.** Your biggest spending categories for the dates you choose, with each one's share of spending and a weekly figure. Totals and averages per month and per week sit beside the monthly chart.
 - **Monthly spending by category.** A stacked bar chart, with income drawn as a dashed line. Hover or tap a month for its breakdown.
 - **Where it went.** Each category's share of spending, shown as a circle, bars or a treemap. Tap a category to see its transactions.
 - **Weekly summary.** Week-by-week spending with your average week marked, and your busiest days of the week.
@@ -61,14 +61,14 @@ By installing or using Wallet Watch you accept these risks. If you find a bug, p
 - **Every currency.** All 160-plus currencies in use worldwide, each named in the app's language and shown with its own sign and decimal places. Imports set the currency when the file shows it: an OFX file, a currency column, a currency in a column name or a spreadsheet's number format, or symbols and codes next to the amounts.
 - **Currency conversion.** When an import has statements in more than one currency, or in a different currency from your data, the review screen offers to convert them. Choose the currency to use and type the rate for each of the others; rates are never looked up online. Converting your data to a new currency also converts its budgets and goals, and the last rate used for each pair is remembered. Choose not to convert and each currency goes into an account of its own, so different currencies are never added together.
 - **Share and export.** Save your dashboard and transactions as a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet, or share the file straight to another app, such as email or a messaging app.
-- **Built-in FAQ.** The ? button next to Settings opens 51 questions and answers in 13 sections, covering every part of the app and how your data is stored, encrypted and protected, in all thirty-nine languages.
+- **Built-in FAQ.** The ? button in the top-right menu opens 51 questions and answers in 13 sections, covering every part of the app and how your data is stored, encrypted and protected, in all thirty-nine languages.
 
 ### Private and secure
 
 The Android app is designed so your financial data stays yours:
 
 - **No internet.** The app doesn't ask for internet access, so Android blocks every connection.
-- **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it.
+- **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it, or straight away with the padlock button at the top of the dashboard.
 - **Encrypted storage.** Your data is encrypted with AES-256-GCM using a key held in the Android Keystore.
 - **No screenshots.** Screenshots and screen recording are blocked, and the app is blanked in the recent-apps view.
 - **No backups.** Cloud backup and device-to-device transfer are turned off, so your data can't leave in a backup.

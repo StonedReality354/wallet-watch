@@ -80,7 +80,7 @@ I-tap ang mga chip ng kategorya malapit sa itaas ng dashboard. Ang nakatagong ka
 
 ### Ano ang ipinapakita ng bawat seksyon?
 
-**Ang iyong gastos sa isang tingin**
+**Pinakamalalaking gastos**
 Ang nangungunang apat na kategorya ng gastos mo sa mga napiling petsa, bawat isa may bahagi nito sa gastos at lingguhang halaga. Katabi nito ang kabuuang gastos mo, ang buwanan at lingguhang average, at ang pinakamalaki mong kategorya.
 
 **Mga layunin**
@@ -175,7 +175,7 @@ Kasamang mabubura ang mga transaksyon nito. Hihilingin muna sa iyong kumpirmahin
 ## Gawin itong iyo (Mga setting)
 
 ### Ano ang mababago ko sa Mga setting?
-Buksan ang Mga setting gamit ang gear button sa itaas ng dashboard.
+Buksan ang Mga setting gamit ang gear button sa menu (tatlong tuldok) sa itaas ng dashboard.
 
 | Setting | Ang mababago mo |
 |---|---|
@@ -285,7 +285,7 @@ Laging naka-lock ang Wallet Watch kapag binubuksan. Sa unang paggamit, pipiliin 
 Mapapalitan mo ito sa ibang pagkakataon sa **Mga setting → Lock ng app**. Hihilingin muna sa iyong kumpirmahin na ikaw ito.
 
 ### Kailan ito muling nagla-lock?
-Sa sandaling umalis ka sa app: paglipat ng app, pagpunta sa home screen o pag-off ng screen. Nananatili itong naka-unlock nang sandali habang pumipili ka ng mga file na ii-import o kung saan ise-save ang export. Ganoon din habang bukas ang listahan ng pagbabahagi. Kapag gumamit ka ng back sa dashboard, tatanungin ka kung gusto mong **Lumabas** sa app o **I-lock** ito, na nagpapanatiling bukas dito sa likod ng lock.
+Sa sandaling umalis ka sa app: paglipat ng app, pagpunta sa home screen o pag-off ng screen. Nananatili itong naka-unlock nang sandali habang pumipili ka ng mga file na ii-import o kung saan ise-save ang export. Ganoon din habang bukas ang listahan ng pagbabahagi. Kapag gumamit ka ng back sa dashboard, tatanungin ka kung gusto mong **Lumabas** sa app o **I-lock** ito, na nagpapanatiling bukas dito sa likod ng lock. Puwede mo rin itong i-lock agad gamit ang padlock button sa itaas ng dashboard.
 
 ### Paano kung may paulit-ulit na nanghuhula ng code o pattern ko?
 Pagkatapos ng 5 maling subok, bawat susunod na maling subok ay may kasunod na paghihintay. Ang unang paghihintay ay 30 segundo, at dumodoble ang bawat isa pagkatapos nito, hanggang mga 32 minuto. Hindi napapaikli ng pagpapalit ng orasan ng telepono ang paghihintay.

@@ -80,7 +80,7 @@ Tippe auf die Kategorie-Chips oben in der Übersicht. Eine ausgeblendete Kategor
 
 ### Was zeigt jeder Bereich?
 
-**Deine Ausgaben auf einen Blick**
+**Größte Ausgaben**
 Deine vier größten Ausgabenkategorien im gewählten Zeitraum, jeweils mit ihrem Anteil an den Ausgaben und ihrem Wochenbetrag. Daneben stehen deine Gesamtausgaben, deine Durchschnitte pro Monat und pro Woche und deine größte Kategorie.
 
 **Ziele**
@@ -175,7 +175,7 @@ Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung g
 ## Nach deinem Geschmack (Einstellungen)
 
 ### Was kann ich in den Einstellungen ändern?
-Öffne die Einstellungen mit dem Zahnrad oben in der Übersicht.
+Öffne die Einstellungen mit dem Zahnrad im Menü (drei Punkte) oben in der Übersicht.
 
 | Einstellung | Was du ändern kannst |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch öffnet sich immer gesperrt. Beim ersten Mal wählst du, wie du ent
 Du kannst das später unter **Einstellungen → App-Sperre** ändern. Vorher musst du bestätigen, dass du es bist.
 
 ### Wann sperrt sie sich wieder?
-Sobald du die App verlässt: beim Wechsel zu einer anderen App, beim Gang zum Startbildschirm oder beim Ausschalten des Bildschirms. Kurz entsperrt bleibt sie, während du Dateien zum Import oder einen Speicherort für einen Export auswählst. Das gilt auch, solange die Teilen-Liste offen ist. Wenn du in der Übersicht Zurück nutzt, wirst du gefragt, ob du die App **Beenden** oder **Sperren** möchtest; beim Sperren bleibt sie hinter der Sperre geöffnet.
+Sobald du die App verlässt: beim Wechsel zu einer anderen App, beim Gang zum Startbildschirm oder beim Ausschalten des Bildschirms. Kurz entsperrt bleibt sie, während du Dateien zum Import oder einen Speicherort für einen Export auswählst. Das gilt auch, solange die Teilen-Liste offen ist. Wenn du in der Übersicht Zurück nutzt, wirst du gefragt, ob du die App **Beenden** oder **Sperren** möchtest; beim Sperren bleibt sie hinter der Sperre geöffnet. Du kannst sie auch sofort mit dem Schloss-Knopf oben in der Übersicht sperren.
 
 ### Was, wenn jemand immer wieder meinen Code oder mein Muster rät?
 Nach 5 falschen Versuchen folgt auf jeden weiteren Fehlversuch eine Wartezeit. Die erste dauert 30 Sekunden, jede weitere doppelt so lange, bis zu etwa 32 Minuten. Das Verstellen der Handyuhr verkürzt die Wartezeit nicht.

@@ -80,7 +80,7 @@ Toca las etiquetas de categoría cerca de la parte superior del panel. Una categ
 
 ### ¿Qué muestra cada sección?
 
-**Tus gastos de un vistazo**
+**Mayores gastos**
 Tus cuatro categorías de mayor gasto en las fechas elegidas, con la parte del gasto de cada una y su cifra semanal. A su lado están tu gasto total, tus medias mensual y semanal, y tu mayor categoría.
 
 **Objetivos**
@@ -175,7 +175,7 @@ Sus movimientos se borran con ella. Antes se te pide que lo confirmes.
 ## A tu manera (Ajustes)
 
 ### ¿Qué puedo cambiar en Ajustes?
-Abre Ajustes con el botón del engranaje, arriba en el panel.
+Abre Ajustes con el botón del engranaje del menú (tres puntos), arriba en el panel.
 
 | Ajuste | Qué puedes cambiar |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch siempre se abre bloqueada. La primera vez que la usas, eliges cómo
 Puedes cambiarlo después en **Ajustes → Bloqueo de la app**. Antes se te pedirá que confirmes que eres tú.
 
 ### ¿Cuándo vuelve a bloquearse?
-En cuanto sales de la app: al cambiar de app, al ir a la pantalla de inicio o al apagar la pantalla. Sigue desbloqueada un momento mientras eliges archivos para importar o dónde guardar una exportación. Lo mismo ocurre mientras la lista para compartir está abierta. Si usas Atrás en el panel, se te pregunta si quieres **Salir** de la app o **Bloquear**la, lo que la deja abierta detrás del bloqueo.
+En cuanto sales de la app: al cambiar de app, al ir a la pantalla de inicio o al apagar la pantalla. Sigue desbloqueada un momento mientras eliges archivos para importar o dónde guardar una exportación. Lo mismo ocurre mientras la lista para compartir está abierta. Si usas Atrás en el panel, se te pregunta si quieres **Salir** de la app o **Bloquear**la, lo que la deja abierta detrás del bloqueo. También puedes bloquearla al instante con el botón del candado, arriba en el panel.
 
 ### ¿Y si alguien intenta adivinar mi código o mi patrón?
 Tras 5 intentos fallidos, cada nuevo fallo obliga a esperar. La primera espera es de 30 segundos y cada una de las siguientes se duplica, hasta unos 32 minutos. Cambiar la hora del teléfono no acorta la espera.

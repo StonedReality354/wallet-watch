@@ -80,7 +80,7 @@ Stuknij przyciski kategorii u góry pulpitu. Ukryta kategoria jest pomijana na k
 
 ### Co pokazuje każda sekcja?
 
-**Twoje wydatki w skrócie**
+**Największe wydatki**
 Cztery kategorie, na które wydajesz najwięcej w wybranym okresie, każda z udziałem w wydatkach i kwotą tygodniową. Obok znajdują się łączne wydatki, średnia miesięczna i tygodniowa oraz Twoja największa kategoria.
 
 **Cele**
@@ -175,7 +175,7 @@ Jego transakcje zostaną usunięte razem z nim. Najpierw zostaniesz poproszony o
 ## Dostosuj aplikację (Ustawienia)
 
 ### Co mogę zmienić w Ustawieniach?
-Otwórz Ustawienia przyciskiem z kołem zębatym u góry pulpitu.
+Otwórz Ustawienia przyciskiem z kołem zębatym w menu (trzy kropki) u góry pulpitu.
 
 | Ustawienie | Co możesz zmienić |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch zawsze uruchamia się zablokowany. Przy pierwszym użyciu wybierasz
 Możesz to później zmienić w **Ustawienia → Blokada aplikacji**. Najpierw zostaniesz poproszony o potwierdzenie tożsamości.
 
 ### Kiedy aplikacja ponownie się blokuje?
-Gdy tylko ją opuścisz: przełączysz aplikację, przejdziesz do ekranu głównego lub wyłączysz ekran. Pozostaje odblokowana przez krótką chwilę, gdy wybierasz pliki do importu lub miejsce zapisu eksportu. To samo dotyczy czasu, gdy lista udostępniania jest otwarta. Gdy użyjesz przycisku wstecz na pulpicie, zostaniesz zapytany, czy chcesz **Wyjdź** z aplikacji, czy **Zablokuj**, co pozostawia ją otwartą za blokadą.
+Gdy tylko ją opuścisz: przełączysz aplikację, przejdziesz do ekranu głównego lub wyłączysz ekran. Pozostaje odblokowana przez krótką chwilę, gdy wybierasz pliki do importu lub miejsce zapisu eksportu. To samo dotyczy czasu, gdy lista udostępniania jest otwarta. Gdy użyjesz przycisku wstecz na pulpicie, zostaniesz zapytany, czy chcesz **Wyjdź** z aplikacji, czy **Zablokuj**, co pozostawia ją otwartą za blokadą. Możesz też zablokować ją od razu przyciskiem z kłódką u góry pulpitu.
 
 ### Co jeśli ktoś będzie zgadywał mój kod lub wzór?
 Po 5 błędnych próbach każda kolejna błędna próba wymusza odczekanie. Pierwsze oczekiwanie trwa 30 sekund, a każde następne jest dwa razy dłuższe, do około 32 minut. Zmiana zegara telefonu nie skraca oczekiwania.

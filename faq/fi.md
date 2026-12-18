@@ -80,7 +80,7 @@ Napauta kojelaudan yläreunan luokkapainikkeita. Piilotettu luokka jätetään p
 
 ### Mitä kukin osio näyttää?
 
-**Kulutuksesi yhdellä silmäyksellä**
+**Suurimmat menot**
 Valitun ajanjakson neljä suurinta kulutusluokkaasi, kukin osuutensa ja viikkosummansa kanssa. Niiden vieressä ovat kokonaiskulutuksesi, kuukausi- ja viikkokeskiarvot sekä suurin luokkasi.
 
 **Tavoitteet**
@@ -175,7 +175,7 @@ Sen tapahtumat poistetaan sen mukana. Sinua pyydetään ensin vahvistamaan.
 ## Mukauttaminen (Asetukset)
 
 ### Mitä voin muuttaa asetuksissa?
-Avaa asetukset kojelaudan yläreunan hammasrataspainikkeella.
+Avaa asetukset kojelaudan yläreunan valikon (kolme pistettä) hammasrataspainikkeella.
 
 | Asetus | Mitä voit muuttaa |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch avautuu aina lukittuna. Ensimmäisellä käyttökerralla valitset, 
 Voit muuttaa tätä myöhemmin kohdassa **Asetukset → Sovelluslukitus**. Sinua pyydetään ensin vahvistamaan, että olet sinä.
 
 ### Milloin sovellus lukittuu uudelleen?
-Heti kun poistut siitä: vaihdat sovellusta, siirryt aloitusnäyttöön tai sammutat näytön. Se pysyy hetken auki, kun valitset tuotavia tiedostoja tai viennin tallennuspaikkaa. Sama pätee, kun jakoluettelo on auki. Kun käytät kojelaudalla takaisin-toimintoa, sinulta kysytään, haluatko **Poistu** sovelluksesta vai **Lukitse**, joka jättää sen auki lukituksen taakse.
+Heti kun poistut siitä: vaihdat sovellusta, siirryt aloitusnäyttöön tai sammutat näytön. Se pysyy hetken auki, kun valitset tuotavia tiedostoja tai viennin tallennuspaikkaa. Sama pätee, kun jakoluettelo on auki. Kun käytät kojelaudalla takaisin-toimintoa, sinulta kysytään, haluatko **Poistu** sovelluksesta vai **Lukitse**, joka jättää sen auki lukituksen taakse. Voit myös lukita sen heti kojelaudan yläreunan riippulukkopainikkeella.
 
 ### Entä jos joku yrittää arvata koodiani tai kuviotani yhä uudelleen?
 Viiden väärän yrityksen jälkeen jokaista seuraavaa väärää yritystä seuraa odotus. Ensimmäinen odotus on 30 sekuntia, ja jokainen seuraava kaksinkertaistuu, noin 32 minuuttiin asti. Puhelimen kellon muuttaminen ei lyhennä odotusta.

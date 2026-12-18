@@ -80,7 +80,7 @@ Atinge butoanele de categorie de lângă partea de sus a tabloului. O categorie 
 
 ### Ce arată fiecare secțiune?
 
-**Cheltuielile tale dintr-o privire**
+**Cele mai mari cheltuieli**
 Cele mai mari patru categorii de cheltuieli din perioada aleasă, fiecare cu partea sa din cheltuieli și o sumă săptămânală. Alături sunt cheltuielile totale, mediile lunare și săptămânale și cea mai mare categorie a ta.
 
 **Obiective**
@@ -175,7 +175,7 @@ Tranzacțiile lui sunt șterse odată cu el. Mai întâi ți se cere confirmarea
 ## Personalizare (Setări)
 
 ### Ce pot schimba în Setări?
-Deschide Setările cu butonul cu roată dințată din partea de sus a tabloului.
+Deschide Setările cu butonul cu roată dințată din meniu (trei puncte), din partea de sus a tabloului.
 
 | Setare | Ce poți schimba |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch se deschide mereu blocat. La prima utilizare alegi cum îl debloche
 Poți schimba asta mai târziu în **Setări → Blocarea aplicației**. Mai întâi ți se va cere să confirmi că ești tu.
 
 ### Când se blochează din nou?
-Imediat ce părăsești aplicația: când treci la altă aplicație, mergi la ecranul principal sau stingi ecranul. Rămâne deblocată pentru scurt timp cât alegi fișiere de importat sau locul unde salvezi un export. La fel se întâmplă cât timp lista de distribuire este deschisă. Când folosești înapoi pe tablou, ești întrebat dacă vrei **Ieșire** din aplicație sau **Blochează**, care o lasă deschisă în spatele blocării.
+Imediat ce părăsești aplicația: când treci la altă aplicație, mergi la ecranul principal sau stingi ecranul. Rămâne deblocată pentru scurt timp cât alegi fișiere de importat sau locul unde salvezi un export. La fel se întâmplă cât timp lista de distribuire este deschisă. Când folosești înapoi pe tablou, ești întrebat dacă vrei **Ieșire** din aplicație sau **Blochează**, care o lasă deschisă în spatele blocării. O poți și bloca imediat cu butonul cu lacăt din partea de sus a tabloului.
 
 ### Ce se întâmplă dacă cineva tot ghicește codul sau modelul meu?
 După 5 încercări greșite, fiecare încercare greșită următoare impune o așteptare. Prima așteptare este de 30 de secunde, iar fiecare următoare se dublează, până la aproximativ 32 de minute. Schimbarea ceasului telefonului nu scurtează așteptarea.

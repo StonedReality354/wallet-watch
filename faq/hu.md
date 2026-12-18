@@ -80,7 +80,7 @@ Koppints az irányítópult tetején lévő kategóriagombokra. Egy elrejtett ka
 
 ### Mit mutatnak az egyes szakaszok?
 
-**Kiadásaid egy pillantással**
+**Legnagyobb kiadások**
 A kiválasztott időszak négy legnagyobb kiadási kategóriája, mindegyik a kiadásokból való részesedésével és heti összegével. Mellettük láthatod a teljes kiadásodat, a havi és heti átlagot, valamint a legnagyobb kategóriádat.
 
 **Célok**
@@ -175,7 +175,7 @@ A tranzakciói vele együtt törlődnek. Előbb megerősítést kér tőled.
 ## Testreszabás (Beállítások)
 
 ### Mit módosíthatok a Beállításokban?
-A Beállításokat az irányítópult tetején lévő fogaskerék gombbal nyithatod meg.
+A Beállításokat az irányítópult tetején lévő menü (három pont) fogaskerék gombjával nyithatod meg.
 
 | Beállítás | Mit módosíthatsz |
 |---|---|
@@ -285,7 +285,7 @@ A Wallet Watch mindig zárolva nyílik meg. Első használatkor kiválasztod, ho
 Ezt később a **Beállítások → Alkalmazászár** menüben módosíthatod. Előbb meg kell erősítened, hogy te vagy az.
 
 ### Mikor zárolódik újra?
-Amint elhagyod az alkalmazást: másik alkalmazásra váltasz, a kezdőképernyőre lépsz, vagy kikapcsolod a képernyőt. Rövid ideig feloldva marad, amíg az importálandó fájlokat vagy egy export mentési helyét választod ki. Ugyanez érvényes, amíg a megosztási lista nyitva van. Ha az irányítópulton a vissza gombot használod, megkérdezi, hogy **Kilépés** az alkalmazásból vagy **Zárolás**, amely a zár mögött nyitva hagyja.
+Amint elhagyod az alkalmazást: másik alkalmazásra váltasz, a kezdőképernyőre lépsz, vagy kikapcsolod a képernyőt. Rövid ideig feloldva marad, amíg az importálandó fájlokat vagy egy export mentési helyét választod ki. Ugyanez érvényes, amíg a megosztási lista nyitva van. Ha az irányítópulton a vissza gombot használod, megkérdezi, hogy **Kilépés** az alkalmazásból vagy **Zárolás**, amely a zár mögött nyitva hagyja. Az irányítópult tetején lévő lakat gombbal azonnal zárolhatod is.
 
 ### Mi van, ha valaki folyamatosan próbálja kitalálni a kódomat vagy mintámat?
 5 hibás próbálkozás után minden további hibás próbálkozás után várni kell. Az első várakozás 30 másodperc, és mindegyik további megduplázódik, nagyjából 32 percig. A telefon órájának átállítása nem rövidíti le a várakozást.

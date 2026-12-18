@@ -80,7 +80,7 @@ Panonun üst kısmına yakın kategori çiplerine dokunun. Gizlenen bir kategori
 
 ### Her bölüm neyi gösterir?
 
-**Harcamalarınıza bir bakış**
+**En büyük harcamalar**
 Seçilen tarihler için en çok harcama yapılan dört kategori; her birinin harcamadaki payı ve haftalık tutarıyla. Yanlarında toplam harcamanız, aylık ve haftalık ortalamalarınız ve en büyük kategoriniz yer alır.
 
 **Hedefler**
@@ -175,7 +175,7 @@ Evet. **Hesapları birleştir** onları tek bir hesap olarak gösterir, **Hesapl
 ## Size göre ayarlayın (Ayarlar)
 
 ### Ayarlar'da neleri değiştirebilirim?
-Ayarlar'ı panonun üstündeki dişli düğmesinden açın.
+Ayarlar'ı panonun üstündeki menüde (üç nokta) bulunan dişli düğmesinden açın.
 
 | Ayar | Neleri değiştirebilirsiniz |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch her zaman kilitli açılır. İlk kullanımda kilidini nasıl açac
 Bunu daha sonra **Ayarlar → Uygulama kilidi** bölümünden değiştirebilirsiniz. Önce sizin olduğunuzu doğrulamanız istenir.
 
 ### Ne zaman yeniden kilitlenir?
-Uygulamadan çıkar çıkmaz: başka bir uygulamaya geçmek, ana ekrana gitmek veya ekranı kapatmak. İçe aktarmak için dosya seçerken veya bir dışa aktarmanın nereye kaydedileceğini seçerken kısa bir süre kilitsiz kalır. Paylaşım listesi açıkken de aynısı geçerlidir. Panoda geri tuşunu kullandığınızda uygulamadan **Çık** mı yoksa uygulamayı kilidin arkasında açık tutan **Kilitle** mi seçeceğiniz sorulur.
+Uygulamadan çıkar çıkmaz: başka bir uygulamaya geçmek, ana ekrana gitmek veya ekranı kapatmak. İçe aktarmak için dosya seçerken veya bir dışa aktarmanın nereye kaydedileceğini seçerken kısa bir süre kilitsiz kalır. Paylaşım listesi açıkken de aynısı geçerlidir. Panoda geri tuşunu kullandığınızda uygulamadan **Çık** mı yoksa uygulamayı kilidin arkasında açık tutan **Kilitle** mi seçeceğiniz sorulur. Panonun üstündeki asma kilit düğmesiyle uygulamayı hemen de kilitleyebilirsiniz.
 
 ### Biri kodumu veya desenimi tahmin etmeye devam ederse ne olur?
 5 yanlış denemeden sonra, sonraki her yanlış deneme bir bekleme süresi başlatır. İlk bekleme 30 saniyedir ve sonrakilerin her biri iki katına çıkar, yaklaşık 32 dakikaya kadar. Telefonun saatini değiştirmek beklemeyi kısaltmaz.

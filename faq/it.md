@@ -80,7 +80,7 @@ Tocca le etichette delle categorie vicino alla parte alta della dashboard. Una c
 
 ### Cosa mostra ogni sezione?
 
-**Le tue spese a colpo d’occhio**
+**Spese principali**
 Le tue quattro categorie di spesa principali nelle date scelte, ognuna con la sua quota della spesa e il suo importo settimanale. Accanto trovi la spesa totale, le medie mensile e settimanale e la categoria principale.
 
 **Obiettivi**
@@ -175,7 +175,7 @@ Le sue transazioni vengono eliminate insieme al conto. Prima ti viene chiesto di
 ## A modo tuo (Impostazioni)
 
 ### Cosa posso cambiare nelle Impostazioni?
-Apri le Impostazioni con il pulsante a forma di ingranaggio in alto nella dashboard.
+Apri le Impostazioni con il pulsante a forma di ingranaggio nel menu (tre puntini) in alto nella dashboard.
 
 | Impostazione | Cosa puoi cambiare |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch si apre sempre bloccata. La prima volta che la usi scegli come sblo
 Puoi cambiarlo più tardi in **Impostazioni → Blocco dell’app**. Prima ti verrà chiesto di confermare che sei tu.
 
 ### Quando si blocca di nuovo?
-Appena esci dall’app: passando a un’altra app, andando alla schermata Home o spegnendo lo schermo. Resta sbloccata per un breve momento mentre scegli i file da importare o dove salvare un’esportazione. Lo stesso vale mentre l’elenco di condivisione è aperto. Quando usi Indietro nella dashboard, ti viene chiesto se vuoi **Uscire** dall’app o **Bloccarla**, che la lascia aperta dietro il blocco.
+Appena esci dall’app: passando a un’altra app, andando alla schermata Home o spegnendo lo schermo. Resta sbloccata per un breve momento mentre scegli i file da importare o dove salvare un’esportazione. Lo stesso vale mentre l’elenco di condivisione è aperto. Quando usi Indietro nella dashboard, ti viene chiesto se vuoi **Uscire** dall’app o **Bloccarla**, che la lascia aperta dietro il blocco. Puoi anche bloccarla subito con il pulsante a forma di lucchetto in alto nella dashboard.
 
 ### E se qualcuno continua a provare a indovinare il mio codice o la mia sequenza?
 Dopo 5 tentativi sbagliati, ogni nuovo errore comporta un’attesa. La prima attesa è di 30 secondi e ognuna delle successive raddoppia, fino a circa 32 minuti. Cambiare l’ora del telefono non accorcia l’attesa.

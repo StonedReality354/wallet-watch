@@ -80,7 +80,7 @@ Tap the category chips near the top of the dashboard. A hidden category is left 
 
 ### What does each section show?
 
-**Your spending at a glance**
+**Top expenses**
 Your top four spending categories for the chosen dates, with each one's share of spending and its weekly figure. Beside them are your total spending, your monthly and weekly averages, and your biggest category.
 
 **Goals**
@@ -175,7 +175,7 @@ Its transactions are deleted along with it. You're asked to confirm first.
 ## Making it yours (Settings)
 
 ### What can I change in Settings?
-Open Settings with the gear button at the top of the dashboard.
+Open Settings with the gear button in the menu (three dots) at the top of the dashboard.
 
 | Setting | What you can change |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch always opens locked. The first time you use it, you choose how to u
 You can change this later in **Settings → App lock**. You'll be asked to confirm it's you first.
 
 ### When does it lock again?
-As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. The same applies while the share list is open. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock.
+As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. The same applies while the share list is open. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock. You can also lock it straight away with the padlock button at the top of the dashboard.
 
 ### What if someone keeps guessing my code or pattern?
 After 5 wrong tries, each further wrong try brings a wait. The first wait is 30 seconds, and each one after that doubles, up to about 32 minutes. Changing the phone's clock doesn't shorten the wait.

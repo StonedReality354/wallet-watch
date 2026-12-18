@@ -80,7 +80,7 @@ Chạm vào các nút danh mục gần đầu bảng điều khiển. Danh mục
 
 ### Mỗi phần hiển thị gì?
 
-**Chi tiêu của bạn trong nháy mắt**
+**Khoản chi lớn nhất**
 Bốn danh mục chi tiêu lớn nhất trong khoảng ngày đã chọn, mỗi danh mục kèm tỷ lệ trong tổng chi tiêu và con số theo tuần. Bên cạnh là tổng chi tiêu, mức trung bình theo tháng và theo tuần, và danh mục lớn nhất của bạn.
 
 **Mục tiêu**
@@ -175,7 +175,7 @@ Các giao dịch của tài khoản đó cũng bị xóa theo. Bạn sẽ đư�
 ## Tùy chỉnh theo ý bạn (Cài đặt)
 
 ### Tôi có thể thay đổi gì trong Cài đặt?
-Mở Cài đặt bằng nút bánh răng ở đầu bảng điều khiển.
+Mở Cài đặt bằng nút bánh răng trong menu (ba chấm) ở đầu bảng điều khiển.
 
 | Cài đặt | Bạn có thể thay đổi gì |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch luôn mở ở trạng thái khóa. Lần đầu sử dụng, bạn
 Bạn có thể đổi lựa chọn này sau trong **Cài đặt → Khóa ứng dụng**. Bạn sẽ được yêu cầu xác nhận danh tính trước.
 
 ### Khi nào ứng dụng khóa lại?
-Ngay khi bạn rời ứng dụng: chuyển sang ứng dụng khác, về màn hình chính hoặc tắt màn hình. Ứng dụng giữ trạng thái mở khóa trong chốc lát khi bạn đang chọn tệp để nhập hoặc chọn nơi lưu bản xuất. Điều này cũng áp dụng khi danh sách chia sẻ đang mở. Khi dùng nút quay lại trên bảng điều khiển, bạn sẽ được hỏi muốn **Thoát** ứng dụng hay **Khóa** nó, tức là giữ ứng dụng mở sau lớp khóa.
+Ngay khi bạn rời ứng dụng: chuyển sang ứng dụng khác, về màn hình chính hoặc tắt màn hình. Ứng dụng giữ trạng thái mở khóa trong chốc lát khi bạn đang chọn tệp để nhập hoặc chọn nơi lưu bản xuất. Điều này cũng áp dụng khi danh sách chia sẻ đang mở. Khi dùng nút quay lại trên bảng điều khiển, bạn sẽ được hỏi muốn **Thoát** ứng dụng hay **Khóa** nó, tức là giữ ứng dụng mở sau lớp khóa. Bạn cũng có thể khóa ngay bằng nút ổ khóa ở đầu bảng điều khiển.
 
 ### Nếu ai đó cứ đoán mã hoặc hình mở khóa của tôi thì sao?
 Sau 5 lần thử sai, mỗi lần thử sai tiếp theo sẽ phải chờ. Lần chờ đầu là 30 giây, và mỗi lần sau đó tăng gấp đôi, lên tới khoảng 32 phút. Thay đổi đồng hồ điện thoại không rút ngắn thời gian chờ.

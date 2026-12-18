@@ -80,7 +80,7 @@ Touchez les pastilles de catégorie près du haut du tableau de bord. Une catég
 
 ### Que montre chaque section ?
 
-**Vos dépenses en un coup d’œil**
+**Principales dépenses**
 Vos quatre plus grosses catégories de dépenses sur les dates choisies, avec la part des dépenses de chacune et son montant par semaine. À côté figurent vos dépenses totales, vos moyennes par mois et par semaine, et votre plus grosse catégorie.
 
 **Objectifs**
@@ -175,7 +175,7 @@ Ses transactions sont supprimées avec lui. On vous demande d’abord de confirm
 ## À votre façon (Réglages)
 
 ### Que puis-je changer dans les Réglages ?
-Ouvrez les Réglages avec le bouton en forme d’engrenage en haut du tableau de bord.
+Ouvrez les Réglages avec le bouton en forme d’engrenage du menu (trois points) en haut du tableau de bord.
 
 | Réglage | Ce que vous pouvez changer |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch s’ouvre toujours verrouillé. La première fois, vous choisissez 
 Vous pourrez le changer plus tard dans **Réglages → Verrouillage de l’app**. On vous demandera d’abord de confirmer que c’est bien vous.
 
 ### Quand se verrouille-t-il à nouveau ?
-Dès que vous quittez l’app : en changeant d’app, en revenant à l’écran d’accueil ou en éteignant l’écran. Il reste déverrouillé un court instant pendant que vous choisissez des fichiers à importer ou l’emplacement d’un export. C’est pareil tant que la liste de partage est ouverte. Quand vous faites Retour sur le tableau de bord, on vous demande si vous voulez **Quitter** l’app ou la **Verrouiller**, ce qui la garde ouverte derrière le verrou.
+Dès que vous quittez l’app : en changeant d’app, en revenant à l’écran d’accueil ou en éteignant l’écran. Il reste déverrouillé un court instant pendant que vous choisissez des fichiers à importer ou l’emplacement d’un export. C’est pareil tant que la liste de partage est ouverte. Quand vous faites Retour sur le tableau de bord, on vous demande si vous voulez **Quitter** l’app ou la **Verrouiller**, ce qui la garde ouverte derrière le verrou. Vous pouvez aussi la verrouiller immédiatement avec le bouton en forme de cadenas en haut du tableau de bord.
 
 ### Et si quelqu’un essaie de deviner mon code ou mon schéma ?
 Après 5 essais erronés, chaque nouvelle erreur impose une attente. La première attente est de 30 secondes, et chaque attente suivante double, jusqu’à environ 32 minutes. Changer l’heure du téléphone ne raccourcit pas l’attente.

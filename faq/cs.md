@@ -80,7 +80,7 @@ Klepněte na tlačítka kategorií v horní části přehledu. Skrytá kategorie
 
 ### Co ukazuje každá sekce?
 
-**Vaše výdaje na první pohled**
+**Největší výdaje**
 Čtyři kategorie, za které ve zvoleném období utrácíte nejvíce, každá se svým podílem na výdajích a týdenní částkou. Vedle nich jsou celkové výdaje, měsíční a týdenní průměr a vaše největší kategorie.
 
 **Cíle**
@@ -175,7 +175,7 @@ Jeho transakce se smažou spolu s ním. Nejprve budete požádáni o potvrzení.
 ## Přizpůsobení (Nastavení)
 
 ### Co mohu změnit v Nastavení?
-Nastavení otevřete tlačítkem s ozubeným kolem v horní části přehledu.
+Nastavení otevřete tlačítkem s ozubeným kolem v nabídce (tři tečky) v horní části přehledu.
 
 | Nastavení | Co můžete změnit |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch se vždy otevírá zamčený. Při prvním použití zvolíte, jak 
 Později to můžete změnit v **Nastavení → Zámek aplikace**. Nejprve budete požádáni o potvrzení, že jste to vy.
 
 ### Kdy se znovu zamkne?
-Jakmile aplikaci opustíte: přepnete do jiné aplikace, přejdete na domovskou obrazovku nebo vypnete obrazovku. Krátce zůstane odemčená, zatímco vybíráte soubory k importu nebo místo pro uložení exportu. Totéž platí, dokud je otevřený seznam pro sdílení. Když v přehledu použijete zpět, zobrazí se dotaz, zda chcete aplikaci **Ukončit**, nebo **Zamknout**, což ji ponechá otevřenou za zámkem.
+Jakmile aplikaci opustíte: přepnete do jiné aplikace, přejdete na domovskou obrazovku nebo vypnete obrazovku. Krátce zůstane odemčená, zatímco vybíráte soubory k importu nebo místo pro uložení exportu. Totéž platí, dokud je otevřený seznam pro sdílení. Když v přehledu použijete zpět, zobrazí se dotaz, zda chcete aplikaci **Ukončit**, nebo **Zamknout**, což ji ponechá otevřenou za zámkem. Aplikaci můžete také okamžitě zamknout tlačítkem se zámkem v horní části přehledu.
 
 ### Co když někdo opakovaně hádá můj kód nebo gesto?
 Po 5 chybných pokusech následuje po každém dalším chybném pokusu čekání. První čekání trvá 30 sekund a každé další se zdvojnásobí, až na přibližně 32 minut. Změna hodin v telefonu čekání nezkrátí.

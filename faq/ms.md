@@ -80,7 +80,7 @@ Ketik cip kategori berhampiran bahagian atas papan pemuka. Kategori yang disembu
 
 ### Apakah yang ditunjukkan oleh setiap bahagian?
 
-**Perbelanjaan anda sepintas lalu**
+**Perbelanjaan teratas**
 Empat kategori perbelanjaan teratas anda bagi tarikh yang dipilih, setiap satu dengan bahagiannya dalam perbelanjaan dan angka mingguannya. Di sebelahnya ialah jumlah perbelanjaan anda, purata bulanan dan mingguan, dan kategori terbesar anda.
 
 **Matlamat**
@@ -175,7 +175,7 @@ Transaksinya dipadam bersamanya. Anda diminta mengesahkan terlebih dahulu.
 ## Jadikan ia milik anda (Tetapan)
 
 ### Apakah yang boleh saya ubah dalam Tetapan?
-Buka Tetapan dengan butang gear di bahagian atas papan pemuka.
+Buka Tetapan dengan butang gear dalam menu (tiga titik) di bahagian atas papan pemuka.
 
 | Tetapan | Apa yang boleh anda ubah |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch sentiasa dibuka dalam keadaan berkunci. Pada penggunaan pertama, an
 Anda boleh mengubahnya kemudian dalam **Tetapan → Kunci aplikasi**. Anda akan diminta mengesahkan bahawa itu anda terlebih dahulu.
 
 ### Bilakah ia berkunci semula?
-Sebaik sahaja anda meninggalkan aplikasi: bertukar aplikasi, pergi ke skrin utama atau mematikan skrin. Ia kekal tidak berkunci seketika semasa anda memilih fail untuk diimport atau tempat menyimpan eksport. Begitu juga semasa senarai perkongsian dibuka. Apabila anda menggunakan kembali pada papan pemuka, anda ditanya sama ada mahu **Keluar** daripada aplikasi atau **Kunci**, yang mengekalkannya terbuka di sebalik kunci.
+Sebaik sahaja anda meninggalkan aplikasi: bertukar aplikasi, pergi ke skrin utama atau mematikan skrin. Ia kekal tidak berkunci seketika semasa anda memilih fail untuk diimport atau tempat menyimpan eksport. Begitu juga semasa senarai perkongsian dibuka. Apabila anda menggunakan kembali pada papan pemuka, anda ditanya sama ada mahu **Keluar** daripada aplikasi atau **Kunci**, yang mengekalkannya terbuka di sebalik kunci. Anda juga boleh menguncinya serta-merta dengan butang mangga di bahagian atas papan pemuka.
 
 ### Bagaimana jika seseorang terus meneka kod atau corak saya?
 Selepas 5 cubaan salah, setiap cubaan salah seterusnya memerlukan penantian. Penantian pertama ialah 30 saat, dan setiap yang berikutnya berganda, sehingga kira-kira 32 minit. Menukar jam telefon tidak memendekkan penantian.

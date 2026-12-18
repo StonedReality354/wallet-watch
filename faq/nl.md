@@ -80,7 +80,7 @@ Tik op de categorielabels bovenaan het dashboard. Een verborgen categorie wordt 
 
 ### Wat laat elk onderdeel zien?
 
-**Je uitgaven in één oogopslag**
+**Grootste uitgaven**
 Je vier grootste uitgavencategorieën in de gekozen periode, elk met hun aandeel in je uitgaven en hun bedrag per week. Daarnaast staan je totale uitgaven, je gemiddelden per maand en per week, en je grootste categorie.
 
 **Doelen**
@@ -175,7 +175,7 @@ De transacties ervan worden mee verwijderd. Je wordt eerst gevraagd om te bevest
 ## Naar jouw smaak (Instellingen)
 
 ### Wat kan ik in Instellingen wijzigen?
-Open Instellingen met de tandwielknop bovenaan het dashboard.
+Open Instellingen met de tandwielknop in het menu (drie puntjes) bovenaan het dashboard.
 
 | Instelling | Wat je kunt wijzigen |
 |---|---|
@@ -285,7 +285,7 @@ Wallet Watch opent altijd vergrendeld. De eerste keer kies je hoe je ontgrendelt
 Je kunt dit later wijzigen in **Instellingen → App-vergrendeling**. Eerst wordt gevraagd te bevestigen dat jij het bent.
 
 ### Wanneer vergrendelt hij weer?
-Zodra je de app verlaat: als je naar een andere app gaat, naar het startscherm gaat of het scherm uitzet. Hij blijft heel even ontgrendeld terwijl je bestanden kiest om te importeren of een plek kiest om een export op te slaan. Hetzelfde geldt zolang de deellijst open is. Als je op het dashboard teruggaat, wordt gevraagd of je de app wilt **Afsluiten** of **Vergrendelen**; bij vergrendelen blijft hij open achter het slot.
+Zodra je de app verlaat: als je naar een andere app gaat, naar het startscherm gaat of het scherm uitzet. Hij blijft heel even ontgrendeld terwijl je bestanden kiest om te importeren of een plek kiest om een export op te slaan. Hetzelfde geldt zolang de deellijst open is. Als je op het dashboard teruggaat, wordt gevraagd of je de app wilt **Afsluiten** of **Vergrendelen**; bij vergrendelen blijft hij open achter het slot. Je kunt hem ook meteen vergrendelen met de hangslotknop bovenaan het dashboard.
 
 ### Wat als iemand mijn code of patroon blijft raden?
 Na 5 verkeerde pogingen volgt na elke volgende fout een wachttijd. De eerste wachttijd is 30 seconden en elke volgende verdubbelt, tot ongeveer 32 minuten. De klok van de telefoon verzetten maakt de wachttijd niet korter.

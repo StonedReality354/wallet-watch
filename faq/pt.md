@@ -80,7 +80,7 @@ Toque nas etiquetas de categoria perto do topo do painel. Uma categoria oculta f
 
 ### O que mostra cada secção?
 
-**As suas despesas num relance**
+**Maiores despesas**
 As suas quatro maiores categorias de despesa nas datas escolhidas, cada uma com a sua parte da despesa e o seu valor semanal. Ao lado estão a despesa total, as médias mensal e semanal, e a sua maior categoria.
 
 **Objetivos**
@@ -175,7 +175,7 @@ As suas transações são eliminadas com ela. Primeiro é-lhe pedido que confirm
 ## À sua maneira (Definições)
 
 ### O que posso mudar nas Definições?
-Abra as Definições com o botão da roda dentada no topo do painel.
+Abra as Definições com o botão da roda dentada no menu (três pontos), no topo do painel.
 
 | Definição | O que pode mudar |
 |---|---|
@@ -285,7 +285,7 @@ O Wallet Watch abre sempre bloqueado. Na primeira utilização, escolhe como o d
 Pode mudar isto mais tarde em **Definições → Bloqueio da app**. Antes, ser-lhe-á pedido que confirme que é você.
 
 ### Quando volta a bloquear?
-Assim que sai da app: ao mudar de app, ao ir para o ecrã principal ou ao desligar o ecrã. Fica desbloqueado por um breve momento enquanto escolhe ficheiros para importar ou onde guardar uma exportação. O mesmo acontece enquanto a lista de partilha está aberta. Quando usa Voltar no painel, é-lhe perguntado se quer **Sair** da app ou **Bloquear**, o que a mantém aberta atrás do bloqueio.
+Assim que sai da app: ao mudar de app, ao ir para o ecrã principal ou ao desligar o ecrã. Fica desbloqueado por um breve momento enquanto escolhe ficheiros para importar ou onde guardar uma exportação. O mesmo acontece enquanto a lista de partilha está aberta. Quando usa Voltar no painel, é-lhe perguntado se quer **Sair** da app ou **Bloquear**, o que a mantém aberta atrás do bloqueio. Também a pode bloquear de imediato com o botão do cadeado, no topo do painel.
 
 ### E se alguém continuar a tentar adivinhar o meu código ou padrão?
 Após 5 tentativas erradas, cada novo erro obriga a esperar. A primeira espera é de 30 segundos e cada uma das seguintes duplica, até cerca de 32 minutos. Mudar a hora do telemóvel não encurta a espera.

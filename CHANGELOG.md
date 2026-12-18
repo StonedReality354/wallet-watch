@@ -2,6 +2,19 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.12.0 (build 16) - 2026-12-18
+
+- Dashboard, top-right menu: Arrange sections, Share or export, Settings and Frequently asked questions are now tucked behind one menu button (three dots) at the top right. Tapping it slides the four buttons out to its left, over the title, and the dots turn into a close (X) button. Using any of the buttons, tapping X, pressing Escape or the phone's Back button closes the menu again, and focus returns to the menu button. In right-to-left languages the menu opens to the right. The new "Menu" label is translated into all 39 languages.
+- Dashboard, Lock now: a padlock button beside the menu button locks the Android app straight away, showing the lock screen (fingerprint or face, code or pattern, whichever is set) without leaving the app. It closes the menu if it was open. It appears only in the Android app, as a browser has no app lock. The "Lock now" label is translated into all 39 languages.
+- Dashboard, Share or export: the button has moved from beside Import statements into the new top-right menu.
+- Dashboard, Add account: the Add account button (+) has moved from the top-right icons to the accounts row, just right of the rename (pencil) button and styled like it. It is also there in the combined "All accounts" view, beside Separate accounts, and is hidden once the 20-account limit is reached (before, it was greyed out).
+- Dashboard, title: with fewer buttons beside it, the "Wallet Watch" title keeps its full size on most phones and shrinks only slightly on the narrowest.
+- Dashboard, Top expenses: the section now looks like the Income section. It sits in its own box with a proper "Top expenses" heading (before, a small grey label) and a line beneath, "The categories you spent the most on in the selected dates.", translated into all 39 languages. The four category cards are tinted like the Income figure boxes, and the box is spaced like the others.
+- FAQ and README: the section is now called "Top expenses" there too (it was "Your spending at a glance" and "At a glance"), in all 39 FAQ languages.
+- Leave Wallet Watch? (Back on the dashboard in the Android app): Exit, Lock and Cancel are now larger perfect circles with more space between them, each icon above its label and the icons bigger. Cancel has a thin outline so it reads as a circle too. They are sized so the longest translation (Russian "Заблокировать", Lock) fits on one line.
+- Leave Wallet Watch?, tablets and sideways phones: on tablets (in either orientation) the dialog is wider and the three circles sit side by side in a row. On a phone turned sideways they also sit in a row, slightly smaller and with a smaller logo, so the whole dialog fits on the short screen instead of scrolling. Upright phones keep the column.
+- Fix, desktop browsers: the page now keeps the scrollbar's space reserved. Before, fitting the date heading to its width could make the scrollbar appear and disappear, changing the page width and making the heading and charts redraw in a loop (a brief flicker, and a "ResizeObserver loop" error in the browser).
+
 ## 1.11.0 (build 15) - 2026-12-18
 
 - Share to an app: the dialog behind the dashboard's share button, now called Share or export, has a new Share to an app button beside Export. In the Android app it opens the phone's share sheet, so the PDF report, picture (PNG), CSV file, Excel workbook or OpenDocument spreadsheet can go straight to email, a messaging app, cloud storage, Print or any other app, without saving it first. In a browser it uses the browser's own sharing where it can share files, and the button is hidden where it can't. Export still saves the file as before. Translated into all 39 languages.
