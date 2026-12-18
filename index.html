@@ -253,7 +253,7 @@ section.tx{padding:8px 0 24px}
 @media(max-width:600px){.txfilters{grid-template-columns:minmax(0,1fr)}}
 .txhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .txhead.colhd{flex-wrap:nowrap;margin-bottom:0}.txhead.colhd>h2{flex:1;min-width:0;margin:0}.txhead.colhd>.btn{flex:none}.secbody,#laybody{margin-top:8px}.resetpanel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.resetpanel .sub{flex:1 1 260px;margin:0}
-.sectog{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.sectog svg{flex:none;width:22px;height:22px;color:var(--mute);transition:transform .2s}.sectog[aria-expanded=true] svg{transform:rotate(180deg)}#resetlayout{flex:none}
+.setnav{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}.setfind{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;background:var(--panel);color:var(--mute)}.setfind svg{width:18px;height:18px;flex:none}.setfind input{flex:1;min-width:0;min-height:44px;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;outline:none}.setfind:focus-within{outline:2px solid var(--rosei);outline-offset:2px}.setlist{background:var(--panel);border-radius:18px;overflow:hidden}.setrow{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin-top:-1px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.setrow[hidden]{display:none}.setrow:hover{background:var(--panel2)}.setrow[aria-current=page]{background:var(--panel2);box-shadow:inset 0 0 0 2px var(--rosei);border-radius:18px}.setic{--c:#4aa8ff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}.setic svg{width:20px;height:20px}.ic-p{--c:#b98ae6}.ic-o{--c:#f08a3c}.ic-g{--c:#2fbf9a}.ic-k{--c:#ee5fa7}.ic-y{--c:#d9b23a}.ic-r{--c:#f05a5a}[data-scheme=light] .setic{--c:#1d6fb8}[data-scheme=light] .ic-p{--c:#7b4fb5}[data-scheme=light] .ic-o{--c:#b85a12}[data-scheme=light] .ic-g{--c:#0a7d62}[data-scheme=light] .ic-k{--c:#b8236e}[data-scheme=light] .ic-y{--c:#8a6d00}[data-scheme=light] .ic-r{--c:#c0302f}.settx{flex:1;min-width:0;display:flex;flex-direction:column}.setnm{font-size:16px}.setsum{font-size:13px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}.setsum:empty{display:none}.sumsw{display:inline-flex;gap:3px;vertical-align:-1px;margin-inline-end:8px}.sumsw i{width:10px;height:10px;border-radius:3px}.setchev{width:18px;height:18px;flex:none;color:var(--mute)}[dir=rtl] .setchev,[dir=rtl] .pgback svg{transform:scaleX(-1)}.setnone{text-align:center;margin:8px 0}.pgback{margin-bottom:14px}.pgback svg{width:18px;height:18px}#settings.inpg .setnav{display:none}@media(min-width:800px){.setsplit{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px;align-items:start}.setnav,#settings.inpg .setnav{display:flex;position:sticky;top:16px;margin:0}.pgback{display:none}}
 .hrow{display:flex;align-items:center;gap:4px}.hrow h2{margin:0}
 .infotog{position:relative;display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
 .infotog::after{content:"";position:absolute;inset:-6px}
@@ -891,12 +891,37 @@ svg.chart,#donut{direction:ltr}
     <h1>Settings</h1>
     <button class="btn pri" id="closesettings">Back to dashboard</button>
   </div>
+  <div class="setsplit">
+  <nav class="setnav" id="setnav" aria-label="Settings">
+    <label class="setfind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="setq" placeholder="Search settings" aria-label="Search settings" autocomplete="off"></label>
+    <div class="setlist">
+<button type="button" class="setrow" data-pg="lang" aria-controls="pg-lang"><span class="setic ic-b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="settx"><span class="setnm">Language</span><span class="setsum" id="sum-lang"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="setrow" data-pg="look" aria-controls="pg-look"><span class="setic ic-p" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg></span><span class="settx"><span class="setnm">Look and size</span><span class="setsum" id="sum-look"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="setrow" data-pg="logo" aria-controls="pg-logo"><span class="setic ic-o" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="16" cy="12.5" r="1.6"/></svg></span><span class="settx"><span class="setnm">App logo</span><span class="setsum" id="sum-logo"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="setlist">
+<button type="button" class="setrow" data-pg="layout" aria-controls="pg-layout"><span class="setic ic-g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="5" rx="1.5"/><rect x="4" y="12" width="16" height="8" rx="1.5"/></svg></span><span class="settx"><span class="setnm">Dashboard layout</span><span class="setsum" id="sum-layout"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="setrow" data-pg="cats" aria-controls="pg-cats"><span class="setic ic-k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7l2 3h7v9H4z"/></svg></span><span class="settx"><span class="setnm">Categories</span><span class="setsum" id="sum-cats"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="setrow" data-pg="accts" aria-controls="pg-accts"><span class="setic ic-b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span><span class="settx"><span class="setnm">Accounts</span><span class="setsum" id="sum-accts"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="setlist">
+<button type="button" class="setrow" data-pg="lock" aria-controls="pg-lock" id="row-lock" hidden><span class="setic ic-y" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="settx"><span class="setnm">App lock</span><span class="setsum" id="sum-lock"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="setrow" data-pg="data" aria-controls="pg-data"><span class="setic ic-r" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6"/></svg></span><span class="settx"><span class="setnm">Your data</span><span class="setsum" id="sum-data"></span></span><svg class="setchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="sub setnone" id="setnone" hidden>No settings match</p>
+  </nav>
+  <div class="setpages">
+  <div class="setpg" id="pg-lang" data-pg="lang" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
   <section class="panel">
     <h2>Language</h2>
     <p class="sub">Choose the language for the dashboard. Dates and amounts follow it too.</p>
     <div class="langs" id="langs" role="radiogroup" aria-label="Language"></div>
     <button type="button" class="addcatlink" id="langmore" aria-expanded="false" aria-controls="langs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="hd">Fewer</span><span class="sh">More</span></button>
   </section>
+  </div>
+  <div class="setpg" id="pg-look" data-pg="look" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
   <section class="panel look">
    <div class="lookcol">
     <h2>Colour scheme</h2>
@@ -923,23 +948,37 @@ svg.chart,#donut{direction:ltr}
    </div>
   </section>
   <section class="panel">
-    <div class="txhead colhd">
-      <h2><button type="button" class="sectog" id="laytog" aria-expanded="false" aria-controls="laybody"><span>Dashboard layout</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
-      <button class="btn ico" id="resetlayout" aria-label="Reset order" title="Reset order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3"/><path d="M3 3v5.3h5.3"/></svg></button>
-    </div>
-    <div id="laybody" hidden>
-    <p class="sub">Change the order the dashboard shows things in. Use the arrows to move a section up or down.</p><p class="sub">Use the eye button to hide a section or show it again.</p>
-    <ol class="lay" id="layout" aria-label="Dashboard sections, in order"></ol>
-    </div>
-    <p class="sr" id="laystatus" aria-live="polite"></p>
-  </section>
-  <section class="panel">
     <h2>Category markers</h2>
     <p class="sub">How categories are marked in the chips, legend, tooltips and transaction list. Charts always use colour.</p>
     <div class="mkopts">
       <div class="seg" id="markers" role="radiogroup" aria-label="Category markers"></div>
     </div>
   </section>
+  </div>
+  <div class="setpg" id="pg-logo" data-pg="logo" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
+  <section class="panel">
+    <h2>App logo</h2>
+    <p class="sub" id="logosub">Choose the logo shown next to the app name.</p>
+    <div class="logowrap"><div class="logogrid" id="logos" role="radiogroup" aria-label="App logo"></div></div>
+  </section>
+  </div>
+  <div class="setpg" id="pg-layout" data-pg="layout" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
+  <section class="panel">
+    <div class="txhead">
+      <h2>Dashboard layout</h2>
+      <button class="btn ico" id="resetlayout" aria-label="Reset order" title="Reset order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3"/><path d="M3 3v5.3h5.3"/></svg></button>
+    </div>
+    <div id="laybody">
+    <p class="sub">Change the order the dashboard shows things in. Use the arrows to move a section up or down.</p><p class="sub">Use the eye button to hide a section or show it again.</p>
+    <ol class="lay" id="layout" aria-label="Dashboard sections, in order"></ol>
+    </div>
+    <p class="sr" id="laystatus" aria-live="polite"></p>
+  </section>
+  </div>
+  <div class="setpg" id="pg-cats" data-pg="cats" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
   <section class="panel">
     <div class="txhead">
       <div><h2>Your categories</h2><p class="sub">Add categories of your own, each with an icon and colour. Move transactions into them from the transaction list.</p></div>
@@ -954,16 +993,17 @@ svg.chart,#donut{direction:ltr}
     </div>
     <div class="ccs" id="ccs"></div>
   </section>
+  </div>
+  <div class="setpg" id="pg-accts" data-pg="accts" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
   <section class="panel">
     <h2>Accounts</h2>
     <p class="sub">Name each account, or remove one you no longer need. Removing an account deletes its transactions.</p>
     <div class="alist" id="acctlist"></div>
   </section>
-  <section class="panel">
-    <h2>App logo</h2>
-    <p class="sub" id="logosub">Choose the logo shown next to the app name.</p>
-    <div class="logowrap"><div class="logogrid" id="logos" role="radiogroup" aria-label="App logo"></div></div>
-  </section>
+  </div>
+  <div class="setpg" id="pg-lock" data-pg="lock" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
   <section class="panel" id="lockpanel" hidden>
     <h2>App lock</h2>
     <p class="sub">Choose how you unlock Wallet Watch. You'll confirm it's you before it changes.</p>
@@ -973,6 +1013,9 @@ svg.chart,#donut{direction:ltr}
       <p class="sub" id="padnote">The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.</p>
     </div>
   </section>
+  </div>
+  <div class="setpg" id="pg-data" data-pg="data" hidden>
+  <button type="button" class="btn pgback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Settings</span></button>
   <section class="panel" id="datapanel">
     <h2>Your data</h2>
     <p class="sub" id="datastatus"></p>
@@ -983,6 +1026,9 @@ svg.chart,#donut{direction:ltr}
     <button class="btn danger" id="resetapp">Reset App</button>
     <p class="sr" id="resetstatus" aria-live="polite"></p>
   </section>
+  </div>
+  </div>
+  </div>
   <p class="appver" id="appver"></p>
 </div>
 
@@ -4703,9 +4749,38 @@ function applySettings(){setIHelp();document.documentElement.dataset.scheme=sett
   for(const id of ['dash','settings'])document.getElementById(id).style.zoom=settings.size===1?'':settings.size;
   for(const c of [...CATS,...INCATS]){c.c=c.u?c.own:settings.colors[c.k]||DEF[settings.scheme][c.k];CC[c.k]=c.c}
   try{if(window.AppUi)window.AppUi.setScheme(settings.scheme==='light')}catch(e){}applyLogo()}
+/* Settings opens on a menu: each row names a page and shows what it's set to. On a phone a row opens its page in place
+   of the menu and the page's Settings button goes back; on a wide screen the menu stays beside the open page. */
+const SETWIDE=matchMedia('(min-width:800px)'),setRows=[...document.querySelectorAll('#setnav .setrow')];let setPg='';
+function showPg(p,focus){if(!p&&SETWIDE.matches)p='look';if(p==='lock'&&$('#row-lock').hidden)p=SETWIDE.matches?'look':'';setPg=p;
+  for(const g of document.querySelectorAll('#settings .setpg'))g.hidden=g.dataset.pg!==p;
+  for(const r of setRows)r.setAttribute('aria-current',r.dataset.pg===p&&SETWIDE.matches?'page':'false');
+  $('#settings').classList.toggle('inpg',!!p);
+  if(p&&!SETWIDE.matches){scrollTo(0,0);if(focus)$('#pg-'+p+' .pgback').focus({preventScroll:true})}}
+const pgOpen=()=>!!setPg&&!SETWIDE.matches;
+function closePg(){const p=setPg;showPg('');scrollTo(0,0);const r=$(`#setnav [data-pg="${p}"]`);if(r)r.focus({preventScroll:true})}
+$('#setnav').addEventListener('click',e=>{const r=e.target.closest('.setrow');if(r)showPg(r.dataset.pg,true)});
+for(const b of document.querySelectorAll('#settings .pgback'))b.onclick=closePg;
+SETWIDE.addEventListener('change',()=>{if(!$('#settings').hidden)showPg(setPg)});
+/* the search matches a row's name and summary and everything written on its page */
+function findSet(){const q=$('#setq').value.trim().toLocaleLowerCase(LOC);let any=false;
+  for(const r of setRows){if(r.id==='row-lock'&&!hasLock)continue;const hit=!q||(r.textContent+' '+$('#pg-'+r.dataset.pg).textContent).toLocaleLowerCase(LOC).includes(q);r.hidden=!hit;any=any||hit}
+  for(const l of document.querySelectorAll('#setnav .setlist'))l.hidden=![...l.children].some(r=>!r.hidden);
+  $('#setnone').hidden=any}
+$('#setq').addEventListener('input',findSet);
+function setSums(){const sum=(k,v)=>{$('#sum-'+k).textContent=v},L=LANGS.find(l=>l[0]===settings.lang),lb=(a,v)=>t((a.find(x=>x[0]===v)||a[0])[1]);
+  sum('lang',L?L[1]:t('Automatic'));if(L)$('#sum-lang').lang=L[0];else $('#sum-lang').removeAttribute('lang');
+  sum('look',[t(settings.scheme==='light'?'Day':'Night'),lb(SIZES,settings.size),lb(MARKS,settings.markers)].join(' · '));
+  sum('logo',lb(LOGOS,isLogo(settings.logo)?settings.logo:'A'));
+  const hid=(settings.hide||[]).filter(k=>BLOCKS.some(b=>b[0]===k)).map(blkName);sum('layout',hid.length?t('Hidden: {x}',{x:hid.join(', ')}):'');
+  sum('cats',UCATS.map(c=>cn(c.k)).join(', '));
+  $('#sum-cats').insertAdjacentHTML('afterbegin',`<span class="sumsw" aria-hidden="true">${CATS.slice(0,5).map(c=>`<i style="background:${c.c}"></i>`).join('')}</span>`);
+  sum('accts',accounts.length>1?accounts.map(acctName).join(', '):'');
+  let m='';try{if(hasLock)m=AU.getLockMethod()}catch(e){}const lk=LOCKS.find(x=>x[0]===m);sum('lock',lk?t(lk[1]):'');
+  sum('data',isSample?t('Sample data'):tn(totalTx(),'{n} transaction','{n} transactions'));findSet()}
 function renderSettings(){const av=(document.querySelector('meta[name=app-version]')||{}).content||'',[vn,vc]=av.split('+');$('#appver').textContent=vn?t('Wallet Watch {v} (build {b})',{v:vn,b:nd(vc)||'?'}):'';
   document.querySelectorAll('.schemes .scheme').forEach(b=>b.setAttribute('aria-checked',b.dataset.s===settings.scheme));
-  renderLock();renderLayout();renderLangs();renderLogos();renderAcctList();renderUserCats();
+  renderLock();renderLayout();renderLangs();renderLogos();renderAcctList();renderUserCats();setSums();
   $('#markers').innerHTML=MARKS.map(([v,l])=>`<button role="radio" data-mk="${v}" aria-pressed="${v===settings.markers}" aria-checked="${v===settings.markers}">${mk('Food',{colors:'col',icons:'ico',both:'both'}[v])}${t(l)}</button>`).join('');
   $('#sizes').innerHTML=SIZES.map(([v,l])=>`<button role="radio" data-z="${v}" aria-pressed="${v===settings.size}" aria-checked="${v===settings.size}"><span>${t(l)}</span></button>`).join('');
   /* each choice is shown at its own size; settings is already zoomed to the current one */
@@ -4721,7 +4796,7 @@ const AU=window.AppUi,hasLock=!!(AU&&AU.getLockMethod);
 const LOCKS=[['biometric','Fingerprint or face','Your phone’s biometrics, with its screen lock as backup'],['pin','Code','A 6 to 8 digit code just for this app'],['pattern','Pattern','Connect at least 6 dots, just for this app']];
 $('#padsw').onchange=e=>{try{AU.setShufflePad(e.target.checked)}catch(err){}};
 function renderLock(){
-  if(!hasLock){$('#lockpanel').hidden=true;return}
+  $('#row-lock').hidden=!hasLock;if(!hasLock){$('#lockpanel').hidden=true;return}
   $('#lockpanel').hidden=false;
   let m='biometric',bio=true,shuf=false;try{m=AU.getLockMethod();bio=AU.biometricAvailable();shuf=!!(AU.getShufflePad&&AU.getShufflePad())}catch(e){}
   $('#padopt').hidden=!(m==='pin'&&AU.setShufflePad);$('#padsw').checked=shuf;
@@ -4750,7 +4825,7 @@ const LANG_ALIAS={iw:'he',in:'id',no:'nb',nn:'nb',tl:'fil'};
 function defaultLang(){for(const l of deviceLangs()){if(/^en[-_]US\b/i.test(l))return 'en-US';let c=String(l).split(/[-_]/)[0].toLowerCase();c=LANG_ALIAS[c]||c;if(LANGS.some(x=>x[0]===c))return c}return 'en'}
 window.onLockChanged=()=>renderLock();
 function setCatColor(k,v){if(UC[k]){if(HEX.test(v||'')){UC[k].own=v.toLowerCase();applySettings();save()}}else{if(v===null)delete settings.colors[k];else if(HEX.test(v))settings.colors[k]=v;applySettings();saveSettings()}renderSettings()}
-function showSettings(on){if(on)setArranging(false);$('#dash').hidden=on;$('#settings').hidden=!on;hideTip();if(on){openPal='';renderSettings()}else render();scrollTo(0,0)}
+function showSettings(on){if(on)setArranging(false);$('#dash').hidden=on;$('#settings').hidden=!on;hideTip();if(on){openPal='';$('#setq').value='';showPg('');renderSettings()}else render();scrollTo(0,0)}
 /* text kept inert in the page (pdf.js and each language's FAQ); the build stores it gzip-compressed and marked data-gz,
    so the page has far less to read when it opens, and it is unpacked only when needed */
 function inertText(el){if(!el.dataset.gz)return Promise.resolve(el.textContent);const b=Uint8Array.from(atob(el.textContent),c=>c.charCodeAt(0));
@@ -6022,13 +6097,13 @@ $('#opensettings').onclick=()=>showSettings(true);
 $('#closesettings').onclick=()=>showSettings(false);
 $('#openfaq').onclick=()=>showFaq(true);
 $('#closefaq').onclick=()=>{showFaq(false);tmore.focus({preventScroll:true})};
-addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;if(!$('#settings').hidden)showSettings(false);else if(!$('#faq').hidden){showFaq(false);tmore.focus({preventScroll:true})}});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;if(!$('#settings').hidden){if(pgOpen())closePg();else showSettings(false)}else if(!$('#faq').hidden){showFaq(false);tmore.focus({preventScroll:true})}});
 /* Back in the Android app (the gesture or the button): closes the open dialog, stops rearranging, leaves Settings,
    and on the dashboard asks whether to exit or lock. Returns true when it handled Back. */
 window.appBack=()=>{hideTip();const d=[...document.querySelectorAll('dialog[open]')].pop();
   if(d){if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();return true}
   if(arranging){setArranging(false);return true}
-  if(!$('#settings').hidden){showSettings(false);tmore.focus({preventScroll:true});return true}
+  if(!$('#settings').hidden){if(pgOpen())closePg();else{showSettings(false);tmore.focus({preventScroll:true})}return true}
   if(!$('#faq').hidden){showFaq(false);tmore.focus({preventScroll:true});return true}
   if(tmore.getAttribute('aria-expanded')==='true'){setTopMenu(false);tmore.focus({preventScroll:true});return true}
   if(!(AU&&AU.exitApp))return false;
@@ -6062,7 +6137,6 @@ $('#resetgo').onclick=()=>{const had=UCATS.length;
   for(const c of UCATS){const isIn=c.t==='in';for(const l of catLists(isIn))for(const x of l)if(x.cat===c.k)x.cat=isIn?'Side Gig':'Other';
     hidden.delete(c.k);delete BUD[c.k];if(drillCat===c.k)drillCat='';if($('#tcat').value===c.k)$('#tcat').value=''}
   if(had)setUserCats([]);settings=JSON.parse(DEF_SETTINGS);langsOpen=null;openPal='';
-  for(const b of document.querySelectorAll('#settings .sectog'))setSec(b,false);
   applySettings();applyLogo();saveSettings();if(had)save();syncAppLang();setLang(defaultLang());renderSettings();dataStatus();
   $('#resetdlg').close();$('#resetstatus').textContent=t('The app has been reset.');$('#resetapp').focus()};
 $('#wipego').onclick=()=>{
@@ -6085,20 +6159,6 @@ $('#layout').onclick=e=>{
   [o[i],o[j]]=[o[j],o[i]];applySettings();saveSettings();renderLayout();
   const nb=$('#layout').querySelector(`[data-i="${j}"][data-mv="${b.dataset.mv}"]`);(nb&&!nb.disabled?nb:$('#layout').querySelector(`[data-i="${j}"]:not(:disabled)`))?.focus();
   $('#laystatus').textContent=t('Moved to position {i} of {n}',{i:j+1,n:o.length})};
-/* every Settings section but Language and Your data folds away under its heading and starts closed; the buttons
-   beside a heading stay in view. Colour scheme and Interface size share a box and open and close together */
-(()=>{let n=0;const after=el=>{const a=[];for(let x=el.nextSibling;x;x=x.nextSibling)a.push(x);return a};
-  const boxes=[...document.querySelectorAll('#settings section.panel')].filter(s=>s.id!=='datapanel'&&s.id!=='resetpanel'&&!s.querySelector('#langs,#laytog'))
-    .flatMap(s=>s.classList.contains('look')?[...s.querySelectorAll('.lookcol')]:[s]);
-  for(const box of boxes){const h=box.querySelector('h2'),body=document.createElement('div'),b=document.createElement('button'),sp=document.createElement('span');
-    let head=h.closest('.txhead'),rest;
-    if(head){const d=h.parentElement;rest=[...d.childNodes].filter(x=>x!==h);d.replaceWith(h);rest.push(...after(head))}
-    else{head=document.createElement('div');head.className='txhead';h.before(head);head.append(h);rest=after(head)}
-    head.classList.add('colhd');body.className='secbody';body.id='secb'+(++n);body.hidden=true;body.append(...rest);head.after(body);
-    b.type='button';b.className='sectog';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',body.id);sp.append(...h.childNodes);b.append(sp);
-    b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');h.append(b)}})();
-function setSec(b,o){b.setAttribute('aria-expanded',o);document.getElementById(b.getAttribute('aria-controls')).hidden=!o}
-$('#settings').addEventListener('click',e=>{const b=e.target.closest('.sectog');if(b){const o=b.getAttribute('aria-expanded')!=='true',l=b.closest('.look');for(const x of l?l.querySelectorAll('.sectog'):[b])setSec(x,o)}else if(e.target.closest('#addcat'))setSec(e.target.closest('section').querySelector('.sectog'),true)});
 $('#resetlayout').onclick=()=>{settings.order=DEF_ORDER.slice();applySettings();saveSettings();renderLayout();$('#laystatus').textContent=t('Default order restored')};
 /* Arrange mode: each section shrinks to a card that can be dragged by its handle or name, or moved with the
    arrow buttons (or the arrow keys on the handle). The order is saved as it changes. */
@@ -6749,7 +6809,11 @@ const TR=[
 ["Status","Estado","État","Status","Stato","Estado","Status","Status"],
 ["Average","Media","Moyenne","Durchschnitt","Media","Média","Gemiddelde","Genomsnitt"],
 ["Shuffle the keypad","Mezclar el teclado","Mélanger le pavé numérique","Tastenfeld mischen","Mescola il tastierino","Baralhar o teclado","Toetsenblok husselen","Blanda knappsatsen"],
-["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","Los números cambian de lugar cada vez que aparece el teclado, así que nadie que mire puede saber tu código por dónde tocas.","Les chiffres changent de place à chaque affichage du pavé, pour que personne ne puisse deviner votre code d’après l’endroit où vous touchez.","Die Ziffern wechseln bei jedem Anzeigen des Tastenfelds ihren Platz, sodass niemand, der zusieht, deinen Code daran erkennt, wohin du tippst.","I numeri cambiano posto ogni volta che appare il tastierino, così chi guarda non può capire il tuo codice da dove tocchi.","Os números mudam de lugar sempre que o teclado aparece, para que quem esteja a ver não descubra o seu código pelos sítios onde toca.","De cijfers staan elke keer dat het toetsenblok verschijnt op een andere plek, zodat niemand je code kan afleiden uit waar je tikt.","Siffrorna byter plats varje gång knappsatsen visas, så att ingen som tittar kan lista ut din kod av var du trycker."]
+["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","Los números cambian de lugar cada vez que aparece el teclado, así que nadie que mire puede saber tu código por dónde tocas.","Les chiffres changent de place à chaque affichage du pavé, pour que personne ne puisse deviner votre code d’après l’endroit où vous touchez.","Die Ziffern wechseln bei jedem Anzeigen des Tastenfelds ihren Platz, sodass niemand, der zusieht, deinen Code daran erkennt, wohin du tippst.","I numeri cambiano posto ogni volta che appare il tastierino, così chi guarda non può capire il tuo codice da dove tocchi.","Os números mudam de lugar sempre que o teclado aparece, para que quem esteja a ver não descubra o seu código pelos sítios onde toca.","De cijfers staan elke keer dat het toetsenblok verschijnt op een andere plek, zodat niemand je code kan afleiden uit waar je tikt.","Siffrorna byter plats varje gång knappsatsen visas, så att ingen som tittar kan lista ut din kod av var du trycker."],
+["Look and size","Aspecto y tamaño","Apparence et taille","Aussehen und Größe","Aspetto e dimensioni","Aspeto e tamanho","Uiterlijk en grootte","Utseende och storlek"],
+["Search settings","Buscar en los ajustes","Rechercher dans les réglages","Einstellungen durchsuchen","Cerca nelle impostazioni","Pesquisar nas definições","Instellingen doorzoeken","Sök i inställningar"],
+["No settings match","Ningún ajuste coincide","Aucun réglage ne correspond","Keine passende Einstellung","Nessuna impostazione corrispondente","Nenhuma definição corresponde","Geen instellingen gevonden","Inga inställningar matchar"],
+["Hidden: {x}","Ocultas: {x}","Masquées : {x}","Ausgeblendet: {x}","Nascoste: {x}","Ocultas: {x}","Verborgen: {x}","Dolda: {x}"]
 ];
 /* Arabic and Hindi: [English, العربية, हिन्दी]. Arabic counts are written as "label: n" so they read correctly for any number. */
 const TR2=[
@@ -7322,7 +7386,11 @@ const TR2=[
 ["Status","الحالة","स्थिति"],
 ["Average","المتوسط","औसत"],
 ["Shuffle the keypad","خلط لوحة الأرقام","कीपैड के अंक मिलाएँ"],
-["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","تتغيّر أماكن الأرقام في كل مرة تظهر فيها لوحة الأرقام، فلا يستطيع من يراقبك معرفة رمزك من مواضع لمساتك.","हर बार कीपैड दिखने पर अंक नई जगह पर आते हैं, ताकि देखने वाला कोई भी आपके टैप की जगह से आपका कोड न जान सके।"]
+["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","تتغيّر أماكن الأرقام في كل مرة تظهر فيها لوحة الأرقام، فلا يستطيع من يراقبك معرفة رمزك من مواضع لمساتك.","हर बार कीपैड दिखने पर अंक नई जगह पर आते हैं, ताकि देखने वाला कोई भी आपके टैप की जगह से आपका कोड न जान सके।"],
+["Look and size","المظهر والحجم","रूप और आकार"],
+["Search settings","البحث في الإعدادات","सेटिंग्स खोजें"],
+["No settings match","لا توجد إعدادات مطابقة","कोई मेल खाती सेटिंग नहीं"],
+["Hidden: {x}","مخفية: {x}","छिपे हुए: {x}"]
 ];
 /* Chinese (Simplified), Bengali and Russian: [English, 简体中文, বাংলা, Русский]. Russian counts above one are written as "label: n" so they read correctly for any number. */
 const TR3=[
@@ -7895,7 +7963,11 @@ const TR3=[
 ["Status","状态","অবস্থা","Статус"],
 ["Average","平均","গড়","Среднее"],
 ["Shuffle the keypad","打乱数字键盘","কিপ্যাডের সংখ্যা এলোমেলো করুন","Перемешивать цифры на клавиатуре"],
-["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","每次显示键盘时数字都会换位置，旁人无法从你点按的位置看出你的密码。","প্রতিবার কিপ্যাড দেখালে সংখ্যাগুলো নতুন জায়গায় যায়, তাই কেউ দেখলেও আপনি কোথায় ট্যাপ করছেন তা থেকে আপনার কোড জানতে পারবে না।","Цифры меняются местами при каждом появлении клавиатуры, поэтому никто не узнает ваш код по тому, куда вы нажимаете."]
+["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","每次显示键盘时数字都会换位置，旁人无法从你点按的位置看出你的密码。","প্রতিবার কিপ্যাড দেখালে সংখ্যাগুলো নতুন জায়গায় যায়, তাই কেউ দেখলেও আপনি কোথায় ট্যাপ করছেন তা থেকে আপনার কোড জানতে পারবে না।","Цифры меняются местами при каждом появлении клавиатуры, поэтому никто не узнает ваш код по тому, куда вы нажимаете."],
+["Look and size","外观和大小","চেহারা ও আকার","Вид и размер"],
+["Search settings","搜索设置","সেটিংস খুঁজুন","Поиск по настройкам"],
+["No settings match","没有匹配的设置","মিলে যাওয়া কোনো সেটিং নেই","Нет подходящих настроек"],
+["Hidden: {x}","已隐藏：{x}","লুকানো: {x}","Скрыто: {x}"]
 ];
 /* Urdu to Norwegian: [English, ur, id, ja, mr, te, tr, ta, vi, ko, fa, sw, fil, ms, th, gu, pa, pl, uk, ro, el, hu, cs, he, da, fi, nb]. Where a language's plural forms vary beyond one and many, counts are written as "label: n". */
 const TR4=[
@@ -8468,7 +8540,11 @@ const TR4=[
 ["Status","صورتحال","Status","状況","स्थिती","స్థితి","Durum","நிலை","Trạng thái","상태","وضعیت","Hali","Katayuan","Status","สถานะ","સ્થિતિ","ਸਥਿਤੀ","Stan","Стан","Stare","Κατάσταση","Állapot","Stav","מצב","Status","Tila","Status"],
 ["Average","اوسط","Rata-rata","平均","सरासरी","సగటు","Ortalama","சராசரி","Trung bình","평균","میانگین","Wastani","Karaniwan","Purata","ค่าเฉลี่ย","સરેરાશ","ਔਸਤ","Średnia","Середнє","Medie","Μέσος όρος","Átlag","Průměr","ממוצע","Gennemsnit","Keskiarvo","Gjennomsnitt"],
 ["Shuffle the keypad","کی پیڈ کے ہندسے ملا دیں","Acak papan angka","テンキーの配置をシャッフル","कीपॅडचे अंक मिसळा","కీప్యాడ్ అంకెలను కలపండి","Tuş takımını karıştır","விசைப்பலகை எண்களைக் கலக்கவும்","Xáo trộn bàn phím số","숫자 키패드 섞기","درهم‌ریختن صفحه‌کلید عددی","Changanya vitufe vya nambari","I-shuffle ang keypad","Kocok pad kekunci","สลับตำแหน่งปุ่มตัวเลข","કીપેડના અંકો ભેળવો","ਕੀਪੈਡ ਦੇ ਅੰਕ ਰਲਾਓ","Mieszaj klawiaturę numeryczną","Перемішувати цифри на клавіатурі","Amestecă tastatura numerică","Ανακάτεμα αριθμητικού πληκτρολογίου","Számbillentyűzet keverése","Zamíchat číselnou klávesnici","ערבוב לוח המקשים","Bland tastaturet","Sekoita numeronäppäimistö","Bland talltastaturet"],
-["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","ہر بار کی پیڈ کھلنے پر ہندسے نئی جگہ آ جاتے ہیں، اس لیے دیکھنے والا آپ کے ٹیپ کی جگہ سے آپ کا کوڈ نہیں جان سکتا۔","Angka berpindah tempat setiap kali papan angka muncul, sehingga orang yang melihat tidak bisa mengetahui kode Anda dari tempat Anda mengetuk.","テンキーを表示するたびに数字の位置が変わるので、見ている人がタップする場所からコードを知ることはできません。","प्रत्येक वेळी कीपॅड दिसताना अंक नवीन जागी येतात, त्यामुळे पाहणाऱ्याला तुम्ही कुठे टॅप करता यावरून तुमचा कोड कळू शकत नाही.","కీప్యాడ్ కనిపించిన ప్రతిసారీ అంకెలు కొత్త స్థానాలకు మారతాయి, కాబట్టి చూసేవారు మీరు ఎక్కడ నొక్కుతారో చూసి మీ కోడ్ తెలుసుకోలేరు.","Tuş takımı her açıldığında rakamların yeri değişir; böylece izleyen biri dokunduğunuz yerlerden kodunuzu öğrenemez.","ஒவ்வொரு முறை விசைப்பலகை தோன்றும்போதும் எண்கள் புதிய இடங்களுக்கு மாறும், எனவே பார்ப்பவர் நீங்கள் தட்டும் இடத்தைக் கொண்டு உங்கள் குறியீட்டை அறிய முடியாது.","Các số đổi chỗ mỗi lần bàn phím hiện ra, nên người đứng xem không thể biết mã của bạn qua vị trí bạn chạm.","키패드가 나타날 때마다 숫자 위치가 바뀌므로, 지켜보는 사람이 누르는 위치로 코드를 알아낼 수 없습니다.","هر بار که صفحه‌کلید نمایش داده می‌شود جای اعداد عوض می‌شود، پس کسی که نگاه می‌کند نمی‌تواند از جای ضربه‌هایتان رمزتان را بفهمد.","Nambari hubadilisha mahali kila vitufe vinapoonekana, hivyo anayetazama hawezi kujua msimbo wako kutokana na mahali unapogusa.","Lumilipat ng puwesto ang mga numero tuwing lalabas ang keypad, kaya hindi malalaman ng nanonood ang code mo mula sa kung saan ka nagta-tap.","Nombor bertukar tempat setiap kali pad kekunci muncul, jadi sesiapa yang melihat tidak dapat mengetahui kod anda daripada tempat anda mengetik.","ตัวเลขจะสลับตำแหน่งทุกครั้งที่แป้นตัวเลขปรากฏ ผู้ที่แอบดูจึงไม่สามารถรู้รหัสของคุณจากตำแหน่งที่คุณแตะได้","દર વખતે કીપેડ દેખાય ત્યારે અંકો નવી જગ્યાએ જાય છે, જેથી જોનાર તમે ક્યાં ટૅપ કરો છો તેના પરથી તમારો કોડ જાણી ન શકે.","ਹਰ ਵਾਰ ਕੀਪੈਡ ਦਿਖਣ 'ਤੇ ਅੰਕ ਨਵੀਂ ਥਾਂ 'ਤੇ ਆ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਦੇਖਣ ਵਾਲਾ ਤੁਹਾਡੇ ਟੈਪ ਦੀ ਥਾਂ ਤੋਂ ਤੁਹਾਡਾ ਕੋਡ ਨਹੀਂ ਜਾਣ ਸਕਦਾ।","Cyfry zmieniają miejsca przy każdym wyświetleniu klawiatury, więc nikt, kto patrzy, nie odgadnie kodu z tego, gdzie stukasz.","Цифри змінюють місця щоразу, коли з’являється клавіатура, тож ніхто не дізнається ваш код із того, куди ви натискаєте.","Cifrele își schimbă locul de fiecare dată când apare tastatura, astfel încât cine se uită nu îți poate afla codul după locul unde atingi.","Τα ψηφία αλλάζουν θέση κάθε φορά που εμφανίζεται το πληκτρολόγιο, ώστε όποιος κοιτάζει να μη μπορεί να μάθει τον κωδικό σας από το πού πατάτε.","A számok minden alkalommal máshová kerülnek, amikor megjelenik a billentyűzet, így aki figyel, nem tudja kitalálni a kódodat abból, hová koppintasz.","Číslice se při každém zobrazení klávesnice přesunou jinam, takže nikdo, kdo se dívá, nezjistí váš kód podle toho, kam klepete.","הספרות מחליפות מקום בכל פעם שלוח המקשים מופיע, כך שמי שמסתכל לא יוכל לדעת את הקוד שלכם לפי המקום שבו אתם מקישים.","Tallene skifter plads, hver gang tastaturet vises, så ingen, der kigger med, kan regne din kode ud fra, hvor du trykker.","Numerot vaihtavat paikkaa aina, kun näppäimistö tulee näkyviin, joten katsoja ei voi päätellä koodiasi siitä, mihin napautat.","Tallene bytter plass hver gang tastaturet vises, så ingen som ser på, kan finne ut koden din ut fra hvor du trykker."]
+["The numbers move to new places each time the keypad appears, so anyone watching can’t learn your code from where you tap.","ہر بار کی پیڈ کھلنے پر ہندسے نئی جگہ آ جاتے ہیں، اس لیے دیکھنے والا آپ کے ٹیپ کی جگہ سے آپ کا کوڈ نہیں جان سکتا۔","Angka berpindah tempat setiap kali papan angka muncul, sehingga orang yang melihat tidak bisa mengetahui kode Anda dari tempat Anda mengetuk.","テンキーを表示するたびに数字の位置が変わるので、見ている人がタップする場所からコードを知ることはできません。","प्रत्येक वेळी कीपॅड दिसताना अंक नवीन जागी येतात, त्यामुळे पाहणाऱ्याला तुम्ही कुठे टॅप करता यावरून तुमचा कोड कळू शकत नाही.","కీప్యాడ్ కనిపించిన ప్రతిసారీ అంకెలు కొత్త స్థానాలకు మారతాయి, కాబట్టి చూసేవారు మీరు ఎక్కడ నొక్కుతారో చూసి మీ కోడ్ తెలుసుకోలేరు.","Tuş takımı her açıldığında rakamların yeri değişir; böylece izleyen biri dokunduğunuz yerlerden kodunuzu öğrenemez.","ஒவ்வொரு முறை விசைப்பலகை தோன்றும்போதும் எண்கள் புதிய இடங்களுக்கு மாறும், எனவே பார்ப்பவர் நீங்கள் தட்டும் இடத்தைக் கொண்டு உங்கள் குறியீட்டை அறிய முடியாது.","Các số đổi chỗ mỗi lần bàn phím hiện ra, nên người đứng xem không thể biết mã của bạn qua vị trí bạn chạm.","키패드가 나타날 때마다 숫자 위치가 바뀌므로, 지켜보는 사람이 누르는 위치로 코드를 알아낼 수 없습니다.","هر بار که صفحه‌کلید نمایش داده می‌شود جای اعداد عوض می‌شود، پس کسی که نگاه می‌کند نمی‌تواند از جای ضربه‌هایتان رمزتان را بفهمد.","Nambari hubadilisha mahali kila vitufe vinapoonekana, hivyo anayetazama hawezi kujua msimbo wako kutokana na mahali unapogusa.","Lumilipat ng puwesto ang mga numero tuwing lalabas ang keypad, kaya hindi malalaman ng nanonood ang code mo mula sa kung saan ka nagta-tap.","Nombor bertukar tempat setiap kali pad kekunci muncul, jadi sesiapa yang melihat tidak dapat mengetahui kod anda daripada tempat anda mengetik.","ตัวเลขจะสลับตำแหน่งทุกครั้งที่แป้นตัวเลขปรากฏ ผู้ที่แอบดูจึงไม่สามารถรู้รหัสของคุณจากตำแหน่งที่คุณแตะได้","દર વખતે કીપેડ દેખાય ત્યારે અંકો નવી જગ્યાએ જાય છે, જેથી જોનાર તમે ક્યાં ટૅપ કરો છો તેના પરથી તમારો કોડ જાણી ન શકે.","ਹਰ ਵਾਰ ਕੀਪੈਡ ਦਿਖਣ 'ਤੇ ਅੰਕ ਨਵੀਂ ਥਾਂ 'ਤੇ ਆ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਦੇਖਣ ਵਾਲਾ ਤੁਹਾਡੇ ਟੈਪ ਦੀ ਥਾਂ ਤੋਂ ਤੁਹਾਡਾ ਕੋਡ ਨਹੀਂ ਜਾਣ ਸਕਦਾ।","Cyfry zmieniają miejsca przy każdym wyświetleniu klawiatury, więc nikt, kto patrzy, nie odgadnie kodu z tego, gdzie stukasz.","Цифри змінюють місця щоразу, коли з’являється клавіатура, тож ніхто не дізнається ваш код із того, куди ви натискаєте.","Cifrele își schimbă locul de fiecare dată când apare tastatura, astfel încât cine se uită nu îți poate afla codul după locul unde atingi.","Τα ψηφία αλλάζουν θέση κάθε φορά που εμφανίζεται το πληκτρολόγιο, ώστε όποιος κοιτάζει να μη μπορεί να μάθει τον κωδικό σας από το πού πατάτε.","A számok minden alkalommal máshová kerülnek, amikor megjelenik a billentyűzet, így aki figyel, nem tudja kitalálni a kódodat abból, hová koppintasz.","Číslice se při každém zobrazení klávesnice přesunou jinam, takže nikdo, kdo se dívá, nezjistí váš kód podle toho, kam klepete.","הספרות מחליפות מקום בכל פעם שלוח המקשים מופיע, כך שמי שמסתכל לא יוכל לדעת את הקוד שלכם לפי המקום שבו אתם מקישים.","Tallene skifter plads, hver gang tastaturet vises, så ingen, der kigger med, kan regne din kode ud fra, hvor du trykker.","Numerot vaihtavat paikkaa aina, kun näppäimistö tulee näkyviin, joten katsoja ei voi päätellä koodiasi siitä, mihin napautat.","Tallene bytter plass hver gang tastaturet vises, så ingen som ser på, kan finne ut koden din ut fra hvor du trykker."],
+["Look and size","شکل اور سائز","Tampilan dan ukuran","外観とサイズ","रूप आणि आकार","రూపం మరియు పరిమాణం","Görünüm ve boyut","தோற்றமும் அளவும்","Giao diện và kích cỡ","모양 및 크기","ظاهر و اندازه","Mwonekano na ukubwa","Itsura at laki","Rupa dan saiz","รูปลักษณ์และขนาด","દેખાવ અને કદ","ਦਿੱਖ ਅਤੇ ਆਕਾਰ","Wygląd i rozmiar","Вигляд і розмір","Aspect și dimensiune","Εμφάνιση και μέγεθος","Megjelenés és méret","Vzhled a velikost","מראה וגודל","Udseende og størrelse","Ulkoasu ja koko","Utseende og størrelse"],
+["Search settings","ترتیبات تلاش کریں","Cari pengaturan","設定を検索","सेटिंग्ज शोधा","సెట్టింగ్‌లను వెతకండి","Ayarlarda ara","அமைப்புகளில் தேடுக","Tìm trong cài đặt","설정 검색","جستجو در تنظیمات","Tafuta mipangilio","Maghanap sa mga setting","Cari tetapan","ค้นหาการตั้งค่า","સેટિંગ્સ શોધો","ਸੈਟਿੰਗਾਂ ਖੋਜੋ","Szukaj w ustawieniach","Пошук у налаштуваннях","Caută în setări","Αναζήτηση στις ρυθμίσεις","Keresés a beállításokban","Hledat v nastavení","חיפוש בהגדרות","Søg i indstillinger","Hae asetuksista","Søk i innstillinger"],
+["No settings match","کوئی مماثل ترتیب نہیں","Tidak ada pengaturan yang cocok","一致する設定はありません","जुळणारी सेटिंग नाही","సరిపోలే సెట్టింగ్ ఏదీ లేదు","Eşleşen ayar yok","பொருந்தும் அமைப்பு எதுவும் இல்லை","Không có cài đặt nào khớp","일치하는 설정이 없습니다","تنظیمی پیدا نشد","Hakuna mpangilio unaolingana","Walang tugmang setting","Tiada tetapan yang sepadan","ไม่พบการตั้งค่าที่ตรงกัน","કોઈ મેળ ખાતી સેટિંગ નથી","ਕੋਈ ਮੇਲ ਖਾਂਦੀ ਸੈਟਿੰਗ ਨਹੀਂ","Brak pasujących ustawień","Немає відповідних налаштувань","Nicio setare nu se potrivește","Καμία ρύθμιση δεν ταιριάζει","Nincs egyező beállítás","Žádné odpovídající nastavení","אין הגדרות תואמות","Ingen indstillinger passer","Ei vastaavia asetuksia","Ingen innstillinger passer"],
+["Hidden: {x}","چھپے ہوئے: {x}","Disembunyikan: {x}","非表示：{x}","लपवलेले: {x}","దాచినవి: {x}","Gizli: {x}","மறைக்கப்பட்டவை: {x}","Đã ẩn: {x}","숨김: {x}","پنهان: {x}","Zimefichwa: {x}","Nakatago: {x}","Disembunyikan: {x}","ซ่อนอยู่: {x}","છુપાયેલા: {x}","ਲੁਕਾਏ ਗਏ: {x}","Ukryte: {x}","Приховано: {x}","Ascunse: {x}","Κρυφές: {x}","Elrejtve: {x}","Skryté: {x}","מוסתרים: {x}","Skjult: {x}","Piilotettu: {x}","Skjult: {x}"]
 ];
 /* the build stores the tables as JSON text and trTab reads only the one a language needs, when it is chosen */
 const trTab=n=>({TR,TR2,TR3,TR4})[n];

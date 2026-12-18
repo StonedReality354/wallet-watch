@@ -2,6 +2,15 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.18.0 (build 23) - 2026-12-18
+
+- Settings, new layout: Settings now opens on a short menu in three groups: Language, Look and size and App logo; Dashboard layout, Categories and Accounts; App lock and Your data. Each row has its own icon and shows what it is set to: your language, the colour scheme, interface size and category markers, the logo, any dashboard sections you have hidden, the categories you have added, your account names, how you unlock the app, and how many transactions are stored.
+- Settings on a phone: tapping a row opens its page in place of the menu. The Settings button at the top of the page, the phone's Back gesture or the Escape key takes you back to the menu, and Back from the menu returns to the dashboard.
+- Settings on a tablet: on any screen at least 800 pixels wide, in landscape or portrait, the menu stays on the left and the chosen page opens beside it, with its row outlined. Look and size opens first.
+- Settings search: a search box above the menu finds settings by their name or by anything written on their pages, such as "keypad" or "colours". If nothing matches, it says so.
+- Settings pages: each page holds only a few settings, so sections no longer fold away under their headings; everything on a page shows straight away. Every setting works exactly as before. The App lock row appears only in the Android app, as before.
+- Translations: the menu's new text ("Look and size", "Search settings", "No settings match" and the list of hidden dashboard sections) is in all forty languages, and the menu is laid out right to left in Arabic, Hebrew, Persian and Urdu.
+
 ## 1.17.1 (build 22) - 2026-12-18
 
 - Security, Android app: release builds no longer contain any code that writes to Android's system log, including the logging inside the AndroidX libraries the app uses (177 places removed when the app is built), so nothing about the app can appear in the phone's logs. The app's own code never logged.
