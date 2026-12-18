@@ -159,13 +159,13 @@ En tynd linje på hvert måls statuslinje viser, hvor du ville være i et jævnt
 ## Konti
 
 ### Kan jeg holde forskellige bankkonti adskilt?
-Ja. Du kan have op til 20 konti:
+Ja. Du kan have op til 12 konti:
 - tilføj en med knappen **+** øverst;
 - vælg en konto, når du importerer, så dens kontoudtog bliver hos den;
 - giv hver konto et navn i Indstillinger.
 
 ### Kan jeg se alle mine konti samlet?
-Ja. **Kombinér konti** viser dem som én, og **Adskil konti** deler dem op igen. Du kan også vise eller skjule hver konto. Hvis dine konti er i forskellige valutaer, bliver du ved kombineringen bedt om en vekselkurs for hver, og alt vises i én valuta til de kurser. Det, der er gemt på hver konto, ændres ikke, og med **Skift kurser** kan du opdatere kurserne. For at se en konto i en anden valuta skal du bruge kopiknappen ved siden af dens navn: vælg valutaen, indtast kursen, og der oprettes en kopi af kontoen med alle beløb omregnet. Den oprindelige konto forbliver uændret.
+Ja. **Kombinér konti** viser dem som én, og **Adskil konti** deler dem op igen. Du kan også vise eller skjule hver konto. Hvis dine konti er i forskellige valutaer, bliver du ved kombineringen bedt om en vekselkurs for hver, og alt vises i én valuta til de kurser. Det, der er gemt på hver konto, ændres ikke, og med **Skift kurser** kan du opdatere kurserne. For at se en konto i en anden valuta skal du bruge knappen med to mønter og pile ved siden af dens navn (**Kopi i en anden valuta**): vælg valutaen, indtast kursen, og der oprettes en kopi af kontoen med alle beløb omregnet. Den oprindelige konto forbliver uændret.
 
 ### Hvad sker der, hvis jeg fjerner en konto?
 Dens transaktioner slettes sammen med den. Du bliver bedt om at bekræfte først.

@@ -159,13 +159,13 @@ Garis nipis pada bar kemajuan setiap matlamat menunjukkan di mana anda sepatutny
 ## Akaun
 
 ### Bolehkah saya mengasingkan akaun bank yang berbeza?
-Ya. Anda boleh mempunyai sehingga 20 akaun:
+Ya. Anda boleh mempunyai sehingga 12 akaun:
 - tambah satu dengan butang **+** di bahagian atas;
 - pilih akaun semasa mengimport, supaya penyatanya kekal bersamanya;
 - namakan setiap akaun dalam Tetapan.
 
 ### Bolehkah saya melihat semua akaun saya bersama-sama?
-Ya. **Gabungkan akaun** menunjukkannya sebagai satu, dan **Asingkan akaun** mengasingkannya semula. Anda juga boleh menunjukkan atau menyembunyikan setiap akaun. Jika akaun anda dalam mata wang berbeza, menggabungkannya akan meminta kadar pertukaran bagi setiap satu dan menunjukkan semuanya dalam satu mata wang pada kadar tersebut. Apa yang disimpan dalam setiap akaun tidak berubah, dan **Tukar kadar** membolehkan anda mengemas kini kadar. Untuk melihat akaun dalam mata wang lain, gunakan butang salin di sebelah namanya: pilih mata wang, masukkan kadar, dan salinan akaun dibuat dengan setiap jumlah ditukarkan. Akaun asal kekal seperti sedia ada.
+Ya. **Gabungkan akaun** menunjukkannya sebagai satu, dan **Asingkan akaun** mengasingkannya semula. Anda juga boleh menunjukkan atau menyembunyikan setiap akaun. Jika akaun anda dalam mata wang berbeza, menggabungkannya akan meminta kadar pertukaran bagi setiap satu dan menunjukkan semuanya dalam satu mata wang pada kadar tersebut. Apa yang disimpan dalam setiap akaun tidak berubah, dan **Tukar kadar** membolehkan anda mengemas kini kadar. Untuk melihat akaun dalam mata wang lain, gunakan butang bergambar dua syiling dan anak panah di sebelah namanya (**Salinan dalam mata wang lain**): pilih mata wang, masukkan kadar, dan salinan akaun dibuat dengan setiap jumlah ditukarkan. Akaun asal kekal seperti sedia ada.
 
 ### Apakah yang berlaku jika saya mengalih keluar akaun?
 Transaksinya dipadam bersamanya. Anda diminta mengesahkan terlebih dahulu.

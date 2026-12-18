@@ -159,13 +159,13 @@ Tenká čára na ukazateli pokroku každého cíle ukazuje, kde byste byli při 
 ## Účty
 
 ### Mohu mít různé bankovní účty odděleně?
-Ano. Můžete mít až 20 účtů:
+Ano. Můžete mít až 12 účtů:
 - přidejte účet tlačítkem **+** nahoře;
 - při importu vyberte účet, aby jeho výpisy zůstaly u něj;
 - pojmenujte každý účet v Nastavení.
 
 ### Mohu vidět všechny účty dohromady?
-Ano. **Sloučit účty** je zobrazí jako jeden a **Oddělit účty** je znovu rozdělí. Každý účet můžete také zobrazit nebo skrýt. Pokud jsou vaše účty v různých měnách, při slučování budete požádáni o směnný kurz pro každý z nich a vše se zobrazí v jedné měně podle těchto kurzů. To, co je uloženo na jednotlivých účtech, se nemění, a **Změnit kurzy** vám umožní kurzy aktualizovat. Chcete-li vidět účet v jiné měně, použijte tlačítko kopírování vedle jeho názvu: vyberte měnu, zadejte kurz a vytvoří se kopie účtu se všemi částkami převedenými. Původní účet zůstane beze změny.
+Ano. **Sloučit účty** je zobrazí jako jeden a **Oddělit účty** je znovu rozdělí. Každý účet můžete také zobrazit nebo skrýt. Pokud jsou vaše účty v různých měnách, při slučování budete požádáni o směnný kurz pro každý z nich a vše se zobrazí v jedné měně podle těchto kurzů. To, co je uloženo na jednotlivých účtech, se nemění, a **Změnit kurzy** vám umožní kurzy aktualizovat. Chcete-li vidět účet v jiné měně, použijte tlačítko se dvěma mincemi a šipkami vedle jeho názvu (**Kopie v jiné měně**): vyberte měnu, zadejte kurz a vytvoří se kopie účtu se všemi částkami převedenými. Původní účet zůstane beze změny.
 
 ### Co se stane, když účet odstraním?
 Jeho transakce se smažou spolu s ním. Nejprve budete požádáni o potvrzení.

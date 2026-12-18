@@ -48,7 +48,7 @@ By installing or using Wallet Watch you accept these risks. If you find a bug, p
 - **Categories.** Food, Transport, Entertainment, Subscriptions, Shopping, Bills, Health, Housing, Savings, Investments, Loans, Credit cards and Other for spending, and Salary and Side Gig for income, plus up to 30 categories of your own for either.
 - **Rename transactions.** Rename one transaction, or every similar one in a single step, for example all the top-ups for a travel card.
 - **Search and filter.** Search the full transaction list, filter it by category and change any transaction's category.
-- **Several accounts.** Keep up to 20 accounts apart, or view them together. Each account has its own currency; accounts in different currencies are combined at exchange rates you enter, without changing what's saved in them. Any account can be copied into another currency at a rate you enter, to see it in that currency.
+- **Several accounts.** Keep up to 12 accounts apart, or view them together. Each account has its own currency; accounts in different currencies are combined at exchange rates you enter, without changing what's saved in them. Any account can be copied into another currency at a rate you enter, to see it in that currency. On phones with three or more accounts, one account button opens a panel listing them all, with the account actions underneath.
 - **Goals.** Set spending budgets for a category by week, month or year, and savings goals with a target and dates.
 
 ### Make it yours

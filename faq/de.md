@@ -159,13 +159,13 @@ Eine dünne Linie im Fortschrittsbalken jedes Ziels zeigt, wo du bei gleichmäß
 ## Konten
 
 ### Kann ich verschiedene Bankkonten getrennt halten?
-Ja. Du kannst bis zu 20 Konten haben:
+Ja. Du kannst bis zu 12 Konten haben:
 - füge eines mit der Schaltfläche **+** oben hinzu;
 - wähle beim Import ein Konto, damit seine Auszüge dort bleiben;
 - gib jedem Konto in den Einstellungen einen Namen.
 
 ### Kann ich alle meine Konten zusammen sehen?
-Ja. **Konten zusammenführen** zeigt sie als eines, und **Konten trennen** teilt sie wieder auf. Du kannst auch jedes Konto ein- oder ausblenden. Sind deine Konten in verschiedenen Währungen, fragt das Zusammenführen nach einem Wechselkurs für jede und zeigt alles zu diesen Kursen in einer Währung. Was in jedem Konto gespeichert ist, bleibt unverändert, und mit **Kurse ändern** kannst du die Kurse anpassen. Um ein Konto in einer anderen Währung zu sehen, nutze die Kopier-Schaltfläche neben seinem Namen: Wähle die Währung, gib den Kurs ein, und eine Kopie des Kontos mit allen umgerechneten Beträgen wird erstellt. Das Original bleibt unverändert.
+Ja. **Konten zusammenführen** zeigt sie als eines, und **Konten trennen** teilt sie wieder auf. Du kannst auch jedes Konto ein- oder ausblenden. Sind deine Konten in verschiedenen Währungen, fragt das Zusammenführen nach einem Wechselkurs für jede und zeigt alles zu diesen Kursen in einer Währung. Was in jedem Konto gespeichert ist, bleibt unverändert, und mit **Kurse ändern** kannst du die Kurse anpassen. Um ein Konto in einer anderen Währung zu sehen, nutze die Schaltfläche mit zwei Münzen und Pfeilen neben seinem Namen (**In anderer Währung kopieren**): Wähle die Währung, gib den Kurs ein, und eine Kopie des Kontos mit allen umgerechneten Beträgen wird erstellt. Das Original bleibt unverändert.
 
 ### Was passiert, wenn ich ein Konto entferne?
 Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung gebeten.

@@ -159,13 +159,13 @@ A thin line on each goal's progress bar shows where you'd be at an even pace. Yo
 ## Accounts
 
 ### Can I keep different bank accounts apart?
-Yes. You can have up to 20 accounts:
+Yes. You can have up to 12 accounts:
 - add one with the **+** button at the top;
 - choose an account when you import, so its statements stay with it;
 - name each account in Settings.
 
 ### Can I see all my accounts together?
-Yes. **Combine accounts** shows them as one, and **Separate accounts** splits them again. You can also show or hide each account. If your accounts are in different currencies, combining them asks you for an exchange rate for each one and shows everything in one currency at those rates. What's saved in each account doesn't change, and **Change rates** lets you update the rates. To see an account in another currency, use the copy button next to its name: choose the currency, enter the rate, and a copy of the account is made with every amount converted. The original stays as it was.
+Yes. **Combine accounts** shows them as one, and **Separate accounts** splits them again. You can also show or hide each account. If your accounts are in different currencies, combining them asks you for an exchange rate for each one and shows everything in one currency at those rates. What's saved in each account doesn't change, and **Change rates** lets you update the rates. To see an account in another currency, use the button with two coins and arrows next to its name (**Copy in another currency**): choose the currency, enter the rate, and a copy of the account is made with every amount converted. The original stays as it was.
 
 ### What happens if I remove an account?
 Its transactions are deleted along with it. You're asked to confirm first.

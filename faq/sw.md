@@ -159,13 +159,13 @@ Mstari mwembamba kwenye pau ya maendeleo ya kila lengo unaonyesha ungekuwa wapi 
 ## Akaunti
 
 ### Je, ninaweza kutenganisha akaunti tofauti za benki?
-Ndiyo. Unaweza kuwa na hadi akaunti 20:
+Ndiyo. Unaweza kuwa na hadi akaunti 12:
 - ongeza moja kwa kitufe cha **+** kilicho juu;
 - chagua akaunti unapoleta, ili taarifa zake zibaki nayo;
 - ipe kila akaunti jina katika Mipangilio.
 
 ### Je, ninaweza kuona akaunti zangu zote pamoja?
-Ndiyo. **Unganisha akaunti** inazionyesha kama moja, na **Tenganisha akaunti** inazitenganisha tena. Unaweza pia kuonyesha au kuficha kila akaunti. Ikiwa akaunti zako ziko katika sarafu tofauti, kuziunganisha kunauliza kiwango cha ubadilishaji kwa kila moja na kuonyesha kila kitu katika sarafu moja kwa viwango hivyo. Kilichohifadhiwa katika kila akaunti hakibadiliki, na **Badilisha viwango** inakuruhusu kusasisha viwango. Kuona akaunti katika sarafu nyingine, tumia kitufe cha kunakili kando ya jina lake: chagua sarafu, ingiza kiwango, na nakala ya akaunti inaundwa ikiwa na kila kiasi kimebadilishwa. Akaunti ya asili inabaki kama ilivyokuwa.
+Ndiyo. **Unganisha akaunti** inazionyesha kama moja, na **Tenganisha akaunti** inazitenganisha tena. Unaweza pia kuonyesha au kuficha kila akaunti. Ikiwa akaunti zako ziko katika sarafu tofauti, kuziunganisha kunauliza kiwango cha ubadilishaji kwa kila moja na kuonyesha kila kitu katika sarafu moja kwa viwango hivyo. Kilichohifadhiwa katika kila akaunti hakibadiliki, na **Badilisha viwango** inakuruhusu kusasisha viwango. Kuona akaunti katika sarafu nyingine, tumia kitufe chenye sarafu mbili na mishale kando ya jina lake (**Nakala katika sarafu nyingine**): chagua sarafu, ingiza kiwango, na nakala ya akaunti inaundwa ikiwa na kila kiasi kimebadilishwa. Akaunti ya asili inabaki kama ilivyokuwa.
 
 ### Nini hutokea nikiondoa akaunti?
 Miamala yake inafutwa pamoja nayo. Unaombwa kuthibitisha kwanza.

@@ -159,13 +159,13 @@ Kunkin tavoitteen edistymispalkissa oleva ohut viiva näyttää, missä olisit t
 ## Tilit
 
 ### Voinko pitää eri pankkitilit erillään?
-Kyllä. Tilejä voi olla enintään 20:
+Kyllä. Tilejä voi olla enintään 12:
 - lisää tili yläreunan **+**-painikkeella;
 - valitse tili tuodessasi, jotta sen tiliotteet pysyvät sen yhteydessä;
 - nimeä kukin tili asetuksissa.
 
 ### Voinko nähdä kaikki tilini yhdessä?
-Kyllä. **Yhdistä tilit** näyttää ne yhtenä, ja **Erota tilit** erottaa ne taas. Voit myös näyttää tai piilottaa kunkin tilin. Jos tilisi ovat eri valuutoissa, yhdistäessä sinulta kysytään kullekin vaihtokurssi, ja kaikki näytetään yhdessä valuutassa näillä kursseilla. Kullekin tilille tallennettu ei muutu, ja **Vaihda kursseja** antaa sinun päivittää kurssit. Jos haluat nähdä tilin toisessa valuutassa, käytä sen nimen vieressä olevaa kopiointipainiketta: valitse valuutta, anna kurssi, ja tilistä luodaan kopio, jonka kaikki summat on muunnettu. Alkuperäinen tili pysyy ennallaan.
+Kyllä. **Yhdistä tilit** näyttää ne yhtenä, ja **Erota tilit** erottaa ne taas. Voit myös näyttää tai piilottaa kunkin tilin. Jos tilisi ovat eri valuutoissa, yhdistäessä sinulta kysytään kullekin vaihtokurssi, ja kaikki näytetään yhdessä valuutassa näillä kursseilla. Kullekin tilille tallennettu ei muutu, ja **Vaihda kursseja** antaa sinun päivittää kurssit. Jos haluat nähdä tilin toisessa valuutassa, käytä sen nimen vieressä olevaa painiketta, jossa on kaksi kolikkoa ja nuolet (**Kopio toisessa valuutassa**): valitse valuutta, anna kurssi, ja tilistä luodaan kopio, jonka kaikki summat on muunnettu. Alkuperäinen tili pysyy ennallaan.
 
 ### Mitä tapahtuu, jos poistan tilin?
 Sen tapahtumat poistetaan sen mukana. Sinua pyydetään ensin vahvistamaan.

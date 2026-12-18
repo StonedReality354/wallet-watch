@@ -159,13 +159,13 @@ Isang manipis na linya sa progress bar ng bawat layunin ang nagpapakita kung nas
 ## Mga account
 
 ### Puwede ko bang paghiwalayin ang iba't ibang bank account?
-Oo. Hanggang 20 account ang puwede mong magkaroon:
+Oo. Hanggang 12 account ang puwede mong magkaroon:
 - magdagdag gamit ang button na **+** sa itaas;
 - pumili ng account sa pag-import, para manatili rito ang mga statement nito;
 - pangalanan ang bawat account sa Mga setting.
 
 ### Puwede ko bang makita nang sabay-sabay ang lahat ng account ko?
-Oo. Ipinapakita sila bilang isa ng **Pagsamahin ang mga account**, at muling pinaghihiwalay ng **Paghiwalayin ang mga account**. Puwede mo ring ipakita o itago ang bawat account. Kung magkakaiba ang pera ng mga account mo, sa pagsasama ay hihingin ang exchange rate para sa bawat isa at ipapakita ang lahat sa iisang pera gamit ang mga rate na iyon. Hindi nagbabago ang naka-save sa bawat account, at hinahayaan ka ng **Palitan ang mga rate** na i-update ang mga rate. Para makita ang isang account sa ibang pera, gamitin ang copy button sa tabi ng pangalan nito: piliin ang pera, ilagay ang rate, at gagawa ng kopya ng account na naka-convert ang bawat halaga. Mananatili ang orihinal na account gaya ng dati.
+Oo. Ipinapakita sila bilang isa ng **Pagsamahin ang mga account**, at muling pinaghihiwalay ng **Paghiwalayin ang mga account**. Puwede mo ring ipakita o itago ang bawat account. Kung magkakaiba ang pera ng mga account mo, sa pagsasama ay hihingin ang exchange rate para sa bawat isa at ipapakita ang lahat sa iisang pera gamit ang mga rate na iyon. Hindi nagbabago ang naka-save sa bawat account, at hinahayaan ka ng **Palitan ang mga rate** na i-update ang mga rate. Para makita ang isang account sa ibang pera, gamitin ang button na may dalawang barya at mga arrow sa tabi ng pangalan nito (**Kopya sa ibang pera**): piliin ang pera, ilagay ang rate, at gagawa ng kopya ng account na naka-convert ang bawat halaga. Mananatili ang orihinal na account gaya ng dati.
 
 ### Ano ang mangyayari kung aalisin ko ang isang account?
 Kasamang mabubura ang mga transaksyon nito. Hihilingin muna sa iyong kumpirmahin.

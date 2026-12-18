@@ -159,13 +159,13 @@ Minden cél haladásjelzőjén egy vékony vonal mutatja, hol tartanál egyenlet
 ## Számlák
 
 ### Külön kezelhetem a különböző bankszámláimat?
-Igen. Legfeljebb 20 számlád lehet:
+Igen. Legfeljebb 12 számlád lehet:
 - vegyél fel egyet a felül lévő **+** gombbal;
 - importáláskor válassz számlát, hogy a kivonatai vele maradjanak;
 - nevezd el az egyes számlákat a Beállításokban.
 
 ### Láthatom az összes számlámat együtt?
-Igen. A **Számlák összevonása** egyként jeleníti meg őket, a **Számlák szétválasztása** pedig újra szétválasztja őket. Az egyes számlákat meg is jelenítheted vagy elrejtheted. Ha a számláid különböző pénznemekben vannak, összevonáskor mindegyikhez árfolyamot kér, és mindent egy pénznemben jelenít meg ezekkel az árfolyamokkal. Ami az egyes számlákon el van mentve, nem változik, az **Árfolyamok módosítása** pedig lehetővé teszi az árfolyamok frissítését. Ha egy számlát más pénznemben szeretnél látni, használd a neve melletti másolás gombot: válaszd ki a pénznemet, add meg az árfolyamot, és létrejön a számla másolata minden összeg átváltásával. Az eredeti számla változatlan marad.
+Igen. A **Számlák összevonása** egyként jeleníti meg őket, a **Számlák szétválasztása** pedig újra szétválasztja őket. Az egyes számlákat meg is jelenítheted vagy elrejtheted. Ha a számláid különböző pénznemekben vannak, összevonáskor mindegyikhez árfolyamot kér, és mindent egy pénznemben jelenít meg ezekkel az árfolyamokkal. Ami az egyes számlákon el van mentve, nem változik, az **Árfolyamok módosítása** pedig lehetővé teszi az árfolyamok frissítését. Ha egy számlát más pénznemben szeretnél látni, használd a neve melletti, két érmét és nyilakat ábrázoló gombot (**Másolat más pénznemben**): válaszd ki a pénznemet, add meg az árfolyamot, és létrejön a számla másolata minden összeg átváltásával. Az eredeti számla változatlan marad.
 
 ### Mi történik, ha eltávolítok egy számlát?
 A tranzakciói vele együtt törlődnek. Előbb megerősítést kér tőled.

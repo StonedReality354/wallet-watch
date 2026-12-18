@@ -159,13 +159,13 @@ Una linea sottile sulla barra di avanzamento di ogni obiettivo indica dove sares
 ## Conti
 
 ### Posso tenere separati conti bancari diversi?
-Sì. Puoi avere fino a 20 conti:
+Sì. Puoi avere fino a 12 conti:
 - aggiungine uno con il pulsante **+** in alto;
 - scegli un conto quando importi, così i suoi estratti restano lì;
 - dai un nome a ogni conto nelle Impostazioni.
 
 ### Posso vedere tutti i miei conti insieme?
-Sì. **Unisci i conti** li mostra come uno solo, e **Separa i conti** li divide di nuovo. Puoi anche mostrare o nascondere ogni conto. Se i tuoi conti sono in valute diverse, unirli ti chiede un tasso di cambio per ciascuna e mostra tutto in una sola valuta a quei tassi. Ciò che è salvato in ogni conto non cambia, e **Modifica tassi** ti permette di aggiornarli. Per vedere un conto in un’altra valuta, usa il pulsante di copia accanto al suo nome: scegli la valuta, inserisci il tasso e viene creata una copia del conto con tutti gli importi convertiti. L’originale resta com’era.
+Sì. **Unisci i conti** li mostra come uno solo, e **Separa i conti** li divide di nuovo. Puoi anche mostrare o nascondere ogni conto. Se i tuoi conti sono in valute diverse, unirli ti chiede un tasso di cambio per ciascuna e mostra tutto in una sola valuta a quei tassi. Ciò che è salvato in ogni conto non cambia, e **Modifica tassi** ti permette di aggiornarli. Per vedere un conto in un’altra valuta, usa il pulsante con due monete e delle frecce accanto al suo nome (**Copia in un’altra valuta**): scegli la valuta, inserisci il tasso e viene creata una copia del conto con tutti gli importi convertiti. L’originale resta com’era.
 
 ### Cosa succede se rimuovo un conto?
 Le sue transazioni vengono eliminate insieme al conto. Prima ti viene chiesto di confermare.

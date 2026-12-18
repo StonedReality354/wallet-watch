@@ -159,13 +159,13 @@ En tunn linje i förloppsstapeln för varje mål visar var du skulle vara med en
 ## Konton
 
 ### Kan jag hålla olika bankkonton isär?
-Ja. Du kan ha upp till 20 konton:
+Ja. Du kan ha upp till 12 konton:
 - lägg till ett med knappen **+** högst upp;
 - välj ett konto när du importerar, så att dess kontoutdrag stannar där;
 - namnge varje konto i Inställningar.
 
 ### Kan jag se alla mina konton tillsammans?
-Ja. **Slå ihop konton** visar dem som ett, och **Dela upp konton** delar upp dem igen. Du kan också visa eller dölja varje konto. Om dina konton är i olika valutor ber sammanslagningen om en växelkurs för var och en och visar allt i en valuta med de kurserna. Det som sparats på varje konto ändras inte, och med **Ändra kurser** kan du uppdatera kurserna. För att se ett konto i en annan valuta, använd kopieringsknappen bredvid dess namn: välj valuta, ange kursen, så skapas en kopia av kontot med alla belopp omräknade. Originalet förblir som det var.
+Ja. **Slå ihop konton** visar dem som ett, och **Dela upp konton** delar upp dem igen. Du kan också visa eller dölja varje konto. Om dina konton är i olika valutor ber sammanslagningen om en växelkurs för var och en och visar allt i en valuta med de kurserna. Det som sparats på varje konto ändras inte, och med **Ändra kurser** kan du uppdatera kurserna. För att se ett konto i en annan valuta, använd knappen med två mynt och pilar bredvid dess namn (**Kopiera i annan valuta**): välj valuta, ange kursen, så skapas en kopia av kontot med alla belopp omräknade. Originalet förblir som det var.
 
 ### Vad händer om jag tar bort ett konto?
 Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.

@@ -159,13 +159,13 @@ Een dunne lijn op de voortgangsbalk van elk doel laat zien waar je bij een gelij
 ## Rekeningen
 
 ### Kan ik verschillende bankrekeningen gescheiden houden?
-Ja. Je kunt tot 20 rekeningen hebben:
+Ja. Je kunt tot 12 rekeningen hebben:
 - voeg er een toe met de knop **+** bovenaan;
 - kies een rekening als je importeert, zodat de afschriften daar blijven;
 - geef elke rekening een naam in Instellingen.
 
 ### Kan ik al mijn rekeningen samen zien?
-Ja. **Rekeningen samenvoegen** toont ze als één geheel, en **Rekeningen scheiden** splitst ze weer. Je kunt ook elke rekening tonen of verbergen. Staan je rekeningen in verschillende valuta, dan vraagt samenvoegen om een wisselkoers voor elke valuta en toont alles in één valuta tegen die koersen. Wat in elke rekening is opgeslagen verandert niet, en met **Koersen wijzigen** pas je de koersen aan. Om een rekening in een andere valuta te zien, gebruik je de kopieerknop naast de naam: kies de valuta, vul de koers in, en er wordt een kopie van de rekening gemaakt met alle bedragen omgerekend. Het origineel blijft zoals het was.
+Ja. **Rekeningen samenvoegen** toont ze als één geheel, en **Rekeningen scheiden** splitst ze weer. Je kunt ook elke rekening tonen of verbergen. Staan je rekeningen in verschillende valuta, dan vraagt samenvoegen om een wisselkoers voor elke valuta en toont alles in één valuta tegen die koersen. Wat in elke rekening is opgeslagen verandert niet, en met **Koersen wijzigen** pas je de koersen aan. Om een rekening in een andere valuta te zien, gebruik je de knop met twee munten en pijlen naast de naam (**Kopiëren in andere valuta**): kies de valuta, vul de koers in, en er wordt een kopie van de rekening gemaakt met alle bedragen omgerekend. Het origineel blijft zoals het was.
 
 ### Wat gebeurt er als ik een rekening verwijder?
 De transacties ervan worden mee verwijderd. Je wordt eerst gevraagd om te bevestigen.

@@ -159,13 +159,13 @@ Un trait fin sur la barre de progression de chaque objectif indique où vous en 
 ## Comptes
 
 ### Puis-je séparer différents comptes bancaires ?
-Oui. Vous pouvez avoir jusqu’à 20 comptes :
+Oui. Vous pouvez avoir jusqu’à 12 comptes :
 - ajoutez-en un avec le bouton **+** en haut ;
 - choisissez un compte au moment d’importer, pour que ses relevés y restent ;
 - nommez chaque compte dans les Réglages.
 
 ### Puis-je voir tous mes comptes ensemble ?
-Oui. **Combiner les comptes** les affiche comme un seul, et **Séparer les comptes** les sépare de nouveau. Vous pouvez aussi afficher ou masquer chaque compte. Si vos comptes sont dans des devises différentes, les combiner vous demande un taux de change pour chacun et affiche tout dans une seule devise à ces taux. Ce qui est enregistré dans chaque compte ne change pas, et **Modifier les taux** vous permet de les mettre à jour. Pour voir un compte dans une autre devise, utilisez le bouton de copie à côté de son nom : choisissez la devise, saisissez le taux, et une copie du compte est créée avec tous les montants convertis. L'original reste tel quel.
+Oui. **Combiner les comptes** les affiche comme un seul, et **Séparer les comptes** les sépare de nouveau. Vous pouvez aussi afficher ou masquer chaque compte. Si vos comptes sont dans des devises différentes, les combiner vous demande un taux de change pour chacun et affiche tout dans une seule devise à ces taux. Ce qui est enregistré dans chaque compte ne change pas, et **Modifier les taux** vous permet de les mettre à jour. Pour voir un compte dans une autre devise, utilisez le bouton avec deux pièces et des flèches à côté de son nom (**Copier dans une autre devise**) : choisissez la devise, saisissez le taux, et une copie du compte est créée avec tous les montants convertis. L'original reste tel quel.
 
 ### Que se passe-t-il si je supprime un compte ?
 Ses transactions sont supprimées avec lui. On vous demande d’abord de confirmer.

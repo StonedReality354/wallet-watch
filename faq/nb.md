@@ -159,13 +159,13 @@ En tynn linje på hvert måls fremdriftslinje viser hvor du ville vært i jevnt 
 ## Kontoer
 
 ### Kan jeg holde ulike bankkontoer adskilt?
-Ja. Du kan ha opptil 20 kontoer:
+Ja. Du kan ha opptil 12 kontoer:
 - legg til en med **+**-knappen øverst;
 - velg en konto når du importerer, slik at kontoutskriftene blir værende med den;
 - gi hver konto et navn i Innstillinger.
 
 ### Kan jeg se alle kontoene mine samlet?
-Ja. **Kombiner kontoer** viser dem som én, og **Skill kontoer** deler dem opp igjen. Du kan også vise eller skjule hver konto. Hvis kontoene dine er i ulike valutaer, blir du bedt om en vekselkurs for hver når du kombinerer, og alt vises i én valuta etter disse kursene. Det som er lagret på hver konto, endres ikke, og med **Endre kurser** kan du oppdatere kursene. For å se en konto i en annen valuta bruker du kopieringsknappen ved siden av navnet: velg valutaen, skriv inn kursen, og det opprettes en kopi av kontoen med alle beløp omregnet. Den opprinnelige kontoen forblir uendret.
+Ja. **Kombiner kontoer** viser dem som én, og **Skill kontoer** deler dem opp igjen. Du kan også vise eller skjule hver konto. Hvis kontoene dine er i ulike valutaer, blir du bedt om en vekselkurs for hver når du kombinerer, og alt vises i én valuta etter disse kursene. Det som er lagret på hver konto, endres ikke, og med **Endre kurser** kan du oppdatere kursene. For å se en konto i en annen valuta bruker du knappen med to mynter og piler ved siden av navnet (**Kopi i en annen valuta**): velg valutaen, skriv inn kursen, og det opprettes en kopi av kontoen med alle beløp omregnet. Den opprinnelige kontoen forblir uendret.
 
 ### Hva skjer hvis jeg fjerner en konto?
 Transaksjonene på den slettes sammen med den. Du blir bedt om å bekrefte først.

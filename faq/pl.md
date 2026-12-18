@@ -159,13 +159,13 @@ Cienka linia na pasku postępu każdego celu pokazuje, gdzie byłbyś przy równ
 ## Konta
 
 ### Czy mogę oddzielić różne konta bankowe?
-Tak. Możesz mieć do 20 kont:
+Tak. Możesz mieć do 12 kont:
 - dodaj konto przyciskiem **+** u góry;
 - przy imporcie wybierz konto, aby jego wyciągi pozostały przy nim;
 - nadaj każdemu kontu nazwę w Ustawieniach.
 
 ### Czy mogę zobaczyć wszystkie konta razem?
-Tak. **Połącz konta** pokazuje je jako jedno, a **Rozdziel konta** ponownie je rozdziela. Możesz też pokazać lub ukryć każde konto. Jeśli konta są w różnych walutach, przy łączeniu pojawi się prośba o kurs wymiany dla każdego z nich, a wszystko zostanie pokazane w jednej walucie według tych kursów. To, co zapisano na każdym koncie, się nie zmienia, a **Zmień kursy** pozwala zaktualizować kursy. Aby zobaczyć konto w innej walucie, użyj przycisku kopiowania obok jego nazwy: wybierz walutę, wpisz kurs, a powstanie kopia konta z przeliczonymi wszystkimi kwotami. Oryginalne konto pozostaje bez zmian.
+Tak. **Połącz konta** pokazuje je jako jedno, a **Rozdziel konta** ponownie je rozdziela. Możesz też pokazać lub ukryć każde konto. Jeśli konta są w różnych walutach, przy łączeniu pojawi się prośba o kurs wymiany dla każdego z nich, a wszystko zostanie pokazane w jednej walucie według tych kursów. To, co zapisano na każdym koncie, się nie zmienia, a **Zmień kursy** pozwala zaktualizować kursy. Aby zobaczyć konto w innej walucie, użyj przycisku z dwiema monetami i strzałkami obok jego nazwy (**Kopia w innej walucie**): wybierz walutę, wpisz kurs, a powstanie kopia konta z przeliczonymi wszystkimi kwotami. Oryginalne konto pozostaje bez zmian.
 
 ### Co się stanie, jeśli usunę konto?
 Jego transakcje zostaną usunięte razem z nim. Najpierw zostaniesz poproszony o potwierdzenie.

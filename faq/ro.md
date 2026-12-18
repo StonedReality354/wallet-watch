@@ -159,13 +159,13 @@ O linie subțire pe bara de progres a fiecărui obiectiv arată unde ai fi într
 ## Conturi
 
 ### Pot ține separat conturi bancare diferite?
-Da. Poți avea până la 20 de conturi:
+Da. Poți avea până la 12 conturi:
 - adaugă unul cu butonul **+** din partea de sus;
 - alege un cont când imporți, ca extrasele sale să rămână cu el;
 - denumește fiecare cont în Setări.
 
 ### Pot vedea toate conturile împreună?
-Da. **Combină conturile** le afișează ca pe unul singur, iar **Separă conturile** le desparte din nou. Poți și afișa sau ascunde fiecare cont. Dacă ai conturi în monede diferite, la combinare ți se cere un curs de schimb pentru fiecare și totul se afișează într-o singură monedă la acele cursuri. Ce este salvat în fiecare cont nu se schimbă, iar **Schimbă cursurile** îți permite să actualizezi cursurile. Ca să vezi un cont în altă monedă, folosește butonul de copiere de lângă numele lui: alege moneda, introdu cursul și se creează o copie a contului cu fiecare sumă convertită. Contul original rămâne neschimbat.
+Da. **Combină conturile** le afișează ca pe unul singur, iar **Separă conturile** le desparte din nou. Poți și afișa sau ascunde fiecare cont. Dacă ai conturi în monede diferite, la combinare ți se cere un curs de schimb pentru fiecare și totul se afișează într-o singură monedă la acele cursuri. Ce este salvat în fiecare cont nu se schimbă, iar **Schimbă cursurile** îți permite să actualizezi cursurile. Ca să vezi un cont în altă monedă, folosește butonul cu două monede și săgeți de lângă numele lui (**Copie în altă monedă**): alege moneda, introdu cursul și se creează o copie a contului cu fiecare sumă convertită. Contul original rămâne neschimbat.
 
 ### Ce se întâmplă dacă elimin un cont?
 Tranzacțiile lui sunt șterse odată cu el. Mai întâi ți se cere confirmarea.

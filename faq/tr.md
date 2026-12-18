@@ -159,13 +159,13 @@ Her hedefin ilerleme çubuğundaki ince bir çizgi, eşit bir hızla nerede olac
 ## Hesaplar
 
 ### Farklı banka hesaplarını ayrı tutabilir miyim?
-Evet. En fazla 20 hesabınız olabilir:
+Evet. En fazla 12 hesabınız olabilir:
 - üstteki **+** düğmesiyle bir hesap ekleyin;
 - içe aktarırken bir hesap seçin, böylece ekstreleri o hesapta kalır;
 - Ayarlar'da her hesaba bir ad verin.
 
 ### Tüm hesaplarımı birlikte görebilir miyim?
-Evet. **Hesapları birleştir** onları tek bir hesap olarak gösterir, **Hesapları ayır** ise yeniden ayırır. Her hesabı gösterebilir veya gizleyebilirsiniz de. Hesaplarınız farklı para birimlerindeyse, birleştirirken her biri için bir döviz kuru sorulur ve her şey bu kurlarla tek bir para biriminde gösterilir. Her hesapta kayıtlı olanlar değişmez ve kurları **Kurları değiştir** ile güncelleyebilirsiniz. Bir hesabı başka bir para biriminde görmek için adının yanındaki kopyala düğmesini kullanın: para birimini seçin, kuru girin; tüm tutarları dönüştürülmüş bir hesap kopyası oluşturulur. Asıl hesap olduğu gibi kalır.
+Evet. **Hesapları birleştir** onları tek bir hesap olarak gösterir, **Hesapları ayır** ise yeniden ayırır. Her hesabı gösterebilir veya gizleyebilirsiniz de. Hesaplarınız farklı para birimlerindeyse, birleştirirken her biri için bir döviz kuru sorulur ve her şey bu kurlarla tek bir para biriminde gösterilir. Her hesapta kayıtlı olanlar değişmez ve kurları **Kurları değiştir** ile güncelleyebilirsiniz. Bir hesabı başka bir para biriminde görmek için adının yanındaki iki madeni para ve oklu düğmeyi (**Başka para biriminde kopya**) kullanın: para birimini seçin, kuru girin; tüm tutarları dönüştürülmüş bir hesap kopyası oluşturulur. Asıl hesap olduğu gibi kalır.
 
 ### Bir hesabı kaldırırsam ne olur?
 İşlemleri de onunla birlikte silinir. Önce onaylamanız istenir.

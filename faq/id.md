@@ -159,13 +159,13 @@ Garis tipis di bilah kemajuan setiap target menunjukkan posisi Anda jika lajunya
 ## Rekening
 
 ### Bisakah saya memisahkan rekening bank yang berbeda?
-Bisa. Anda bisa punya hingga 20 rekening:
+Bisa. Anda bisa punya hingga 12 rekening:
 - tambahkan dengan tombol **+** di bagian atas;
 - pilih rekening saat mengimpor, agar rekening korannya tetap di sana;
 - beri nama setiap rekening di Pengaturan.
 
 ### Bisakah saya melihat semua rekening sekaligus?
-Bisa. **Gabungkan rekening** menampilkannya sebagai satu, dan **Pisahkan rekening** memisahkannya lagi. Anda juga bisa menampilkan atau menyembunyikan setiap rekening. Jika rekening Anda dalam mata uang berbeda, menggabungkannya akan meminta kurs untuk masing-masing dan menampilkan semuanya dalam satu mata uang dengan kurs tersebut. Isi yang tersimpan di setiap rekening tidak berubah, dan **Ubah kurs** memungkinkan Anda memperbarui kurs. Untuk melihat rekening dalam mata uang lain, gunakan tombol salin di samping namanya: pilih mata uangnya, masukkan kursnya, lalu salinan rekening dibuat dengan setiap jumlah dikonversi. Rekening aslinya tetap seperti semula.
+Bisa. **Gabungkan rekening** menampilkannya sebagai satu, dan **Pisahkan rekening** memisahkannya lagi. Anda juga bisa menampilkan atau menyembunyikan setiap rekening. Jika rekening Anda dalam mata uang berbeda, menggabungkannya akan meminta kurs untuk masing-masing dan menampilkan semuanya dalam satu mata uang dengan kurs tersebut. Isi yang tersimpan di setiap rekening tidak berubah, dan **Ubah kurs** memungkinkan Anda memperbarui kurs. Untuk melihat rekening dalam mata uang lain, gunakan tombol bergambar dua koin dan panah di samping namanya (**Salin dalam mata uang lain**): pilih mata uangnya, masukkan kursnya, lalu salinan rekening dibuat dengan setiap jumlah dikonversi. Rekening aslinya tetap seperti semula.
 
 ### Apa yang terjadi jika saya menghapus rekening?
 Transaksinya ikut terhapus. Anda diminta mengonfirmasi lebih dulu.

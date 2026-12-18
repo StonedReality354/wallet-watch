@@ -159,13 +159,13 @@ Una línea fina en la barra de progreso de cada objetivo indica dónde estarías
 ## Cuentas
 
 ### ¿Puedo mantener separadas distintas cuentas bancarias?
-Sí. Puedes tener hasta 20 cuentas:
+Sí. Puedes tener hasta 12 cuentas:
 - añade una con el botón **+** de arriba;
 - elige una cuenta al importar, para que sus extractos se queden en ella;
 - pon nombre a cada cuenta en Ajustes.
 
 ### ¿Puedo ver todas mis cuentas juntas?
-Sí. **Combinar cuentas** las muestra como una sola, y **Separar cuentas** las vuelve a separar. También puedes mostrar u ocultar cada cuenta. Si tus cuentas están en monedas distintas, al combinarlas se te pide un tipo de cambio para cada una y todo se muestra en una sola moneda con esos tipos. Lo guardado en cada cuenta no cambia, y **Cambiar tipos de cambio** te permite actualizarlos. Para ver una cuenta en otra moneda, usa el botón de copiar junto a su nombre: elige la moneda, escribe el tipo de cambio y se crea una copia de la cuenta con todos los importes convertidos. La original no cambia.
+Sí. **Combinar cuentas** las muestra como una sola, y **Separar cuentas** las vuelve a separar. También puedes mostrar u ocultar cada cuenta. Si tus cuentas están en monedas distintas, al combinarlas se te pide un tipo de cambio para cada una y todo se muestra en una sola moneda con esos tipos. Lo guardado en cada cuenta no cambia, y **Cambiar tipos de cambio** te permite actualizarlos. Para ver una cuenta en otra moneda, usa el botón con dos monedas y flechas junto a su nombre (**Copiar en otra moneda**): elige la moneda, escribe el tipo de cambio y se crea una copia de la cuenta con todos los importes convertidos. La original no cambia.
 
 ### ¿Qué pasa si elimino una cuenta?
 Sus movimientos se borran con ella. Antes se te pide que lo confirmes.

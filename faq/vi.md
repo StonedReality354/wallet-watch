@@ -159,13 +159,13 @@ Thanh tiến độ của mỗi mục tiêu có một vạch mảnh cho thấy b�
 ## Tài khoản
 
 ### Tôi có thể tách riêng các tài khoản ngân hàng khác nhau không?
-Có. Bạn có thể có tối đa 20 tài khoản:
+Có. Bạn có thể có tối đa 12 tài khoản:
 - thêm tài khoản bằng nút **+** ở trên cùng;
 - chọn tài khoản khi nhập, để sao kê của tài khoản đó ở yên trong đó;
 - đặt tên cho từng tài khoản trong Cài đặt.
 
 ### Tôi có thể xem tất cả tài khoản cùng lúc không?
-Có. **Gộp tài khoản** hiển thị chúng như một tài khoản, và **Tách tài khoản** tách chúng ra lại. Bạn cũng có thể hiện hoặc ẩn từng tài khoản. Nếu các tài khoản dùng tiền tệ khác nhau, khi gộp ứng dụng sẽ hỏi tỷ giá cho từng tài khoản và hiển thị mọi thứ theo một tiền tệ với các tỷ giá đó. Dữ liệu đã lưu trong từng tài khoản không thay đổi, và **Đổi tỷ giá** cho phép bạn cập nhật tỷ giá. Để xem một tài khoản bằng tiền tệ khác, dùng nút sao chép cạnh tên tài khoản: chọn tiền tệ, nhập tỷ giá, và một bản sao của tài khoản được tạo với mọi số tiền đã quy đổi. Tài khoản gốc vẫn giữ nguyên.
+Có. **Gộp tài khoản** hiển thị chúng như một tài khoản, và **Tách tài khoản** tách chúng ra lại. Bạn cũng có thể hiện hoặc ẩn từng tài khoản. Nếu các tài khoản dùng tiền tệ khác nhau, khi gộp ứng dụng sẽ hỏi tỷ giá cho từng tài khoản và hiển thị mọi thứ theo một tiền tệ với các tỷ giá đó. Dữ liệu đã lưu trong từng tài khoản không thay đổi, và **Đổi tỷ giá** cho phép bạn cập nhật tỷ giá. Để xem một tài khoản bằng tiền tệ khác, dùng nút có hình hai đồng xu và mũi tên cạnh tên tài khoản (**Bản sao bằng tiền tệ khác**): chọn tiền tệ, nhập tỷ giá, và một bản sao của tài khoản được tạo với mọi số tiền đã quy đổi. Tài khoản gốc vẫn giữ nguyên.
 
 ### Điều gì xảy ra nếu tôi xóa một tài khoản?
 Các giao dịch của tài khoản đó cũng bị xóa theo. Bạn sẽ được yêu cầu xác nhận trước.
