@@ -105,7 +105,7 @@ The version is set in [version.properties](version.properties) and shown at the 
 
 ## Test data
 
-[dummy-data](dummy-data) has 12 months of made-up bank statements (October 2025 to September 2026), each as a CSV, a PDF, an OFX, a QIF and an Excel file, for trying the app out. `tools/make-dummy-statements.ps1` makes them. Every name in them is fictional.
+[sample-data](sample-data) has 12 months of made-up bank statements (October 2025 to September 2026), each as a CSV, a PDF, an OFX, a QIF and an Excel file, for trying the app out. `tools/make-dummy-statements.ps1` makes them. Every name in them is fictional.
 
 ## Licence
 

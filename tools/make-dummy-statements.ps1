@@ -1,7 +1,7 @@
 param(
     [string]$Start = '2025-10-01',
     [int]$Months = 12,
-    [string]$OutDir = (Join-Path $PSScriptRoot '..\dummy-data'),
+    [string]$OutDir = (Join-Path $PSScriptRoot '..\sample-data'),
     [double]$OpeningBalance = 2450.00,
     [int]$Seed = 20251001
 )

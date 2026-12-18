@@ -1,7 +1,7 @@
 param(
     [string]$Start = '2026-09-01',
     [int]$Months = 3,
-    [string]$Out = (Join-Path $PSScriptRoot '..\dummy-data\dummy-3-months.csv'),
+    [string]$Out = (Join-Path $PSScriptRoot '..\sample-data\dummy-3-months.csv'),
     [int]$Seed = 20261217
 )
 
