@@ -15,7 +15,7 @@ No. Wallet Watch non si collega mai alla tua banca né a nient’altro. Scarichi
 Su Android 11 o versioni successive. Si installa dal file APK nella pagina delle versioni del progetto su GitHub, e le versioni successive si installano come aggiornamenti senza perdere i tuoi dati.
 
 ### Cosa mostrano i dati di esempio?
-Finché non importi i tuoi estratti conto, la dashboard mostra cifre inventate per farti vedere come funziona tutto. Un avviso «Dati di esempio» in alto te lo ricorda. Importando i tuoi estratti conto, i dati di esempio vengono sostituiti.
+Finché non importi i tuoi estratti conto, la dashboard mostra cifre inventate per farti vedere come funziona tutto. Un’etichetta «Dati di esempio» accanto al titolo di ogni sezione te lo ricorda. Importando i tuoi estratti conto, i dati di esempio vengono sostituiti.
 
 ---
 
@@ -31,7 +31,7 @@ Finché non importi i tuoi estratti conto, la dashboard mostra cifre inventate p
 Puoi scegliere fino a 12 file alla volta. Ogni file può arrivare a 20 MB.
 
 ### Come importo?
-Tocca **Importa estratti conto** in alto nella dashboard e scegli i tuoi file. Su un computer puoi anche trascinare i file in un punto qualsiasi della pagina. Per i dati CSV, OFX o QIF puoi anche incollare il contenuto del file nella casella sotto **Usa i tuoi dati** e toccare **Carica i dati incollati**.
+Tocca **Importa** in alto nella dashboard e scegli i tuoi file. Su un computer puoi anche trascinare i file in un punto qualsiasi della pagina. Per i dati CSV, OFX o QIF puoi anche incollare il contenuto del file nella casella sotto **Usa i tuoi dati** e toccare **Carica i dati incollati**.
 
 ### Posso controllare cosa viene importato prima che sia salvato?
 Sì. Ogni importazione apre una schermata di verifica con le transazioni trovate, e non viene salvato nulla finché non confermi. In quella schermata puoi:
@@ -285,7 +285,7 @@ Wallet Watch si apre sempre bloccata. La prima volta che la usi scegli come sblo
 Puoi cambiarlo più tardi in **Impostazioni → Blocco dell’app**. Prima ti verrà chiesto di confermare che sei tu.
 
 ### Quando si blocca di nuovo?
-Appena esci dall’app: passando a un’altra app, andando alla schermata Home o spegnendo lo schermo. Resta sbloccata per un breve momento mentre scegli i file da importare o dove salvare un’esportazione. Lo stesso vale mentre l’elenco di condivisione è aperto. Quando usi Indietro nella dashboard, ti viene chiesto se vuoi **Uscire** dall’app o **Bloccarla**, che la lascia aperta dietro il blocco. Puoi anche bloccarla subito con il pulsante a forma di lucchetto in alto nella dashboard.
+Appena esci dall’app: passando a un’altra app, andando alla schermata Home o spegnendo lo schermo. Resta sbloccata per un breve momento mentre scegli i file da importare o dove salvare un’esportazione. Lo stesso vale mentre l’elenco di condivisione è aperto. Quando usi Indietro nella dashboard, ti viene chiesto se vuoi **Uscire** dall’app o **Bloccarla**, che la lascia aperta dietro il blocco.
 
 ### E se qualcuno continua a provare a indovinare il mio codice o la mia sequenza?
 Dopo 5 tentativi sbagliati, ogni nuovo errore comporta un’attesa. La prima attesa è di 30 secondi e ognuna delle successive raddoppia, fino a circa 32 minuti. Cambiare l’ora del telefono non accorcia l’attesa.

@@ -15,7 +15,7 @@ No. Wallet Watch never connects to your bank or to anything else. You download s
 Android 11 or newer. It's installed from the APK file on the project's GitHub releases page, and later versions install as updates without losing your data.
 
 ### What does the sample data show?
-Until you import your own statements, the dashboard shows made-up figures so you can see how everything works. A "Sample data" note at the top reminds you. Importing your own statements replaces the sample data.
+Until you import your own statements, the dashboard shows made-up figures so you can see how everything works. A "Sample data" badge beside each section's heading reminds you. Importing your own statements replaces the sample data.
 
 ---
 
@@ -31,7 +31,7 @@ Until you import your own statements, the dashboard shows made-up figures so you
 You can pick up to 12 files at a time. Each file can be up to 20 MB.
 
 ### How do I import?
-Tap **Import statements** at the top of the dashboard and pick your files. On a computer you can also drop files anywhere on the page. For CSV, OFX or QIF data you can also paste the file's contents into the box under **Use your own data** and tap **Load pasted data**.
+Tap **Import** at the top of the dashboard and pick your files. On a computer you can also drop files anywhere on the page. For CSV, OFX or QIF data you can also paste the file's contents into the box under **Use your own data** and tap **Load pasted data**.
 
 ### Can I check what's being imported before it's saved?
 Yes. Every import opens a review screen listing the transactions found, and nothing is saved until you confirm. On that screen you can:
@@ -285,7 +285,7 @@ Wallet Watch always opens locked. The first time you use it, you choose how to u
 You can change this later in **Settings → App lock**. You'll be asked to confirm it's you first.
 
 ### When does it lock again?
-As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. The same applies while the share list is open. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock. You can also lock it straight away with the padlock button at the top of the dashboard.
+As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. The same applies while the share list is open. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock.
 
 ### What if someone keeps guessing my code or pattern?
 After 5 wrong tries, each further wrong try brings a wait. The first wait is 30 seconds, and each one after that doubles, up to about 32 minutes. Changing the phone's clock doesn't shorten the wait.

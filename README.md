@@ -68,7 +68,7 @@ By installing or using Wallet Watch you accept these risks. If you find a bug, p
 The Android app is designed so your financial data stays yours:
 
 - **No internet.** The app doesn't ask for internet access, so Android blocks every connection.
-- **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it, or straight away with the padlock button at the top of the dashboard.
+- **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it.
 - **Encrypted storage.** Your data is encrypted with AES-256-GCM using a key held in the Android Keystore.
 - **No screenshots.** Screenshots and screen recording are blocked, and the app is blanked in the recent-apps view.
 - **No backups.** Cloud backup and device-to-device transfer are turned off, so your data can't leave in a backup.

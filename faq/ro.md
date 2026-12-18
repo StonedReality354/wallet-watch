@@ -15,7 +15,7 @@ Nu. Wallet Watch nu se conectează niciodată la banca ta sau la altceva. Descar
 Pe Android 11 sau mai nou. Se instalează din fișierul APK de pe pagina de versiuni a proiectului pe GitHub, iar versiunile următoare se instalează ca actualizări fără să-ți pierzi datele.
 
 ### Ce arată datele exemplu?
-Până când imporți propriile extrase, tabloul arată cifre inventate ca să vezi cum funcționează totul. Nota „Date exemplu” din partea de sus îți amintește acest lucru. Când imporți propriile extrase, datele tale le înlocuiesc pe cele exemplu.
+Până când imporți propriile extrase, tabloul arată cifre inventate ca să vezi cum funcționează totul. Eticheta „Date exemplu” de lângă titlul fiecărei secțiuni îți amintește acest lucru. Când imporți propriile extrase, datele tale le înlocuiesc pe cele exemplu.
 
 ---
 
@@ -31,7 +31,7 @@ Până când imporți propriile extrase, tabloul arată cifre inventate ca să v
 Poți alege până la 12 fișiere odată. Fiecare fișier poate avea până la 20 MB.
 
 ### Cum import?
-Atinge **Importă extrase** în partea de sus a tabloului și alege fișierele. Pe un computer poți și să plasezi fișierele oriunde pe pagină. Pentru date CSV, OFX sau QIF poți și să lipești conținutul fișierului în caseta de sub **Folosește datele tale** și să atingi **Încarcă datele lipite**.
+Atinge **Importă** în partea de sus a tabloului și alege fișierele. Pe un computer poți și să plasezi fișierele oriunde pe pagină. Pentru date CSV, OFX sau QIF poți și să lipești conținutul fișierului în caseta de sub **Folosește datele tale** și să atingi **Încarcă datele lipite**.
 
 ### Pot vedea ce se importă înainte să fie salvat?
 Da. Fiecare import deschide un ecran de verificare cu tranzacțiile găsite și nimic nu se salvează până nu confirmi. Pe acel ecran poți:
@@ -285,7 +285,7 @@ Wallet Watch se deschide mereu blocat. La prima utilizare alegi cum îl debloche
 Poți schimba asta mai târziu în **Setări → Blocarea aplicației**. Mai întâi ți se va cere să confirmi că ești tu.
 
 ### Când se blochează din nou?
-Imediat ce părăsești aplicația: când treci la altă aplicație, mergi la ecranul principal sau stingi ecranul. Rămâne deblocată pentru scurt timp cât alegi fișiere de importat sau locul unde salvezi un export. La fel se întâmplă cât timp lista de distribuire este deschisă. Când folosești înapoi pe tablou, ești întrebat dacă vrei **Ieșire** din aplicație sau **Blochează**, care o lasă deschisă în spatele blocării. O poți și bloca imediat cu butonul cu lacăt din partea de sus a tabloului.
+Imediat ce părăsești aplicația: când treci la altă aplicație, mergi la ecranul principal sau stingi ecranul. Rămâne deblocată pentru scurt timp cât alegi fișiere de importat sau locul unde salvezi un export. La fel se întâmplă cât timp lista de distribuire este deschisă. Când folosești înapoi pe tablou, ești întrebat dacă vrei **Ieșire** din aplicație sau **Blochează**, care o lasă deschisă în spatele blocării.
 
 ### Ce se întâmplă dacă cineva tot ghicește codul sau modelul meu?
 După 5 încercări greșite, fiecare încercare greșită următoare impune o așteptare. Prima așteptare este de 30 de secunde, iar fiecare următoare se dublează, până la aproximativ 32 de minute. Schimbarea ceasului telefonului nu scurtează așteptarea.

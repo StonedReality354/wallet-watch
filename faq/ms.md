@@ -15,7 +15,7 @@ Tidak. Wallet Watch tidak sekali-kali bersambung ke bank anda atau apa-apa yang 
 Android 11 atau lebih baharu. Ia dipasang daripada fail APK di halaman keluaran GitHub projek, dan versi seterusnya dipasang sebagai kemas kini tanpa kehilangan data anda.
 
 ### Apakah yang ditunjukkan oleh data contoh?
-Sehingga anda mengimport penyata anda sendiri, papan pemuka menunjukkan angka rekaan supaya anda dapat melihat cara semuanya berfungsi. Nota "Data contoh" di bahagian atas mengingatkan anda tentang perkara ini. Apabila anda mengimport penyata anda sendiri, data anda menggantikan data contoh.
+Sehingga anda mengimport penyata anda sendiri, papan pemuka menunjukkan angka rekaan supaya anda dapat melihat cara semuanya berfungsi. Lencana "Data contoh" di sebelah tajuk setiap bahagian mengingatkan anda tentang perkara ini. Apabila anda mengimport penyata anda sendiri, data anda menggantikan data contoh.
 
 ---
 
@@ -31,7 +31,7 @@ Sehingga anda mengimport penyata anda sendiri, papan pemuka menunjukkan angka re
 Anda boleh memilih sehingga 12 fail pada satu masa. Setiap fail boleh bersaiz sehingga 20 MB.
 
 ### Bagaimanakah saya mengimport?
-Ketik **Import penyata** di bahagian atas papan pemuka dan pilih fail anda. Pada komputer, anda juga boleh melepaskan fail di mana-mana pada halaman. Untuk data CSV, OFX atau QIF, anda juga boleh menampal kandungan fail ke dalam kotak di bawah **Gunakan data anda sendiri** dan ketik **Muatkan data yang ditampal**.
+Ketik **Import** di bahagian atas papan pemuka dan pilih fail anda. Pada komputer, anda juga boleh melepaskan fail di mana-mana pada halaman. Untuk data CSV, OFX atau QIF, anda juga boleh menampal kandungan fail ke dalam kotak di bawah **Gunakan data anda sendiri** dan ketik **Muatkan data yang ditampal**.
 
 ### Bolehkah saya lihat apa yang diimport sebelum ia disimpan?
 Ya. Setiap import membuka skrin semakan yang menyenaraikan transaksi yang ditemui, dan tiada apa-apa disimpan sehingga anda mengesahkannya. Pada skrin itu anda boleh:
@@ -285,7 +285,7 @@ Wallet Watch sentiasa dibuka dalam keadaan berkunci. Pada penggunaan pertama, an
 Anda boleh mengubahnya kemudian dalam **Tetapan → Kunci aplikasi**. Anda akan diminta mengesahkan bahawa itu anda terlebih dahulu.
 
 ### Bilakah ia berkunci semula?
-Sebaik sahaja anda meninggalkan aplikasi: bertukar aplikasi, pergi ke skrin utama atau mematikan skrin. Ia kekal tidak berkunci seketika semasa anda memilih fail untuk diimport atau tempat menyimpan eksport. Begitu juga semasa senarai perkongsian dibuka. Apabila anda menggunakan kembali pada papan pemuka, anda ditanya sama ada mahu **Keluar** daripada aplikasi atau **Kunci**, yang mengekalkannya terbuka di sebalik kunci. Anda juga boleh menguncinya serta-merta dengan butang mangga di bahagian atas papan pemuka.
+Sebaik sahaja anda meninggalkan aplikasi: bertukar aplikasi, pergi ke skrin utama atau mematikan skrin. Ia kekal tidak berkunci seketika semasa anda memilih fail untuk diimport atau tempat menyimpan eksport. Begitu juga semasa senarai perkongsian dibuka. Apabila anda menggunakan kembali pada papan pemuka, anda ditanya sama ada mahu **Keluar** daripada aplikasi atau **Kunci**, yang mengekalkannya terbuka di sebalik kunci.
 
 ### Bagaimana jika seseorang terus meneka kod atau corak saya?
 Selepas 5 cubaan salah, setiap cubaan salah seterusnya memerlukan penantian. Penantian pertama ialah 30 saat, dan setiap yang berikutnya berganda, sehingga kira-kira 32 minit. Menukar jam telefon tidak memendekkan penantian.

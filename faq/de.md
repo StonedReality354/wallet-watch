@@ -15,7 +15,7 @@ Nein. Wallet Watch verbindet sich nie mit deiner Bank oder mit irgendetwas ander
 Auf Android 11 oder neuer. Sie wird mit der APK-Datei von der Release-Seite des Projekts auf GitHub installiert, und neuere Versionen werden als Update installiert, ohne dass deine Daten verloren gehen.
 
 ### Was zeigen die Beispieldaten?
-Bis du deine eigenen Auszüge importierst, zeigt die Übersicht erfundene Zahlen, damit du siehst, wie alles funktioniert. Ein Hinweis „Beispieldaten“ oben erinnert dich daran. Wenn du deine eigenen Auszüge importierst, ersetzen sie die Beispieldaten.
+Bis du deine eigenen Auszüge importierst, zeigt die Übersicht erfundene Zahlen, damit du siehst, wie alles funktioniert. Ein Hinweis „Beispieldaten“ neben jeder Abschnittsüberschrift erinnert dich daran. Wenn du deine eigenen Auszüge importierst, ersetzen sie die Beispieldaten.
 
 ---
 
@@ -31,7 +31,7 @@ Bis du deine eigenen Auszüge importierst, zeigt die Übersicht erfundene Zahlen
 Du kannst bis zu 12 Dateien auf einmal auswählen. Jede Datei darf bis zu 20 MB groß sein.
 
 ### Wie importiere ich?
-Tippe oben in der Übersicht auf **Auszüge importieren** und wähle deine Dateien aus. Am Computer kannst du Dateien auch irgendwo auf der Seite ablegen. CSV-, OFX- oder QIF-Daten kannst du außerdem in das Feld unter **Eigene Daten verwenden** einfügen und dann auf **Eingefügte Daten laden** tippen.
+Tippe oben in der Übersicht auf **Importieren** und wähle deine Dateien aus. Am Computer kannst du Dateien auch irgendwo auf der Seite ablegen. CSV-, OFX- oder QIF-Daten kannst du außerdem in das Feld unter **Eigene Daten verwenden** einfügen und dann auf **Eingefügte Daten laden** tippen.
 
 ### Kann ich prüfen, was importiert wird, bevor es gespeichert wird?
 Ja. Jeder Import öffnet eine Prüfansicht mit den gefundenen Buchungen, und nichts wird gespeichert, bevor du bestätigst. In dieser Ansicht kannst du:
@@ -285,7 +285,7 @@ Wallet Watch öffnet sich immer gesperrt. Beim ersten Mal wählst du, wie du ent
 Du kannst das später unter **Einstellungen → App-Sperre** ändern. Vorher musst du bestätigen, dass du es bist.
 
 ### Wann sperrt sie sich wieder?
-Sobald du die App verlässt: beim Wechsel zu einer anderen App, beim Gang zum Startbildschirm oder beim Ausschalten des Bildschirms. Kurz entsperrt bleibt sie, während du Dateien zum Import oder einen Speicherort für einen Export auswählst. Das gilt auch, solange die Teilen-Liste offen ist. Wenn du in der Übersicht Zurück nutzt, wirst du gefragt, ob du die App **Beenden** oder **Sperren** möchtest; beim Sperren bleibt sie hinter der Sperre geöffnet. Du kannst sie auch sofort mit dem Schloss-Knopf oben in der Übersicht sperren.
+Sobald du die App verlässt: beim Wechsel zu einer anderen App, beim Gang zum Startbildschirm oder beim Ausschalten des Bildschirms. Kurz entsperrt bleibt sie, während du Dateien zum Import oder einen Speicherort für einen Export auswählst. Das gilt auch, solange die Teilen-Liste offen ist. Wenn du in der Übersicht Zurück nutzt, wirst du gefragt, ob du die App **Beenden** oder **Sperren** möchtest; beim Sperren bleibt sie hinter der Sperre geöffnet.
 
 ### Was, wenn jemand immer wieder meinen Code oder mein Muster rät?
 Nach 5 falschen Versuchen folgt auf jeden weiteren Fehlversuch eine Wartezeit. Die erste dauert 30 Sekunden, jede weitere doppelt so lange, bis zu etwa 32 Minuten. Das Verstellen der Handyuhr verkürzt die Wartezeit nicht.

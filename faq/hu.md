@@ -15,7 +15,7 @@ Nem. A Wallet Watch soha nem kapcsolódik a bankodhoz vagy bármi máshoz. A kiv
 Android 11-en vagy újabbon. A projekt GitHub-kiadási oldalán található APK-fájlból telepíthető, a későbbi verziók pedig frissítésként települnek, az adataid elvesztése nélkül.
 
 ### Mit mutatnak a mintaadatok?
-Amíg nem importálod a saját kivonataidat, az irányítópult kitalált számokat mutat, hogy lásd, hogyan működik minden. A felül látható „Mintaadatok” megjegyzés erre emlékeztet. Ha importálod a saját kivonataidat, az adataid a mintaadatok helyére kerülnek.
+Amíg nem importálod a saját kivonataidat, az irányítópult kitalált számokat mutat, hogy lásd, hogyan működik minden. Az egyes szakaszok címe mellett látható „Mintaadatok” címke erre emlékeztet. Ha importálod a saját kivonataidat, az adataid a mintaadatok helyére kerülnek.
 
 ---
 
@@ -31,7 +31,7 @@ Amíg nem importálod a saját kivonataidat, az irányítópult kitalált számo
 Egyszerre legfeljebb 12 fájlt választhatsz. Minden fájl legfeljebb 20 MB lehet.
 
 ### Hogyan importálok?
-Koppints a **Kivonatok importálása** gombra az irányítópult tetején, és válaszd ki a fájljaidat. Számítógépen a fájlokat az oldal bármely pontjára is behúzhatod. CSV-, OFX- vagy QIF-adatoknál a fájl tartalmát a **Saját adatok használata** alatti mezőbe is beillesztheted, majd koppints a **Beillesztett adatok betöltése** gombra.
+Koppints a **Importálás** gombra az irányítópult tetején, és válaszd ki a fájljaidat. Számítógépen a fájlokat az oldal bármely pontjára is behúzhatod. CSV-, OFX- vagy QIF-adatoknál a fájl tartalmát a **Saját adatok használata** alatti mezőbe is beillesztheted, majd koppints a **Beillesztett adatok betöltése** gombra.
 
 ### Megnézhetem, mi kerül importálásra, mielőtt mentés történik?
 Igen. Minden importálás egy ellenőrző képernyőt nyit meg a talált tranzakciókkal, és semmi sem mentődik, amíg meg nem erősíted. Ezen a képernyőn:
@@ -285,7 +285,7 @@ A Wallet Watch mindig zárolva nyílik meg. Első használatkor kiválasztod, ho
 Ezt később a **Beállítások → Alkalmazászár** menüben módosíthatod. Előbb meg kell erősítened, hogy te vagy az.
 
 ### Mikor zárolódik újra?
-Amint elhagyod az alkalmazást: másik alkalmazásra váltasz, a kezdőképernyőre lépsz, vagy kikapcsolod a képernyőt. Rövid ideig feloldva marad, amíg az importálandó fájlokat vagy egy export mentési helyét választod ki. Ugyanez érvényes, amíg a megosztási lista nyitva van. Ha az irányítópulton a vissza gombot használod, megkérdezi, hogy **Kilépés** az alkalmazásból vagy **Zárolás**, amely a zár mögött nyitva hagyja. Az irányítópult tetején lévő lakat gombbal azonnal zárolhatod is.
+Amint elhagyod az alkalmazást: másik alkalmazásra váltasz, a kezdőképernyőre lépsz, vagy kikapcsolod a képernyőt. Rövid ideig feloldva marad, amíg az importálandó fájlokat vagy egy export mentési helyét választod ki. Ugyanez érvényes, amíg a megosztási lista nyitva van. Ha az irányítópulton a vissza gombot használod, megkérdezi, hogy **Kilépés** az alkalmazásból vagy **Zárolás**, amely a zár mögött nyitva hagyja.
 
 ### Mi van, ha valaki folyamatosan próbálja kitalálni a kódomat vagy mintámat?
 5 hibás próbálkozás után minden további hibás próbálkozás után várni kell. Az első várakozás 30 másodperc, és mindegyik további megduplázódik, nagyjából 32 percig. A telefon órájának átállítása nem rövidíti le a várakozást.

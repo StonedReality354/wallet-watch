@@ -15,7 +15,7 @@ No. Wallet Watch nunca se conecta a tu banco ni a ningún otro sitio. Tú mismo 
 En Android 11 o posterior. Se instala con el archivo APK de la página de versiones del proyecto en GitHub, y las versiones nuevas se instalan como actualizaciones sin perder tus datos.
 
 ### ¿Qué muestran los datos de ejemplo?
-Hasta que importas tus propios extractos, el panel muestra cifras inventadas para que veas cómo funciona todo. Un aviso de «Datos de ejemplo» arriba te lo recuerda. Al importar tus propios extractos, los datos de ejemplo se sustituyen.
+Hasta que importas tus propios extractos, el panel muestra cifras inventadas para que veas cómo funciona todo. Una etiqueta de «Datos de ejemplo» junto al título de cada sección te lo recuerda. Al importar tus propios extractos, los datos de ejemplo se sustituyen.
 
 ---
 
@@ -31,7 +31,7 @@ Hasta que importas tus propios extractos, el panel muestra cifras inventadas par
 Puedes elegir hasta 12 archivos a la vez. Cada archivo puede ocupar hasta 20 MB.
 
 ### ¿Cómo importo?
-Toca **Importar extractos** arriba en el panel y elige tus archivos. En un ordenador también puedes soltar los archivos en cualquier parte de la página. Con datos CSV, OFX o QIF también puedes pegar el contenido del archivo en el cuadro de **Usa tus propios datos** y tocar **Cargar datos pegados**.
+Toca **Importar** arriba en el panel y elige tus archivos. En un ordenador también puedes soltar los archivos en cualquier parte de la página. Con datos CSV, OFX o QIF también puedes pegar el contenido del archivo en el cuadro de **Usa tus propios datos** y tocar **Cargar datos pegados**.
 
 ### ¿Puedo revisar lo que se importa antes de guardarlo?
 Sí. Cada importación abre una pantalla de revisión con los movimientos encontrados, y no se guarda nada hasta que confirmas. En esa pantalla puedes:
@@ -285,7 +285,7 @@ Wallet Watch siempre se abre bloqueada. La primera vez que la usas, eliges cómo
 Puedes cambiarlo después en **Ajustes → Bloqueo de la app**. Antes se te pedirá que confirmes que eres tú.
 
 ### ¿Cuándo vuelve a bloquearse?
-En cuanto sales de la app: al cambiar de app, al ir a la pantalla de inicio o al apagar la pantalla. Sigue desbloqueada un momento mientras eliges archivos para importar o dónde guardar una exportación. Lo mismo ocurre mientras la lista para compartir está abierta. Si usas Atrás en el panel, se te pregunta si quieres **Salir** de la app o **Bloquear**la, lo que la deja abierta detrás del bloqueo. También puedes bloquearla al instante con el botón del candado, arriba en el panel.
+En cuanto sales de la app: al cambiar de app, al ir a la pantalla de inicio o al apagar la pantalla. Sigue desbloqueada un momento mientras eliges archivos para importar o dónde guardar una exportación. Lo mismo ocurre mientras la lista para compartir está abierta. Si usas Atrás en el panel, se te pregunta si quieres **Salir** de la app o **Bloquear**la, lo que la deja abierta detrás del bloqueo.
 
 ### ¿Y si alguien intenta adivinar mi código o mi patrón?
 Tras 5 intentos fallidos, cada nuevo fallo obliga a esperar. La primera espera es de 30 segundos y cada una de las siguientes se duplica, hasta unos 32 minutos. Cambiar la hora del teléfono no acorta la espera.

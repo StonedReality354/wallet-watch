@@ -15,7 +15,7 @@ Hindi. Hindi kailanman kumokonekta ang Wallet Watch sa bangko mo o sa anupaman. 
 Android 11 o mas bago. Ini-install ito mula sa APK file sa GitHub releases page ng proyekto, at ang mga susunod na bersyon ay ini-install bilang update nang hindi nawawala ang data mo.
 
 ### Ano ang ipinapakita ng halimbawang data?
-Hangga't hindi mo pa nai-import ang sarili mong mga statement, nagpapakita ang dashboard ng mga gawa-gawang numero para makita mo kung paano gumagana ang lahat. Ipinapaalala ito ng tala na "Halimbawang data" sa itaas. Kapag nag-import ka ng sarili mong mga statement, papalitan ng data mo ang halimbawang data.
+Hangga't hindi mo pa nai-import ang sarili mong mga statement, nagpapakita ang dashboard ng mga gawa-gawang numero para makita mo kung paano gumagana ang lahat. Ipinapaalala ito ng badge na "Halimbawang data" sa tabi ng heading ng bawat seksyon. Kapag nag-import ka ng sarili mong mga statement, papalitan ng data mo ang halimbawang data.
 
 ---
 
@@ -31,7 +31,7 @@ Hangga't hindi mo pa nai-import ang sarili mong mga statement, nagpapakita ang d
 Hanggang 12 file ang mapipili mo nang sabay-sabay. Ang bawat file ay maaaring hanggang 20 MB.
 
 ### Paano ako mag-i-import?
-I-tap ang **Mag-import ng statement** sa itaas ng dashboard at piliin ang mga file mo. Sa computer, puwede mo ring i-drop ang mga file kahit saan sa page. Para sa CSV, OFX o QIF na data, puwede mo ring i-paste ang laman ng file sa kahon sa ilalim ng **Gamitin ang sarili mong data** at i-tap ang **I-load ang na-paste na data**.
+I-tap ang **I-import** sa itaas ng dashboard at piliin ang mga file mo. Sa computer, puwede mo ring i-drop ang mga file kahit saan sa page. Para sa CSV, OFX o QIF na data, puwede mo ring i-paste ang laman ng file sa kahon sa ilalim ng **Gamitin ang sarili mong data** at i-tap ang **I-load ang na-paste na data**.
 
 ### Makikita ko ba ang ini-import bago ito ma-save?
 Oo. Bawat import ay nagbubukas ng review screen na naglilista ng mga nahanap na transaksyon, at walang nase-save hangga't hindi mo kinukumpirma. Sa screen na iyon maaari mong:
@@ -285,7 +285,7 @@ Laging naka-lock ang Wallet Watch kapag binubuksan. Sa unang paggamit, pipiliin 
 Mapapalitan mo ito sa ibang pagkakataon sa **Mga setting → Lock ng app**. Hihilingin muna sa iyong kumpirmahin na ikaw ito.
 
 ### Kailan ito muling nagla-lock?
-Sa sandaling umalis ka sa app: paglipat ng app, pagpunta sa home screen o pag-off ng screen. Nananatili itong naka-unlock nang sandali habang pumipili ka ng mga file na ii-import o kung saan ise-save ang export. Ganoon din habang bukas ang listahan ng pagbabahagi. Kapag gumamit ka ng back sa dashboard, tatanungin ka kung gusto mong **Lumabas** sa app o **I-lock** ito, na nagpapanatiling bukas dito sa likod ng lock. Puwede mo rin itong i-lock agad gamit ang padlock button sa itaas ng dashboard.
+Sa sandaling umalis ka sa app: paglipat ng app, pagpunta sa home screen o pag-off ng screen. Nananatili itong naka-unlock nang sandali habang pumipili ka ng mga file na ii-import o kung saan ise-save ang export. Ganoon din habang bukas ang listahan ng pagbabahagi. Kapag gumamit ka ng back sa dashboard, tatanungin ka kung gusto mong **Lumabas** sa app o **I-lock** ito, na nagpapanatiling bukas dito sa likod ng lock.
 
 ### Paano kung may paulit-ulit na nanghuhula ng code o pattern ko?
 Pagkatapos ng 5 maling subok, bawat susunod na maling subok ay may kasunod na paghihintay. Ang unang paghihintay ay 30 segundo, at dumodoble ang bawat isa pagkatapos nito, hanggang mga 32 minuto. Hindi napapaikli ng pagpapalit ng orasan ng telepono ang paghihintay.

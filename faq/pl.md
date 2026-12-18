@@ -15,7 +15,7 @@ Nie. Wallet Watch nigdy nie łączy się z Twoim bankiem ani z niczym innym. Wyc
 Na Androidzie 11 lub nowszym. Instaluje się go z pliku APK na stronie wydań projektu w serwisie GitHub, a kolejne wersje instalują się jako aktualizacje bez utraty danych.
 
 ### Co pokazują przykładowe dane?
-Dopóki nie zaimportujesz własnych wyciągów, pulpit pokazuje zmyślone liczby, abyś zobaczył, jak wszystko działa. Przypomina o tym notka „Przykładowe dane” u góry. Po zaimportowaniu własnych wyciągów Twoje dane zastępują przykładowe.
+Dopóki nie zaimportujesz własnych wyciągów, pulpit pokazuje zmyślone liczby, abyś zobaczył, jak wszystko działa. Przypomina o tym plakietka „Przykładowe dane” przy nagłówku każdej sekcji. Po zaimportowaniu własnych wyciągów Twoje dane zastępują przykładowe.
 
 ---
 
@@ -31,7 +31,7 @@ Dopóki nie zaimportujesz własnych wyciągów, pulpit pokazuje zmyślone liczby
 Jednorazowo możesz wybrać do 12 plików. Każdy plik może mieć do 20 MB.
 
 ### Jak zaimportować?
-Stuknij **Importuj wyciągi** u góry pulpitu i wybierz pliki. Na komputerze możesz też upuścić pliki w dowolnym miejscu strony. Dane CSV, OFX lub QIF możesz też wkleić do pola pod **Użyj własnych danych** i stuknąć **Wczytaj wklejone dane**.
+Stuknij **Importuj** u góry pulpitu i wybierz pliki. Na komputerze możesz też upuścić pliki w dowolnym miejscu strony. Dane CSV, OFX lub QIF możesz też wkleić do pola pod **Użyj własnych danych** i stuknąć **Wczytaj wklejone dane**.
 
 ### Czy mogę zobaczyć, co jest importowane, zanim zostanie zapisane?
 Tak. Każdy import otwiera ekran przeglądu z listą znalezionych transakcji i nic nie jest zapisywane, dopóki tego nie potwierdzisz. Na tym ekranie możesz:
@@ -285,7 +285,7 @@ Wallet Watch zawsze uruchamia się zablokowany. Przy pierwszym użyciu wybierasz
 Możesz to później zmienić w **Ustawienia → Blokada aplikacji**. Najpierw zostaniesz poproszony o potwierdzenie tożsamości.
 
 ### Kiedy aplikacja ponownie się blokuje?
-Gdy tylko ją opuścisz: przełączysz aplikację, przejdziesz do ekranu głównego lub wyłączysz ekran. Pozostaje odblokowana przez krótką chwilę, gdy wybierasz pliki do importu lub miejsce zapisu eksportu. To samo dotyczy czasu, gdy lista udostępniania jest otwarta. Gdy użyjesz przycisku wstecz na pulpicie, zostaniesz zapytany, czy chcesz **Wyjdź** z aplikacji, czy **Zablokuj**, co pozostawia ją otwartą za blokadą. Możesz też zablokować ją od razu przyciskiem z kłódką u góry pulpitu.
+Gdy tylko ją opuścisz: przełączysz aplikację, przejdziesz do ekranu głównego lub wyłączysz ekran. Pozostaje odblokowana przez krótką chwilę, gdy wybierasz pliki do importu lub miejsce zapisu eksportu. To samo dotyczy czasu, gdy lista udostępniania jest otwarta. Gdy użyjesz przycisku wstecz na pulpicie, zostaniesz zapytany, czy chcesz **Wyjdź** z aplikacji, czy **Zablokuj**, co pozostawia ją otwartą za blokadą.
 
 ### Co jeśli ktoś będzie zgadywał mój kod lub wzór?
 Po 5 błędnych próbach każda kolejna błędna próba wymusza odczekanie. Pierwsze oczekiwanie trwa 30 sekund, a każde następne jest dwa razy dłuższe, do około 32 minut. Zmiana zegara telefonu nie skraca oczekiwania.

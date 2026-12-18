@@ -15,7 +15,7 @@ Nee. Wallet Watch maakt nooit verbinding met je bank of met iets anders. Je down
 Op Android 11 of nieuwer. Je installeert het met het APK-bestand van de releasepagina van het project op GitHub, en latere versies worden als update geïnstalleerd zonder dat je gegevens verloren gaan.
 
 ### Wat laten de voorbeeldgegevens zien?
-Tot je je eigen afschriften importeert, toont het dashboard verzonnen bedragen, zodat je ziet hoe alles werkt. Een melding ‘Voorbeeldgegevens’ bovenaan herinnert je daaraan. Als je je eigen afschriften importeert, vervangen die de voorbeeldgegevens.
+Tot je je eigen afschriften importeert, toont het dashboard verzonnen bedragen, zodat je ziet hoe alles werkt. Een label ‘Voorbeeldgegevens’ naast de kop van elk onderdeel herinnert je daaraan. Als je je eigen afschriften importeert, vervangen die de voorbeeldgegevens.
 
 ---
 
@@ -31,7 +31,7 @@ Tot je je eigen afschriften importeert, toont het dashboard verzonnen bedragen, 
 Je kunt tot 12 bestanden tegelijk kiezen. Elk bestand mag tot 20 MB groot zijn.
 
 ### Hoe importeer ik?
-Tik bovenaan het dashboard op **Afschriften importeren** en kies je bestanden. Op een computer kun je bestanden ook ergens op de pagina neerzetten. CSV-, OFX- of QIF-gegevens kun je ook plakken in het vak onder **Je eigen gegevens gebruiken** en daarna op **Geplakte gegevens laden** tikken.
+Tik bovenaan het dashboard op **Importeren** en kies je bestanden. Op een computer kun je bestanden ook ergens op de pagina neerzetten. CSV-, OFX- of QIF-gegevens kun je ook plakken in het vak onder **Je eigen gegevens gebruiken** en daarna op **Geplakte gegevens laden** tikken.
 
 ### Kan ik controleren wat er wordt geïmporteerd voordat het wordt opgeslagen?
 Ja. Elke import opent een controlescherm met de gevonden transacties, en er wordt niets opgeslagen tot je bevestigt. Op dat scherm kun je:
@@ -285,7 +285,7 @@ Wallet Watch opent altijd vergrendeld. De eerste keer kies je hoe je ontgrendelt
 Je kunt dit later wijzigen in **Instellingen → App-vergrendeling**. Eerst wordt gevraagd te bevestigen dat jij het bent.
 
 ### Wanneer vergrendelt hij weer?
-Zodra je de app verlaat: als je naar een andere app gaat, naar het startscherm gaat of het scherm uitzet. Hij blijft heel even ontgrendeld terwijl je bestanden kiest om te importeren of een plek kiest om een export op te slaan. Hetzelfde geldt zolang de deellijst open is. Als je op het dashboard teruggaat, wordt gevraagd of je de app wilt **Afsluiten** of **Vergrendelen**; bij vergrendelen blijft hij open achter het slot. Je kunt hem ook meteen vergrendelen met de hangslotknop bovenaan het dashboard.
+Zodra je de app verlaat: als je naar een andere app gaat, naar het startscherm gaat of het scherm uitzet. Hij blijft heel even ontgrendeld terwijl je bestanden kiest om te importeren of een plek kiest om een export op te slaan. Hetzelfde geldt zolang de deellijst open is. Als je op het dashboard teruggaat, wordt gevraagd of je de app wilt **Afsluiten** of **Vergrendelen**; bij vergrendelen blijft hij open achter het slot.
 
 ### Wat als iemand mijn code of patroon blijft raden?
 Na 5 verkeerde pogingen volgt na elke volgende fout een wachttijd. De eerste wachttijd is 30 seconden en elke volgende verdubbelt, tot ongeveer 32 minuten. De klok van de telefoon verzetten maakt de wachttijd niet korter.

@@ -15,7 +15,7 @@ Ne. Wallet Watch se nikdy nepřipojuje k vaší bance ani k ničemu jinému. Vý
 Na Androidu 11 nebo novějším. Instaluje se ze souboru APK na stránce vydání projektu na GitHubu a další verze se instalují jako aktualizace bez ztráty dat.
 
 ### Co ukazují ukázková data?
-Dokud neimportujete vlastní výpisy, přehled zobrazuje smyšlená čísla, abyste viděli, jak vše funguje. Připomíná to poznámka „Ukázková data“ nahoře. Jakmile importujete vlastní výpisy, vaše data ukázková data nahradí.
+Dokud neimportujete vlastní výpisy, přehled zobrazuje smyšlená čísla, abyste viděli, jak vše funguje. Připomíná to štítek „Ukázková data“ u nadpisu každé sekce. Jakmile importujete vlastní výpisy, vaše data ukázková data nahradí.
 
 ---
 
@@ -31,7 +31,7 @@ Dokud neimportujete vlastní výpisy, přehled zobrazuje smyšlená čísla, aby
 Najednou můžete vybrat až 12 souborů. Každý soubor může mít až 20 MB.
 
 ### Jak importovat?
-Klepněte na **Importovat výpisy** v horní části přehledu a vyberte soubory. Na počítači můžete soubory také přetáhnout kamkoli na stránku. Data CSV, OFX nebo QIF můžete také vložit do pole pod **Použít vlastní data** a klepnout na **Načíst vložená data**.
+Klepněte na **Importovat** v horní části přehledu a vyberte soubory. Na počítači můžete soubory také přetáhnout kamkoli na stránku. Data CSV, OFX nebo QIF můžete také vložit do pole pod **Použít vlastní data** a klepnout na **Načíst vložená data**.
 
 ### Mohu vidět, co se importuje, než se to uloží?
 Ano. Každý import otevře kontrolní obrazovku se seznamem nalezených transakcí a nic se neuloží, dokud to nepotvrdíte. Na této obrazovce můžete:
@@ -285,7 +285,7 @@ Wallet Watch se vždy otevírá zamčený. Při prvním použití zvolíte, jak 
 Později to můžete změnit v **Nastavení → Zámek aplikace**. Nejprve budete požádáni o potvrzení, že jste to vy.
 
 ### Kdy se znovu zamkne?
-Jakmile aplikaci opustíte: přepnete do jiné aplikace, přejdete na domovskou obrazovku nebo vypnete obrazovku. Krátce zůstane odemčená, zatímco vybíráte soubory k importu nebo místo pro uložení exportu. Totéž platí, dokud je otevřený seznam pro sdílení. Když v přehledu použijete zpět, zobrazí se dotaz, zda chcete aplikaci **Ukončit**, nebo **Zamknout**, což ji ponechá otevřenou za zámkem. Aplikaci můžete také okamžitě zamknout tlačítkem se zámkem v horní části přehledu.
+Jakmile aplikaci opustíte: přepnete do jiné aplikace, přejdete na domovskou obrazovku nebo vypnete obrazovku. Krátce zůstane odemčená, zatímco vybíráte soubory k importu nebo místo pro uložení exportu. Totéž platí, dokud je otevřený seznam pro sdílení. Když v přehledu použijete zpět, zobrazí se dotaz, zda chcete aplikaci **Ukončit**, nebo **Zamknout**, což ji ponechá otevřenou za zámkem.
 
 ### Co když někdo opakovaně hádá můj kód nebo gesto?
 Po 5 chybných pokusech následuje po každém dalším chybném pokusu čekání. První čekání trvá 30 sekund a každé další se zdvojnásobí, až na přibližně 32 minut. Změna hodin v telefonu čekání nezkrátí.

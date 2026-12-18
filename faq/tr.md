@@ -15,7 +15,7 @@ Hayır. Wallet Watch hiçbir zaman bankanıza veya başka bir yere bağlanmaz. E
 Android 11 veya daha yenisinde. Projenin GitHub sürümler sayfasındaki APK dosyasından yüklenir; sonraki sürümler verileriniz kaybolmadan güncelleme olarak yüklenir.
 
 ### Örnek veriler neyi gösteriyor?
-Kendi ekstrelerinizi içe aktarana kadar pano, her şeyin nasıl çalıştığını görebilmeniz için uydurma rakamlar gösterir. Üstteki "Örnek veriler" notu bunu hatırlatır. Kendi ekstrelerinizi içe aktardığınızda örnek verilerin yerini sizinkiler alır.
+Kendi ekstrelerinizi içe aktarana kadar pano, her şeyin nasıl çalıştığını görebilmeniz için uydurma rakamlar gösterir. Her bölümün başlığının yanındaki "Örnek veriler" etiketi bunu hatırlatır. Kendi ekstrelerinizi içe aktardığınızda örnek verilerin yerini sizinkiler alır.
 
 ---
 
@@ -31,7 +31,7 @@ Kendi ekstrelerinizi içe aktarana kadar pano, her şeyin nasıl çalıştığı
 Bir seferde en fazla 12 dosya seçebilirsiniz. Her dosya en fazla 20 MB olabilir.
 
 ### Nasıl içe aktarırım?
-Panonun üstündeki **Ekstreleri içe aktar** düğmesine dokunun ve dosyalarınızı seçin. Bilgisayarda dosyaları sayfanın herhangi bir yerine bırakabilirsiniz de. CSV, OFX veya QIF verileri için dosyanın içeriğini **Kendi verilerinizi kullanın** altındaki kutuya yapıştırıp **Yapıştırılan verileri yükle** düğmesine de dokunabilirsiniz.
+Panonun üstündeki **İçe aktar** düğmesine dokunun ve dosyalarınızı seçin. Bilgisayarda dosyaları sayfanın herhangi bir yerine bırakabilirsiniz de. CSV, OFX veya QIF verileri için dosyanın içeriğini **Kendi verilerinizi kullanın** altındaki kutuya yapıştırıp **Yapıştırılan verileri yükle** düğmesine de dokunabilirsiniz.
 
 ### Kaydedilmeden önce neyin içe aktarıldığını görebilir miyim?
 Evet. Her içe aktarma, bulunan işlemleri listeleyen bir inceleme ekranı açar ve siz onaylayana kadar hiçbir şey kaydedilmez. Bu ekranda şunları yapabilirsiniz:
@@ -285,7 +285,7 @@ Wallet Watch her zaman kilitli açılır. İlk kullanımda kilidini nasıl açac
 Bunu daha sonra **Ayarlar → Uygulama kilidi** bölümünden değiştirebilirsiniz. Önce sizin olduğunuzu doğrulamanız istenir.
 
 ### Ne zaman yeniden kilitlenir?
-Uygulamadan çıkar çıkmaz: başka bir uygulamaya geçmek, ana ekrana gitmek veya ekranı kapatmak. İçe aktarmak için dosya seçerken veya bir dışa aktarmanın nereye kaydedileceğini seçerken kısa bir süre kilitsiz kalır. Paylaşım listesi açıkken de aynısı geçerlidir. Panoda geri tuşunu kullandığınızda uygulamadan **Çık** mı yoksa uygulamayı kilidin arkasında açık tutan **Kilitle** mi seçeceğiniz sorulur. Panonun üstündeki asma kilit düğmesiyle uygulamayı hemen de kilitleyebilirsiniz.
+Uygulamadan çıkar çıkmaz: başka bir uygulamaya geçmek, ana ekrana gitmek veya ekranı kapatmak. İçe aktarmak için dosya seçerken veya bir dışa aktarmanın nereye kaydedileceğini seçerken kısa bir süre kilitsiz kalır. Paylaşım listesi açıkken de aynısı geçerlidir. Panoda geri tuşunu kullandığınızda uygulamadan **Çık** mı yoksa uygulamayı kilidin arkasında açık tutan **Kilitle** mi seçeceğiniz sorulur.
 
 ### Biri kodumu veya desenimi tahmin etmeye devam ederse ne olur?
 5 yanlış denemeden sonra, sonraki her yanlış deneme bir bekleme süresi başlatır. İlk bekleme 30 saniyedir ve sonrakilerin her biri iki katına çıkar, yaklaşık 32 dakikaya kadar. Telefonun saatini değiştirmek beklemeyi kısaltmaz.

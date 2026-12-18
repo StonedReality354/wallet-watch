@@ -15,7 +15,7 @@ Hapana. Wallet Watch haiunganishwi kamwe na benki yako wala kitu kingine chochot
 Android 11 au mpya zaidi. Inasakinishwa kutoka faili ya APK kwenye ukurasa wa matoleo wa GitHub wa mradi, na matoleo yanayofuata yanasakinishwa kama masasisho bila kupoteza data yako.
 
 ### Data ya mfano inaonyesha nini?
-Hadi utakapoleta taarifa zako mwenyewe, dashibodi inaonyesha takwimu za kubuni ili uone jinsi kila kitu kinavyofanya kazi. Ujumbe wa "Data ya mfano" juu unakukumbusha hilo. Ukileta taarifa zako mwenyewe, data yako inachukua nafasi ya data ya mfano.
+Hadi utakapoleta taarifa zako mwenyewe, dashibodi inaonyesha takwimu za kubuni ili uone jinsi kila kitu kinavyofanya kazi. Beji ya "Data ya mfano" kando ya kichwa cha kila sehemu inakukumbusha hilo. Ukileta taarifa zako mwenyewe, data yako inachukua nafasi ya data ya mfano.
 
 ---
 
@@ -31,7 +31,7 @@ Hadi utakapoleta taarifa zako mwenyewe, dashibodi inaonyesha takwimu za kubuni i
 Unaweza kuchagua hadi faili 12 kwa wakati mmoja. Kila faili inaweza kuwa hadi MB 20.
 
 ### Ninaleta vipi?
-Gusa **Leta taarifa za benki** juu ya dashibodi na uchague faili zako. Kwenye kompyuta unaweza pia kuangusha faili mahali popote kwenye ukurasa. Kwa data ya CSV, OFX au QIF unaweza pia kubandika maudhui ya faili kwenye kisanduku kilicho chini ya **Tumia data yako mwenyewe** na kugusa **Pakia data uliyobandika**.
+Gusa **Leta** juu ya dashibodi na uchague faili zako. Kwenye kompyuta unaweza pia kuangusha faili mahali popote kwenye ukurasa. Kwa data ya CSV, OFX au QIF unaweza pia kubandika maudhui ya faili kwenye kisanduku kilicho chini ya **Tumia data yako mwenyewe** na kugusa **Pakia data uliyobandika**.
 
 ### Je, ninaweza kuona kinacholetwa kabla hakijahifadhiwa?
 Ndiyo. Kila uletaji hufungua skrini ya ukaguzi inayoorodhesha miamala iliyopatikana, na hakuna kinachohifadhiwa hadi uthibitishe. Kwenye skrini hiyo unaweza:
@@ -285,7 +285,7 @@ Wallet Watch hufunguka ikiwa imefungwa kila wakati. Unapoitumia mara ya kwanza, 
 Unaweza kubadilisha hili baadaye katika **Mipangilio → Kufuli ya programu**. Utaombwa kuthibitisha kuwa ni wewe kwanza.
 
 ### Inajifunga tena lini?
-Mara tu unapoiacha programu: kuhamia programu nyingine, kwenda skrini ya kwanza au kuzima skrini. Inabaki wazi kwa muda mfupi unapochagua faili za kuleta au mahali pa kuhifadhi uhamishaji. Vivyo hivyo wakati orodha ya kushiriki iko wazi. Ukitumia kurudi nyuma kwenye dashibodi, unaulizwa kama unataka **Ondoka** kwenye programu au **Funga**, jambo linaloiacha wazi nyuma ya kufuli. Unaweza pia kuifunga mara moja kwa kitufe cha kufuli juu ya dashibodi.
+Mara tu unapoiacha programu: kuhamia programu nyingine, kwenda skrini ya kwanza au kuzima skrini. Inabaki wazi kwa muda mfupi unapochagua faili za kuleta au mahali pa kuhifadhi uhamishaji. Vivyo hivyo wakati orodha ya kushiriki iko wazi. Ukitumia kurudi nyuma kwenye dashibodi, unaulizwa kama unataka **Ondoka** kwenye programu au **Funga**, jambo linaloiacha wazi nyuma ya kufuli.
 
 ### Itakuwaje mtu akiendelea kukisia msimbo au mchoro wangu?
 Baada ya majaribio 5 yasiyo sahihi, kila jaribio lisilo sahihi linalofuata linaleta muda wa kusubiri. Kusubiri kwa kwanza ni sekunde 30, na kila kunakofuata huongezeka mara mbili, hadi takriban dakika 32. Kubadilisha saa ya simu hakupunguzi muda wa kusubiri.

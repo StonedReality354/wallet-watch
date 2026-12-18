@@ -15,7 +15,7 @@ Nei. Wallet Watch kobler seg aldri til banken din eller til noe annet. Du laster
 Android 11 eller nyere. Den installeres fra APK-filen på prosjektets utgivelsesside på GitHub, og senere versjoner installeres som oppdateringer uten at du mister dataene dine.
 
 ### Hva viser eksempeldataene?
-Til du importerer dine egne kontoutskrifter, viser oversikten oppdiktede tall slik at du kan se hvordan alt fungerer. Merknaden «Eksempeldata» øverst minner deg på det. Når du importerer dine egne kontoutskrifter, erstatter dataene dine eksempeldataene.
+Til du importerer dine egne kontoutskrifter, viser oversikten oppdiktede tall slik at du kan se hvordan alt fungerer. Merket «Eksempeldata» ved overskriften til hver del minner deg på det. Når du importerer dine egne kontoutskrifter, erstatter dataene dine eksempeldataene.
 
 ---
 
@@ -31,7 +31,7 @@ Til du importerer dine egne kontoutskrifter, viser oversikten oppdiktede tall sl
 Du kan velge opptil 12 filer om gangen. Hver fil kan være opptil 20 MB.
 
 ### Hvordan importerer jeg?
-Trykk på **Importer kontoutskrifter** øverst i oversikten, og velg filene dine. På en datamaskin kan du også slippe filene hvor som helst på siden. For CSV-, OFX- eller QIF-data kan du også lime inn innholdet i filen i feltet under **Bruk dine egne data** og trykke på **Last inn limte data**.
+Trykk på **Importer** øverst i oversikten, og velg filene dine. På en datamaskin kan du også slippe filene hvor som helst på siden. For CSV-, OFX- eller QIF-data kan du også lime inn innholdet i filen i feltet under **Bruk dine egne data** og trykke på **Last inn limte data**.
 
 ### Kan jeg se hva som importeres før det lagres?
 Ja. Hver import åpner en gjennomgangsskjerm med transaksjonene som ble funnet, og ingenting lagres før du bekrefter. På den skjermen kan du:
@@ -285,7 +285,7 @@ Wallet Watch åpnes alltid låst. Første gang velger du hvordan den skal låses
 Du kan endre dette senere under **Innstillinger → Applås**. Du blir først bedt om å bekrefte at det er deg.
 
 ### Når låses den igjen?
-Så snart du forlater appen: bytter app, går til startskjermen eller slår av skjermen. Den forblir låst opp en kort stund mens du velger filer å importere eller hvor en eksport skal lagres. Det samme gjelder mens delingslisten er åpen. Hvis du bruker tilbake i oversikten, blir du spurt om du vil **Avslutt** appen eller **Lås** den, slik at den forblir åpen bak låsen. Du kan også låse den med en gang med hengelåsknappen øverst i oversikten.
+Så snart du forlater appen: bytter app, går til startskjermen eller slår av skjermen. Den forblir låst opp en kort stund mens du velger filer å importere eller hvor en eksport skal lagres. Det samme gjelder mens delingslisten er åpen. Hvis du bruker tilbake i oversikten, blir du spurt om du vil **Avslutt** appen eller **Lås** den, slik at den forblir åpen bak låsen.
 
 ### Hva om noen fortsetter å gjette koden eller mønsteret mitt?
 Etter 5 feil forsøk må du vente etter hvert nye feil forsøk. Den første ventetiden er 30 sekunder, og hver påfølgende dobles, opptil omtrent 32 minutter. Å endre klokken på telefonen gjør ikke ventetiden kortere.

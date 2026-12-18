@@ -15,7 +15,7 @@ Nej. Wallet Watch ansluter aldrig till din bank eller till något annat. Du ladd
 Android 11 eller senare. Den installeras med APK-filen från projektets sida med versioner på GitHub, och senare versioner installeras som uppdateringar utan att du förlorar dina data.
 
 ### Vad visar exempeldatan?
-Tills du importerar dina egna kontoutdrag visar översikten påhittade siffror så att du kan se hur allt fungerar. En notis med ”Exempeldata” högst upp påminner dig om det. När du importerar dina egna kontoutdrag ersätts exempeldatan.
+Tills du importerar dina egna kontoutdrag visar översikten påhittade siffror så att du kan se hur allt fungerar. En etikett med ”Exempeldata” bredvid varje avsnitts rubrik påminner dig om det. När du importerar dina egna kontoutdrag ersätts exempeldatan.
 
 ---
 
@@ -31,7 +31,7 @@ Tills du importerar dina egna kontoutdrag visar översikten påhittade siffror s
 Du kan välja upp till 12 filer åt gången. Varje fil får vara upp till 20 MB.
 
 ### Hur importerar jag?
-Tryck på **Importera kontoutdrag** högst upp i översikten och välj dina filer. På en dator kan du också släppa filer var som helst på sidan. CSV-, OFX- eller QIF-data kan du också klistra in i rutan under **Använd dina egna data** och sedan trycka på **Läs in inklistrade data**.
+Tryck på **Importera** högst upp i översikten och välj dina filer. På en dator kan du också släppa filer var som helst på sidan. CSV-, OFX- eller QIF-data kan du också klistra in i rutan under **Använd dina egna data** och sedan trycka på **Läs in inklistrade data**.
 
 ### Kan jag kontrollera vad som importeras innan det sparas?
 Ja. Varje import öppnar en granskningsvy med de transaktioner som hittats, och inget sparas förrän du bekräftar. I den vyn kan du:
@@ -285,7 +285,7 @@ Wallet Watch öppnas alltid låst. Första gången väljer du hur du ska låsa u
 Du kan ändra det senare under **Inställningar → Applås**. Du ombeds först bekräfta att det är du.
 
 ### När låses den igen?
-Så fort du lämnar appen: när du byter app, går till hemskärmen eller stänger av skärmen. Den förblir upplåst en kort stund medan du väljer filer att importera eller var en export ska sparas. Detsamma gäller medan delningslistan är öppen. När du använder Bakåt i översikten får du frågan om du vill **Avsluta** appen eller **Lås** den, vilket håller den öppen bakom låset. Du kan också låsa den direkt med hänglåsknappen högst upp i översikten.
+Så fort du lämnar appen: när du byter app, går till hemskärmen eller stänger av skärmen. Den förblir upplåst en kort stund medan du väljer filer att importera eller var en export ska sparas. Detsamma gäller medan delningslistan är öppen. När du använder Bakåt i översikten får du frågan om du vill **Avsluta** appen eller **Lås** den, vilket håller den öppen bakom låset.
 
 ### Vad händer om någon hela tiden gissar på min kod eller mitt mönster?
 Efter 5 felaktiga försök följs varje nytt fel av en väntetid. Den första väntetiden är 30 sekunder, och varje följande fördubblas, upp till cirka 32 minuter. Att ändra telefonens klocka förkortar inte väntetiden.

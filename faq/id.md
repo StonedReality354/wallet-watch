@@ -15,7 +15,7 @@ Tidak. Wallet Watch tidak pernah terhubung ke bank Anda atau ke apa pun. Anda se
 Android 11 atau yang lebih baru. Aplikasi dipasang dari file APK di halaman rilis GitHub proyek, dan versi berikutnya terpasang sebagai pembaruan tanpa menghilangkan data Anda.
 
 ### Apa yang ditunjukkan data contoh?
-Sampai Anda mengimpor rekening koran sendiri, dasbor menampilkan angka karangan agar Anda bisa melihat cara kerja semuanya. Catatan "Data contoh" di bagian atas mengingatkan Anda. Mengimpor rekening koran sendiri akan menggantikan data contoh.
+Sampai Anda mengimpor rekening koran sendiri, dasbor menampilkan angka karangan agar Anda bisa melihat cara kerja semuanya. Label "Data contoh" di samping judul setiap bagian mengingatkan Anda. Mengimpor rekening koran sendiri akan menggantikan data contoh.
 
 ---
 
@@ -31,7 +31,7 @@ Sampai Anda mengimpor rekening koran sendiri, dasbor menampilkan angka karangan 
 Anda bisa memilih hingga 12 file sekaligus. Setiap file bisa berukuran hingga 20 MB.
 
 ### Bagaimana cara mengimpor?
-Ketuk **Impor rekening koran** di bagian atas dasbor dan pilih file Anda. Di komputer, Anda juga bisa melepas file di mana saja di halaman. Untuk data CSV, OFX, atau QIF, Anda juga bisa menempelkan isi file ke kotak di bawah **Gunakan data Anda sendiri** lalu ketuk **Muat data yang ditempel**.
+Ketuk **Impor** di bagian atas dasbor dan pilih file Anda. Di komputer, Anda juga bisa melepas file di mana saja di halaman. Untuk data CSV, OFX, atau QIF, Anda juga bisa menempelkan isi file ke kotak di bawah **Gunakan data Anda sendiri** lalu ketuk **Muat data yang ditempel**.
 
 ### Bisakah saya memeriksa apa yang diimpor sebelum disimpan?
 Bisa. Setiap impor membuka layar tinjauan yang mencantumkan transaksi yang ditemukan, dan tidak ada yang disimpan sampai Anda mengonfirmasi. Di layar itu Anda bisa:
@@ -285,7 +285,7 @@ Wallet Watch selalu terbuka dalam keadaan terkunci. Saat pertama kali memakainya
 Anda bisa mengubahnya nanti di **Pengaturan → Kunci aplikasi**. Anda akan diminta mengonfirmasi bahwa itu Anda lebih dulu.
 
 ### Kapan aplikasi terkunci lagi?
-Segera setelah Anda meninggalkan aplikasi: berpindah aplikasi, ke layar beranda, atau mematikan layar. Aplikasi tetap tidak terkunci sebentar saat Anda memilih file untuk diimpor atau memilih tempat menyimpan ekspor. Hal yang sama berlaku selama daftar berbagi terbuka. Saat Anda menekan Kembali di dasbor, Anda ditanya apakah ingin **Keluar** dari aplikasi atau **Kunci**, yang membiarkannya tetap terbuka di balik kunci. Anda juga bisa langsung menguncinya dengan tombol gembok di bagian atas dasbor.
+Segera setelah Anda meninggalkan aplikasi: berpindah aplikasi, ke layar beranda, atau mematikan layar. Aplikasi tetap tidak terkunci sebentar saat Anda memilih file untuk diimpor atau memilih tempat menyimpan ekspor. Hal yang sama berlaku selama daftar berbagi terbuka. Saat Anda menekan Kembali di dasbor, Anda ditanya apakah ingin **Keluar** dari aplikasi atau **Kunci**, yang membiarkannya tetap terbuka di balik kunci.
 
 ### Bagaimana jika seseorang terus menebak kode atau pola saya?
 Setelah 5 kali salah, setiap percobaan salah berikutnya disertai waktu tunggu. Tunggu pertama 30 detik, dan setiap tunggu berikutnya berlipat dua, hingga sekitar 32 menit. Mengubah jam ponsel tidak memperpendek waktu tunggu.

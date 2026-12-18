@@ -15,7 +15,7 @@ Không. Wallet Watch không bao giờ kết nối với ngân hàng của bạn 
 Android 11 trở lên. Ứng dụng được cài từ tệp APK trên trang phát hành GitHub của dự án, và các phiên bản sau được cài dưới dạng bản cập nhật mà không mất dữ liệu của bạn.
 
 ### Dữ liệu mẫu hiển thị gì?
-Cho đến khi bạn nhập sao kê của riêng mình, bảng điều khiển hiển thị các con số giả định để bạn thấy mọi thứ hoạt động ra sao. Ghi chú "Dữ liệu mẫu" ở trên cùng nhắc bạn điều này. Khi bạn nhập sao kê của mình, dữ liệu của bạn sẽ thay thế dữ liệu mẫu.
+Cho đến khi bạn nhập sao kê của riêng mình, bảng điều khiển hiển thị các con số giả định để bạn thấy mọi thứ hoạt động ra sao. Nhãn "Dữ liệu mẫu" cạnh tiêu đề của mỗi phần nhắc bạn điều này. Khi bạn nhập sao kê của mình, dữ liệu của bạn sẽ thay thế dữ liệu mẫu.
 
 ---
 
@@ -31,7 +31,7 @@ Cho đến khi bạn nhập sao kê của riêng mình, bảng điều khiển h
 Bạn có thể chọn tối đa 12 tệp mỗi lần. Mỗi tệp có thể lớn tới 20 MB.
 
 ### Làm sao để nhập?
-Chạm vào **Nhập sao kê** ở đầu bảng điều khiển và chọn tệp. Trên máy tính, bạn cũng có thể thả tệp vào bất kỳ chỗ nào trên trang. Với dữ liệu CSV, OFX hoặc QIF, bạn cũng có thể dán nội dung tệp vào ô bên dưới **Dùng dữ liệu của bạn** rồi chạm vào **Tải dữ liệu đã dán**.
+Chạm vào **Nhập** ở đầu bảng điều khiển và chọn tệp. Trên máy tính, bạn cũng có thể thả tệp vào bất kỳ chỗ nào trên trang. Với dữ liệu CSV, OFX hoặc QIF, bạn cũng có thể dán nội dung tệp vào ô bên dưới **Dùng dữ liệu của bạn** rồi chạm vào **Tải dữ liệu đã dán**.
 
 ### Tôi có thể xem những gì được nhập trước khi lưu không?
 Có. Mỗi lần nhập sẽ mở một màn hình xem lại liệt kê các giao dịch tìm thấy, và không có gì được lưu cho đến khi bạn xác nhận. Trên màn hình đó, bạn có thể:
@@ -285,7 +285,7 @@ Wallet Watch luôn mở ở trạng thái khóa. Lần đầu sử dụng, bạn
 Bạn có thể đổi lựa chọn này sau trong **Cài đặt → Khóa ứng dụng**. Bạn sẽ được yêu cầu xác nhận danh tính trước.
 
 ### Khi nào ứng dụng khóa lại?
-Ngay khi bạn rời ứng dụng: chuyển sang ứng dụng khác, về màn hình chính hoặc tắt màn hình. Ứng dụng giữ trạng thái mở khóa trong chốc lát khi bạn đang chọn tệp để nhập hoặc chọn nơi lưu bản xuất. Điều này cũng áp dụng khi danh sách chia sẻ đang mở. Khi dùng nút quay lại trên bảng điều khiển, bạn sẽ được hỏi muốn **Thoát** ứng dụng hay **Khóa** nó, tức là giữ ứng dụng mở sau lớp khóa. Bạn cũng có thể khóa ngay bằng nút ổ khóa ở đầu bảng điều khiển.
+Ngay khi bạn rời ứng dụng: chuyển sang ứng dụng khác, về màn hình chính hoặc tắt màn hình. Ứng dụng giữ trạng thái mở khóa trong chốc lát khi bạn đang chọn tệp để nhập hoặc chọn nơi lưu bản xuất. Điều này cũng áp dụng khi danh sách chia sẻ đang mở. Khi dùng nút quay lại trên bảng điều khiển, bạn sẽ được hỏi muốn **Thoát** ứng dụng hay **Khóa** nó, tức là giữ ứng dụng mở sau lớp khóa.
 
 ### Nếu ai đó cứ đoán mã hoặc hình mở khóa của tôi thì sao?
 Sau 5 lần thử sai, mỗi lần thử sai tiếp theo sẽ phải chờ. Lần chờ đầu là 30 giây, và mỗi lần sau đó tăng gấp đôi, lên tới khoảng 32 phút. Thay đổi đồng hồ điện thoại không rút ngắn thời gian chờ.

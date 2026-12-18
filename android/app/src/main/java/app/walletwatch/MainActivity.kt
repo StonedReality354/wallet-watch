@@ -27,6 +27,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.CookieManager
@@ -359,7 +360,8 @@ class MainActivity : AppCompatActivity() {
             letterSpacing = -0.01f
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             gravity = Gravity.CENTER
-            translationY = 96 * dp
+            translationY = 120 * dp
+            alpha = 0f
         }
         val size = (240 * dp).toInt()
         splash = FrameLayout(this).apply {
@@ -371,6 +373,18 @@ class MainActivity : AppCompatActivity() {
             addContentView(it, ViewGroup.LayoutParams(-1, -1))
             it.postDelayed(endSplash, SPLASH_MS)
         }
+        animateSplash(logo, title, dp)
+    }
+
+    /** The logo fades and grows in from nothing across the loading time, and the name rises in partway through. */
+    private fun animateSplash(logo: View, title: View, dp: Float) {
+        logo.alpha = 0f
+        logo.scaleX = 0.6f
+        logo.scaleY = 0.6f
+        logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(SPLASH_MS - 400)
+            .setInterpolator(DecelerateInterpolator(1.5f)).start()
+        title.animate().alpha(1f).translationY(96 * dp).setStartDelay(1000).setDuration(1400)
+            .setInterpolator(DecelerateInterpolator(2f)).start()
     }
 
     private fun finishSplash() {
@@ -809,10 +823,6 @@ class MainActivity : AppCompatActivity() {
         /** Closes the app; leaving it locks it as usual. */
         @JavascriptInterface
         fun exitApp() = runOnUiThread { if (unlocked && !changeFlow) finish() }
-
-        /** Locks the app now, as when it is left. */
-        @JavascriptInterface
-        fun lockApp() = runOnUiThread { if (unlocked && !changeFlow) lock() }
 
         /** A supported language code for the native screens, or "" to follow the phone. */
         @JavascriptInterface

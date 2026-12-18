@@ -15,7 +15,7 @@ Non. Wallet Watch ne se connecte jamais à votre banque, ni à quoi que ce soit 
 Android 11 ou plus récent. Il s’installe à partir du fichier APK de la page des versions du projet sur GitHub, et les versions suivantes s’installent comme des mises à jour, sans perdre vos données.
 
 ### Que montrent les données d’exemple ?
-Tant que vous n’avez pas importé vos propres relevés, le tableau de bord affiche des chiffres inventés pour que vous voyiez comment tout fonctionne. Une mention « Données d’exemple » en haut vous le rappelle. L’importation de vos propres relevés remplace les données d’exemple.
+Tant que vous n’avez pas importé vos propres relevés, le tableau de bord affiche des chiffres inventés pour que vous voyiez comment tout fonctionne. Une mention « Données d’exemple » à côté du titre de chaque section vous le rappelle. L’importation de vos propres relevés remplace les données d’exemple.
 
 ---
 
@@ -31,7 +31,7 @@ Tant que vous n’avez pas importé vos propres relevés, le tableau de bord aff
 Vous pouvez choisir jusqu’à 12 fichiers à la fois. Chaque fichier peut faire jusqu’à 20 Mo.
 
 ### Comment importer ?
-Touchez **Importer des relevés** en haut du tableau de bord et choisissez vos fichiers. Sur un ordinateur, vous pouvez aussi déposer les fichiers n’importe où sur la page. Pour des données CSV, OFX ou QIF, vous pouvez aussi coller le contenu du fichier dans la zone sous **Utiliser vos propres données** puis toucher **Charger les données collées**.
+Touchez **Importer** en haut du tableau de bord et choisissez vos fichiers. Sur un ordinateur, vous pouvez aussi déposer les fichiers n’importe où sur la page. Pour des données CSV, OFX ou QIF, vous pouvez aussi coller le contenu du fichier dans la zone sous **Utiliser vos propres données** puis toucher **Charger les données collées**.
 
 ### Puis-je vérifier ce qui est importé avant l’enregistrement ?
 Oui. Chaque importation ouvre un écran de vérification qui liste les transactions trouvées, et rien n’est enregistré avant votre confirmation. Sur cet écran, vous pouvez :
@@ -285,7 +285,7 @@ Wallet Watch s’ouvre toujours verrouillé. La première fois, vous choisissez 
 Vous pourrez le changer plus tard dans **Réglages → Verrouillage de l’app**. On vous demandera d’abord de confirmer que c’est bien vous.
 
 ### Quand se verrouille-t-il à nouveau ?
-Dès que vous quittez l’app : en changeant d’app, en revenant à l’écran d’accueil ou en éteignant l’écran. Il reste déverrouillé un court instant pendant que vous choisissez des fichiers à importer ou l’emplacement d’un export. C’est pareil tant que la liste de partage est ouverte. Quand vous faites Retour sur le tableau de bord, on vous demande si vous voulez **Quitter** l’app ou la **Verrouiller**, ce qui la garde ouverte derrière le verrou. Vous pouvez aussi la verrouiller immédiatement avec le bouton en forme de cadenas en haut du tableau de bord.
+Dès que vous quittez l’app : en changeant d’app, en revenant à l’écran d’accueil ou en éteignant l’écran. Il reste déverrouillé un court instant pendant que vous choisissez des fichiers à importer ou l’emplacement d’un export. C’est pareil tant que la liste de partage est ouverte. Quand vous faites Retour sur le tableau de bord, on vous demande si vous voulez **Quitter** l’app ou la **Verrouiller**, ce qui la garde ouverte derrière le verrou.
 
 ### Et si quelqu’un essaie de deviner mon code ou mon schéma ?
 Après 5 essais erronés, chaque nouvelle erreur impose une attente. La première attente est de 30 secondes, et chaque attente suivante double, jusqu’à environ 32 minutes. Changer l’heure du téléphone ne raccourcit pas l’attente.

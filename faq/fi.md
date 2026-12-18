@@ -15,7 +15,7 @@ Ei. Wallet Watch ei koskaan yhdisty pankkiisi eikä mihinkään muuhun. Lataat t
 Android 11:llä tai uudemmalla. Se asennetaan APK-tiedostosta projektin GitHub-julkaisusivulta, ja myöhemmät versiot asentuvat päivityksinä ilman, että tietosi katoavat.
 
 ### Mitä esimerkkidata näyttää?
-Kunnes tuot omat tiliotteesi, kojelauta näyttää keksittyjä lukuja, jotta näet, miten kaikki toimii. Yläreunan ”Esimerkkidata”-huomautus muistuttaa tästä. Kun tuot omat tiliotteesi, tietosi korvaavat esimerkkidatan.
+Kunnes tuot omat tiliotteesi, kojelauta näyttää keksittyjä lukuja, jotta näet, miten kaikki toimii. Jokaisen osion otsikon vieressä oleva ”Esimerkkidata”-merkki muistuttaa tästä. Kun tuot omat tiliotteesi, tietosi korvaavat esimerkkidatan.
 
 ---
 
@@ -31,7 +31,7 @@ Kunnes tuot omat tiliotteesi, kojelauta näyttää keksittyjä lukuja, jotta nä
 Voit valita kerralla enintään 12 tiedostoa. Kukin tiedosto voi olla enintään 20 Mt.
 
 ### Miten tuon tiedostoja?
-Napauta kojelaudan yläreunassa **Tuo tiliotteita** ja valitse tiedostosi. Tietokoneella voit myös pudottaa tiedostot mihin tahansa sivulle. CSV-, OFX- tai QIF-datan voit myös liittää kohdan **Käytä omia tietojasi** alla olevaan kenttään ja napauttaa **Lataa liitetyt tiedot**.
+Napauta kojelaudan yläreunassa **Tuo** ja valitse tiedostosi. Tietokoneella voit myös pudottaa tiedostot mihin tahansa sivulle. CSV-, OFX- tai QIF-datan voit myös liittää kohdan **Käytä omia tietojasi** alla olevaan kenttään ja napauttaa **Lataa liitetyt tiedot**.
 
 ### Näenkö, mitä tuodaan, ennen kuin se tallennetaan?
 Kyllä. Jokainen tuonti avaa tarkistusnäkymän, jossa on löydetyt tapahtumat, eikä mitään tallenneta ennen kuin vahvistat. Tässä näkymässä voit:
@@ -285,7 +285,7 @@ Wallet Watch avautuu aina lukittuna. Ensimmäisellä käyttökerralla valitset, 
 Voit muuttaa tätä myöhemmin kohdassa **Asetukset → Sovelluslukitus**. Sinua pyydetään ensin vahvistamaan, että olet sinä.
 
 ### Milloin sovellus lukittuu uudelleen?
-Heti kun poistut siitä: vaihdat sovellusta, siirryt aloitusnäyttöön tai sammutat näytön. Se pysyy hetken auki, kun valitset tuotavia tiedostoja tai viennin tallennuspaikkaa. Sama pätee, kun jakoluettelo on auki. Kun käytät kojelaudalla takaisin-toimintoa, sinulta kysytään, haluatko **Poistu** sovelluksesta vai **Lukitse**, joka jättää sen auki lukituksen taakse. Voit myös lukita sen heti kojelaudan yläreunan riippulukkopainikkeella.
+Heti kun poistut siitä: vaihdat sovellusta, siirryt aloitusnäyttöön tai sammutat näytön. Se pysyy hetken auki, kun valitset tuotavia tiedostoja tai viennin tallennuspaikkaa. Sama pätee, kun jakoluettelo on auki. Kun käytät kojelaudalla takaisin-toimintoa, sinulta kysytään, haluatko **Poistu** sovelluksesta vai **Lukitse**, joka jättää sen auki lukituksen taakse.
 
 ### Entä jos joku yrittää arvata koodiani tai kuviotani yhä uudelleen?
 Viiden väärän yrityksen jälkeen jokaista seuraavaa väärää yritystä seuraa odotus. Ensimmäinen odotus on 30 sekuntia, ja jokainen seuraava kaksinkertaistuu, noin 32 minuuttiin asti. Puhelimen kellon muuttaminen ei lyhennä odotusta.

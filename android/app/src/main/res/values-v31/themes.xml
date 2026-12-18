@@ -5,6 +5,6 @@
         <item name="colorPrimary">@color/rose</item>
         <item name="colorAccent">@color/rose</item>
         <item name="android:windowSplashScreenBackground">@color/night</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_logo_a_fg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
     </style>
 </resources>
