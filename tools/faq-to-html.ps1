@@ -4,7 +4,7 @@
 # lists, tables and **bold** are kept. Run it after editing any of the files, then build as usual.
 param([string]$Page = (Join-Path $PSScriptRoot '..\index.html'))
 $root = Join-Path $PSScriptRoot '..'
-$langs = 'en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'sv', 'ar', 'hi', 'zh', 'bn', 'ru'
+$langs = 'en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'sv', 'ar', 'hi', 'zh', 'bn', 'ru', 'ur', 'id', 'ja', 'mr', 'te', 'tr', 'ta', 'vi', 'ko', 'fa', 'sw', 'fil', 'ms', 'th', 'gu', 'pa', 'pl', 'uk', 'ro', 'el', 'hu', 'cs', 'he', 'da', 'fi', 'nb'
 function Format-Inline([string]$s) {
   $s = $s.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;')
   [regex]::Replace($s, '\*\*(.+?)\*\*', '<strong>$1</strong>')

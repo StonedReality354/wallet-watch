@@ -57,10 +57,11 @@ try {
     if ($prev -and $v -le [version]$prev.Substring(1)) { break }
     [void]$notes.AppendLine($m.Value.TrimEnd()).AppendLine()
   }
-  [void]$notes.AppendLine('Install: download the APK on the phone and open it. Android asks to allow installs from that source the first time. It installs as an update over any earlier release from this page.')
+  [void]$notes.AppendLine('Install: download the APK on the phone and open it. Android asks to allow installs from that source the first time. It installs as an update over any earlier release from this page.').AppendLine()
+  [void]$notes.AppendLine('Licence: Wallet Watch is licensed under the PolyForm Noncommercial License 1.0.0, for this version and every other. You may use, change and share it for personal use, research and other non-commercial purposes, but not sell it or make money from it in any other way. The full licence text is attached to this release as LICENSE.')
   $nf = Join-Path ([IO.Path]::GetTempPath()) "wallet-watch-notes-$name.md"
   [IO.File]::WriteAllText($nf, $notes.ToString(), [Text.UTF8Encoding]::new($false))
 
-  gh release create $tag $keep --repo $repo --target $head --title "Wallet Watch $name (build $code)" --notes-file $nf
+  gh release create $tag $keep (Join-Path $root 'LICENSE') --repo $repo --target $head --title "Wallet Watch $name (build $code)" --notes-file $nf
   Remove-Item $nf
 } finally { Pop-Location }

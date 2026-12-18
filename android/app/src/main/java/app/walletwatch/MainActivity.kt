@@ -909,7 +909,7 @@ class MainActivity : AppCompatActivity() {
             "application/vnd.oasis.opendocument.spreadsheet"
         )
         const val PICKER_GRACE_MS = 2 * 60 * 1000L
-        val LANGS = setOf("en", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi", "zh", "bn", "ru")
+        val LANGS = setOf("en", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi", "zh", "bn", "ru", "ur", "id", "ja", "mr", "te", "tr", "ta", "vi", "ko", "fa", "sw", "fil", "ms", "th", "gu", "pa", "pl", "uk", "ro", "el", "hu", "cs", "he", "da", "fi", "nb")
         val RTL_LANGS = setOf("ar", "ur", "fa", "he")
         val LOGOS = listOf("A", "B", "C", "D")
         val NIGHT = "#1A0F1F".toColorInt()

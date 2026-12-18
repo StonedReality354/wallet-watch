@@ -2,6 +2,19 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.9.0 (build 12) - 2026-12-18
+
+- Languages, 26 more: Urdu, Indonesian, Japanese, Marathi, Telugu, Turkish, Tamil, Vietnamese, Korean, Persian, Swahili, Filipino, Malay, Thai, Gujarati, Punjabi, Polish, Ukrainian, Romanian, Greek, Hungarian, Czech, Hebrew, Danish, Finnish and Norwegian Bokmål, bringing the total to 39. Each covers the whole dashboard, every dialog, message and screen-reader label (all 552 texts), the full FAQ (51 questions in 13 sections) and the Android app's lock, unlock and set-up screens, and has its own flag in Settings.
+- Languages, right to left: Urdu, Persian and Hebrew read right to left, like Arabic, in the page, the FAQ and the Android lock screens.
+- Languages, digits and calendars: Marathi and Persian write numbers, amounts and dates in their own digits. Persian and Thai dates use the Gregorian calendar, the one bank statements use, instead of the device's default Persian solar or Buddhist calendar.
+- Languages, counts: Polish, Ukrainian, Czech, Romanian and Hebrew, whose plural forms change with the number, write counts as "label: number", so every count reads correctly, in the page and in the Android app.
+- Languages, dates without device data: month and day names for Punjabi are built in and used when the device has no Punjabi date data, which would otherwise show M11 or English names.
+- Languages, short day names: in the Weekly summary, day names are cut to three letters only while all seven stay different, so Vietnamese keeps its own short forms (CN, T2 … T7). Swahili, whose device data has only the full names, uses its usual abbreviations (Jpi, Jtt, Jnn, Jtn, Alh, Iju, Jmo) so the names fit on phones; the full name is still shown on hover.
+- Languages, week ranges: in Portuguese and Punjabi a week that runs over New Year now shows both years (29 dez. 2026 – 4 jan. 2027), as the other languages already did.
+- Settings, Dashboard layout: the section with your biggest spending categories is now called Top expenses, the same name it has on the dashboard, instead of Summary (in every language).
+- Licence, every version: each GitHub release now ends with the licence, the PolyForm Noncommercial License 1.0.0, and has the licence text attached as LICENSE. Every earlier release on GitHub (1.2.1 to 1.8.0) now says the same, so every version of Wallet Watch is under the non-commercial licence.
+- README: lists all 39 languages.
+
 ## 1.8.0 (build 11) - 2026-12-17
 
 - Languages, Chinese (Simplified), Bengali and Russian: three new languages, bringing the total to 13. Each covers the whole dashboard, every dialog, message and screen-reader label (all 552 texts), the full FAQ (51 questions in 13 sections), and the Android app's lock, unlock and set-up screens, with Russian using its own plural forms there (1 / 2–4 / 5 or more). Chinese uses Simplified characters. Each language has its flag in Settings, taken from the same flag-icons 7.9.0 package as the other flags, checksum-verified and checked for anything but plain drawing.
