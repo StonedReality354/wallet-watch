@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Bekræft for at afslutte</string>
     <string name="create_code">Opret en kode</string>
     <string name="draw_new_pattern">Tegn et nyt mønster</string>
-    <string name="code_hint">Brug 4 til 8 cifre. Undgå lette koder som 1234.</string>
-    <string name="pattern_hint">Forbind mindst 4 prikker.</string>
+    <string name="code_hint">Brug 6 til 8 cifre. Undgå lette koder som 123456.</string>
+    <string name="pattern_hint">Forbind mindst 6 prikker.</string>
     <string name="weak_code">Den kode er for let at gætte. Prøv en anden.</string>
     <string name="enter_again">Indtast den igen</string>
     <string name="draw_again">Tegn det igen</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Telefonens biometri med skærmlåsen som reserve</string>
     <string name="opt_bio_off">Tilføj først et fingeraftryk eller ansigt i telefonens indstillinger</string>
     <string name="opt_code">Kode</string>
-    <string name="opt_code_desc">En kode på 4 til 8 cifre kun til denne app</string>
+    <string name="opt_code_desc">En kode på 6 til 8 cifre kun til denne app</string>
     <string name="opt_pattern">Mønster</string>
-    <string name="opt_pattern_desc">Forbind mindst 4 prikker, kun til denne app</string>
+    <string name="opt_pattern_desc">Forbind mindst 6 prikker, kun til denne app</string>
     <string name="in_use">I brug</string>
-    <string name="connect_4">Forbind mindst 4 prikker</string>
+    <string name="connect_min">Forbind mindst 6 prikker</string>
     <string name="key_delete">Slet</string>
     <string name="key_done">Færdig</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Indtast mindst 4 cifre</string>
-    <string name="pattern_grid">Mønstergitter. Forbind mindst 4 prikker.</string>
+    <string name="min_digits">Indtast mindst 6 cifre</string>
+    <string name="pattern_grid">Mønstergitter. Forbind mindst 6 prikker.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d ciffer indtastet</item>
         <item quantity="other">%d cifre indtastet</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Forkert mønster. %d forsøg mere, før du skal vente.</item>
         <item quantity="other">Forkert mønster. %d forsøg mere, før du skal vente.</item>
     </plurals>
+    <string name="longer_needed">Koder og mønstre skal nu have mindst 6 cifre eller prikker, så dine data er bedre beskyttet. Vælg en ny for at fortsætte.</string>
+    <string name="key_lost_title">Dine data kan ikke åbnes</string>
+    <string name="key_lost">Android har slettet nøglen, der beskytter dine data. Det sker, når telefonens skærmlås fjernes. Slet dine data, og start forfra for at blive ved med at bruge Wallet Watch.</string>
 </resources>

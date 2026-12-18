@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">শেষ করতে নিশ্চিত করুন</string>
     <string name="create_code">একটি কোড তৈরি করুন</string>
     <string name="draw_new_pattern">নতুন প্যাটার্ন আঁকুন</string>
-    <string name="code_hint">৪ থেকে ৮টি অঙ্ক ব্যবহার করুন। ১২৩৪-এর মতো সহজ কোড এড়িয়ে চলুন।</string>
-    <string name="pattern_hint">অন্তত ৪টি বিন্দু যুক্ত করুন।</string>
+    <string name="code_hint">৬ থেকে ৮টি অঙ্ক ব্যবহার করুন। ১২৩৪৫৬-এর মতো সহজ কোড এড়িয়ে চলুন।</string>
+    <string name="pattern_hint">অন্তত ৬টি বিন্দু যুক্ত করুন।</string>
     <string name="weak_code">এই কোড অনুমান করা খুব সহজ। অন্য একটি চেষ্টা করুন।</string>
     <string name="enter_again">আবার লিখুন</string>
     <string name="draw_again">আবার আঁকুন</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">আপনার ফোনের বায়োমেট্রিক, ব্যাকআপ হিসেবে স্ক্রিন লক</string>
     <string name="opt_bio_off">আগে ফোনের সেটিংসে আঙুলের ছাপ বা মুখ যোগ করুন</string>
     <string name="opt_code">কোড</string>
-    <string name="opt_code_desc">শুধু এই অ্যাপের জন্য ৪ থেকে ৮ অঙ্কের কোড</string>
+    <string name="opt_code_desc">শুধু এই অ্যাপের জন্য ৬ থেকে ৮ অঙ্কের কোড</string>
     <string name="opt_pattern">প্যাটার্ন</string>
-    <string name="opt_pattern_desc">অন্তত ৪টি বিন্দু যুক্ত করুন, শুধু এই অ্যাপের জন্য</string>
+    <string name="opt_pattern_desc">অন্তত ৬টি বিন্দু যুক্ত করুন, শুধু এই অ্যাপের জন্য</string>
     <string name="in_use">ব্যবহৃত হচ্ছে</string>
-    <string name="connect_4">অন্তত ৪টি বিন্দু যুক্ত করুন</string>
+    <string name="connect_min">অন্তত ৬টি বিন্দু যুক্ত করুন</string>
     <string name="key_delete">মুছুন</string>
     <string name="key_done">হয়ে গেছে</string>
     <string name="key_ok">ঠিক আছে</string>
-    <string name="min_digits">অন্তত ৪টি অঙ্ক লিখুন</string>
-    <string name="pattern_grid">প্যাটার্ন গ্রিড। অন্তত ৪টি বিন্দু যুক্ত করুন।</string>
+    <string name="min_digits">অন্তত ৬টি অঙ্ক লিখুন</string>
+    <string name="pattern_grid">প্যাটার্ন গ্রিড। অন্তত ৬টি বিন্দু যুক্ত করুন।</string>
     <plurals name="digits_entered">
         <item quantity="one">%dটি অঙ্ক লেখা হয়েছে</item>
         <item quantity="other">%dটি অঙ্ক লেখা হয়েছে</item>
@@ -88,4 +88,7 @@
         <item quantity="one">ভুল প্যাটার্ন। অপেক্ষার আগে আর %dবার চেষ্টা করা যাবে।</item>
         <item quantity="other">ভুল প্যাটার্ন। অপেক্ষার আগে আর %dবার চেষ্টা করা যাবে।</item>
     </plurals>
+    <string name="longer_needed">আপনার ডেটা আরও ভালোভাবে সুরক্ষিত রাখতে কোড ও প্যাটার্নে এখন অন্তত ৬টি অঙ্ক বা বিন্দু লাগবে। চালিয়ে যেতে নতুন একটি বেছে নিন।</string>
+    <string name="key_lost_title">আপনার ডেটা খোলা যাচ্ছে না</string>
+    <string name="key_lost">আপনার ডেটা সুরক্ষিত রাখার চাবিটি Android মুছে ফেলেছে, ফোনের স্ক্রিন লক সরালে এমন হয়। Wallet Watch ব্যবহার চালিয়ে যেতে ডেটা মুছে আবার শুরু করুন।</string>
 </resources>

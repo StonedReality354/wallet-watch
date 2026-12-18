@@ -246,29 +246,29 @@ Tak. Wszystko, co zapisuje Wallet Watch, jest szyfrowane przed zapisaniem w pami
 
 ### Jak są szyfrowane?
 - **Szyfr:** AES-256-GCM, powszechnie stosowany standard. AES-256 zachowuje dane w tajemnicy. GCM wykrywa też, czy zapisany plik został zmodyfikowany, więc zmienione dane są odrzucane zamiast wczytywane.
-- **Klucz:** 256-bitowy klucz utworzony przez Android Keystore na Twoim telefonie.
-  - Klucz nigdy nie opuszcza Keystore, więc nawet Wallet Watch nigdy go nie widzi; może jedynie poprosić Keystore o zaszyfrowanie lub odszyfrowanie.
-  - W większości telefonów Keystore korzysta z bezpiecznego sprzętu odizolowanego od reszty systemu.
-  - Klucz działa tylko wtedy, gdy telefon jest odblokowany. Gdy telefon jest zablokowany, danych nie da się odszyfrować, nawet przez Wallet Watch.
+- **Klucz:** losowy 256-bitowy klucz danych, tworzony na Twoim telefonie podczas konfigurowania blokady aplikacji.
+  - Nigdy nie jest zapisywany w czystej postaci. Pozostaje zamknięty Twoim kodem lub wzorem oraz blokadą ekranu telefonu i jest w pamięci tylko wtedy, gdy aplikacja jest odblokowana.
+  - Te zabezpieczenia korzystają z kluczy przechowywanych w magazynie kluczy Androida (Android Keystore), który w większości telefonów działa na bezpiecznym sprzęcie, oddzielonym od reszty systemu.
+  - Blokada kodem działa tylko wtedy, gdy telefon jest odblokowany. Gdy telefon jest zablokowany, danych nie da się odszyfrować, nawet Wallet Watch.
 - **Nowa losowość przy każdym zapisie:** każdy zapis jest szyfrowany z nową wartością losową, więc dwukrotne zapisanie tych samych danych nigdy nie daje tego samego zaszyfrowanego pliku.
 
 ### Jeśli ktoś skopiuje pliki z mojego telefonu, czy odczyta moje dane?
-Nie. Zdobędzie tylko zaszyfrowane dane. Bez klucza, którego nie da się wydobyć z Keystore telefonu, nie można ich odszyfrować.
+Nie. Zdobyłaby tylko zaszyfrowane dane. Bez Twojego kodu, wzoru lub blokady ekranu i bez kluczy, których nie da się wyjąć z magazynu kluczy telefonu, nie da się ich odszyfrować.
 
 ### Czy mój kod lub wzór do aplikacji jest przechowywany?
-Nigdy. Wallet Watch przechowuje tylko jego jednokierunkowy odcisk, z którego nie da się odtworzyć oryginału:
-- kod lub wzór jest najpierw przepuszczany przez PBKDF2-SHA256 (60 000 rund) z losową solą, co spowalnia zgadywanie;
+Nigdy. Zamiast tego to on zamyka klucz danych:
+- kod lub wzór najpierw przechodzi przez PBKDF2-SHA256 z losową solą, dostrojone tak, by każda próba trwała na Twoim telefonie około 0,7 sekundy, co spowalnia zgadywanie;
 - następnie wynik jest pieczętowany za pomocą HMAC-SHA256 drugim kluczem, który znajduje się w Android Keystore i nie może zostać wyeksportowany.
 
-Dlatego nawet kopii zapisanego odcisku nie da się złamać przez zgadywanie na innym urządzeniu.
+Klucz danych jest zamykany tym wynikiem. Zgadywać można więc tylko na Twoim telefonie, jedną powolną próbą naraz, a bez właściwego kodu lub wzoru klucza danych nie da się odzyskać, nawet mając pełną kontrolę nad telefonem.
 
 ### Jak zabezpieczone jest odblokowywanie odciskiem palca lub twarzą?
-Każde odblokowanie potwierdza bezpieczny sprzęt telefonu. Każde wywołanie zwalnia jednorazowy klucz, który może otworzyć tylko prawdziwa weryfikacja odcisku palca, twarzy lub blokady ekranu. Na zmodyfikowanym telefonie podrobienie komunikatu „sukces” nie wystarczy do otwarcia aplikacji. Jeśli bezpieczny sprzęt nie może Cię zweryfikować, Wallet Watch pozostaje zablokowany.
+Bezpieczny sprzęt telefonu sam sprawdza odcisk palca, twarz lub blokadę ekranu i dopiero wtedy wydaje klucz, który otwiera Twoje dane, więc podrobienie komunikatu „sukces” na zmodyfikowanym telefonie nie wystarczy. Telefon ogranicza też powtarzane błędne próby. Jeśli odblokowujesz odciskiem palca i usuniesz blokadę ekranu telefonu, Android usunie ten klucz i danych nie da się już otworzyć.
 
 ### Co dzieje się z szyfrowaniem, gdy usuwam dane?
 Usuwanie danych ma dwa etapy:
 1. Każda kopia zaszyfrowanych plików jest nadpisywana losowymi bajtami, a następnie usuwana.
-2. Sam klucz szyfrowania zostaje zniszczony.
+2. Klucz danych zostaje zastąpiony nowym.
 
 Pamięć telefonu czasem zachowuje stare fragmenty nawet po nadpisaniu pliku. Jednak gdy klucza już nie ma, żadnego pozostałego fragmentu nie da się nigdy odszyfrować. Jeśli zdecydujesz się zachować ustawienia, zostaną zapisane ponownie pod zupełnie nowym kluczem.
 
@@ -279,8 +279,8 @@ Pamięć telefonu czasem zachowuje stare fragmenty nawet po nadpisaniu pliku. Je
 ### Jak zablokować aplikację?
 Wallet Watch zawsze uruchamia się zablokowany. Przy pierwszym użyciu wybierasz sposób odblokowywania:
 - **odcisk palca lub twarz**, z blokadą ekranu telefonu jako zapasem;
-- **kod** tylko dla Wallet Watch, od 4 do 8 cyfr (proste kody, takie jak 1234, nie są akceptowane);
-- **wzór** tylko dla Wallet Watch, łączący co najmniej 4 punkty.
+- **kod** tylko dla Wallet Watch, od 6 do 8 cyfr (proste kody, takie jak 123456, nie są akceptowane);
+- **wzór** tylko dla Wallet Watch, łączący co najmniej 6 punktów.
 
 Możesz to później zmienić w **Ustawienia → Blokada aplikacji**. Najpierw zostaniesz poproszony o potwierdzenie tożsamości.
 
@@ -288,7 +288,7 @@ Możesz to później zmienić w **Ustawienia → Blokada aplikacji**. Najpierw z
 Gdy tylko ją opuścisz: przełączysz aplikację, przejdziesz do ekranu głównego lub wyłączysz ekran. Pozostaje odblokowana przez krótką chwilę, gdy wybierasz pliki do importu lub miejsce zapisu eksportu. To samo dotyczy czasu, gdy lista udostępniania jest otwarta. Gdy użyjesz przycisku wstecz na pulpicie, zostaniesz zapytany, czy chcesz **Wyjdź** z aplikacji, czy **Zablokuj**, co pozostawia ją otwartą za blokadą.
 
 ### Co jeśli ktoś będzie zgadywał mój kod lub wzór?
-Po 5 błędnych próbach każda kolejna błędna próba wymusza odczekanie. Pierwsze oczekiwanie trwa 30 sekund, a każde następne jest dwa razy dłuższe, do około 32 minut. Zmiana zegara telefonu nie skraca oczekiwania.
+Po 5 błędnych próbach każda kolejna błędna próba wymusza odczekanie. Pierwsze oczekiwanie trwa 30 sekund, a każde następne jest dwa razy dłuższe, do około 32 minut. Zmiana zegara telefonu nie skraca oczekiwania. Każda próba wymaga też celowo dodatkowej pracy, więc zgadywanie pozostaje powolne nawet dla kogoś, kto obejdzie oczekiwanie.
 
 ### Zapomniałem kodu lub wzoru. Co teraz?
 Stuknij **Nie pamiętasz kodu?** lub **Nie pamiętasz wzoru?** na ekranie blokady:

@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Tamamlamak için doğrulayın</string>
     <string name="create_code">Kod oluşturun</string>
     <string name="draw_new_pattern">Yeni bir desen çizin</string>
-    <string name="code_hint">4 ila 8 rakam kullanın. 1234 gibi kolay kodlardan kaçının.</string>
-    <string name="pattern_hint">En az 4 noktayı birleştirin.</string>
+    <string name="code_hint">6 ila 8 rakam kullanın. 123456 gibi kolay kodlardan kaçının.</string>
+    <string name="pattern_hint">En az 6 noktayı birleştirin.</string>
     <string name="weak_code">Bu kodun tahmin edilmesi çok kolay. Başka bir kod deneyin.</string>
     <string name="enter_again">Tekrar girin</string>
     <string name="draw_again">Tekrar çizin</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Telefonunuzun biyometrisi, yedek olarak ekran kilidiyle</string>
     <string name="opt_bio_off">Önce telefonunuzun ayarlarından bir parmak izi veya yüz ekleyin</string>
     <string name="opt_code">Kod</string>
-    <string name="opt_code_desc">Yalnızca bu uygulama için 4 ila 8 haneli bir kod</string>
+    <string name="opt_code_desc">Yalnızca bu uygulama için 6 ila 8 haneli bir kod</string>
     <string name="opt_pattern">Desen</string>
-    <string name="opt_pattern_desc">Yalnızca bu uygulama için en az 4 noktayı birleştirin</string>
+    <string name="opt_pattern_desc">Yalnızca bu uygulama için en az 6 noktayı birleştirin</string>
     <string name="in_use">Kullanımda</string>
-    <string name="connect_4">En az 4 noktayı birleştirin</string>
+    <string name="connect_min">En az 6 noktayı birleştirin</string>
     <string name="key_delete">Sil</string>
     <string name="key_done">Bitti</string>
     <string name="key_ok">Tamam</string>
-    <string name="min_digits">En az 4 rakam girin</string>
-    <string name="pattern_grid">Desen ızgarası. En az 4 noktayı birleştirin.</string>
+    <string name="min_digits">En az 6 rakam girin</string>
+    <string name="pattern_grid">Desen ızgarası. En az 6 noktayı birleştirin.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d rakam girildi</item>
         <item quantity="other">%d rakam girildi</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Yanlış desen. Beklemeden önce %d deneme hakkınız kaldı.</item>
         <item quantity="other">Yanlış desen. Beklemeden önce %d deneme hakkınız kaldı.</item>
     </plurals>
+    <string name="longer_needed">Verilerinizi daha iyi korumak için kodlar ve desenler artık en az 6 rakam veya nokta gerektiriyor. Devam etmek için yeni bir tane seçin.</string>
+    <string name="key_lost_title">Verileriniz açılamıyor</string>
+    <string name="key_lost">Android, verilerinizi koruyan anahtarı sildi; bu, telefonun ekran kilidi kaldırıldığında olur. Wallet Watch’ı kullanmaya devam etmek için verilerinizi silip baştan başlayın.</string>
 </resources>

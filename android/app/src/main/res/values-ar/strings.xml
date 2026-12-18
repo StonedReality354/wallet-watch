@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">أكّد للإنهاء</string>
     <string name="create_code">أنشئ رمزًا</string>
     <string name="draw_new_pattern">ارسم نمطًا جديدًا</string>
-    <string name="code_hint">استخدم من 4 إلى 8 أرقام. تجنّب الرموز السهلة مثل 1234.</string>
-    <string name="pattern_hint">صل 4 نقاط على الأقل.</string>
+    <string name="code_hint">استخدم من 6 إلى 8 أرقام. تجنّب الرموز السهلة مثل 123456.</string>
+    <string name="pattern_hint">صل 6 نقاط على الأقل.</string>
     <string name="weak_code">هذا الرمز سهل التخمين. جرّب رمزًا آخر.</string>
     <string name="enter_again">أدخله مرة أخرى</string>
     <string name="draw_again">ارسمه مرة أخرى</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">المقاييس الحيوية لهاتفك، مع قفل الشاشة كبديل</string>
     <string name="opt_bio_off">أضف بصمة أو وجهًا في إعدادات هاتفك أولًا</string>
     <string name="opt_code">رمز</string>
-    <string name="opt_code_desc">رمز من 4 إلى 8 أرقام لهذا التطبيق فقط</string>
+    <string name="opt_code_desc">رمز من 6 إلى 8 أرقام لهذا التطبيق فقط</string>
     <string name="opt_pattern">نمط</string>
-    <string name="opt_pattern_desc">صل 4 نقاط على الأقل، لهذا التطبيق فقط</string>
+    <string name="opt_pattern_desc">صل 6 نقاط على الأقل، لهذا التطبيق فقط</string>
     <string name="in_use">مستخدم</string>
-    <string name="connect_4">صل 4 نقاط على الأقل</string>
+    <string name="connect_min">صل 6 نقاط على الأقل</string>
     <string name="key_delete">حذف</string>
     <string name="key_done">تم</string>
     <string name="key_ok">موافق</string>
-    <string name="min_digits">أدخل 4 أرقام على الأقل</string>
-    <string name="pattern_grid">شبكة النمط. صل 4 نقاط على الأقل.</string>
+    <string name="min_digits">أدخل 6 أرقام على الأقل</string>
+    <string name="pattern_grid">شبكة النمط. صل 6 نقاط على الأقل.</string>
     <plurals name="digits_entered">
         <item quantity="zero">الأرقام المُدخلة: %d</item>
         <item quantity="one">الأرقام المُدخلة: %d</item>
@@ -100,4 +100,7 @@
         <item quantity="many">نمط خاطئ. المحاولات المتبقية قبل الانتظار: %d</item>
         <item quantity="other">نمط خاطئ. المحاولات المتبقية قبل الانتظار: %d</item>
     </plurals>
+    <string name="longer_needed">تحتاج الرموز والأنماط الآن إلى 6 أرقام أو نقاط على الأقل لحماية بياناتك بشكل أفضل. اختر واحدًا جديدًا للمتابعة.</string>
+    <string name="key_lost_title">تعذّر فتح بياناتك</string>
+    <string name="key_lost">حذف Android المفتاح الذي يحمي بياناتك، وهذا يحدث عند إزالة قفل شاشة الهاتف. امسح بياناتك وابدأ من جديد لمواصلة استخدام Wallet Watch.</string>
 </resources>

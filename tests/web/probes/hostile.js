@@ -1,0 +1,25 @@
+async function probe(){q('#sampledlg')?.open&&q('#sampledlg').close();const G='Hostile files';
+const P=['<img src=x onerror="window.__x=1">','"><svg onload="window.__x=2">','<\/script><script>window.__x=3<\/script>','javascript:window.__x=4','=HYPERLINK("http://example.invalid","click")','+cmd|\' /C calc\'!A0','@SUM(1+1)','\u202Eevil\u202C name','nul\u0000byte','{{constructor.constructor("window.__x=5")()}}'];
+const csv='Date,Description,Amount\n'+P.map((p,i)=>`2026-11-${String(i+1).padStart(2,'0')},"${p.replace(/"/g,'""')}",-${i+1}.25`).join('\n')+'\n';
+let r=await pick([new File([csv],'x.csv')]);check(G,'script and formula text: rows imported as plain text',r.added.length===P.length&&r.added.some(t=>t.desc.includes('<img src=x')),`${r.how}, ${r.added.length} added`);await sleep(800);shut();
+check(G,'script text never runs',!window.__x,`window.__x=${window.__x}`);check(G,'no elements injected',!document.querySelectorAll('img[src="x"],svg[onload]').length);
+check(G,'CSV export neutralises formulas',['=HYPERLINK("a")','+cmd','@SUM(1)'].map(csvCell).every(s=>/^"?'/.test(s)),['=HYPERLINK("a")','+cmd','@SUM(1)'].map(csvCell).join(' '));
+check(G,'Excel export escapes markup',!/[<&"]|\u0000/.test(xe('<b>&"\u0000x').replace(/&(lt|gt|amp|quot|apos|#\d+);/g,'')),xe('<b>&"\u0000x'));
+const rows=[];for(let i=0;i<200000;i++)rows.push(`2026-0${1+i%9}-${10+i%18},Shop number ${i},-${(i%500)+0.99}`);
+r=await pick([new File(['Date,Description,Amount\n'+rows.join('\n')],'big.csv')],120);check(G,'200,000-row CSV reads without errors',r.added.length===200000&&!r.errors.length,`${r.added.length} added in ${r.ms} ms`);shut();
+r=await pick([new File(['Date,Description,Amount\n'],'h.csv')]);check(G,'header-only CSV refused politely',r.how==='refused'&&!r.errors.length,r.text.slice(0,90));
+const rnd=new Uint8Array(2*1048576);for(let i=0;i<rnd.length;i+=65536)crypto.getRandomValues(rnd.subarray(i,i+65536));
+r=await pick([new File([rnd],'r.csv')]);check(G,'2 MB of random bytes refused',r.how==='refused'&&!r.errors.length,r.text.slice(0,90));
+r=await pick([new File([new Uint8Array([0xFF,0xFE,...[...'Date,Description,Amount\n2026-11-01,Café,-5\n'].flatMap(c=>[c.charCodeAt(0),0])])],'u.csv')]);check(G,'UTF-16 CSV reads',r.added.length===1&&r.added[0].desc==='Café',JSON.stringify(r.added.map(t=>t.desc)));shut();
+r=await pick([new File(['Date,Description,Amount\n9999-12-31,far future,-1e308\n2026-02-30,bad date,-5\n2026-11-01,huge,-99999999999999999999\n2026-11-02,nan,-NaN\n2026-11-03,commas,"-1,2,3,4"\n2026-11-04,fine,-7.50\n'],'e.csv')]);
+const desc=r.added.map(t=>t.desc+' '+t.amt).join('|');check(G,'impossible amounts left out, good row kept',/fine/.test(desc)&&!/huge|commas|far future/.test(desc),desc.replace(/\s+/g,' ').slice(0,200));shut();
+r=await pick([new File(['<OFX>'+'<A>'.repeat(50000)+'</A>'.repeat(50000)+'</OFX>'],'d.ofx')]);check(G,'OFX nested 50,000 deep handled',r.how!=='none'&&!r.errors.length&&await lag()<500,r.text.slice(0,90));shut();
+r=await pick([new File(['<?xml version="1.0"?><!DOCTYPE o [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;"><!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;"><!ENTITY d "&c;&c;&c;&c;&c;&c;&c;&c;&c;&c;">]><OFX><BANKMSGSRSV1><STMTTRNRS><STMTRS><CURDEF>USD<BANKTRANLIST><STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20261101<TRNAMT>-5<NAME>&d;&d;&d;</STMTTRN></BANKTRANLIST></STMTRS></STMTTRNRS></BANKMSGSRSV1></OFX>'],'e.ofx')]);
+check(G,'OFX entities not expanded',!/a{100}/.test(q('#pdfrows').textContent)&&!r.errors.length,q('#pdfrows').textContent.replace(/\s+/g,' ').slice(0,80));shut();
+r=await pick([new File(['OFXHEADER:100\nDATA:OFXSGML\n<OFX><BANKMSGSRSV1><STMTTRNRS><STMTRS><CURDEF>ZZZ<BANKTRANLIST><STMTTRN><TRNTYPE>DEBIT<DTPOSTED>2026139945<TRNAMT>abc<NAME><script>window.__x=6<\/script></STMTTRN><STMTTRN><DTPOSTED>20261101<TRNAMT>-1e400</STMTTRN></BANKTRANLIST></STMTRS></STMTTRNRS></BANKMSGSRSV1></OFX>'],'b.ofx')]);
+check(G,'OFX bad fields skipped',r.how!=='none'&&!r.errors.length&&!window.__x,r.text.slice(0,90));shut();
+r=await pick([new File(['!Type:Bank\nD99/99/9999\nT-abc\nP<img src=x onerror=window.__x=7>\n^\nD\n^^^\nTnot a number\n'+'X'.repeat(100000)+'\n^\n'],'m.qif')]);check(G,'malformed QIF refused',r.how==='refused'&&!r.errors.length,r.text.slice(0,90));
+r=await pick([new File([enc('%PDF-1.7\n'),rnd.subarray(0,300000)],'f.pdf',{type:'application/pdf'})]);check(G,'fake PDF refused',r.how!=='none'&&!r.errors.length&&!r.rows,r.text.slice(0,90));shut();
+r=await pick([new File([enc('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n4 0 obj<</Length 99999>>stream\nBT (2026-11-01 Shop -5.00) Tj')],'t.pdf',{type:'application/pdf'})]);check(G,'truncated PDF refused',r.how!=='none'&&!r.errors.length&&!r.rows,r.text.slice(0,90));shut();
+r=await pick(Array.from({length:15},(_,i)=>new File([`Date,Description,Amount\n2026-10-${10+i},f${i},-1\n`],`m${i}.csv`)));check(G,'15 files at once: 12 kept with a note',r.rows===12&&/12/.test(noteText()),`${r.rows} rows, ${noteText().slice(0,120)}`);shut();
+check(G,'no script ran at any point',!window.__x,`window.__x=${window.__x}`)}

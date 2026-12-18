@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Підтвердьте, щоб завершити</string>
     <string name="create_code">Створіть код</string>
     <string name="draw_new_pattern">Намалюйте новий ключ</string>
-    <string name="code_hint">Використайте від 4 до 8 цифр. Уникайте простих кодів на кшталт 1234.</string>
-    <string name="pattern_hint">З’єднайте щонайменше 4 точки.</string>
+    <string name="code_hint">Використайте від 6 до 8 цифр. Уникайте простих кодів на кшталт 123456.</string>
+    <string name="pattern_hint">З’єднайте щонайменше 6 точок.</string>
     <string name="weak_code">Цей код надто легко вгадати. Спробуйте інший.</string>
     <string name="enter_again">Введіть його ще раз</string>
     <string name="draw_again">Намалюйте його ще раз</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Біометрія телефона, з блокуванням екрана як запасним варіантом</string>
     <string name="opt_bio_off">Спершу додайте відбиток пальця або обличчя в налаштуваннях телефона</string>
     <string name="opt_code">Код</string>
-    <string name="opt_code_desc">Код із 4–8 цифр лише для цього застосунку</string>
+    <string name="opt_code_desc">Код із 6–8 цифр лише для цього застосунку</string>
     <string name="opt_pattern">Ключ</string>
-    <string name="opt_pattern_desc">З\'єднайте щонайменше 4 точки, лише для цього застосунку</string>
+    <string name="opt_pattern_desc">З\'єднайте щонайменше 6 точок, лише для цього застосунку</string>
     <string name="in_use">Використовується</string>
-    <string name="connect_4">З’єднайте щонайменше 4 точки</string>
+    <string name="connect_min">З’єднайте щонайменше 6 точок</string>
     <string name="key_delete">Видалити</string>
     <string name="key_done">Готово</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Введіть щонайменше 4 цифри</string>
-    <string name="pattern_grid">Сітка ключа. З’єднайте щонайменше 4 точки.</string>
+    <string name="min_digits">Введіть щонайменше 6 цифр</string>
+    <string name="pattern_grid">Сітка ключа. З’єднайте щонайменше 6 точок.</string>
     <plurals name="digits_entered">
         <item quantity="one">Введено цифр: %d</item>
         <item quantity="few">Введено цифр: %d</item>
@@ -94,4 +94,7 @@
         <item quantity="many">Неправильний ключ. Залишилося спроб до очікування: %d</item>
         <item quantity="other">Неправильний ключ. Залишилося спроб до очікування: %d</item>
     </plurals>
+    <string name="longer_needed">Щоб краще захистити ваші дані, коди й ключі тепер мають містити щонайменше 6 цифр або точок. Щоб продовжити, задайте новий.</string>
+    <string name="key_lost_title">Не вдається відкрити ваші дані</string>
+    <string name="key_lost">Android видалив ключ, який захищає ваші дані. Так стається, якщо прибрати блокування екрана телефона. Щоб і далі користуватися Wallet Watch, видаліть дані й почніть заново.</string>
 </resources>

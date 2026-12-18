@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Thibitisha ili kumaliza</string>
     <string name="create_code">Unda msimbo</string>
     <string name="draw_new_pattern">Chora mchoro mpya</string>
-    <string name="code_hint">Tumia tarakimu 4 hadi 8. Epuka misimbo rahisi kama 1234.</string>
-    <string name="pattern_hint">Unganisha angalau vitone 4.</string>
+    <string name="code_hint">Tumia tarakimu 6 hadi 8. Epuka misimbo rahisi kama 123456.</string>
+    <string name="pattern_hint">Unganisha angalau vitone 6.</string>
     <string name="weak_code">Msimbo huo ni rahisi mno kukisia. Jaribu mwingine.</string>
     <string name="enter_again">Uweke tena</string>
     <string name="draw_again">Uchore tena</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Bayometriki za simu yako, na kufuli ya skrini kama hifadhi</string>
     <string name="opt_bio_off">Kwanza ongeza alama ya kidole au uso katika mipangilio ya simu yako</string>
     <string name="opt_code">Msimbo</string>
-    <string name="opt_code_desc">Msimbo wa tarakimu 4 hadi 8 kwa programu hii pekee</string>
+    <string name="opt_code_desc">Msimbo wa tarakimu 6 hadi 8 kwa programu hii pekee</string>
     <string name="opt_pattern">Mchoro</string>
-    <string name="opt_pattern_desc">Unganisha angalau vitone 4, kwa programu hii pekee</string>
+    <string name="opt_pattern_desc">Unganisha angalau vitone 6, kwa programu hii pekee</string>
     <string name="in_use">Inatumika</string>
-    <string name="connect_4">Unganisha angalau vitone 4</string>
+    <string name="connect_min">Unganisha angalau vitone 6</string>
     <string name="key_delete">Futa</string>
     <string name="key_done">Imekamilika</string>
     <string name="key_ok">Sawa</string>
-    <string name="min_digits">Weka angalau tarakimu 4</string>
-    <string name="pattern_grid">Gridi ya mchoro. Unganisha angalau vitone 4.</string>
+    <string name="min_digits">Weka angalau tarakimu 6</string>
+    <string name="pattern_grid">Gridi ya mchoro. Unganisha angalau vitone 6.</string>
     <plurals name="digits_entered">
         <item quantity="one">Tarakimu zilizowekwa: %d</item>
         <item quantity="other">Tarakimu zilizowekwa: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Mchoro si sahihi. Majaribio yaliyobaki kabla ya kusubiri: %d</item>
         <item quantity="other">Mchoro si sahihi. Majaribio yaliyobaki kabla ya kusubiri: %d</item>
     </plurals>
+    <string name="longer_needed">Ili kulinda data yako vizuri zaidi, misimbo na michoro sasa inahitaji angalau tarakimu au vitone 6. Chagua mpya ili kuendelea.</string>
+    <string name="key_lost_title">Data yako haiwezi kufunguliwa</string>
+    <string name="key_lost">Android imefuta ufunguo unaolinda data yako; hili hutokea kufuli ya skrini ya simu inapoondolewa. Futa data yako na uanze upya ili kuendelea kutumia Wallet Watch.</string>
 </resources>

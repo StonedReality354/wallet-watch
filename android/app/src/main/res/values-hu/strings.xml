@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Erősítsd meg a befejezéshez</string>
     <string name="create_code">Hozz létre egy kódot</string>
     <string name="draw_new_pattern">Rajzolj egy új mintát</string>
-    <string name="code_hint">4–8 számjegyet használj. Kerüld az olyan könnyű kódokat, mint az 1234.</string>
-    <string name="pattern_hint">Köss össze legalább 4 pontot.</string>
+    <string name="code_hint">6–8 számjegyet használj. Kerüld az olyan könnyű kódokat, mint az 123456.</string>
+    <string name="pattern_hint">Köss össze legalább 6 pontot.</string>
     <string name="weak_code">Ezt a kódot túl könnyű kitalálni. Próbálj másikat.</string>
     <string name="enter_again">Add meg még egyszer</string>
     <string name="draw_again">Rajzold le még egyszer</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">A telefon biometrikus azonosítása, tartalékként a képernyőzárral</string>
     <string name="opt_bio_off">Előbb adj hozzá ujjlenyomatot vagy arcot a telefon beállításaiban</string>
     <string name="opt_code">Kód</string>
-    <string name="opt_code_desc">4–8 számjegyű kód csak ehhez az alkalmazáshoz</string>
+    <string name="opt_code_desc">6–8 számjegyű kód csak ehhez az alkalmazáshoz</string>
     <string name="opt_pattern">Minta</string>
-    <string name="opt_pattern_desc">Köss össze legalább 4 pontot, csak ehhez az alkalmazáshoz</string>
+    <string name="opt_pattern_desc">Köss össze legalább 6 pontot, csak ehhez az alkalmazáshoz</string>
     <string name="in_use">Használatban</string>
-    <string name="connect_4">Köss össze legalább 4 pontot</string>
+    <string name="connect_min">Köss össze legalább 6 pontot</string>
     <string name="key_delete">Törlés</string>
     <string name="key_done">Kész</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Adj meg legalább 4 számjegyet</string>
-    <string name="pattern_grid">Mintarács. Köss össze legalább 4 pontot.</string>
+    <string name="min_digits">Adj meg legalább 6 számjegyet</string>
+    <string name="pattern_grid">Mintarács. Köss össze legalább 6 pontot.</string>
     <plurals name="digits_entered">
         <item quantity="one">Megadott számjegyek: %d</item>
         <item quantity="other">Megadott számjegyek: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Hibás minta. Várakozás előtt hátralévő próbálkozások: %d</item>
         <item quantity="other">Hibás minta. Várakozás előtt hátralévő próbálkozások: %d</item>
     </plurals>
+    <string name="longer_needed">Az adataid jobb védelme érdekében a kódokhoz és mintákhoz mostantól legalább 6 számjegy vagy pont kell. A folytatáshoz válassz újat.</string>
+    <string name="key_lost_title">Az adataid nem nyithatók meg</string>
+    <string name="key_lost">Az Android törölte az adataidat védő kulcsot. Ez akkor történik, ha eltávolítják a telefon képernyőzárát. A Wallet Watch további használatához töröld az adataidat, és kezdd újra.</string>
 </resources>

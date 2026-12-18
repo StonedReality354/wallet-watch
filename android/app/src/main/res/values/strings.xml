@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Confirm to finish</string>
     <string name="create_code">Create a code</string>
     <string name="draw_new_pattern">Draw a new pattern</string>
-    <string name="code_hint">Use 4 to 8 digits. Avoid easy ones like 1234.</string>
-    <string name="pattern_hint">Connect at least 4 dots.</string>
+    <string name="code_hint">Use 6 to 8 digits. Avoid easy ones like 123456.</string>
+    <string name="pattern_hint">Connect at least 6 dots.</string>
     <string name="weak_code">That code is too easy to guess. Try another.</string>
     <string name="enter_again">Enter it again</string>
     <string name="draw_again">Draw it again</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Your phone’s biometrics, with its screen lock as backup</string>
     <string name="opt_bio_off">Add a fingerprint or face in your phone’s settings first</string>
     <string name="opt_code">Code</string>
-    <string name="opt_code_desc">A 4 to 8 digit code just for this app</string>
+    <string name="opt_code_desc">A 6 to 8 digit code just for this app</string>
     <string name="opt_pattern">Pattern</string>
-    <string name="opt_pattern_desc">Connect at least 4 dots, just for this app</string>
+    <string name="opt_pattern_desc">Connect at least 6 dots, just for this app</string>
     <string name="in_use">In use</string>
-    <string name="connect_4">Connect at least 4 dots</string>
+    <string name="connect_min">Connect at least 6 dots</string>
     <string name="key_delete">Delete</string>
     <string name="key_done">Done</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Enter at least 4 digits</string>
-    <string name="pattern_grid">Pattern grid. Connect at least 4 dots.</string>
+    <string name="min_digits">Enter at least 6 digits</string>
+    <string name="pattern_grid">Pattern grid. Connect at least 6 dots.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d digit entered</item>
         <item quantity="other">%d digits entered</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Wrong pattern. %d more try before a wait.</item>
         <item quantity="other">Wrong pattern. %d more tries before a wait.</item>
     </plurals>
+    <string name="longer_needed">Codes and patterns now need at least 6 digits or dots, to better protect your data. Choose a new one to continue.</string>
+    <string name="key_lost_title">Your data can’t be opened</string>
+    <string name="key_lost">Android erased the key that protects your data, which happens when the phone’s screen lock is removed. Erase your data and start again to keep using Wallet Watch.</string>
 </resources>

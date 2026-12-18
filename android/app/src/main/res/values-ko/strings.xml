@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">확인하여 완료하세요</string>
     <string name="create_code">코드 만들기</string>
     <string name="draw_new_pattern">새 패턴을 그리세요</string>
-    <string name="code_hint">4~8자리 숫자를 사용하세요. 1234처럼 쉬운 코드는 피하세요.</string>
-    <string name="pattern_hint">점을 4개 이상 연결하세요.</string>
+    <string name="code_hint">6~8자리 숫자를 사용하세요. 123456처럼 쉬운 코드는 피하세요.</string>
+    <string name="pattern_hint">점을 6개 이상 연결하세요.</string>
     <string name="weak_code">추측하기 너무 쉬운 코드입니다. 다른 코드를 사용해 보세요.</string>
     <string name="enter_again">다시 입력하세요</string>
     <string name="draw_again">다시 그리세요</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">휴대전화 생체 인식, 화면 잠금을 예비로 사용</string>
     <string name="opt_bio_off">먼저 휴대전화 설정에서 지문이나 얼굴을 등록하세요</string>
     <string name="opt_code">코드</string>
-    <string name="opt_code_desc">이 앱 전용 4~8자리 코드</string>
+    <string name="opt_code_desc">이 앱 전용 6~8자리 코드</string>
     <string name="opt_pattern">패턴</string>
-    <string name="opt_pattern_desc">점 4개 이상을 잇는 이 앱 전용 패턴</string>
+    <string name="opt_pattern_desc">점 6개 이상을 잇는 이 앱 전용 패턴</string>
     <string name="in_use">사용 중</string>
-    <string name="connect_4">점을 4개 이상 연결하세요</string>
+    <string name="connect_min">점을 6개 이상 연결하세요</string>
     <string name="key_delete">삭제</string>
     <string name="key_done">완료</string>
     <string name="key_ok">확인</string>
-    <string name="min_digits">4자리 이상 입력하세요</string>
-    <string name="pattern_grid">패턴 그리드. 점을 4개 이상 연결하세요.</string>
+    <string name="min_digits">6자리 이상 입력하세요</string>
+    <string name="pattern_grid">패턴 그리드. 점을 6개 이상 연결하세요.</string>
     <plurals name="digits_entered">
         <item quantity="other">%d자리 입력됨</item>
     </plurals>
@@ -85,4 +85,7 @@
     <plurals name="wrong_pattern_left">
         <item quantity="other">패턴이 틀렸습니다. 대기 전까지 %d번 더 시도할 수 있습니다.</item>
     </plurals>
+    <string name="longer_needed">데이터를 더 안전하게 보호하기 위해 이제 코드와 패턴은 6자리(점 6개) 이상이어야 합니다. 계속하려면 새로 설정하세요.</string>
+    <string name="key_lost_title">데이터를 열 수 없습니다</string>
+    <string name="key_lost">데이터를 보호하는 키가 Android에 의해 삭제되었습니다. 휴대전화의 화면 잠금을 없애면 이렇게 됩니다. Wallet Watch를 계속 사용하려면 데이터를 지우고 처음부터 다시 시작하세요.</string>
 </resources>

@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Bevestig om af te ronden</string>
     <string name="create_code">Maak een code</string>
     <string name="draw_new_pattern">Teken een nieuw patroon</string>
-    <string name="code_hint">Gebruik 4 tot 8 cijfers. Vermijd makkelijke zoals 1234.</string>
-    <string name="pattern_hint">Verbind minstens 4 stippen.</string>
+    <string name="code_hint">Gebruik 6 tot 8 cijfers. Vermijd makkelijke zoals 123456.</string>
+    <string name="pattern_hint">Verbind minstens 6 stippen.</string>
     <string name="weak_code">Die code is te makkelijk te raden. Probeer een andere.</string>
     <string name="enter_again">Voer hem nog eens in</string>
     <string name="draw_again">Teken het nog eens</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">De biometrie van je telefoon, met de schermvergrendeling als reserve</string>
     <string name="opt_bio_off">Voeg eerst een vingerafdruk of gezicht toe in de instellingen van je telefoon</string>
     <string name="opt_code">Code</string>
-    <string name="opt_code_desc">Een code van 4 tot 8 cijfers alleen voor deze app</string>
+    <string name="opt_code_desc">Een code van 6 tot 8 cijfers alleen voor deze app</string>
     <string name="opt_pattern">Patroon</string>
-    <string name="opt_pattern_desc">Verbind minstens 4 stippen, alleen voor deze app</string>
+    <string name="opt_pattern_desc">Verbind minstens 6 stippen, alleen voor deze app</string>
     <string name="in_use">In gebruik</string>
-    <string name="connect_4">Verbind minstens 4 stippen</string>
+    <string name="connect_min">Verbind minstens 6 stippen</string>
     <string name="key_delete">Wissen</string>
     <string name="key_done">Klaar</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Voer minstens 4 cijfers in</string>
-    <string name="pattern_grid">Patroonraster. Verbind minstens 4 stippen.</string>
+    <string name="min_digits">Voer minstens 6 cijfers in</string>
+    <string name="pattern_grid">Patroonraster. Verbind minstens 6 stippen.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d cijfer ingevoerd</item>
         <item quantity="other">%d cijfers ingevoerd</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Verkeerd patroon. Nog %d poging voor een wachttijd.</item>
         <item quantity="other">Verkeerd patroon. Nog %d pogingen voor een wachttijd.</item>
     </plurals>
+    <string name="longer_needed">Codes en patronen hebben nu minstens 6 cijfers of stippen nodig, om je gegevens beter te beschermen. Kies een nieuwe om verder te gaan.</string>
+    <string name="key_lost_title">Je gegevens kunnen niet worden geopend</string>
+    <string name="key_lost">Android heeft de sleutel gewist die je gegevens beschermt. Dat gebeurt als de schermvergrendeling van de telefoon wordt verwijderd. Wis je gegevens en begin opnieuw om Wallet Watch te blijven gebruiken.</string>
 </resources>

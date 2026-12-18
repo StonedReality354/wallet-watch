@@ -246,29 +246,29 @@ Ja. Allt som Wallet Watch sparar krypteras innan det skrivs till lagringen: dina
 
 ### Hur krypteras de?
 - **Algoritmen:** AES-256-GCM, en mycket använd standard. AES-256 håller data hemliga. GCM upptäcker dessutom om den sparade filen har manipulerats, så att ändrade data avvisas i stället för att läsas in.
-- **Nyckeln:** en 256-bitarsnyckel som skapas på din telefon av Androids nyckelarkiv (Android Keystore).
-  - Nyckeln lämnar aldrig nyckelarkivet, så inte ens Wallet Watch ser själva nyckeln; appen kan bara be nyckelarkivet att kryptera eller dekryptera.
-  - På de flesta telefoner skyddas nyckelarkivet av säker hårdvara, skild från resten av systemet.
-  - Nyckeln fungerar bara när telefonen är upplåst. När telefonen är låst kan data inte dekrypteras, inte ens av Wallet Watch.
+- **Nyckeln:** en slumpmässig datanyckel på 256 bitar, skapad på telefonen när du ställer in applåset.
+  - Den sparas aldrig som den är. Den hålls låst av din kod eller ditt mönster och av telefonens skärmlås, och finns bara i minnet medan appen är upplåst.
+  - De låsen använder nycklar i Androids nyckellager (Android Keystore), som på de flesta telefoner skyddas av säker hårdvara, skild från resten av systemet.
+  - Kodlåset fungerar bara medan telefonen är upplåst. När telefonen är låst kan data inte dekrypteras, inte ens av Wallet Watch.
 - **Ny slump vid varje sparning:** varje sparning krypteras med ett nytt slumpvärde, så att spara samma data två gånger ger aldrig samma krypterade fil.
 
 ### Kan någon läsa mina data om de kopierar filerna från min telefon?
-Nej. De skulle bara få krypterade data. Utan nyckeln, som inte kan tas ut ur telefonens nyckelarkiv, går de inte att dekryptera.
+Nej. De skulle bara få krypterade data. Utan din kod, ditt mönster eller skärmlås, och utan nycklar som inte kan tas ut ur telefonens nyckellager, kan de inte dekrypteras.
 
 ### Sparas min kod eller mitt mönster för appen?
-Aldrig. Wallet Watch sparar bara ett envägsavtryck av den, och originalet kan inte räknas fram ur det:
-- koden eller mönstret körs först genom PBKDF2-SHA256 med ett slumpmässigt salt (60 000 varv), vilket gör det långsamt att gissa;
+Aldrig. I stället är det den som låser datanyckeln:
+- koden eller mönstret körs först genom PBKDF2-SHA256 med ett slumpmässigt salt, inställt så att varje försök tar ungefär 0,7 sekunder på din telefon, vilket gör gissning långsam;
 - resultatet förseglas sedan med HMAC-SHA256, med en andra nyckel som finns i Androids nyckelarkiv och inte kan exporteras.
 
-Inte ens en kopia av det sparade avtrycket kan alltså användas för att gissa på en annan enhet.
+Datanyckeln låses med det resultatet. Gissningar kan alltså bara göras på din telefon, ett långsamt försök i taget, och utan rätt kod eller mönster kan datanyckeln inte återskapas, inte ens av någon med full kontroll över telefonen.
 
 ### Hur förblir upplåsning med fingeravtryck eller ansikte säker?
-Varje upplåsning bekräftas av telefonens säkra hårdvara. Varje fråga frigör en engångsnyckel som bara en riktig kontroll av fingeravtryck, ansikte eller skärmlås kan låsa upp. Att fejka ett ”lyckades”-meddelande på en manipulerad telefon räcker inte för att öppna appen. Om den säkra hårdvaran inte kan kontrollera dig förblir Wallet Watch låst.
+Telefonens säkra hårdvara kontrollerar själv ditt fingeravtryck, ansikte eller skärmlås och lämnar först då ut nyckeln som öppnar dina data, så att fejka ett "lyckades"-meddelande på en manipulerad telefon räcker inte. Telefonen begränsar också upprepade felaktiga försök. Om du låser upp med fingeravtryck och tar bort telefonens skärmlås raderar Android den nyckeln, och data kan inte öppnas igen.
 
 ### Vad händer med krypteringen när jag raderar mina data?
 Att radera dina data sker i två steg:
 1. Varje kopia av de krypterade filerna skrivs över med slumpmässiga byte och raderas sedan.
-2. Själva krypteringsnyckeln förstörs.
+2. Datanyckeln ersätts med en ny.
 
 Telefonens lagring kan ibland behålla gamla fragment efter att en fil skrivits över. Men när nyckeln väl är borta kan inget kvarvarande fragment någonsin dekrypteras. Om du valde att behålla dina inställningar sparas de igen med en helt ny nyckel.
 
@@ -279,8 +279,8 @@ Telefonens lagring kan ibland behålla gamla fragment efter att en fil skrivits 
 ### Hur låser jag appen?
 Wallet Watch öppnas alltid låst. Första gången väljer du hur du ska låsa upp:
 - **Fingeravtryck eller ansikte**, med telefonens skärmlås som reserv;
-- **En kod** bara för Wallet Watch, 4 till 8 siffror (enkla koder som 1234 avvisas);
-- **Ett mönster** bara för Wallet Watch, som förbinder minst 4 punkter.
+- **En kod** bara för Wallet Watch, 6 till 8 siffror (enkla koder som 123456 avvisas);
+- **Ett mönster** bara för Wallet Watch, som förbinder minst 6 punkter.
 
 Du kan ändra det senare under **Inställningar → Applås**. Du ombeds först bekräfta att det är du.
 
@@ -288,7 +288,7 @@ Du kan ändra det senare under **Inställningar → Applås**. Du ombeds först 
 Så fort du lämnar appen: när du byter app, går till hemskärmen eller stänger av skärmen. Den förblir upplåst en kort stund medan du väljer filer att importera eller var en export ska sparas. Detsamma gäller medan delningslistan är öppen. När du använder Bakåt i översikten får du frågan om du vill **Avsluta** appen eller **Lås** den, vilket håller den öppen bakom låset.
 
 ### Vad händer om någon hela tiden gissar på min kod eller mitt mönster?
-Efter 5 felaktiga försök följs varje nytt fel av en väntetid. Den första väntetiden är 30 sekunder, och varje följande fördubblas, upp till cirka 32 minuter. Att ändra telefonens klocka förkortar inte väntetiden.
+Efter 5 felaktiga försök följs varje nytt fel av en väntetid. Den första väntetiden är 30 sekunder, och varje följande fördubblas, upp till cirka 32 minuter. Att ändra telefonens klocka förkortar inte väntetiden. Varje försök kräver också avsiktligt extra arbete, så gissning förblir långsam även för den som tar sig förbi väntetiderna.
 
 ### Jag har glömt min kod eller mitt mönster. Vad gör jag?
 Tryck på **Glömt koden?** eller **Glömt mönstret?** på låsskärmen:

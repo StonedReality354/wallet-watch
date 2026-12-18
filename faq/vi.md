@@ -246,29 +246,29 @@ Có. Mọi thứ Wallet Watch lưu đều được mã hóa trước khi ghi và
 
 ### Dữ liệu được mã hóa như thế nào?
 - **Thuật toán mã hóa:** AES-256-GCM, một tiêu chuẩn được dùng rộng rãi. AES-256 giữ bí mật dữ liệu. GCM còn phát hiện tệp đã lưu có bị can thiệp hay không, nên dữ liệu bị thay đổi sẽ bị từ chối thay vì được tải.
-- **Khóa:** một khóa 256 bit do Android Keystore tạo trên điện thoại của bạn.
-  - Khóa không bao giờ rời khỏi Keystore, nên ngay cả Wallet Watch cũng không bao giờ thấy khóa; ứng dụng chỉ có thể yêu cầu Keystore mã hóa hoặc giải mã.
-  - Trên hầu hết điện thoại, Keystore được hỗ trợ bởi phần cứng bảo mật, tách biệt khỏi phần còn lại của hệ thống.
-  - Khóa chỉ hoạt động khi điện thoại của bạn đang mở khóa. Khi điện thoại bị khóa, dữ liệu không thể được giải mã, kể cả bởi Wallet Watch.
+- **Khóa:** một khóa dữ liệu ngẫu nhiên 256 bit, được tạo trên điện thoại khi bạn thiết lập khóa ứng dụng.
+  - Khóa này không bao giờ được lưu nguyên dạng. Nó được khóa bằng mã hoặc hình mở khóa của bạn và bằng khóa màn hình điện thoại, và chỉ nằm trong bộ nhớ khi ứng dụng đang mở khóa.
+  - Các lớp khóa đó dùng khóa lưu trong Android Keystore, vốn trên hầu hết điện thoại được bảo vệ bởi phần cứng an toàn tách biệt với phần còn lại của hệ thống.
+  - Khóa bằng mã chỉ hoạt động khi điện thoại đang mở khóa. Khi điện thoại bị khóa, dữ liệu không thể giải mã, kể cả bởi Wallet Watch.
 - **Ngẫu nhiên mới cho mỗi lần lưu:** mỗi lần lưu được mã hóa với một giá trị ngẫu nhiên mới, nên lưu cùng dữ liệu hai lần không bao giờ tạo ra cùng một tệp mã hóa.
 
 ### Nếu ai đó sao chép tệp từ điện thoại của tôi, họ có đọc được dữ liệu không?
-Không. Họ chỉ có được dữ liệu đã mã hóa. Không có khóa, vốn không thể lấy ra khỏi Keystore của điện thoại, thì không thể giải mã dữ liệu.
+Không. Họ chỉ có được dữ liệu đã mã hóa. Không có mã, hình mở khóa hay khóa màn hình của bạn, và không có những khóa không thể lấy ra khỏi Keystore của điện thoại, thì không thể giải mã.
 
 ### Mã hoặc hình mở khóa ứng dụng của tôi có được lưu không?
-Không bao giờ. Wallet Watch chỉ giữ một dấu vân tay một chiều của nó, và không thể khôi phục bản gốc từ đó:
-- mã hoặc hình mở khóa trước tiên được đưa qua PBKDF2-SHA256 (60.000 vòng) với một salt ngẫu nhiên, khiến việc đoán trở nên chậm;
+Không bao giờ. Thay vào đó, chính nó khóa khóa dữ liệu:
+- mã hoặc hình mở khóa trước tiên được đưa qua PBKDF2-SHA256 với một muối ngẫu nhiên, được chỉnh để mỗi lần thử mất khoảng 0,7 giây trên điện thoại của bạn, khiến việc đoán trở nên chậm;
 - sau đó kết quả được niêm phong bằng HMAC-SHA256, dùng một khóa thứ hai nằm trong Android Keystore và không thể xuất ra.
 
-Vì vậy, ngay cả bản sao của dấu vân tay đã lưu cũng không thể bị đoán trên thiết bị khác.
+Khóa dữ liệu được khóa bằng kết quả đó. Vì vậy việc đoán chỉ có thể diễn ra trên điện thoại của bạn, từng lần thử chậm một, và nếu không có đúng mã hoặc hình mở khóa thì không thể khôi phục khóa dữ liệu, kể cả với người kiểm soát hoàn toàn điện thoại.
 
 ### Mở khóa bằng vân tay hoặc khuôn mặt được giữ an toàn như thế nào?
-Mỗi lần mở khóa đều được phần cứng bảo mật của điện thoại xác nhận. Mỗi lần nhắc sẽ cấp một khóa dùng một lần mà chỉ việc kiểm tra vân tay, khuôn mặt hoặc khóa màn hình thật mới mở được. Trên điện thoại bị can thiệp, chỉ giả mạo thông báo "thành công" là không đủ để mở ứng dụng. Nếu phần cứng bảo mật không thể xác minh bạn, Wallet Watch vẫn bị khóa.
+Phần cứng an toàn của điện thoại tự kiểm tra vân tay, khuôn mặt hoặc khóa màn hình của bạn, rồi mới cấp khóa mở dữ liệu, nên giả mạo thông báo "thành công" trên điện thoại bị can thiệp là không đủ. Điện thoại cũng giới hạn các lần thử sai lặp lại. Nếu bạn mở khóa bằng vân tay và gỡ khóa màn hình của điện thoại, Android sẽ xóa khóa đó và dữ liệu không thể mở lại được nữa.
 
 ### Điều gì xảy ra với mã hóa khi tôi xóa dữ liệu?
 Việc xóa dữ liệu có hai bước:
 1. Mọi bản sao của các tệp đã mã hóa được ghi đè bằng các byte ngẫu nhiên, rồi bị xóa.
-2. Bản thân khóa mã hóa bị hủy.
+2. Khóa dữ liệu được thay bằng một khóa mới.
 
 Bộ nhớ điện thoại đôi khi vẫn giữ các mảnh cũ ngay cả sau khi tệp đã bị ghi đè. Nhưng khi khóa đã mất, không mảnh còn sót nào có thể được giải mã. Nếu bạn chọn giữ cài đặt, chúng sẽ được lưu lại bằng một khóa hoàn toàn mới.
 
@@ -279,8 +279,8 @@ Bộ nhớ điện thoại đôi khi vẫn giữ các mảnh cũ ngay cả sau k
 ### Làm sao khóa ứng dụng?
 Wallet Watch luôn mở ở trạng thái khóa. Lần đầu sử dụng, bạn chọn cách mở khóa:
 - **vân tay hoặc khuôn mặt**, với khóa màn hình điện thoại làm phương án dự phòng;
-- **một mã** chỉ dành cho Wallet Watch, gồm 4 đến 8 chữ số (mã dễ đoán như 1234 không được chấp nhận);
-- **một hình mở khóa** chỉ dành cho Wallet Watch, nối ít nhất 4 điểm.
+- **một mã** chỉ dành cho Wallet Watch, gồm 6 đến 8 chữ số (mã dễ đoán như 123456 không được chấp nhận);
+- **một hình mở khóa** chỉ dành cho Wallet Watch, nối ít nhất 6 điểm.
 
 Bạn có thể đổi lựa chọn này sau trong **Cài đặt → Khóa ứng dụng**. Bạn sẽ được yêu cầu xác nhận danh tính trước.
 
@@ -288,7 +288,7 @@ Bạn có thể đổi lựa chọn này sau trong **Cài đặt → Khóa ứng
 Ngay khi bạn rời ứng dụng: chuyển sang ứng dụng khác, về màn hình chính hoặc tắt màn hình. Ứng dụng giữ trạng thái mở khóa trong chốc lát khi bạn đang chọn tệp để nhập hoặc chọn nơi lưu bản xuất. Điều này cũng áp dụng khi danh sách chia sẻ đang mở. Khi dùng nút quay lại trên bảng điều khiển, bạn sẽ được hỏi muốn **Thoát** ứng dụng hay **Khóa** nó, tức là giữ ứng dụng mở sau lớp khóa.
 
 ### Nếu ai đó cứ đoán mã hoặc hình mở khóa của tôi thì sao?
-Sau 5 lần thử sai, mỗi lần thử sai tiếp theo sẽ phải chờ. Lần chờ đầu là 30 giây, và mỗi lần sau đó tăng gấp đôi, lên tới khoảng 32 phút. Thay đổi đồng hồ điện thoại không rút ngắn thời gian chờ.
+Sau 5 lần thử sai, mỗi lần thử sai tiếp theo sẽ phải chờ. Lần chờ đầu là 30 giây, và mỗi lần sau đó tăng gấp đôi, lên tới khoảng 32 phút. Thay đổi đồng hồ điện thoại không rút ngắn thời gian chờ. Mỗi lần thử cũng cần thêm công việc có chủ đích, nên việc đoán vẫn chậm ngay cả với người vượt qua được thời gian chờ.
 
 ### Tôi quên mã hoặc hình mở khóa. Giờ phải làm sao?
 Chạm vào **Quên mã?** hoặc **Quên hình mở khóa?** trên màn hình khóa:

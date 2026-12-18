@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">पूर्ण करण्यासाठी पुष्टी करा</string>
     <string name="create_code">कोड तयार करा</string>
     <string name="draw_new_pattern">नवीन पॅटर्न काढा</string>
-    <string name="code_hint">४ ते ८ अंक वापरा. १२३४ सारखे सोपे कोड टाळा.</string>
-    <string name="pattern_hint">किमान ४ बिंदू जोडा.</string>
+    <string name="code_hint">६ ते ८ अंक वापरा. १२३४५६ सारखे सोपे कोड टाळा.</string>
+    <string name="pattern_hint">किमान ६ बिंदू जोडा.</string>
     <string name="weak_code">तो कोड ओळखायला खूप सोपा आहे. दुसरा वापरून पाहा.</string>
     <string name="enter_again">तो पुन्हा टाका</string>
     <string name="draw_again">तो पुन्हा काढा</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">तुमच्या फोनचे बायोमेट्रिक्स, स्क्रीन लॉक बॅकअप म्हणून</string>
     <string name="opt_bio_off">आधी तुमच्या फोनच्या सेटिंग्जमध्ये फिंगरप्रिंट किंवा चेहरा जोडा</string>
     <string name="opt_code">कोड</string>
-    <string name="opt_code_desc">फक्त या ॲपसाठी ४ ते ८ अंकी कोड</string>
+    <string name="opt_code_desc">फक्त या ॲपसाठी ६ ते ८ अंकी कोड</string>
     <string name="opt_pattern">पॅटर्न</string>
-    <string name="opt_pattern_desc">किमान ४ बिंदू जोडा, फक्त या ॲपसाठी</string>
+    <string name="opt_pattern_desc">किमान ६ बिंदू जोडा, फक्त या ॲपसाठी</string>
     <string name="in_use">वापरात</string>
-    <string name="connect_4">किमान ४ बिंदू जोडा</string>
+    <string name="connect_min">किमान ६ बिंदू जोडा</string>
     <string name="key_delete">हटवा</string>
     <string name="key_done">झाले</string>
     <string name="key_ok">ठीक आहे</string>
-    <string name="min_digits">किमान ४ अंक टाका</string>
-    <string name="pattern_grid">पॅटर्न ग्रिड. किमान ४ बिंदू जोडा.</string>
+    <string name="min_digits">किमान ६ अंक टाका</string>
+    <string name="pattern_grid">पॅटर्न ग्रिड. किमान ६ बिंदू जोडा.</string>
     <plurals name="digits_entered">
         <item quantity="one">टाकलेले अंक: %d</item>
         <item quantity="other">टाकलेले अंक: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">चुकीचा पॅटर्न. थांबावे लागण्यापूर्वी उरलेले प्रयत्न: %d</item>
         <item quantity="other">चुकीचा पॅटर्न. थांबावे लागण्यापूर्वी उरलेले प्रयत्न: %d</item>
     </plurals>
+    <string name="longer_needed">तुमचा डेटा अधिक सुरक्षित ठेवण्यासाठी आता कोड आणि पॅटर्नमध्ये किमान ६ अंक किंवा बिंदू लागतात. पुढे जाण्यासाठी नवीन निवडा.</string>
+    <string name="key_lost_title">तुमचा डेटा उघडता येत नाही</string>
+    <string name="key_lost">तुमच्या डेटाचे संरक्षण करणारी की Android ने पुसून टाकली. फोनचे स्क्रीन लॉक काढल्यावर असे होते. Wallet Watch वापरत राहण्यासाठी तुमचा डेटा पुसा आणि पुन्हा सुरू करा.</string>
 </resources>

@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">முடிக்க உறுதிப்படுத்தவும்</string>
     <string name="create_code">குறியீட்டை உருவாக்கவும்</string>
     <string name="draw_new_pattern">புதிய வடிவத்தை வரையவும்</string>
-    <string name="code_hint">4 முதல் 8 இலக்கங்களைப் பயன்படுத்தவும். 1234 போன்ற எளிய குறியீடுகளைத் தவிர்க்கவும்.</string>
-    <string name="pattern_hint">குறைந்தது 4 புள்ளிகளை இணைக்கவும்.</string>
+    <string name="code_hint">6 முதல் 8 இலக்கங்களைப் பயன்படுத்தவும். 123456 போன்ற எளிய குறியீடுகளைத் தவிர்க்கவும்.</string>
+    <string name="pattern_hint">குறைந்தது 6 புள்ளிகளை இணைக்கவும்.</string>
     <string name="weak_code">அந்தக் குறியீட்டை ஊகிப்பது மிக எளிது. வேறொன்றை முயலவும்.</string>
     <string name="enter_again">மீண்டும் உள்ளிடவும்</string>
     <string name="draw_again">மீண்டும் வரையவும்</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">உங்கள் ஃபோனின் பயோமெட்ரிக்ஸ், திரைப் பூட்டு காப்பாக</string>
     <string name="opt_bio_off">முதலில் உங்கள் ஃபோன் அமைப்புகளில் கைரேகை அல்லது முகத்தைச் சேருங்கள்</string>
     <string name="opt_code">குறியீடு</string>
-    <string name="opt_code_desc">இந்தச் செயலிக்கு மட்டும் 4 முதல் 8 இலக்கக் குறியீடு</string>
+    <string name="opt_code_desc">இந்தச் செயலிக்கு மட்டும் 6 முதல் 8 இலக்கக் குறியீடு</string>
     <string name="opt_pattern">பேட்டர்ன்</string>
-    <string name="opt_pattern_desc">குறைந்தது 4 புள்ளிகளை இணையுங்கள், இந்தச் செயலிக்கு மட்டும்</string>
+    <string name="opt_pattern_desc">குறைந்தது 6 புள்ளிகளை இணையுங்கள், இந்தச் செயலிக்கு மட்டும்</string>
     <string name="in_use">பயன்பாட்டில்</string>
-    <string name="connect_4">குறைந்தது 4 புள்ளிகளை இணைக்கவும்</string>
+    <string name="connect_min">குறைந்தது 6 புள்ளிகளை இணைக்கவும்</string>
     <string name="key_delete">நீக்கு</string>
     <string name="key_done">முடிந்தது</string>
     <string name="key_ok">சரி</string>
-    <string name="min_digits">குறைந்தது 4 இலக்கங்களை உள்ளிடவும்</string>
-    <string name="pattern_grid">வடிவக் கட்டம். குறைந்தது 4 புள்ளிகளை இணைக்கவும்.</string>
+    <string name="min_digits">குறைந்தது 6 இலக்கங்களை உள்ளிடவும்</string>
+    <string name="pattern_grid">வடிவக் கட்டம். குறைந்தது 6 புள்ளிகளை இணைக்கவும்.</string>
     <plurals name="digits_entered">
         <item quantity="one">உள்ளிட்ட இலக்கங்கள்: %d</item>
         <item quantity="other">உள்ளிட்ட இலக்கங்கள்: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">தவறான வடிவம். காத்திருக்கும் முன் மீதமுள்ள முயற்சிகள்: %d</item>
         <item quantity="other">தவறான வடிவம். காத்திருக்கும் முன் மீதமுள்ள முயற்சிகள்: %d</item>
     </plurals>
+    <string name="longer_needed">உங்கள் தரவை இன்னும் சிறப்பாகப் பாதுகாக்க, குறியீடுகளுக்கும் வடிவங்களுக்கும் இப்போது குறைந்தது 6 இலக்கங்கள் அல்லது புள்ளிகள் தேவை. தொடர புதிய ஒன்றைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="key_lost_title">உங்கள் தரவைத் திறக்க முடியவில்லை</string>
+    <string name="key_lost">உங்கள் தரவைப் பாதுகாக்கும் சாவியை Android அழித்துவிட்டது. மொபைலின் திரைப் பூட்டை அகற்றும்போது இது நடக்கும். Wallet Watch-ஐத் தொடர்ந்து பயன்படுத்த உங்கள் தரவை அழித்து மீண்டும் தொடங்கவும்.</string>
 </resources>

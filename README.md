@@ -57,11 +57,11 @@ By installing or using Wallet Watch you accept these risks. If you find a bug, p
 - **Reset App.** One button puts every setting back to its default and removes the categories you added, keeping your transactions, accounts and goals.
 - **Look and feel.** Dark or light theme, four interface sizes, markers shown as colours, icons or both, and four app logos, each in colour or monochrome; the one you choose is also the home-screen icon. Settings sections fold away under their headings.
 - **Category colours.** The default colours were chosen by a computer search so every category looks as different as possible from every other, in both themes and for red-green colour blindness. You can change any of them, and Settings warns you if two become hard to tell apart.
-- **Thirty-nine languages.** English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic, Hindi, Chinese (Simplified), Bengali, Russian, Urdu, Indonesian, Japanese, Marathi, Telugu, Turkish, Tamil, Vietnamese, Korean, Persian, Swahili, Filipino, Malay, Thai, Gujarati, Punjabi, Polish, Ukrainian, Romanian, Greek, Hungarian, Czech, Hebrew, Danish, Finnish and Norwegian Bokmål. Arabic, Urdu, Persian and Hebrew read right to left, and each language writes dates, numbers and amounts its own way.
+- **Forty languages.** UK English, US English, Spanish, French, German, Italian, Portuguese, Dutch, Swedish, Arabic, Hindi, Chinese (Simplified), Bengali, Russian, Urdu, Indonesian, Japanese, Marathi, Telugu, Turkish, Tamil, Vietnamese, Korean, Persian, Swahili, Filipino, Malay, Thai, Gujarati, Punjabi, Polish, Ukrainian, Romanian, Greek, Hungarian, Czech, Hebrew, Danish, Finnish and Norwegian Bokmål. Arabic, Urdu, Persian and Hebrew read right to left, and each language writes dates, numbers and amounts its own way.
 - **Every currency.** All 160-plus currencies in use worldwide, each named in the app's language and shown with its own sign and decimal places. Imports set the currency when the file shows it: an OFX file, a currency column, a currency in a column name or a spreadsheet's number format, or symbols and codes next to the amounts.
 - **Currency conversion.** When an import has statements in more than one currency, or in a different currency from your data, the review screen offers to convert them. Choose the currency to use and type the rate for each of the others; rates are never looked up online. Converting your data to a new currency also converts its budgets and goals, and the last rate used for each pair is remembered. Choose not to convert and each currency goes into an account of its own, so different currencies are never added together.
 - **Share and export.** Save your dashboard and transactions as a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet, or share the file straight to another app, such as email or a messaging app.
-- **Built-in FAQ.** The ? button in the top-right menu opens 51 questions and answers in 13 sections, covering every part of the app and how your data is stored, encrypted and protected, in all thirty-nine languages.
+- **Built-in FAQ.** The ? button in the top-right menu opens 51 questions and answers in 13 sections, covering every part of the app and how your data is stored, encrypted and protected, in all forty languages.
 
 ### Private and secure
 
@@ -69,7 +69,7 @@ The Android app is designed so your financial data stays yours:
 
 - **No internet.** The app doesn't ask for internet access, so Android blocks every connection.
 - **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it.
-- **Encrypted storage.** Your data is encrypted with AES-256-GCM using a key held in the Android Keystore.
+- **Encrypted storage.** Your data is encrypted with AES-256-GCM. The key is locked by your app lock and the phone's screen lock, using keys held in the Android Keystore, and is only in memory while the app is unlocked.
 - **No screenshots.** Screenshots and screen recording are blocked, and the app is blanked in the recent-apps view.
 - **No backups.** Cloud backup and device-to-device transfer are turned off, so your data can't leave in a backup.
 - **Delete everything.** Settings has one button to wipe all your data.

@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Επιβεβαιώστε για ολοκλήρωση</string>
     <string name="create_code">Δημιουργήστε κωδικό</string>
     <string name="draw_new_pattern">Σχεδιάστε νέο μοτίβο</string>
-    <string name="code_hint">Χρησιμοποιήστε 4 έως 8 ψηφία. Αποφύγετε εύκολους κωδικούς όπως το 1234.</string>
-    <string name="pattern_hint">Ενώστε τουλάχιστον 4 τελείες.</string>
+    <string name="code_hint">Χρησιμοποιήστε 6 έως 8 ψηφία. Αποφύγετε εύκολους κωδικούς όπως το 123456.</string>
+    <string name="pattern_hint">Ενώστε τουλάχιστον 6 τελείες.</string>
     <string name="weak_code">Αυτός ο κωδικός μαντεύεται πολύ εύκολα. Δοκιμάστε άλλον.</string>
     <string name="enter_again">Εισαγάγετέ τον ξανά</string>
     <string name="draw_again">Σχεδιάστε το ξανά</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Τα βιομετρικά του τηλεφώνου σας, με το κλείδωμα οθόνης ως εφεδρεία</string>
     <string name="opt_bio_off">Προσθέστε πρώτα δακτυλικό αποτύπωμα ή πρόσωπο στις ρυθμίσεις του τηλεφώνου</string>
     <string name="opt_code">Κωδικός</string>
-    <string name="opt_code_desc">Κωδικός 4 έως 8 ψηφίων μόνο για αυτή την εφαρμογή</string>
+    <string name="opt_code_desc">Κωδικός 6 έως 8 ψηφίων μόνο για αυτή την εφαρμογή</string>
     <string name="opt_pattern">Μοτίβο</string>
-    <string name="opt_pattern_desc">Ενώστε τουλάχιστον 4 τελείες, μόνο για αυτή την εφαρμογή</string>
+    <string name="opt_pattern_desc">Ενώστε τουλάχιστον 6 τελείες, μόνο για αυτή την εφαρμογή</string>
     <string name="in_use">Σε χρήση</string>
-    <string name="connect_4">Ενώστε τουλάχιστον 4 τελείες</string>
+    <string name="connect_min">Ενώστε τουλάχιστον 6 τελείες</string>
     <string name="key_delete">Διαγραφή</string>
     <string name="key_done">Τέλος</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Εισαγάγετε τουλάχιστον 4 ψηφία</string>
-    <string name="pattern_grid">Πλέγμα μοτίβου. Ενώστε τουλάχιστον 4 τελείες.</string>
+    <string name="min_digits">Εισαγάγετε τουλάχιστον 6 ψηφία</string>
+    <string name="pattern_grid">Πλέγμα μοτίβου. Ενώστε τουλάχιστον 6 τελείες.</string>
     <plurals name="digits_entered">
         <item quantity="one">Ψηφία που εισήχθησαν: %d</item>
         <item quantity="other">Ψηφία που εισήχθησαν: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Λάθος μοτίβο. Υπόλοιπες προσπάθειες πριν από αναμονή: %d</item>
         <item quantity="other">Λάθος μοτίβο. Υπόλοιπες προσπάθειες πριν από αναμονή: %d</item>
     </plurals>
+    <string name="longer_needed">Για καλύτερη προστασία των δεδομένων σας, οι κωδικοί και τα μοτίβα χρειάζονται πλέον τουλάχιστον 6 ψηφία ή τελείες. Επιλέξτε νέο για να συνεχίσετε.</string>
+    <string name="key_lost_title">Δεν είναι δυνατό να ανοίξουν τα δεδομένα σας</string>
+    <string name="key_lost">Το Android διέγραψε το κλειδί που προστατεύει τα δεδομένα σας, κάτι που συμβαίνει όταν αφαιρείται το κλείδωμα οθόνης του τηλεφώνου. Διαγράψτε τα δεδομένα σας και ξεκινήστε από την αρχή για να συνεχίσετε να χρησιμοποιείτε το Wallet Watch.</string>
 </resources>

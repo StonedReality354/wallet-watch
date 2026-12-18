@@ -246,29 +246,29 @@ Sì. Tutto ciò che Wallet Watch salva viene cifrato prima di essere scritto in 
 
 ### Come vengono cifrati?
 - **L’algoritmo:** AES-256-GCM, uno standard molto diffuso. AES-256 mantiene segreti i dati. GCM rileva inoltre se il file salvato è stato manomesso, così i dati alterati vengono rifiutati invece di essere caricati.
-- **La chiave:** una chiave a 256 bit creata sul tuo telefono dall’archivio chiavi di Android (Android Keystore).
-  - La chiave non lascia mai l’archivio chiavi, quindi nemmeno Wallet Watch vede la chiave; può solo chiedere all’archivio di cifrare o decifrare.
-  - Sulla maggior parte dei telefoni l’archivio chiavi è protetto da hardware sicuro, separato dal resto del sistema.
-  - La chiave funziona solo mentre il telefono è sbloccato. Con il telefono bloccato i dati non possono essere decifrati, nemmeno da Wallet Watch.
+- **La chiave:** una chiave dati casuale a 256 bit, creata sul telefono quando imposti il blocco dell'app.
+  - Non viene mai salvata così com'è. Resta bloccata dal tuo codice o dalla tua sequenza e dal blocco schermo del telefono, e si trova in memoria solo mentre l'app è sbloccata.
+  - Questi blocchi usano chiavi conservate nell'archivio chiavi di Android (Android Keystore), che sulla maggior parte dei telefoni si basa su hardware sicuro, separato dal resto del sistema.
+  - Il blocco con codice funziona solo mentre il telefono è sbloccato. A telefono bloccato i dati non si possono decifrare, nemmeno da Wallet Watch.
 - **Un nuovo valore casuale a ogni salvataggio:** ogni salvataggio viene cifrato con un nuovo valore casuale, quindi salvare due volte gli stessi dati non produce mai lo stesso file cifrato.
 
 ### Qualcuno potrebbe leggere i miei dati copiando i file dal mio telefono?
-No. Otterrebbe solo dati cifrati. Senza la chiave, che non può essere estratta dall’archivio chiavi del telefono, non si possono decifrare.
+No. Otterrebbe solo dati cifrati. Senza il tuo codice, la sequenza o il blocco schermo, e senza chiavi che non si possono estrarre dall'archivio chiavi del telefono, non si possono decifrare.
 
 ### Il mio codice o la mia sequenza dell’app vengono salvati?
-Mai. Wallet Watch conserva solo un’impronta a senso unico, dalla quale l’originale non può essere ricavato:
-- il codice o la sequenza passano prima per PBKDF2-SHA256 con un sale casuale (60.000 iterazioni), che rende lenti i tentativi di indovinarli;
+Mai. È invece ciò che blocca la chiave dati:
+- il codice o la sequenza passa prima per PBKDF2-SHA256 con un sale casuale, regolato in modo che ogni tentativo richieda circa 0,7 secondi sul tuo telefono, così indovinare è lento;
 - il risultato viene poi sigillato con HMAC-SHA256, usando una seconda chiave che si trova nell’archivio chiavi di Android e non può essere esportata.
 
-Così nemmeno una copia dell’impronta salvata può servire a indovinare il codice su un altro dispositivo.
+La chiave dati viene bloccata con quel risultato. Quindi si può tentare solo sul tuo telefono, un tentativo lento dopo l'altro, e senza il codice o la sequenza giusti la chiave dati non si può recuperare, nemmeno da chi ha il pieno controllo del telefono.
 
 ### Come resta sicuro lo sblocco con impronta o volto?
-Ogni sblocco viene confermato dall’hardware sicuro del telefono. Ogni richiesta libera una chiave monouso che solo un vero controllo di impronta, volto o blocco schermo può sbloccare. Simulare un messaggio di «riuscito» su un telefono manomesso non basta ad aprire l’app. Se l’hardware sicuro non riesce a verificarti, Wallet Watch resta bloccata.
+L'hardware sicuro del telefono verifica da sé l'impronta, il volto o il blocco schermo, e solo allora rilascia la chiave che apre i tuoi dati: simulare un messaggio di "riuscito" su un telefono manomesso non basta. Il telefono limita anche i tentativi errati ripetuti. Se usi lo sblocco con impronta e rimuovi il blocco schermo del telefono, Android cancella quella chiave e i dati non si possono più aprire.
 
 ### Cosa succede alla cifratura quando elimino i miei dati?
 L’eliminazione dei dati avviene in due passaggi:
 1. Ogni copia dei file cifrati viene sovrascritta con byte casuali e poi eliminata.
-2. La chiave di cifratura stessa viene distrutta.
+2. La chiave dati viene sostituita con una nuova.
 
 La memoria del telefono a volte conserva vecchi frammenti dopo che un file è stato sovrascritto. Una volta distrutta la chiave, però, nessun frammento rimasto potrà mai essere decifrato. Se hai scelto di mantenere le impostazioni, vengono salvate di nuovo con una chiave nuova.
 
@@ -279,8 +279,8 @@ La memoria del telefono a volte conserva vecchi frammenti dopo che un file è st
 ### Come blocco l’app?
 Wallet Watch si apre sempre bloccata. La prima volta che la usi scegli come sbloccarla:
 - **Impronta o volto**, con il blocco schermo del telefono come alternativa;
-- **Un codice** solo per Wallet Watch, da 4 a 8 cifre (i codici facili come 1234 vengono rifiutati);
-- **Una sequenza** solo per Wallet Watch, che collega almeno 4 punti.
+- **Un codice** solo per Wallet Watch, da 6 a 8 cifre (i codici facili come 123456 vengono rifiutati);
+- **Una sequenza** solo per Wallet Watch, che collega almeno 6 punti.
 
 Puoi cambiarlo più tardi in **Impostazioni → Blocco dell’app**. Prima ti verrà chiesto di confermare che sei tu.
 
@@ -288,7 +288,7 @@ Puoi cambiarlo più tardi in **Impostazioni → Blocco dell’app**. Prima ti ve
 Appena esci dall’app: passando a un’altra app, andando alla schermata Home o spegnendo lo schermo. Resta sbloccata per un breve momento mentre scegli i file da importare o dove salvare un’esportazione. Lo stesso vale mentre l’elenco di condivisione è aperto. Quando usi Indietro nella dashboard, ti viene chiesto se vuoi **Uscire** dall’app o **Bloccarla**, che la lascia aperta dietro il blocco.
 
 ### E se qualcuno continua a provare a indovinare il mio codice o la mia sequenza?
-Dopo 5 tentativi sbagliati, ogni nuovo errore comporta un’attesa. La prima attesa è di 30 secondi e ognuna delle successive raddoppia, fino a circa 32 minuti. Cambiare l’ora del telefono non accorcia l’attesa.
+Dopo 5 tentativi sbagliati, ogni nuovo errore comporta un’attesa. La prima attesa è di 30 secondi e ognuna delle successive raddoppia, fino a circa 32 minuti. Cambiare l’ora del telefono non accorcia l’attesa. Ogni tentativo richiede anche un lavoro extra voluto, quindi indovinare resta lento anche per chi aggira le attese.
 
 ### Ho dimenticato il codice o la sequenza. E ora?
 Tocca **Hai dimenticato il codice?** o **Hai dimenticato la sequenza?** nella schermata di blocco:

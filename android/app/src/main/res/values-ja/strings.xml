@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">確認して完了します</string>
     <string name="create_code">コードを作成</string>
     <string name="draw_new_pattern">新しいパターンを描いてください</string>
-    <string name="code_hint">4〜8桁の数字を使ってください。1234 のような簡単なコードは避けてください。</string>
-    <string name="pattern_hint">4つ以上の点をつないでください。</string>
+    <string name="code_hint">6〜8桁の数字を使ってください。123456 のような簡単なコードは避けてください。</string>
+    <string name="pattern_hint">6つ以上の点をつないでください。</string>
     <string name="weak_code">そのコードは推測されやすすぎます。別のコードをお試しください。</string>
     <string name="enter_again">もう一度入力してください</string>
     <string name="draw_again">もう一度描いてください</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">スマートフォンの生体認証(画面ロックを予備として使用)</string>
     <string name="opt_bio_off">先にスマートフォンの設定で指紋か顔を登録してください</string>
     <string name="opt_code">コード</string>
-    <string name="opt_code_desc">このアプリ専用の4~8桁のコード</string>
+    <string name="opt_code_desc">このアプリ専用の6~8桁のコード</string>
     <string name="opt_pattern">パターン</string>
-    <string name="opt_pattern_desc">4つ以上の点をつなぐ、このアプリ専用のパターン</string>
+    <string name="opt_pattern_desc">6つ以上の点をつなぐ、このアプリ専用のパターン</string>
     <string name="in_use">使用中</string>
-    <string name="connect_4">4つ以上の点をつないでください</string>
+    <string name="connect_min">6つ以上の点をつないでください</string>
     <string name="key_delete">削除</string>
     <string name="key_done">完了</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">4桁以上入力してください</string>
-    <string name="pattern_grid">パターンのグリッド。4つ以上の点をつないでください。</string>
+    <string name="min_digits">6桁以上入力してください</string>
+    <string name="pattern_grid">パターンのグリッド。6つ以上の点をつないでください。</string>
     <plurals name="digits_entered">
         <item quantity="other">%d桁入力済み</item>
     </plurals>
@@ -85,4 +85,7 @@
     <plurals name="wrong_pattern_left">
         <item quantity="other">パターンが違います。あと %d 回で待ち時間が発生します。</item>
     </plurals>
+    <string name="longer_needed">データをより安全に守るため、コードとパターンは6桁（6点）以上が必要になりました。続けるには新しいものを設定してください。</string>
+    <string name="key_lost_title">データを開けません</string>
+    <string name="key_lost">スマートフォンの画面ロックが削除されたため、データを保護する鍵が Android によって消去されました。Wallet Watch を引き続き使うには、データを消去して最初からやり直してください。</string>
 </resources>

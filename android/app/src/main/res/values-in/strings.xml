@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Konfirmasi untuk menyelesaikan</string>
     <string name="create_code">Buat kode</string>
     <string name="draw_new_pattern">Gambar pola baru</string>
-    <string name="code_hint">Gunakan 4 sampai 8 digit. Hindari kode mudah seperti 1234.</string>
-    <string name="pattern_hint">Hubungkan setidaknya 4 titik.</string>
+    <string name="code_hint">Gunakan 6 sampai 8 digit. Hindari kode mudah seperti 123456.</string>
+    <string name="pattern_hint">Hubungkan setidaknya 6 titik.</string>
     <string name="weak_code">Kode itu terlalu mudah ditebak. Coba yang lain.</string>
     <string name="enter_again">Masukkan sekali lagi</string>
     <string name="draw_again">Gambar sekali lagi</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Biometrik ponsel Anda, dengan kunci layar sebagai cadangan</string>
     <string name="opt_bio_off">Tambahkan sidik jari atau wajah di pengaturan ponsel terlebih dahulu</string>
     <string name="opt_code">Kode</string>
-    <string name="opt_code_desc">Kode 4 sampai 8 digit khusus untuk aplikasi ini</string>
+    <string name="opt_code_desc">Kode 6 sampai 8 digit khusus untuk aplikasi ini</string>
     <string name="opt_pattern">Pola</string>
-    <string name="opt_pattern_desc">Hubungkan minimal 4 titik, khusus untuk aplikasi ini</string>
+    <string name="opt_pattern_desc">Hubungkan minimal 6 titik, khusus untuk aplikasi ini</string>
     <string name="in_use">Digunakan</string>
-    <string name="connect_4">Hubungkan setidaknya 4 titik</string>
+    <string name="connect_min">Hubungkan setidaknya 6 titik</string>
     <string name="key_delete">Hapus</string>
     <string name="key_done">Selesai</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Masukkan setidaknya 4 digit</string>
-    <string name="pattern_grid">Kisi pola. Hubungkan setidaknya 4 titik.</string>
+    <string name="min_digits">Masukkan setidaknya 6 digit</string>
+    <string name="pattern_grid">Kisi pola. Hubungkan setidaknya 6 titik.</string>
     <plurals name="digits_entered">
         <item quantity="other">%d digit dimasukkan</item>
     </plurals>
@@ -85,4 +85,7 @@
     <plurals name="wrong_pattern_left">
         <item quantity="other">Pola salah. %d percobaan lagi sebelum harus menunggu.</item>
     </plurals>
+    <string name="longer_needed">Kode dan pola kini perlu setidaknya 6 digit atau titik agar data Anda lebih terlindungi. Pilih yang baru untuk melanjutkan.</string>
+    <string name="key_lost_title">Data Anda tidak dapat dibuka</string>
+    <string name="key_lost">Android menghapus kunci yang melindungi data Anda, yang terjadi saat kunci layar ponsel dihapus. Hapus data Anda dan mulai lagi untuk terus menggunakan Wallet Watch.</string>
 </resources>

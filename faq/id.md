@@ -246,29 +246,29 @@ Ya. Semua yang disimpan Wallet Watch dienkripsi sebelum ditulis ke penyimpanan: 
 
 ### Bagaimana cara enkripsinya?
 - **Sandinya:** AES-256-GCM, standar yang banyak dipakai. AES-256 menjaga kerahasiaan data. GCM juga mendeteksi apakah file yang tersimpan telah diutak-atik, sehingga data yang diubah ditolak alih-alih dimuat.
-- **Kuncinya:** kunci 256-bit yang dibuat di ponsel Anda oleh Android Keystore.
-  - Kunci tidak pernah keluar dari Keystore, sehingga Wallet Watch pun tidak pernah melihat kuncinya; aplikasi hanya bisa meminta Keystore untuk mengenkripsi atau mendekripsi.
-  - Di sebagian besar ponsel, Keystore didukung perangkat keras aman yang terpisah dari bagian sistem lainnya.
-  - Kunci hanya bekerja saat ponsel Anda tidak terkunci. Saat ponsel terkunci, data tidak bisa didekripsi, bahkan oleh Wallet Watch.
+- **Kuncinya:** kunci data acak 256-bit, yang dibuat di ponsel Anda saat Anda menyiapkan kunci aplikasi.
+  - Kunci ini tidak pernah disimpan apa adanya. Kunci ini terkunci oleh kode atau pola Anda dan oleh kunci layar ponsel, dan hanya ada di memori selama aplikasi tidak terkunci.
+  - Kunci-kunci tersebut memakai kunci yang disimpan di Android Keystore, yang di sebagian besar ponsel didukung perangkat keras aman yang terpisah dari bagian sistem lainnya.
+  - Kunci kode hanya bekerja saat ponsel tidak terkunci. Saat ponsel terkunci, data tidak bisa didekripsi, bahkan oleh Wallet Watch.
 - **Keacakan baru untuk setiap penyimpanan:** setiap penyimpanan dienkripsi dengan nilai acak baru, sehingga menyimpan data yang sama dua kali tidak pernah menghasilkan file terenkripsi yang sama.
 
 ### Bisakah seseorang membaca data saya jika mereka menyalin file dari ponsel saya?
-Tidak. Mereka hanya akan mendapat data terenkripsi. Tanpa kuncinya, yang tidak bisa dikeluarkan dari Keystore ponsel Anda, data itu tidak bisa didekripsi.
+Tidak. Mereka hanya mendapat data terenkripsi. Tanpa kode, pola, atau kunci layar Anda, dan tanpa kunci yang tidak bisa dikeluarkan dari Keystore ponsel, data tidak bisa didekripsi.
 
 ### Apakah kode atau pola aplikasi saya disimpan?
-Tidak pernah. Wallet Watch hanya menyimpan sidik satu arahnya, dan aslinya tidak bisa diturunkan kembali dari situ:
-- kode atau pola lebih dulu diproses dengan PBKDF2-SHA256 memakai salt acak (60.000 putaran), yang membuat penebakan lambat;
+Tidak pernah. Sebaliknya, kode atau pola itulah yang mengunci kunci data:
+- kode atau pola pertama-tama diproses dengan PBKDF2-SHA256 dan salt acak, disetel agar setiap percobaan memakan sekitar 0,7 detik di ponsel Anda, sehingga menebak jadi lambat;
 - hasilnya lalu disegel dengan HMAC-SHA256, memakai kunci kedua yang ada di Android Keystore dan tidak bisa diekspor.
 
-Jadi, bahkan salinan sidik yang tersimpan tidak bisa ditebak di perangkat lain.
+Kunci data dikunci dengan hasil itu. Jadi tebakan hanya bisa dilakukan di ponsel Anda, satu percobaan lambat demi satu, dan tanpa kode atau pola yang benar kunci data tidak bisa dipulihkan, bahkan oleh orang yang menguasai ponsel sepenuhnya.
 
 ### Bagaimana buka kunci dengan sidik jari atau wajah tetap aman?
-Setiap buka kunci dikonfirmasi oleh perangkat keras aman ponsel Anda. Setiap permintaan melepaskan kunci sekali pakai yang hanya bisa dibuka oleh pemeriksaan sidik jari, wajah, atau kunci layar yang asli. Sekadar memalsukan pesan "berhasil" di ponsel yang dimodifikasi tidak cukup untuk membuka aplikasi. Jika perangkat keras aman tidak bisa memeriksa Anda, Wallet Watch tetap terkunci.
+Perangkat keras aman ponsel Anda memeriksa sendiri sidik jari, wajah, atau kunci layar Anda, dan baru kemudian melepaskan kunci yang membuka data Anda, jadi memalsukan pesan "berhasil" di ponsel yang diutak-atik tidak cukup. Ponsel juga membatasi percobaan salah yang berulang. Jika Anda membuka kunci dengan sidik jari lalu menghapus kunci layar ponsel, Android menghapus kunci itu dan data tidak bisa dibuka lagi.
 
 ### Apa yang terjadi pada enkripsi saat saya menghapus data?
 Menghapus data Anda dilakukan dalam dua langkah:
 1. Setiap salinan file terenkripsi ditimpa dengan byte acak, lalu dihapus.
-2. Kunci enkripsinya sendiri dihancurkan.
+2. Kunci data diganti dengan yang baru.
 
 Penyimpanan ponsel kadang masih menyimpan potongan lama setelah file ditimpa. Namun begitu kuncinya hilang, potongan yang tersisa tidak akan pernah bisa didekripsi. Jika Anda memilih mempertahankan pengaturan, pengaturan itu disimpan lagi dengan kunci yang benar-benar baru.
 
@@ -279,8 +279,8 @@ Penyimpanan ponsel kadang masih menyimpan potongan lama setelah file ditimpa. Na
 ### Bagaimana cara mengunci aplikasi?
 Wallet Watch selalu terbuka dalam keadaan terkunci. Saat pertama kali memakainya, Anda memilih cara membukanya:
 - **Sidik jari atau wajah**, dengan kunci layar ponsel sebagai cadangan;
-- **Kode** khusus untuk Wallet Watch, 4 sampai 8 digit (kode mudah seperti 1234 ditolak);
-- **Pola** khusus untuk Wallet Watch, menghubungkan setidaknya 4 titik.
+- **Kode** khusus untuk Wallet Watch, 6 sampai 8 digit (kode mudah seperti 123456 ditolak);
+- **Pola** khusus untuk Wallet Watch, menghubungkan setidaknya 6 titik.
 
 Anda bisa mengubahnya nanti di **Pengaturan → Kunci aplikasi**. Anda akan diminta mengonfirmasi bahwa itu Anda lebih dulu.
 
@@ -288,7 +288,7 @@ Anda bisa mengubahnya nanti di **Pengaturan → Kunci aplikasi**. Anda akan dimi
 Segera setelah Anda meninggalkan aplikasi: berpindah aplikasi, ke layar beranda, atau mematikan layar. Aplikasi tetap tidak terkunci sebentar saat Anda memilih file untuk diimpor atau memilih tempat menyimpan ekspor. Hal yang sama berlaku selama daftar berbagi terbuka. Saat Anda menekan Kembali di dasbor, Anda ditanya apakah ingin **Keluar** dari aplikasi atau **Kunci**, yang membiarkannya tetap terbuka di balik kunci.
 
 ### Bagaimana jika seseorang terus menebak kode atau pola saya?
-Setelah 5 kali salah, setiap percobaan salah berikutnya disertai waktu tunggu. Tunggu pertama 30 detik, dan setiap tunggu berikutnya berlipat dua, hingga sekitar 32 menit. Mengubah jam ponsel tidak memperpendek waktu tunggu.
+Setelah 5 kali salah, setiap percobaan salah berikutnya disertai waktu tunggu. Tunggu pertama 30 detik, dan setiap tunggu berikutnya berlipat dua, hingga sekitar 32 menit. Mengubah jam ponsel tidak memperpendek waktu tunggu. Setiap percobaan juga butuh kerja tambahan yang disengaja, jadi menebak tetap lambat bahkan bagi orang yang bisa menghindari waktu tunggu.
 
 ### Saya lupa kode atau pola saya. Sekarang bagaimana?
 Ketuk **Lupa kode?** atau **Lupa pola?** di layar kunci:

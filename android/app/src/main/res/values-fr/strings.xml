@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Confirmez pour terminer</string>
     <string name="create_code">Créez un code</string>
     <string name="draw_new_pattern">Tracez un nouveau schéma</string>
-    <string name="code_hint">Utilisez 4 à 8 chiffres. Évitez les codes faciles comme 1234.</string>
-    <string name="pattern_hint">Reliez au moins 4 points.</string>
+    <string name="code_hint">Utilisez 6 à 8 chiffres. Évitez les codes faciles comme 123456.</string>
+    <string name="pattern_hint">Reliez au moins 6 points.</string>
     <string name="weak_code">Ce code est trop facile à deviner. Essayez-en un autre.</string>
     <string name="enter_again">Saisissez-le à nouveau</string>
     <string name="draw_again">Tracez-le à nouveau</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">La biométrie du téléphone, avec son verrouillage d’écran en secours</string>
     <string name="opt_bio_off">Ajoutez d’abord une empreinte ou un visage dans les réglages du téléphone</string>
     <string name="opt_code">Code</string>
-    <string name="opt_code_desc">Un code de 4 à 8 chiffres réservé à cette app</string>
+    <string name="opt_code_desc">Un code de 6 à 8 chiffres réservé à cette app</string>
     <string name="opt_pattern">Schéma</string>
-    <string name="opt_pattern_desc">Reliez au moins 4 points, réservé à cette app</string>
+    <string name="opt_pattern_desc">Reliez au moins 6 points, réservé à cette app</string>
     <string name="in_use">Activé</string>
-    <string name="connect_4">Reliez au moins 4 points</string>
+    <string name="connect_min">Reliez au moins 6 points</string>
     <string name="key_delete">Effacer</string>
     <string name="key_done">OK</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Saisissez au moins 4 chiffres</string>
-    <string name="pattern_grid">Grille du schéma. Reliez au moins 4 points.</string>
+    <string name="min_digits">Saisissez au moins 6 chiffres</string>
+    <string name="pattern_grid">Grille du schéma. Reliez au moins 6 points.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d chiffre saisi</item>
         <item quantity="many">%d chiffres saisis</item>
@@ -91,4 +91,7 @@
         <item quantity="many">Schéma incorrect. Encore %d essais avant une attente.</item>
         <item quantity="other">Schéma incorrect. Encore %d essais avant une attente.</item>
     </plurals>
+    <string name="longer_needed">Les codes et schémas doivent maintenant comporter au moins 6 chiffres ou points, pour mieux protéger vos données. Choisissez-en un nouveau pour continuer.</string>
+    <string name="key_lost_title">Impossible d’ouvrir vos données</string>
+    <string name="key_lost">Android a effacé la clé qui protège vos données, ce qui arrive quand le verrouillage de l’écran du téléphone est supprimé. Effacez vos données et recommencez pour continuer à utiliser Wallet Watch.</string>
 </resources>

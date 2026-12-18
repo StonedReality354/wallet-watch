@@ -142,6 +142,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
     // ---------- code / pattern entry ----------
 
     inner class Entry internal constructor(
+        private val minLen: Int,
         private val status: TextView,
         private val dots: TextView?,
         private val pattern: PatternView?,
@@ -186,7 +187,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
 
         @SuppressLint("SetTextI18n") // dots, not words
         internal fun refreshDots() {
-            dots?.text = "●".repeat(code.length) + "○".repeat(maxOf(0, 4 - code.length))
+            dots?.text = "●".repeat(code.length) + "○".repeat(maxOf(0, minLen - code.length))
             dots?.contentDescription = tr.resources.getQuantityString(R.plurals.digits_entered, code.length, code.length)
         }
     }
@@ -194,6 +195,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
     fun showEntry(
         method: String, t: String, b: String,
         links: List<Pair<String, () -> Unit>>,
+        minLen: Int,
         onSubmit: (String) -> Unit,
     ): Entry {
         val p = page()
@@ -215,13 +217,13 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
         if (method == LockStore.PATTERN) {
             lateinit var e: Entry
             val pv = PatternView(ctx) { pts ->
-                if (pts.size < 4) e.fail(s(R.string.connect_4)) else onSubmit(pts.joinToString("-"))
+                if (pts.size < minLen) e.fail(s(R.string.connect_min)) else onSubmit(pts.joinToString("-"))
             }
             pv.onStart = { e.beginInput() }
             pv.contentDescription = s(R.string.pattern_grid)
             side.addView(pv, LinearLayout.LayoutParams(-1, -2).apply { topMargin = px(8) })
             pattern = pv
-            e = Entry(status, null, pv, emptyList()); entry = e
+            e = Entry(minLen, status, null, pv, emptyList()); entry = e
         } else {
             val dots = TextView(ctx).apply {
                 textSize = 26f; setTextColor(ROSE); gravity = Gravity.CENTER; letterSpacing = 0.35f
@@ -241,7 +243,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
                 val k = when (l) {
                     "⌫" -> key(l, s(R.string.key_delete)) { if (e.code.isNotEmpty()) { e.code.setLength(e.code.length - 1); e.refreshDots() } }
                     "OK" -> key(s(R.string.key_ok), s(R.string.key_done)) {
-                        if (e.code.length < 4) e.setStatus(s(R.string.min_digits), true) else onSubmit(e.code.toString())
+                        if (e.code.length < minLen) e.setStatus(s(R.string.min_digits), true) else onSubmit(e.code.toString())
                     }.apply { textSize = 18f }
                     else -> key(l, l) { if (e.code.length < 8) { e.code.append(l); e.refreshDots() } }
                 }
@@ -251,7 +253,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
                 })
             }
             side.addView(grid, LinearLayout.LayoutParams(-2, -2).apply { topMargin = px(8) })
-            e = Entry(status, dots, null, keys); entry = e
+            e = Entry(minLen, status, dots, null, keys); entry = e
             e.refreshDots()
         }
         for ((label, action) in links) linksBox.addWide(linkButton(label, action), 4)

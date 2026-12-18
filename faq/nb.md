@@ -246,29 +246,29 @@ Ja. Alt Wallet Watch lagrer, krypteres før det skrives til lageret: transaksjon
 
 ### Hvordan krypteres de?
 - **Algoritme:** AES-256-GCM, en utbredt standard. AES-256 holder dataene hemmelige. GCM oppdager også om den lagrede filen er endret, så endrede data avvises i stedet for å lastes inn.
-- **Nøkkel:** en 256-biters nøkkel opprettet av Android Keystore på telefonen din.
-  - Nøkkelen forlater aldri Keystore, så selv Wallet Watch ser den aldri; den kan bare be Keystore om å kryptere eller dekryptere.
-  - På de fleste telefoner støttes Keystore av sikker maskinvare som er isolert fra resten av systemet.
-  - Nøkkelen virker bare når telefonen din er låst opp. Mens telefonen er låst, kan dataene ikke dekrypteres, ikke engang av Wallet Watch.
+- **Nøkkel:** en tilfeldig datanøkkel på 256 bit, laget på telefonen din når du setter opp app-låsen.
+  - Den lagres aldri som den er. Den holdes låst av koden eller mønsteret ditt og av telefonens skjermlås, og finnes bare i minnet mens appen er låst opp.
+  - Disse låsene bruker nøkler i Androids nøkkellager (Android Keystore), som på de fleste telefoner er beskyttet av sikker maskinvare, adskilt fra resten av systemet.
+  - Kodelåsen virker bare mens telefonen er låst opp. Når telefonen er låst, kan dataene ikke dekrypteres, heller ikke av Wallet Watch.
 - **Ny tilfeldighet ved hver lagring:** hver lagring krypteres med en ny tilfeldig verdi, så de samme dataene lagret to ganger gir aldri den samme krypterte filen.
 
 ### Hvis noen kopierer filene fra telefonen min, kan de lese dataene mine?
-Nei. De ville bare få krypterte data. Uten nøkkelen, som ikke kan hentes ut av telefonens Keystore, kan de ikke dekrypteres.
+Nei. De ville bare få krypterte data. Uten koden, mønsteret eller skjermlåsen din, og uten nøkler som ikke kan tas ut av telefonens nøkkellager, kan de ikke dekrypteres.
 
 ### Blir appkoden eller mønsteret mitt lagret?
-Aldri. Wallet Watch lagrer bare et enveisavtrykk av det, som originalen ikke kan gjenskapes fra:
-- koden eller mønsteret kjøres først gjennom PBKDF2-SHA256 (60 000 runder) med et tilfeldig salt, noe som gjør gjetting tregere;
+Aldri. I stedet er det den som låser datanøkkelen:
+- koden eller mønsteret kjøres først gjennom PBKDF2-SHA256 med et tilfeldig salt, stilt inn slik at hvert forsøk tar omtrent 0,7 sekunder på telefonen din, noe som gjør gjetting tregt;
 - deretter forsegles resultatet med HMAC-SHA256 ved hjelp av en andre nøkkel, som ligger i Android Keystore og ikke kan eksporteres.
 
-Så selv en kopi av det lagrede avtrykket kan ikke gjettes på en annen enhet.
+Datanøkkelen låses med det resultatet. Gjetting kan derfor bare skje på telefonen din, ett tregt forsøk om gangen, og uten riktig kode eller mønster kan datanøkkelen ikke gjenopprettes, heller ikke av noen med full kontroll over telefonen.
 
 ### Hvordan er opplåsing med fingeravtrykk eller ansikt beskyttet?
-Hver opplåsing bekreftes av telefonens sikre maskinvare. Hver gang frigis en engangsnøkkel som bare en ekte kontroll av fingeravtrykk, ansikt eller skjermlås kan åpne. På en manipulert telefon er det ikke nok å forfalske en «vellykket»-melding for å åpne appen. Hvis den sikre maskinvaren ikke kan bekrefte deg, forblir Wallet Watch låst.
+Telefonens sikre maskinvare sjekker selv fingeravtrykket, ansiktet eller skjermlåsen din og gir først da fra seg nøkkelen som åpner dataene dine, så det holder ikke å forfalske en «vellykket»-melding på en manipulert telefon. Telefonen begrenser også gjentatte feil forsøk. Hvis du låser opp med fingeravtrykk og fjerner skjermlåsen på telefonen, sletter Android den nøkkelen, og dataene kan ikke åpnes igjen.
 
 ### Hva skjer med krypteringen når jeg sletter dataene mine?
 Sletting av data skjer i to trinn:
 1. Hver kopi av de krypterte filene overskrives med tilfeldige byte og slettes deretter.
-2. Selve krypteringsnøkkelen destrueres.
+2. Datanøkkelen erstattes med en ny.
 
 Telefonens lager kan noen ganger beholde gamle fragmenter selv etter at en fil er overskrevet. Men når nøkkelen er borte, kan ingen gjenværende fragmenter noen gang dekrypteres. Hvis du har valgt å beholde innstillingene dine, lagres de på nytt under en helt ny nøkkel.
 
@@ -279,8 +279,8 @@ Telefonens lager kan noen ganger beholde gamle fragmenter selv etter at en fil e
 ### Hvordan låser jeg appen?
 Wallet Watch åpnes alltid låst. Første gang velger du hvordan den skal låses opp:
 - **fingeravtrykk eller ansikt**, med telefonens skjermlås som reserve;
-- **en kode** bare for Wallet Watch, 4 til 8 sifre (enkle koder som 1234 godtas ikke);
-- **et mønster** bare for Wallet Watch, som kobler sammen minst 4 prikker.
+- **en kode** bare for Wallet Watch, 6 til 8 sifre (enkle koder som 123456 godtas ikke);
+- **et mønster** bare for Wallet Watch, som kobler sammen minst 6 prikker.
 
 Du kan endre dette senere under **Innstillinger → Applås**. Du blir først bedt om å bekrefte at det er deg.
 
@@ -288,7 +288,7 @@ Du kan endre dette senere under **Innstillinger → Applås**. Du blir først be
 Så snart du forlater appen: bytter app, går til startskjermen eller slår av skjermen. Den forblir låst opp en kort stund mens du velger filer å importere eller hvor en eksport skal lagres. Det samme gjelder mens delingslisten er åpen. Hvis du bruker tilbake i oversikten, blir du spurt om du vil **Avslutt** appen eller **Lås** den, slik at den forblir åpen bak låsen.
 
 ### Hva om noen fortsetter å gjette koden eller mønsteret mitt?
-Etter 5 feil forsøk må du vente etter hvert nye feil forsøk. Den første ventetiden er 30 sekunder, og hver påfølgende dobles, opptil omtrent 32 minutter. Å endre klokken på telefonen gjør ikke ventetiden kortere.
+Etter 5 feil forsøk må du vente etter hvert nye feil forsøk. Den første ventetiden er 30 sekunder, og hver påfølgende dobles, opptil omtrent 32 minutter. Å endre klokken på telefonen gjør ikke ventetiden kortere. Hvert forsøk krever også bevisst ekstra arbeid, så gjetting forblir tregt selv for noen som kommer seg forbi ventetidene.
 
 ### Jeg har glemt koden eller mønsteret mitt. Hva nå?
 Trykk på **Glemt koden?** eller **Glemt mønsteret?** på låseskjermen:

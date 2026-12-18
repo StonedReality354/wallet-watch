@@ -246,29 +246,29 @@ Igen. Mindent, amit a Wallet Watch elment, titkosít, mielőtt a tárhelyre írn
 
 ### Hogyan titkosítja őket?
 - **Rejtjel:** AES-256-GCM, széles körben használt szabvány. Az AES-256 titokban tartja az adatokat. A GCM azt is észleli, ha a mentett fájlt módosították, így a megváltoztatott adatokat elutasítja ahelyett, hogy betöltené.
-- **Kulcs:** egy 256 bites kulcs, amelyet a telefonodon az Android Keystore hoz létre.
-  - A kulcs soha nem hagyja el a Keystore-t, így még a Wallet Watch sem látja soha; csak kérheti a Keystore-t, hogy titkosítson vagy visszafejtsen.
-  - A legtöbb telefonon a Keystore mögött biztonságos hardver áll, amely el van különítve a rendszer többi részétől.
-  - A kulcs csak akkor működik, ha a telefonod fel van oldva. Amíg a telefon zárolva van, az adatok nem fejthetők vissza, még a Wallet Watch által sem.
+- **Kulcs:** egy véletlenszerű, 256 bites adatkulcs, amely az alkalmazászár beállításakor jön létre a telefonodon.
+  - Soha nem tárolódik eredeti formájában. A kódod vagy mintád és a telefon képernyőzára zárja, és csak addig van a memóriában, amíg az alkalmazás fel van oldva.
+  - Ezek a zárak az Android kulcstárában (Android Keystore) tartott kulcsokat használják, amelyet a legtöbb telefonon a rendszer többi részétől elkülönített, biztonságos hardver véd.
+  - A kódos zár csak akkor működik, ha a telefon fel van oldva. Zárolt telefonon az adatok nem fejthetők vissza, még a Wallet Watch sem tudja.
 - **Új véletlenszerűség minden mentéskor:** minden mentés új véletlen értékkel titkosítódik, így ugyanazon adatok kétszeri mentése soha nem ad azonos titkosított fájlt.
 
 ### Ha valaki átmásolja a fájlokat a telefonomról, el tudja olvasni az adataimat?
-Nem. Csak titkosított adatokat kapna. A kulcs nélkül, amely nem nyerhető ki a telefonod Keystore-jából, nem fejthetők vissza.
+Nem. Csak titkosított adatokhoz jutna. A kódod, mintád vagy képernyőzárad nélkül, és a telefon kulcstárából ki nem vehető kulcsok nélkül nem fejthetők vissza.
 
 ### Tárolódik az alkalmazás kódja vagy mintája?
-Soha. A Wallet Watch csak egy egyirányú lenyomatot tárol belőle, amelyből az eredeti nem állítható vissza:
-- a kód vagy minta először egy véletlen sóval PBKDF2-SHA256-on (60 000 kör) halad át, ami lelassítja a találgatást;
+Soha. Épp ellenkezőleg: ez zárja le az adatkulcsot:
+- a kód vagy minta először véletlen sóval PBKDF2-SHA256-on fut át, úgy hangolva, hogy egy próbálkozás kb. 0,7 másodpercig tartson a telefonodon, így a találgatás lassú;
 - ezután az eredményt HMAC-SHA256-tal pecsételi le egy második kulccsal, amely az Android Keystore-ban él, és nem exportálható.
 
-Így még a tárolt lenyomat másolata sem törhető fel találgatással egy másik eszközön.
+Az adatkulcsot ez az eredmény zárja le. A találgatás tehát csak a telefonodon lehetséges, egyszerre egy lassú próbálkozással, és a helyes kód vagy minta nélkül az adatkulcs nem állítható vissza, még a telefon felett teljes irányítással rendelkező számára sem.
 
 ### Hogyan védett az ujjlenyomattal vagy arccal történő feloldás?
-Minden feloldást a telefonod biztonságos hardvere erősít meg. Minden alkalommal egy egyszer használatos kulcs szabadul fel, amelyet csak valódi ujjlenyomat-, arc- vagy képernyőzár-ellenőrzés nyithat meg. Egy manipulált telefonon egy hamis „sikeres” üzenet nem elég az alkalmazás megnyitásához. Ha a biztonságos hardver nem tud ellenőrizni, a Wallet Watch zárolva marad.
+A telefon biztonságos hardvere maga ellenőrzi az ujjlenyomatot, az arcot vagy a képernyőzárat, és csak utána adja ki az adataidat nyitó kulcsot, így egy meghamisított telefonon egy hamis „sikeres” üzenet nem elég. A telefon az ismételt hibás próbálkozásokat is korlátozza. Ha ujjlenyomattal oldod fel, és eltávolítod a telefon képernyőzárát, az Android törli ezt a kulcsot, és az adatok többé nem nyithatók meg.
 
 ### Mi történik a titkosítással, amikor törlöm az adataimat?
 Az adatok törlése két lépésből áll:
 1. A titkosított fájlok minden példányát véletlen bájtokkal írja felül, majd törli.
-2. Magát a titkosítókulcsot megsemmisíti.
+2. Az adatkulcs helyére új kerül.
 
 A telefon tárhelye néha a fájl felülírása után is megőrizhet régi töredékeket. Ha azonban a kulcs megsemmisült, egyetlen megmaradt töredék sem fejthető vissza soha többé. Ha a beállításaid megtartását választottad, azok egy teljesen új kulccsal újra elmentődnek.
 
@@ -279,8 +279,8 @@ A telefon tárhelye néha a fájl felülírása után is megőrizhet régi töre
 ### Hogyan zárolhatom az alkalmazást?
 A Wallet Watch mindig zárolva nyílik meg. Első használatkor kiválasztod, hogyan oldod fel:
 - **ujjlenyomattal vagy arccal**, tartalékként a telefon képernyőzárával;
-- **egy kóddal** csak a Wallet Watchhoz, 4–8 számjegyből (az egyszerű kódokat, például az 1234-et, nem fogadja el);
-- **egy mintával** csak a Wallet Watchhoz, amely legalább 4 pontot köt össze.
+- **egy kóddal** csak a Wallet Watchhoz, 6–8 számjegyből (az egyszerű kódokat, például az 123456-et, nem fogadja el);
+- **egy mintával** csak a Wallet Watchhoz, amely legalább 6 pontot köt össze.
 
 Ezt később a **Beállítások → Alkalmazászár** menüben módosíthatod. Előbb meg kell erősítened, hogy te vagy az.
 
@@ -288,7 +288,7 @@ Ezt később a **Beállítások → Alkalmazászár** menüben módosíthatod. E
 Amint elhagyod az alkalmazást: másik alkalmazásra váltasz, a kezdőképernyőre lépsz, vagy kikapcsolod a képernyőt. Rövid ideig feloldva marad, amíg az importálandó fájlokat vagy egy export mentési helyét választod ki. Ugyanez érvényes, amíg a megosztási lista nyitva van. Ha az irányítópulton a vissza gombot használod, megkérdezi, hogy **Kilépés** az alkalmazásból vagy **Zárolás**, amely a zár mögött nyitva hagyja.
 
 ### Mi van, ha valaki folyamatosan próbálja kitalálni a kódomat vagy mintámat?
-5 hibás próbálkozás után minden további hibás próbálkozás után várni kell. Az első várakozás 30 másodperc, és mindegyik további megduplázódik, nagyjából 32 percig. A telefon órájának átállítása nem rövidíti le a várakozást.
+5 hibás próbálkozás után minden további hibás próbálkozás után várni kell. Az első várakozás 30 másodperc, és mindegyik további megduplázódik, nagyjából 32 percig. A telefon órájának átállítása nem rövidíti le a várakozást. Minden próbálkozás ráadásul szándékosan extra munkát igényel, így a találgatás még annak is lassú marad, aki megkerüli a várakozást.
 
 ### Elfelejtettem a kódomat vagy a mintámat. Most mi legyen?
 Koppints az **Elfelejtetted a kódot?** vagy az **Elfelejtetted a mintát?** lehetőségre a zárolási képernyőn:

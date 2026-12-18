@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">ਪੂਰਾ ਕਰਨ ਲਈ ਪੁਸ਼ਟੀ ਕਰੋ</string>
     <string name="create_code">ਕੋਡ ਬਣਾਓ</string>
     <string name="draw_new_pattern">ਨਵਾਂ ਪੈਟਰਨ ਬਣਾਓ</string>
-    <string name="code_hint">4 ਤੋਂ 8 ਅੰਕ ਵਰਤੋ। 1234 ਵਰਗੇ ਸੌਖੇ ਕੋਡਾਂ ਤੋਂ ਬਚੋ।</string>
-    <string name="pattern_hint">ਘੱਟੋ-ਘੱਟ 4 ਬਿੰਦੂ ਜੋੜੋ।</string>
+    <string name="code_hint">6 ਤੋਂ 8 ਅੰਕ ਵਰਤੋ। 123456 ਵਰਗੇ ਸੌਖੇ ਕੋਡਾਂ ਤੋਂ ਬਚੋ।</string>
+    <string name="pattern_hint">ਘੱਟੋ-ਘੱਟ 6 ਬਿੰਦੂ ਜੋੜੋ।</string>
     <string name="weak_code">ਉਸ ਕੋਡ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਉਣਾ ਬਹੁਤ ਸੌਖਾ ਹੈ। ਕੋਈ ਹੋਰ ਅਜ਼ਮਾਓ।</string>
     <string name="enter_again">ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਦਾਖ਼ਲ ਕਰੋ</string>
     <string name="draw_again">ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਓ</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ ਬਾਇਓਮੈਟ੍ਰਿਕਸ, ਸਕ੍ਰੀਨ ਲਾਕ ਬੈਕਅੱਪ ਵਜੋਂ</string>
     <string name="opt_bio_off">ਪਹਿਲਾਂ ਆਪਣੇ ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਚਿਹਰਾ ਜੋੜੋ</string>
     <string name="opt_code">ਕੋਡ</string>
-    <string name="opt_code_desc">ਸਿਰਫ਼ ਇਸ ਐਪ ਲਈ 4 ਤੋਂ 8 ਅੰਕਾਂ ਦਾ ਕੋਡ</string>
+    <string name="opt_code_desc">ਸਿਰਫ਼ ਇਸ ਐਪ ਲਈ 6 ਤੋਂ 8 ਅੰਕਾਂ ਦਾ ਕੋਡ</string>
     <string name="opt_pattern">ਪੈਟਰਨ</string>
-    <string name="opt_pattern_desc">ਘੱਟੋ-ਘੱਟ 4 ਬਿੰਦੂ ਜੋੜੋ, ਸਿਰਫ਼ ਇਸ ਐਪ ਲਈ</string>
+    <string name="opt_pattern_desc">ਘੱਟੋ-ਘੱਟ 6 ਬਿੰਦੂ ਜੋੜੋ, ਸਿਰਫ਼ ਇਸ ਐਪ ਲਈ</string>
     <string name="in_use">ਵਰਤੋਂ ਵਿੱਚ</string>
-    <string name="connect_4">ਘੱਟੋ-ਘੱਟ 4 ਬਿੰਦੂ ਜੋੜੋ</string>
+    <string name="connect_min">ਘੱਟੋ-ਘੱਟ 6 ਬਿੰਦੂ ਜੋੜੋ</string>
     <string name="key_delete">ਮਿਟਾਓ</string>
     <string name="key_done">ਹੋ ਗਿਆ</string>
     <string name="key_ok">ਠੀਕ ਹੈ</string>
-    <string name="min_digits">ਘੱਟੋ-ਘੱਟ 4 ਅੰਕ ਦਾਖ਼ਲ ਕਰੋ</string>
-    <string name="pattern_grid">ਪੈਟਰਨ ਗ੍ਰਿਡ। ਘੱਟੋ-ਘੱਟ 4 ਬਿੰਦੂ ਜੋੜੋ।</string>
+    <string name="min_digits">ਘੱਟੋ-ਘੱਟ 6 ਅੰਕ ਦਾਖ਼ਲ ਕਰੋ</string>
+    <string name="pattern_grid">ਪੈਟਰਨ ਗ੍ਰਿਡ। ਘੱਟੋ-ਘੱਟ 6 ਬਿੰਦੂ ਜੋੜੋ।</string>
     <plurals name="digits_entered">
         <item quantity="one">ਦਾਖ਼ਲ ਕੀਤੇ ਅੰਕ: %d</item>
         <item quantity="other">ਦਾਖ਼ਲ ਕੀਤੇ ਅੰਕ: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">ਗ਼ਲਤ ਪੈਟਰਨ। ਉਡੀਕ ਤੋਂ ਪਹਿਲਾਂ ਬਾਕੀ ਕੋਸ਼ਿਸ਼ਾਂ: %d</item>
         <item quantity="other">ਗ਼ਲਤ ਪੈਟਰਨ। ਉਡੀਕ ਤੋਂ ਪਹਿਲਾਂ ਬਾਕੀ ਕੋਸ਼ਿਸ਼ਾਂ: %d</item>
     </plurals>
+    <string name="longer_needed">ਤੁਹਾਡੇ ਡਾਟੇ ਦੀ ਬਿਹਤਰ ਸੁਰੱਖਿਆ ਲਈ ਹੁਣ ਕੋਡ ਅਤੇ ਪੈਟਰਨ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ 6 ਅੰਕ ਜਾਂ ਬਿੰਦੂ ਲੋੜੀਂਦੇ ਹਨ। ਜਾਰੀ ਰੱਖਣ ਲਈ ਨਵਾਂ ਚੁਣੋ।</string>
+    <string name="key_lost_title">ਤੁਹਾਡਾ ਡਾਟਾ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ</string>
+    <string name="key_lost">Android ਨੇ ਉਹ ਕੁੰਜੀ ਮਿਟਾ ਦਿੱਤੀ ਜੋ ਤੁਹਾਡੇ ਡਾਟੇ ਦੀ ਰੱਖਿਆ ਕਰਦੀ ਹੈ। ਫ਼ੋਨ ਦਾ ਸਕ੍ਰੀਨ ਲੌਕ ਹਟਾਉਣ ’ਤੇ ਇੰਝ ਹੁੰਦਾ ਹੈ। Wallet Watch ਵਰਤਦੇ ਰਹਿਣ ਲਈ ਆਪਣਾ ਡਾਟਾ ਮਿਟਾਓ ਅਤੇ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।</string>
 </resources>

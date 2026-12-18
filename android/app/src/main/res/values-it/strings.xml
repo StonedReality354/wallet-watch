@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Conferma per finire</string>
     <string name="create_code">Crea un codice</string>
     <string name="draw_new_pattern">Traccia una nuova sequenza</string>
-    <string name="code_hint">Usa da 4 a 8 cifre. Evita quelli facili come 1234.</string>
-    <string name="pattern_hint">Collega almeno 4 punti.</string>
+    <string name="code_hint">Usa da 6 a 8 cifre. Evita quelli facili come 123456.</string>
+    <string name="pattern_hint">Collega almeno 6 punti.</string>
     <string name="weak_code">Questo codice è troppo facile da indovinare. Provane un altro.</string>
     <string name="enter_again">Inseriscilo di nuovo</string>
     <string name="draw_again">Traccialo di nuovo</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">La biometria del telefono, con il blocco schermo come riserva</string>
     <string name="opt_bio_off">Aggiungi prima un’impronta o il volto nelle impostazioni del telefono</string>
     <string name="opt_code">Codice</string>
-    <string name="opt_code_desc">Un codice da 4 a 8 cifre solo per questa app</string>
+    <string name="opt_code_desc">Un codice da 6 a 8 cifre solo per questa app</string>
     <string name="opt_pattern">Sequenza</string>
-    <string name="opt_pattern_desc">Collega almeno 4 punti, solo per questa app</string>
+    <string name="opt_pattern_desc">Collega almeno 6 punti, solo per questa app</string>
     <string name="in_use">In uso</string>
-    <string name="connect_4">Collega almeno 4 punti</string>
+    <string name="connect_min">Collega almeno 6 punti</string>
     <string name="key_delete">Cancella</string>
     <string name="key_done">Fatto</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Inserisci almeno 4 cifre</string>
-    <string name="pattern_grid">Griglia della sequenza. Collega almeno 4 punti.</string>
+    <string name="min_digits">Inserisci almeno 6 cifre</string>
+    <string name="pattern_grid">Griglia della sequenza. Collega almeno 6 punti.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d cifra inserita</item>
         <item quantity="many">%d cifre inserite</item>
@@ -91,4 +91,7 @@
         <item quantity="many">Sequenza errata. Ancora %d tentativi prima di un’attesa.</item>
         <item quantity="other">Sequenza errata. Ancora %d tentativi prima di un’attesa.</item>
     </plurals>
+    <string name="longer_needed">Codici e sequenze ora richiedono almeno 6 cifre o punti, per proteggere meglio i tuoi dati. Scegline uno nuovo per continuare.</string>
+    <string name="key_lost_title">Impossibile aprire i tuoi dati</string>
+    <string name="key_lost">Android ha cancellato la chiave che protegge i tuoi dati, come succede quando si rimuove il blocco schermo del telefono. Cancella i dati e ricomincia per continuare a usare Wallet Watch.</string>
 </resources>

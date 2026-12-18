@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Kumpirmahin para matapos</string>
     <string name="create_code">Gumawa ng code</string>
     <string name="draw_new_pattern">Gumuhit ng bagong pattern</string>
-    <string name="code_hint">Gumamit ng 4 hanggang 8 digit. Iwasan ang madadaling code tulad ng 1234.</string>
-    <string name="pattern_hint">Pagdugtungin ang hindi bababa sa 4 na tuldok.</string>
+    <string name="code_hint">Gumamit ng 6 hanggang 8 digit. Iwasan ang madadaling code tulad ng 123456.</string>
+    <string name="pattern_hint">Pagdugtungin ang hindi bababa sa 6 na tuldok.</string>
     <string name="weak_code">Masyadong madaling hulaan ang code na iyan. Sumubok ng iba.</string>
     <string name="enter_again">Ilagay ulit</string>
     <string name="draw_again">Iguhit ulit</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Biometrics ng iyong telepono, may screen lock bilang reserba</string>
     <string name="opt_bio_off">Magdagdag muna ng fingerprint o mukha sa settings ng iyong telepono</string>
     <string name="opt_code">Code</string>
-    <string name="opt_code_desc">Code na 4 hanggang 8 digit para lang sa app na ito</string>
+    <string name="opt_code_desc">Code na 6 hanggang 8 digit para lang sa app na ito</string>
     <string name="opt_pattern">Pattern</string>
-    <string name="opt_pattern_desc">Pagdugtungin ang hindi bababa sa 4 na tuldok, para lang sa app na ito</string>
+    <string name="opt_pattern_desc">Pagdugtungin ang hindi bababa sa 6 na tuldok, para lang sa app na ito</string>
     <string name="in_use">Ginagamit</string>
-    <string name="connect_4">Pagdugtungin ang hindi bababa sa 4 na tuldok</string>
+    <string name="connect_min">Pagdugtungin ang hindi bababa sa 6 na tuldok</string>
     <string name="key_delete">I-delete</string>
     <string name="key_done">Tapos na</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Maglagay ng hindi bababa sa 4 na digit</string>
-    <string name="pattern_grid">Grid ng pattern. Pagdugtungin ang hindi bababa sa 4 na tuldok.</string>
+    <string name="min_digits">Maglagay ng hindi bababa sa 6 na digit</string>
+    <string name="pattern_grid">Grid ng pattern. Pagdugtungin ang hindi bababa sa 6 na tuldok.</string>
     <plurals name="digits_entered">
         <item quantity="one">Mga digit na nailagay: %d</item>
         <item quantity="other">Mga digit na nailagay: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Maling pattern. Natitirang subok bago maghintay: %d</item>
         <item quantity="other">Maling pattern. Natitirang subok bago maghintay: %d</item>
     </plurals>
+    <string name="longer_needed">Para mas maprotektahan ang data mo, kailangan na ngayon ng hindi bababa sa 6 na digit o tuldok ang mga code at pattern. Pumili ng bago para magpatuloy.</string>
+    <string name="key_lost_title">Hindi mabuksan ang data mo</string>
+    <string name="key_lost">Binura ng Android ang key na nagpoprotekta sa data mo, na nangyayari kapag inalis ang screen lock ng telepono. Burahin ang data mo at magsimulang muli para patuloy na magamit ang Wallet Watch.</string>
 </resources>

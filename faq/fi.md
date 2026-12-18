@@ -246,29 +246,29 @@ Kyllä. Kaikki, mitä Wallet Watch tallentaa, salataan ennen kuin se kirjoitetaa
 
 ### Miten ne salataan?
 - **Salausalgoritmi:** AES-256-GCM, laajasti käytetty standardi. AES-256 pitää tiedot salaisina. GCM havaitsee myös, onko tallennettua tiedostoa muutettu, joten muutetut tiedot hylätään eikä niitä ladata.
-- **Avain:** 256-bittinen avain, jonka Android Keystore luo puhelimessasi.
-  - Avain ei koskaan poistu Keystoresta, joten edes Wallet Watch ei koskaan näe sitä; se voi vain pyytää Keystorea salaamaan tai purkamaan salauksen.
-  - Useimmissa puhelimissa Keystoren taustalla on suojattu laitteisto, joka on eristetty muusta järjestelmästä.
-  - Avain toimii vain, kun puhelimesi lukitus on avattu. Kun puhelin on lukittu, tietojen salausta ei voi purkaa, ei edes Wallet Watch.
+- **Avain:** satunnainen 256-bittinen tietoavain, joka luodaan puhelimessasi, kun otat sovelluksen lukituksen käyttöön.
+  - Sitä ei koskaan tallenneta sellaisenaan. Se pysyy lukittuna koodillasi tai kuviollasi ja puhelimen näytön lukituksella, ja se on muistissa vain silloin, kun sovelluksen lukitus on avattu.
+  - Nämä lukot käyttävät Androidin avainsäilöön (Android Keystore) tallennettuja avaimia; useimmissa puhelimissa avainsäilöä suojaa muusta järjestelmästä erotettu turvallinen laitteisto.
+  - Koodilukko toimii vain, kun puhelimen lukitus on avattu. Kun puhelin on lukittu, tietoja ei voi purkaa, ei edes Wallet Watch.
 - **Uusi satunnaisuus jokaisessa tallennuksessa:** jokainen tallennus salataan uudella satunnaisarvolla, joten samojen tietojen tallentaminen kahdesti ei koskaan tuota samaa salattua tiedostoa.
 
 ### Jos joku kopioi tiedostot puhelimestani, voiko hän lukea tietoni?
-Ei. Hän saisi vain salattuja tietoja. Ilman avainta, jota ei voi irrottaa puhelimesi Keystoresta, niiden salausta ei voi purkaa.
+Ei. Hän saisi vain salattuja tietoja. Ilman koodiasi, kuviotasi tai näytön lukitusta ja ilman avaimia, joita ei voi ottaa puhelimen avainsäilöstä, niitä ei voi purkaa.
 
 ### Tallennetaanko sovelluksen koodi tai kuvio?
-Ei koskaan. Wallet Watch säilyttää siitä vain yksisuuntaisen tunnisteen, josta alkuperäistä ei voi palauttaa:
-- koodi tai kuvio ajetaan ensin PBKDF2-SHA256:n (60 000 kierrosta) läpi satunnaisella suolalla, mikä hidastaa arvaamista;
+Ei koskaan. Sen sijaan juuri se lukitsee tietoavaimen:
+- koodi tai kuvio ajetaan ensin PBKDF2-SHA256:n läpi satunnaisella suolalla, säädettynä niin, että jokainen yritys kestää puhelimessasi noin 0,7 sekuntia, mikä tekee arvaamisesta hidasta;
 - sen jälkeen tulos sinetöidään HMAC-SHA256:lla käyttäen toista avainta, joka on Android Keystoressa eikä sitä voi viedä ulos.
 
-Näin edes tallennetun tunnisteen kopiota ei voi arvata toisella laitteella.
+Tietoavain lukitaan tällä tuloksella. Arvata voi siis vain puhelimessasi, yksi hidas yritys kerrallaan, eikä tietoavainta saa ilman oikeaa koodia tai kuviota palautettua, ei edes se, joka hallitsee puhelinta täysin.
 
 ### Miten sormenjälki- tai kasvolukituksen avaaminen on suojattu?
-Jokaisen lukituksen avaamisen vahvistaa puhelimesi suojattu laitteisto. Joka kerta vapautetaan kertakäyttöinen avain, jonka voi avata vain aito sormenjäljen, kasvojen tai näytön lukituksen tarkistus. Muokatussa puhelimessa väärennetty ”onnistui”-viesti ei riitä sovelluksen avaamiseen. Jos suojattu laitteisto ei voi vahvistaa henkilöllisyyttäsi, Wallet Watch pysyy lukittuna.
+Puhelimen turvallinen laitteisto tarkistaa itse sormenjälkesi, kasvosi tai näytön lukituksen ja vasta sitten luovuttaa avaimen, joka avaa tietosi, joten väärennetty "onnistui"-viesti peukaloidussa puhelimessa ei riitä. Puhelin myös rajoittaa toistuvia vääriä yrityksiä. Jos avaat lukituksen sormenjäljellä ja poistat puhelimen näytön lukituksen, Android poistaa tämän avaimen, eikä tietoja voi enää avata.
 
 ### Mitä salaukselle tapahtuu, kun poistan tietoni?
 Tietojen poistamisessa on kaksi vaihetta:
 1. Salattujen tiedostojen jokainen kopio korvataan satunnaisilla tavuilla ja poistetaan sitten.
-2. Itse salausavain tuhotaan.
+2. Tietoavain korvataan uudella.
 
 Puhelimen tallennustila voi joskus säilyttää vanhoja palasia senkin jälkeen, kun tiedosto on korvattu. Mutta kun avain on poissa, yhdenkään jäljelle jääneen palasen salausta ei voi enää koskaan purkaa. Jos valitsit asetustesi säilyttämisen, ne tallennetaan uudelleen täysin uudella avaimella.
 
@@ -279,8 +279,8 @@ Puhelimen tallennustila voi joskus säilyttää vanhoja palasia senkin jälkeen,
 ### Miten lukitsen sovelluksen?
 Wallet Watch avautuu aina lukittuna. Ensimmäisellä käyttökerralla valitset, miten avaat lukituksen:
 - **sormenjälki tai kasvot**, puhelimen näytön lukitus varalla;
-- **koodi** vain Wallet Watchille, 4–8 numeroa (yksinkertaisia koodeja, kuten 1234, ei hyväksytä);
-- **kuvio** vain Wallet Watchille, joka yhdistää vähintään 4 pistettä.
+- **koodi** vain Wallet Watchille, 6–8 numeroa (yksinkertaisia koodeja, kuten 123456, ei hyväksytä);
+- **kuvio** vain Wallet Watchille, joka yhdistää vähintään 6 pistettä.
 
 Voit muuttaa tätä myöhemmin kohdassa **Asetukset → Sovelluslukitus**. Sinua pyydetään ensin vahvistamaan, että olet sinä.
 
@@ -288,7 +288,7 @@ Voit muuttaa tätä myöhemmin kohdassa **Asetukset → Sovelluslukitus**. Sinua
 Heti kun poistut siitä: vaihdat sovellusta, siirryt aloitusnäyttöön tai sammutat näytön. Se pysyy hetken auki, kun valitset tuotavia tiedostoja tai viennin tallennuspaikkaa. Sama pätee, kun jakoluettelo on auki. Kun käytät kojelaudalla takaisin-toimintoa, sinulta kysytään, haluatko **Poistu** sovelluksesta vai **Lukitse**, joka jättää sen auki lukituksen taakse.
 
 ### Entä jos joku yrittää arvata koodiani tai kuviotani yhä uudelleen?
-Viiden väärän yrityksen jälkeen jokaista seuraavaa väärää yritystä seuraa odotus. Ensimmäinen odotus on 30 sekuntia, ja jokainen seuraava kaksinkertaistuu, noin 32 minuuttiin asti. Puhelimen kellon muuttaminen ei lyhennä odotusta.
+Viiden väärän yrityksen jälkeen jokaista seuraavaa väärää yritystä seuraa odotus. Ensimmäinen odotus on 30 sekuntia, ja jokainen seuraava kaksinkertaistuu, noin 32 minuuttiin asti. Puhelimen kellon muuttaminen ei lyhennä odotusta. Jokainen yritys vaatii lisäksi tarkoituksellista lisätyötä, joten arvaaminen pysyy hitaana silloinkin, kun joku kiertää odotusajat.
 
 ### Unohdin koodini tai kuvioni. Mitä nyt?
 Napauta lukitusnäytössä **Unohditko koodin?** tai **Unohditko kuvion?**:

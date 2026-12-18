@@ -246,29 +246,29 @@ Ja. Alles, was Wallet Watch speichert, wird verschlüsselt, bevor es in den Spei
 
 ### Wie werden sie verschlüsselt?
 - **Das Verfahren:** AES-256-GCM, ein weit verbreiteter Standard. AES-256 hält die Daten geheim. GCM erkennt zusätzlich, ob die gespeicherte Datei manipuliert wurde, sodass veränderte Daten abgelehnt statt geladen werden.
-- **Der Schlüssel:** ein 256-Bit-Schlüssel, den der Android-Schlüsselspeicher (Android Keystore) auf deinem Handy erzeugt.
-  - Der Schlüssel verlässt den Schlüsselspeicher nie, sodass nicht einmal Wallet Watch den Schlüssel selbst sieht; es kann den Schlüsselspeicher nur bitten, zu verschlüsseln oder zu entschlüsseln.
-  - Auf den meisten Handys wird der Schlüsselspeicher durch sichere Hardware geschützt, getrennt vom Rest des Systems.
-  - Der Schlüssel funktioniert nur, solange dein Handy entsperrt ist. Bei gesperrtem Handy lassen sich die Daten nicht entschlüsseln, auch nicht von Wallet Watch.
+- **Der Schlüssel:** ein zufälliger 256-Bit-Datenschlüssel, der beim Einrichten der App-Sperre auf deinem Handy erzeugt wird.
+  - Er wird nie so gespeichert, wie er ist. Er bleibt mit deinem Code oder Muster und mit der Displaysperre deines Handys verschlossen und liegt nur im Arbeitsspeicher, solange die App entsperrt ist.
+  - Diese Sperren nutzen Schlüssel im Android-Schlüsselspeicher (Android Keystore), der auf den meisten Handys durch sichere Hardware abgesichert ist, getrennt vom Rest des Systems.
+  - Die Code-Sperre funktioniert nur, solange dein Handy entsperrt ist. Bei gesperrtem Handy lassen sich die Daten nicht entschlüsseln, nicht einmal von Wallet Watch.
 - **Neuer Zufall bei jedem Speichern:** Jedes Speichern wird mit einem neuen Zufallswert verschlüsselt, sodass dieselben Daten zweimal gespeichert nie dieselbe verschlüsselte Datei ergeben.
 
 ### Könnte jemand meine Daten lesen, wenn er die Dateien von meinem Handy kopiert?
-Nein. Er bekäme nur verschlüsselte Daten. Ohne den Schlüssel, der sich nicht aus dem Schlüsselspeicher deines Handys herausholen lässt, können sie nicht entschlüsselt werden.
+Nein. Er bekäme nur verschlüsselte Daten. Ohne deinen Code, dein Muster oder deine Displaysperre und ohne Schlüssel, die sich nicht aus dem Schlüsselspeicher deines Handys holen lassen, lassen sie sich nicht entschlüsseln.
 
 ### Wird mein App-Code oder -Muster gespeichert?
-Nie. Wallet Watch speichert nur einen Einweg-Fingerabdruck davon, aus dem sich das Original nicht zurückgewinnen lässt:
-- Code oder Muster durchlaufen zuerst PBKDF2-SHA256 mit einem zufälligen Salt (60.000 Runden), was das Erraten verlangsamt;
+Nie. Stattdessen ist er das, was den Datenschlüssel verschließt:
+- der Code oder das Muster läuft zuerst mit einem zufälligen Salt durch PBKDF2-SHA256, so eingestellt, dass jeder Versuch auf deinem Handy etwa 0,7 Sekunden dauert, was das Erraten langsam macht;
 - das Ergebnis wird dann mit HMAC-SHA256 versiegelt, mit einem zweiten Schlüssel, der im Android-Schlüsselspeicher liegt und nicht exportiert werden kann.
 
-Selbst eine Kopie des gespeicherten Fingerabdrucks lässt sich daher auf einem anderen Gerät nicht zum Erraten nutzen.
+Mit diesem Ergebnis wird der Datenschlüssel verschlossen. Erraten geht daher nur auf deinem Handy, ein langsamer Versuch nach dem anderen, und ohne den richtigen Code oder das richtige Muster lässt sich der Datenschlüssel nicht wiederherstellen, selbst von jemandem mit voller Kontrolle über das Handy.
 
 ### Wie bleibt das Entsperren per Fingerabdruck oder Gesicht sicher?
-Jedes Entsperren wird von der sicheren Hardware deines Handys bestätigt. Jede Abfrage gibt einen Einmalschlüssel frei, den nur eine echte Prüfung von Fingerabdruck, Gesicht oder Bildschirmsperre entsperren kann. Eine vorgetäuschte „Erfolg“-Meldung auf einem manipulierten Handy reicht nicht, um die App zu öffnen. Kann die sichere Hardware dich nicht prüfen, bleibt Wallet Watch gesperrt.
+Die sichere Hardware deines Handys prüft deinen Fingerabdruck, dein Gesicht oder deine Displaysperre selbst und gibt erst dann den Schlüssel frei, der deine Daten öffnet. Eine vorgetäuschte „Erfolg“-Meldung auf einem manipulierten Handy reicht also nicht. Das Handy begrenzt außerdem wiederholte Fehlversuche. Wenn du per Fingerabdruck entsperrst und die Displaysperre deines Handys entfernst, löscht Android diesen Schlüssel, und die Daten lassen sich nicht mehr öffnen.
 
 ### Was passiert mit der Verschlüsselung, wenn ich meine Daten lösche?
 Das Löschen deiner Daten hat zwei Schritte:
 1. Jede Kopie der verschlüsselten Dateien wird mit zufälligen Bytes überschrieben und dann gelöscht.
-2. Der Verschlüsselungsschlüssel selbst wird vernichtet.
+2. Der Datenschlüssel wird durch einen neuen ersetzt.
 
 Der Handyspeicher kann nach dem Überschreiben einer Datei manchmal alte Bruchstücke behalten. Ist der Schlüssel aber weg, lässt sich kein übrig gebliebenes Bruchstück je wieder entschlüsseln. Wenn du deine Einstellungen behalten wolltest, werden sie mit einem ganz neuen Schlüssel erneut gespeichert.
 
@@ -279,8 +279,8 @@ Der Handyspeicher kann nach dem Überschreiben einer Datei manchmal alte Bruchst
 ### Wie sperre ich die App?
 Wallet Watch öffnet sich immer gesperrt. Beim ersten Mal wählst du, wie du entsperrst:
 - **Fingerabdruck oder Gesicht**, mit der Bildschirmsperre des Handys als Ausweichmöglichkeit;
-- **Ein Code** nur für Wallet Watch, 4 bis 8 Ziffern (einfache Codes wie 1234 werden abgelehnt);
-- **Ein Muster** nur für Wallet Watch, das mindestens 4 Punkte verbindet.
+- **Ein Code** nur für Wallet Watch, 6 bis 8 Ziffern (einfache Codes wie 123456 werden abgelehnt);
+- **Ein Muster** nur für Wallet Watch, das mindestens 6 Punkte verbindet.
 
 Du kannst das später unter **Einstellungen → App-Sperre** ändern. Vorher musst du bestätigen, dass du es bist.
 
@@ -288,7 +288,7 @@ Du kannst das später unter **Einstellungen → App-Sperre** ändern. Vorher mus
 Sobald du die App verlässt: beim Wechsel zu einer anderen App, beim Gang zum Startbildschirm oder beim Ausschalten des Bildschirms. Kurz entsperrt bleibt sie, während du Dateien zum Import oder einen Speicherort für einen Export auswählst. Das gilt auch, solange die Teilen-Liste offen ist. Wenn du in der Übersicht Zurück nutzt, wirst du gefragt, ob du die App **Beenden** oder **Sperren** möchtest; beim Sperren bleibt sie hinter der Sperre geöffnet.
 
 ### Was, wenn jemand immer wieder meinen Code oder mein Muster rät?
-Nach 5 falschen Versuchen folgt auf jeden weiteren Fehlversuch eine Wartezeit. Die erste dauert 30 Sekunden, jede weitere doppelt so lange, bis zu etwa 32 Minuten. Das Verstellen der Handyuhr verkürzt die Wartezeit nicht.
+Nach 5 falschen Versuchen folgt auf jeden weiteren Fehlversuch eine Wartezeit. Die erste dauert 30 Sekunden, jede weitere doppelt so lange, bis zu etwa 32 Minuten. Das Verstellen der Handyuhr verkürzt die Wartezeit nicht. Jeder Versuch kostet außerdem bewusst zusätzliche Rechenarbeit, sodass Erraten selbst für jemanden langsam bleibt, der die Wartezeiten umgeht.
 
 ### Ich habe meinen Code oder mein Muster vergessen. Was nun?
 Tippe auf dem Sperrbildschirm auf **Code vergessen?** oder **Muster vergessen?**:

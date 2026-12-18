@@ -246,29 +246,29 @@ Sí. Todo lo que guarda Wallet Watch se cifra antes de escribirse en el almacena
 
 ### ¿Cómo se cifran?
 - **El algoritmo:** AES-256-GCM, un estándar muy utilizado. AES-256 mantiene los datos en secreto. GCM además detecta si el archivo guardado se ha manipulado, de modo que los datos alterados se rechazan en lugar de cargarse.
-- **La clave:** una clave de 256 bits creada en tu teléfono por el almacén de claves de Android (Android Keystore).
-  - La clave nunca sale del almacén de claves, así que ni siquiera Wallet Watch ve la clave; solo puede pedir al almacén que cifre o descifre.
-  - En la mayoría de los teléfonos, el almacén de claves se apoya en hardware seguro, separado del resto del sistema.
-  - La clave solo funciona mientras el teléfono está desbloqueado. Con el teléfono bloqueado, los datos no se pueden descifrar, ni siquiera Wallet Watch.
+- **La clave:** una clave de datos aleatoria de 256 bits, creada en tu teléfono al configurar el bloqueo de la app.
+  - Nunca se guarda tal cual. Queda bloqueada con tu código o patrón y con el bloqueo de pantalla del teléfono, y solo está en memoria mientras la app está desbloqueada.
+  - Esos bloqueos usan claves del almacén de claves de Android (Android Keystore), que en la mayoría de los teléfonos está respaldado por hardware seguro, separado del resto del sistema.
+  - El bloqueo con código solo funciona mientras el teléfono está desbloqueado. Con el teléfono bloqueado, los datos no se pueden descifrar, ni siquiera Wallet Watch.
 - **Aleatoriedad nueva en cada guardado:** cada guardado se cifra con un valor aleatorio nuevo, así que guardar los mismos datos dos veces nunca produce el mismo archivo cifrado.
 
 ### ¿Podría alguien leer mis datos si copiara los archivos de mi teléfono?
-No. Solo obtendría datos cifrados. Sin la clave, que no se puede sacar del almacén de claves del teléfono, no se pueden descifrar.
+No. Solo obtendrían datos cifrados. Sin tu código, patrón o bloqueo de pantalla, y sin claves que no se pueden sacar del almacén de claves del teléfono, no se pueden descifrar.
 
 ### ¿Se guarda mi código o mi patrón de la app?
-Nunca. Wallet Watch solo guarda una huella de un solo sentido, a partir de la cual no se puede recuperar el original:
-- primero, el código o el patrón pasa por PBKDF2-SHA256 con una sal aleatoria (60.000 rondas), lo que hace lento adivinarlo;
+Nunca. En cambio, es lo que bloquea la clave de datos:
+- primero, el código o patrón pasa por PBKDF2-SHA256 con una sal aleatoria, ajustado para que cada intento tarde unos 0,7 segundos en tu teléfono, lo que hace lento adivinarlo;
 - después, el resultado se sella con HMAC-SHA256, usando una segunda clave que vive en el almacén de claves de Android y no se puede exportar.
 
-Así, ni siquiera una copia de la huella guardada puede usarse para adivinar el código en otro dispositivo.
+La clave de datos queda bloqueada con ese resultado. Así que solo se puede adivinar en tu teléfono, un intento lento tras otro, y sin el código o patrón correcto la clave de datos no se puede recuperar, ni siquiera con el control total del teléfono.
 
 ### ¿Cómo es seguro el desbloqueo con huella o cara?
-Cada desbloqueo lo confirma el hardware seguro del teléfono. Cada aviso libera una clave de un solo uso que solo una comprobación real de huella, cara o bloqueo de pantalla puede desbloquear. Simular un mensaje de «éxito» en un teléfono manipulado no basta para abrir la app. Si el hardware seguro no puede comprobar que eres tú, Wallet Watch sigue bloqueada.
+El hardware seguro del teléfono comprueba él mismo tu huella, tu cara o tu bloqueo de pantalla, y solo entonces libera la clave que abre tus datos, así que fingir un mensaje de "éxito" en un teléfono manipulado no basta. El teléfono también limita los intentos fallidos repetidos. Si usas el desbloqueo con huella y quitas el bloqueo de pantalla del teléfono, Android borra esa clave y los datos ya no se pueden abrir.
 
 ### ¿Qué pasa con el cifrado cuando borro mis datos?
 Borrar tus datos tiene dos pasos:
 1. Todas las copias de los archivos cifrados se sobrescriben con bytes aleatorios y luego se borran.
-2. La propia clave de cifrado se destruye.
+2. La clave de datos se sustituye por una nueva.
 
 A veces el almacenamiento del teléfono conserva fragmentos antiguos después de sobrescribir un archivo. Sin embargo, una vez que la clave ha desaparecido, ningún fragmento que quede podrá descifrarse nunca. Si elegiste conservar tus ajustes, se vuelven a guardar con una clave totalmente nueva.
 
@@ -279,8 +279,8 @@ A veces el almacenamiento del teléfono conserva fragmentos antiguos después de
 ### ¿Cómo bloqueo la app?
 Wallet Watch siempre se abre bloqueada. La primera vez que la usas, eliges cómo desbloquearla:
 - **Huella o cara**, con el bloqueo de pantalla del teléfono como alternativa;
-- **Un código** solo para Wallet Watch, de 4 a 8 cifras (los códigos fáciles como 1234 se rechazan);
-- **Un patrón** solo para Wallet Watch, uniendo al menos 4 puntos.
+- **Un código** solo para Wallet Watch, de 6 a 8 cifras (los códigos fáciles como 123456 se rechazan);
+- **Un patrón** solo para Wallet Watch, uniendo al menos 6 puntos.
 
 Puedes cambiarlo después en **Ajustes → Bloqueo de la app**. Antes se te pedirá que confirmes que eres tú.
 
@@ -288,7 +288,7 @@ Puedes cambiarlo después en **Ajustes → Bloqueo de la app**. Antes se te pedi
 En cuanto sales de la app: al cambiar de app, al ir a la pantalla de inicio o al apagar la pantalla. Sigue desbloqueada un momento mientras eliges archivos para importar o dónde guardar una exportación. Lo mismo ocurre mientras la lista para compartir está abierta. Si usas Atrás en el panel, se te pregunta si quieres **Salir** de la app o **Bloquear**la, lo que la deja abierta detrás del bloqueo.
 
 ### ¿Y si alguien intenta adivinar mi código o mi patrón?
-Tras 5 intentos fallidos, cada nuevo fallo obliga a esperar. La primera espera es de 30 segundos y cada una de las siguientes se duplica, hasta unos 32 minutos. Cambiar la hora del teléfono no acorta la espera.
+Tras 5 intentos fallidos, cada nuevo fallo obliga a esperar. La primera espera es de 30 segundos y cada una de las siguientes se duplica, hasta unos 32 minutos. Cambiar la hora del teléfono no acorta la espera. Además, cada intento exige un trabajo extra deliberado, así que adivinar sigue siendo lento incluso para quien se salte las esperas.
 
 ### He olvidado mi código o mi patrón. ¿Y ahora?
 Toca **¿Olvidaste tu código?** o **¿Olvidaste tu patrón?** en la pantalla de bloqueo:

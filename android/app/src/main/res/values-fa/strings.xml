@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">برای پایان، تأیید کنید</string>
     <string name="create_code">یک کد بسازید</string>
     <string name="draw_new_pattern">یک الگوی تازه بکشید</string>
-    <string name="code_hint">از ۴ تا ۸ رقم استفاده کنید. از کدهای ساده مثل ۱۲۳۴ پرهیز کنید.</string>
-    <string name="pattern_hint">دست‌کم ۴ نقطه را به هم وصل کنید.</string>
+    <string name="code_hint">از ۶ تا ۸ رقم استفاده کنید. از کدهای ساده مثل ۱۲۳۴۵۶ پرهیز کنید.</string>
+    <string name="pattern_hint">دست‌کم ۶ نقطه را به هم وصل کنید.</string>
     <string name="weak_code">حدس زدن این کد خیلی آسان است. کد دیگری امتحان کنید.</string>
     <string name="enter_again">دوباره وارد کنید</string>
     <string name="draw_again">دوباره بکشید</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">زیست‌سنجی گوشی شما، با قفل صفحه به‌عنوان پشتیبان</string>
     <string name="opt_bio_off">اول در تنظیمات گوشی یک اثر انگشت یا چهره اضافه کنید</string>
     <string name="opt_code">رمز</string>
-    <string name="opt_code_desc">رمزی ۴ تا ۸ رقمی فقط برای این برنامه</string>
+    <string name="opt_code_desc">رمزی ۶ تا ۸ رقمی فقط برای این برنامه</string>
     <string name="opt_pattern">الگو</string>
-    <string name="opt_pattern_desc">دست‌کم ۴ نقطه را به هم وصل کنید، فقط برای این برنامه</string>
+    <string name="opt_pattern_desc">دست‌کم ۶ نقطه را به هم وصل کنید، فقط برای این برنامه</string>
     <string name="in_use">در حال استفاده</string>
-    <string name="connect_4">دست‌کم ۴ نقطه را به هم وصل کنید</string>
+    <string name="connect_min">دست‌کم ۶ نقطه را به هم وصل کنید</string>
     <string name="key_delete">حذف</string>
     <string name="key_done">انجام شد</string>
     <string name="key_ok">تأیید</string>
-    <string name="min_digits">دست‌کم ۴ رقم وارد کنید</string>
-    <string name="pattern_grid">شبکه الگو. دست‌کم ۴ نقطه را به هم وصل کنید.</string>
+    <string name="min_digits">دست‌کم ۶ رقم وارد کنید</string>
+    <string name="pattern_grid">شبکه الگو. دست‌کم ۶ نقطه را به هم وصل کنید.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d رقم وارد شد</item>
         <item quantity="other">%d رقم وارد شد</item>
@@ -88,4 +88,7 @@
         <item quantity="one">الگو اشتباه است. %d تلاش دیگر تا زمان انتظار باقی است.</item>
         <item quantity="other">الگو اشتباه است. %d تلاش دیگر تا زمان انتظار باقی است.</item>
     </plurals>
+    <string name="longer_needed">برای محافظت بهتر از داده‌های شما، رمزها و الگوها اکنون دست‌کم ۶ رقم یا نقطه لازم دارند. برای ادامه، یکی تازه انتخاب کنید.</string>
+    <string name="key_lost_title">داده‌های شما باز نمی‌شود</string>
+    <string name="key_lost">Android کلیدی را که از داده‌های شما محافظت می‌کند پاک کرد؛ این وقتی رخ می‌دهد که قفل صفحهٔ گوشی برداشته شود. برای ادامهٔ استفاده از Wallet Watch، داده‌هایتان را پاک کنید و از نو شروع کنید.</string>
 </resources>

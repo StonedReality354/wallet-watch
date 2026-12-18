@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Bekräfta för att slutföra</string>
     <string name="create_code">Skapa en kod</string>
     <string name="draw_new_pattern">Rita ett nytt mönster</string>
-    <string name="code_hint">Använd 4 till 8 siffror. Undvik enkla som 1234.</string>
-    <string name="pattern_hint">Koppla ihop minst 4 punkter.</string>
+    <string name="code_hint">Använd 6 till 8 siffror. Undvik enkla som 123456.</string>
+    <string name="pattern_hint">Koppla ihop minst 6 punkter.</string>
     <string name="weak_code">Koden är för lätt att gissa. Prova en annan.</string>
     <string name="enter_again">Ange den igen</string>
     <string name="draw_again">Rita det igen</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Telefonens biometri, med skärmlåset som reserv</string>
     <string name="opt_bio_off">Lägg först till ett fingeravtryck eller ansikte i telefonens inställningar</string>
     <string name="opt_code">Kod</string>
-    <string name="opt_code_desc">En kod på 4 till 8 siffror bara för den här appen</string>
+    <string name="opt_code_desc">En kod på 6 till 8 siffror bara för den här appen</string>
     <string name="opt_pattern">Mönster</string>
-    <string name="opt_pattern_desc">Koppla ihop minst 4 punkter, bara för den här appen</string>
+    <string name="opt_pattern_desc">Koppla ihop minst 6 punkter, bara för den här appen</string>
     <string name="in_use">Används</string>
-    <string name="connect_4">Koppla ihop minst 4 punkter</string>
+    <string name="connect_min">Koppla ihop minst 6 punkter</string>
     <string name="key_delete">Radera</string>
     <string name="key_done">Klar</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Ange minst 4 siffror</string>
-    <string name="pattern_grid">Mönsterrutnät. Koppla ihop minst 4 punkter.</string>
+    <string name="min_digits">Ange minst 6 siffror</string>
+    <string name="pattern_grid">Mönsterrutnät. Koppla ihop minst 6 punkter.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d siffra angiven</item>
         <item quantity="other">%d siffror angivna</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Fel mönster. %d försök kvar innan du måste vänta.</item>
         <item quantity="other">Fel mönster. %d försök kvar innan du måste vänta.</item>
     </plurals>
+    <string name="longer_needed">Koder och mönster behöver nu minst 6 siffror eller punkter, för att skydda dina data bättre. Välj en ny för att fortsätta.</string>
+    <string name="key_lost_title">Dina data kan inte öppnas</string>
+    <string name="key_lost">Android raderade nyckeln som skyddar dina data, vilket händer när telefonens skärmlås tas bort. Radera dina data och börja om för att fortsätta använda Wallet Watch.</string>
 </resources>

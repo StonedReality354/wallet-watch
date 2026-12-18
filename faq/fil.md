@@ -246,29 +246,29 @@ Oo. Lahat ng sine-save ng Wallet Watch ay naka-encrypt bago isulat sa storage: a
 
 ### Paano ito ina-encrypt?
 - **Cipher:** AES-256-GCM, isang malawakang ginagamit na pamantayan. Pinananatiling lihim ng AES-256 ang data. Natutukoy din ng GCM kung pinakialaman ang naka-save na file, kaya tinatanggihan ang binagong data sa halip na i-load.
-- **Key:** isang 256-bit na key na ginawa ng Android Keystore sa telepono mo.
-  - Hindi kailanman lumalabas ang key sa Keystore, kaya kahit ang Wallet Watch ay hindi kailanman nakikita ang mismong key; maaari lang nitong hilingin sa Keystore na mag-encrypt o mag-decrypt.
-  - Sa karamihan ng telepono, sinusuportahan ang Keystore ng secure hardware, na hiwalay sa iba pang bahagi ng system.
-  - Gumagana lang ang key habang naka-unlock ang telepono mo. Kapag naka-lock ang telepono, hindi made-decrypt ang data, kahit ng Wallet Watch.
+- **Key:** isang random na 256-bit na data key, na ginagawa sa telepono mo kapag sine-set up mo ang app lock.
+  - Hindi ito kailanman sine-save nang buo. Naka-lock ito ng code o pattern mo at ng screen lock ng telepono, at nasa memory lang ito habang naka-unlock ang app.
+  - Gumagamit ang mga lock na iyon ng mga key na nasa Android Keystore, na sa karamihan ng telepono ay pinoprotektahan ng secure na hardware na hiwalay sa iba pang bahagi ng system.
+  - Gumagana lang ang code lock habang naka-unlock ang telepono mo. Kapag naka-lock ang telepono, hindi made-decrypt ang data, kahit ng Wallet Watch.
 - **Bagong randomness sa bawat save:** bawat save ay naka-encrypt gamit ang bagong random na value, kaya ang pag-save sa parehong data nang dalawang beses ay hindi kailanman nagbubunga ng parehong naka-encrypt na file.
 
 ### Kung may kumopya ng mga file mula sa telepono ko, mababasa ba nila ang data ko?
-Hindi. Naka-encrypt na data lang ang makukuha nila. Kung wala ang key, na hindi mailalabas mula sa Keystore ng telepono mo, hindi ito made-decrypt.
+Hindi. Naka-encrypt na data lang ang makukuha nila. Kung wala ang code, pattern o screen lock mo, at ang mga key na hindi mailalabas sa Keystore ng telepono mo, hindi ito made-decrypt.
 
 ### Iniimbak ba ang code o pattern ng app ko?
-Hindi kailanman. Isang one-way na fingerprint lang nito ang iniimbak ng Wallet Watch, at hindi na mababawi ang orihinal mula rito:
-- ang code o pattern ay unang pinapadaan sa PBKDF2-SHA256 (60,000 round) na may random na salt, na nagpapabagal sa panghuhula;
+Hindi kailanman. Sa halip, ito ang nagla-lock sa data key:
+- dumaraan muna ang code o pattern sa PBKDF2-SHA256 na may random na salt, na itinakda para tumagal nang mga 0.7 segundo ang bawat subok sa telepono mo, kaya mabagal ang panghuhula;
 - pagkatapos ay sine-seal ang resulta gamit ang HMAC-SHA256, gamit ang pangalawang key na nasa Android Keystore at hindi maaaring i-export.
 
-Kaya kahit ang kopya ng naka-imbak na fingerprint ay hindi mahuhulaan sa ibang device.
+Nila-lock ang data key gamit ang resultang iyon. Kaya sa telepono mo lang puwedeng manghula, isang mabagal na subok sa bawat pagkakataon, at kung walang tamang code o pattern ay hindi mababawi ang data key, kahit ng taong may buong kontrol sa telepono.
 
 ### Paano pinananatiling ligtas ang pag-unlock gamit ang fingerprint o mukha?
-Kinukumpirma ng secure hardware ng telepono mo ang bawat unlock. Bawat prompt ay naglalabas ng isang beses lang magagamit na key na tanging tunay na pagsusuri ng fingerprint, mukha o screen lock ang makakapagbukas. Sa pinakialamang telepono, hindi sapat ang pekeng mensaheng "matagumpay" para mabuksan ang app. Kung hindi ka masuri ng secure hardware, mananatiling naka-lock ang Wallet Watch.
+Ang secure na hardware mismo ng telepono mo ang sumusuri sa fingerprint, mukha o screen lock mo, at saka lang nito ibinibigay ang key na nagbubukas sa data mo, kaya hindi sapat ang pekeng mensaheng "matagumpay" sa teleponong pinakialaman. Nililimitahan din ng telepono ang paulit-ulit na maling subok. Kung fingerprint ang ginagamit mo sa pag-unlock at inalis mo ang screen lock ng telepono, binubura ng Android ang key na iyon at hindi na mabubuksan ang data.
 
 ### Ano ang nangyayari sa encryption kapag binura ko ang data ko?
 Dalawang hakbang ang pagbura ng data mo:
 1. Bawat kopya ng mga naka-encrypt na file ay sinusulatan ng random na byte, saka binubura.
-2. Sinisira ang mismong encryption key.
+2. Pinapalitan ng bago ang data key.
 
 Minsan ay nakakapag-iwan pa rin ang storage ng telepono ng mga lumang piraso kahit nasulatan na ang file. Pero kapag wala na ang key, hindi na kailanman made-decrypt ang anumang natirang piraso. Kung pinili mong panatilihin ang mga setting mo, muling sine-save ang mga ito sa ilalim ng ganap na bagong key.
 
@@ -279,8 +279,8 @@ Minsan ay nakakapag-iwan pa rin ang storage ng telepono ng mga lumang piraso kah
 ### Paano ko ila-lock ang app?
 Laging naka-lock ang Wallet Watch kapag binubuksan. Sa unang paggamit, pipiliin mo kung paano ito ia-unlock:
 - **fingerprint o mukha**, na may screen lock ng telepono mo bilang alternatibo;
-- **isang code** para lang sa Wallet Watch, 4 hanggang 8 digit (hindi tinatanggap ang madadaling code gaya ng 1234);
-- **isang pattern** para lang sa Wallet Watch, na nagdurugtong ng hindi bababa sa 4 na tuldok.
+- **isang code** para lang sa Wallet Watch, 6 hanggang 8 digit (hindi tinatanggap ang madadaling code gaya ng 123456);
+- **isang pattern** para lang sa Wallet Watch, na nagdurugtong ng hindi bababa sa 6 na tuldok.
 
 Mapapalitan mo ito sa ibang pagkakataon sa **Mga setting → Lock ng app**. Hihilingin muna sa iyong kumpirmahin na ikaw ito.
 
@@ -288,7 +288,7 @@ Mapapalitan mo ito sa ibang pagkakataon sa **Mga setting → Lock ng app**. Hihi
 Sa sandaling umalis ka sa app: paglipat ng app, pagpunta sa home screen o pag-off ng screen. Nananatili itong naka-unlock nang sandali habang pumipili ka ng mga file na ii-import o kung saan ise-save ang export. Ganoon din habang bukas ang listahan ng pagbabahagi. Kapag gumamit ka ng back sa dashboard, tatanungin ka kung gusto mong **Lumabas** sa app o **I-lock** ito, na nagpapanatiling bukas dito sa likod ng lock.
 
 ### Paano kung may paulit-ulit na nanghuhula ng code o pattern ko?
-Pagkatapos ng 5 maling subok, bawat susunod na maling subok ay may kasunod na paghihintay. Ang unang paghihintay ay 30 segundo, at dumodoble ang bawat isa pagkatapos nito, hanggang mga 32 minuto. Hindi napapaikli ng pagpapalit ng orasan ng telepono ang paghihintay.
+Pagkatapos ng 5 maling subok, bawat susunod na maling subok ay may kasunod na paghihintay. Ang unang paghihintay ay 30 segundo, at dumodoble ang bawat isa pagkatapos nito, hanggang mga 32 minuto. Hindi napapaikli ng pagpapalit ng orasan ng telepono ang paghihintay. Nangangailangan din ang bawat subok ng sadyang dagdag na trabaho, kaya nananatiling mabagal ang panghuhula kahit sa taong nakakalusot sa paghihintay.
 
 ### Nakalimutan ko ang code o pattern ko. Ano ngayon?
 I-tap ang **Nakalimutan ang code?** o **Nakalimutan ang pattern?** sa lock screen:

@@ -246,29 +246,29 @@ Ja. Alles wat Wallet Watch opslaat, wordt versleuteld voordat het naar de opslag
 
 ### Hoe worden ze versleuteld?
 - **Het algoritme:** AES-256-GCM, een veelgebruikte standaard. AES-256 houdt de gegevens geheim. GCM ziet bovendien of het opgeslagen bestand is aangepast, zodat gewijzigde gegevens worden geweigerd in plaats van geladen.
-- **De sleutel:** een sleutel van 256 bits die op je telefoon wordt gemaakt door de Android-sleutelopslag (Android Keystore).
-  - De sleutel verlaat de sleutelopslag nooit, dus zelfs Wallet Watch ziet de sleutel zelf niet; het kan de sleutelopslag alleen vragen om te versleutelen of te ontsleutelen.
-  - Op de meeste telefoons wordt de sleutelopslag beschermd door beveiligde hardware, gescheiden van de rest van het systeem.
-  - De sleutel werkt alleen als je telefoon ontgrendeld is. Met een vergrendelde telefoon kunnen de gegevens niet worden ontsleuteld, ook niet door Wallet Watch.
+- **De sleutel:** een willekeurige gegevenssleutel van 256 bits, op je telefoon gemaakt wanneer je de app-vergrendeling instelt.
+  - Hij wordt nooit zomaar opgeslagen. Hij blijft vergrendeld met je code of patroon en met de schermvergrendeling van je telefoon, en staat alleen in het geheugen zolang de app ontgrendeld is.
+  - Die vergrendelingen gebruiken sleutels in de Android-sleutelopslag (Android Keystore), die op de meeste telefoons wordt beveiligd door aparte, veilige hardware.
+  - De codevergrendeling werkt alleen zolang je telefoon ontgrendeld is. Is de telefoon vergrendeld, dan zijn de gegevens niet te ontsleutelen, zelfs niet door Wallet Watch.
 - **Nieuw toeval bij elke opslag:** elke opslag wordt versleuteld met een nieuwe willekeurige waarde, dus dezelfde gegevens twee keer opslaan geeft nooit hetzelfde versleutelde bestand.
 
 ### Kan iemand mijn gegevens lezen als hij de bestanden van mijn telefoon kopieert?
-Nee. Hij krijgt alleen versleutelde gegevens. Zonder de sleutel, die niet uit de sleutelopslag van je telefoon kan worden gehaald, kunnen ze niet worden ontsleuteld.
+Nee. Die krijgt alleen versleutelde gegevens. Zonder je code, patroon of schermvergrendeling, en zonder sleutels die niet uit de sleutelopslag van je telefoon te halen zijn, zijn ze niet te ontsleutelen.
 
 ### Wordt mijn app-code of -patroon opgeslagen?
-Nooit. Wallet Watch bewaart alleen een vingerafdruk in één richting, waaruit het origineel niet terug te halen is:
-- de code of het patroon gaat eerst door PBKDF2-SHA256 met een willekeurige salt (60.000 rondes), wat raden traag maakt;
+Nooit. In plaats daarvan is het wat de gegevenssleutel vergrendelt:
+- de code of het patroon gaat eerst door PBKDF2-SHA256 met een willekeurige salt, zo afgesteld dat elke poging op je telefoon ongeveer 0,7 seconde duurt, wat raden traag maakt;
 - het resultaat wordt daarna verzegeld met HMAC-SHA256, met een tweede sleutel die in de Android-sleutelopslag staat en niet kan worden geëxporteerd.
 
-Zelfs een kopie van de opgeslagen vingerafdruk kan dus niet op een ander apparaat worden gebruikt om te raden.
+Met dat resultaat wordt de gegevenssleutel vergrendeld. Raden kan dus alleen op je telefoon, één trage poging tegelijk, en zonder de juiste code of het juiste patroon is de gegevenssleutel niet terug te halen, zelfs niet door iemand met volledige controle over de telefoon.
 
 ### Hoe blijft ontgrendelen met vingerafdruk of gezicht veilig?
-Elke ontgrendeling wordt bevestigd door de beveiligde hardware van je telefoon. Elke vraag geeft een eenmalige sleutel vrij die alleen een echte controle van vingerafdruk, gezicht of schermvergrendeling kan ontgrendelen. Een nagemaakte melding ‘gelukt’ op een gemanipuleerde telefoon is niet genoeg om de app te openen. Als de beveiligde hardware je niet kan controleren, blijft Wallet Watch vergrendeld.
+De veilige hardware van je telefoon controleert zelf je vingerafdruk, gezicht of schermvergrendeling en geeft pas dan de sleutel vrij die je gegevens opent, dus een nagebootst "gelukt"-bericht op een gemanipuleerde telefoon is niet genoeg. De telefoon beperkt ook herhaalde foute pogingen. Gebruik je ontgrendelen met vingerafdruk en verwijder je de schermvergrendeling van je telefoon, dan wist Android die sleutel en zijn de gegevens niet meer te openen.
 
 ### Wat gebeurt er met de versleuteling als ik mijn gegevens wis?
 Je gegevens wissen gaat in twee stappen:
 1. Elke kopie van de versleutelde bestanden wordt overschreven met willekeurige bytes en daarna verwijderd.
-2. De versleutelingssleutel zelf wordt vernietigd.
+2. De gegevenssleutel wordt vervangen door een nieuwe.
 
 Telefoonopslag kan soms oude stukjes bewaren nadat een bestand is overschreven. Maar zodra de sleutel weg is, kan geen enkel overgebleven stukje ooit nog worden ontsleuteld. Als je ervoor koos je instellingen te houden, worden die opnieuw opgeslagen met een gloednieuwe sleutel.
 
@@ -279,8 +279,8 @@ Telefoonopslag kan soms oude stukjes bewaren nadat een bestand is overschreven. 
 ### Hoe vergrendel ik de app?
 Wallet Watch opent altijd vergrendeld. De eerste keer kies je hoe je ontgrendelt:
 - **Vingerafdruk of gezicht**, met de schermvergrendeling van je telefoon als reserve;
-- **Een code** alleen voor Wallet Watch, 4 tot 8 cijfers (makkelijke codes zoals 1234 worden geweigerd);
-- **Een patroon** alleen voor Wallet Watch, dat minstens 4 punten verbindt.
+- **Een code** alleen voor Wallet Watch, 6 tot 8 cijfers (makkelijke codes zoals 123456 worden geweigerd);
+- **Een patroon** alleen voor Wallet Watch, dat minstens 6 punten verbindt.
 
 Je kunt dit later wijzigen in **Instellingen → App-vergrendeling**. Eerst wordt gevraagd te bevestigen dat jij het bent.
 
@@ -288,7 +288,7 @@ Je kunt dit later wijzigen in **Instellingen → App-vergrendeling**. Eerst word
 Zodra je de app verlaat: als je naar een andere app gaat, naar het startscherm gaat of het scherm uitzet. Hij blijft heel even ontgrendeld terwijl je bestanden kiest om te importeren of een plek kiest om een export op te slaan. Hetzelfde geldt zolang de deellijst open is. Als je op het dashboard teruggaat, wordt gevraagd of je de app wilt **Afsluiten** of **Vergrendelen**; bij vergrendelen blijft hij open achter het slot.
 
 ### Wat als iemand mijn code of patroon blijft raden?
-Na 5 verkeerde pogingen volgt na elke volgende fout een wachttijd. De eerste wachttijd is 30 seconden en elke volgende verdubbelt, tot ongeveer 32 minuten. De klok van de telefoon verzetten maakt de wachttijd niet korter.
+Na 5 verkeerde pogingen volgt na elke volgende fout een wachttijd. De eerste wachttijd is 30 seconden en elke volgende verdubbelt, tot ongeveer 32 minuten. De klok van de telefoon verzetten maakt de wachttijd niet korter. Elke poging kost ook bewust extra rekenwerk, zodat raden traag blijft, zelfs voor iemand die de wachttijden omzeilt.
 
 ### Ik ben mijn code of patroon vergeten. Wat nu?
 Tik op het vergrendelscherm op **Code vergeten?** of **Patroon vergeten?**:

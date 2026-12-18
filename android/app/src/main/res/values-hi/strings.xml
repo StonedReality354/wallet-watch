@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">पूरा करने के लिए पुष्टि करें</string>
     <string name="create_code">कोड बनाएँ</string>
     <string name="draw_new_pattern">नया पैटर्न बनाएँ</string>
-    <string name="code_hint">4 से 8 अंक इस्तेमाल करें। 1234 जैसे आसान कोड से बचें।</string>
-    <string name="pattern_hint">कम से कम 4 बिंदु जोड़ें।</string>
+    <string name="code_hint">6 से 8 अंक इस्तेमाल करें। 123456 जैसे आसान कोड से बचें।</string>
+    <string name="pattern_hint">कम से कम 6 बिंदु जोड़ें।</string>
     <string name="weak_code">इस कोड का अनुमान लगाना बहुत आसान है। कोई दूसरा आज़माएँ।</string>
     <string name="enter_again">इसे फिर से डालें</string>
     <string name="draw_again">इसे फिर से बनाएँ</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">आपके फ़ोन की बायोमेट्रिक्स, बैकअप के लिए स्क्रीन लॉक के साथ</string>
     <string name="opt_bio_off">पहले अपने फ़ोन की सेटिंग्स में फ़िंगरप्रिंट या चेहरा जोड़ें</string>
     <string name="opt_code">कोड</string>
-    <string name="opt_code_desc">सिर्फ़ इस ऐप के लिए 4 से 8 अंकों का कोड</string>
+    <string name="opt_code_desc">सिर्फ़ इस ऐप के लिए 6 से 8 अंकों का कोड</string>
     <string name="opt_pattern">पैटर्न</string>
-    <string name="opt_pattern_desc">कम से कम 4 बिंदु जोड़ें, सिर्फ़ इस ऐप के लिए</string>
+    <string name="opt_pattern_desc">कम से कम 6 बिंदु जोड़ें, सिर्फ़ इस ऐप के लिए</string>
     <string name="in_use">चालू</string>
-    <string name="connect_4">कम से कम 4 बिंदु जोड़ें</string>
+    <string name="connect_min">कम से कम 6 बिंदु जोड़ें</string>
     <string name="key_delete">मिटाएँ</string>
     <string name="key_done">हो गया</string>
     <string name="key_ok">ठीक</string>
-    <string name="min_digits">कम से कम 4 अंक डालें</string>
-    <string name="pattern_grid">पैटर्न ग्रिड। कम से कम 4 बिंदु जोड़ें।</string>
+    <string name="min_digits">कम से कम 6 अंक डालें</string>
+    <string name="pattern_grid">पैटर्न ग्रिड। कम से कम 6 बिंदु जोड़ें।</string>
     <plurals name="digits_entered">
         <item quantity="one">%d अंक डाला गया</item>
         <item quantity="other">%d अंक डाले गए</item>
@@ -88,4 +88,7 @@
         <item quantity="one">गलत पैटर्न। इंतज़ार से पहले %d कोशिश और।</item>
         <item quantity="other">गलत पैटर्न। इंतज़ार से पहले %d कोशिश और।</item>
     </plurals>
+    <string name="longer_needed">बेहतर सुरक्षा के लिए अब कोड और पैटर्न में कम से कम 6 अंक या बिंदु ज़रूरी हैं। जारी रखने के लिए नया चुनें।</string>
+    <string name="key_lost_title">आपका डेटा नहीं खुल सकता</string>
+    <string name="key_lost">Android ने वह कुंजी मिटा दी जो आपके डेटा की सुरक्षा करती है। ऐसा तब होता है जब फ़ोन का स्क्रीन लॉक हटाया जाता है। Wallet Watch इस्तेमाल करते रहने के लिए अपना डेटा मिटाएँ और फिर से शुरू करें।</string>
 </resources>

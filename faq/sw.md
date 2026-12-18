@@ -246,29 +246,29 @@ Ndiyo. Kila kitu ambacho Wallet Watch huhifadhi husimbwa kabla ya kuandikwa kwen
 
 ### Inasimbwa vipi?
 - **Mfumo wa usimbaji:** AES-256-GCM, kiwango kinachotumika sana. AES-256 huweka data siri. GCM pia hugundua kama faili iliyohifadhiwa imechezewa, kwa hivyo data iliyobadilishwa hukataliwa badala ya kupakiwa.
-- **Ufunguo:** ufunguo wa biti 256 unaoundwa na Android Keystore kwenye simu yako.
-  - Ufunguo hautoki kamwe kwenye Keystore, kwa hivyo hata Wallet Watch haioni ufunguo wenyewe; inaweza tu kuiomba Keystore isimbe au isimbue.
-  - Kwenye simu nyingi, Keystore inaungwa mkono na maunzi salama, yaliyotengwa na sehemu nyingine ya mfumo.
-  - Ufunguo hufanya kazi tu simu yako ikiwa imefunguliwa. Simu ikiwa imefungwa, data haiwezi kusimbuliwa, hata na Wallet Watch.
+- **Ufunguo:** ufunguo wa data wa nasibu wa biti 256, unaoundwa kwenye simu yako unapoweka kufuli ya programu.
+  - Hauhifadhiwi kamwe kama ulivyo. Unabaki umefungwa kwa msimbo au mchoro wako na kwa kufuli ya skrini ya simu, na upo kwenye kumbukumbu tu wakati programu imefunguliwa.
+  - Kufuli hizo hutumia funguo zilizohifadhiwa katika Android Keystore, ambayo kwenye simu nyingi inalindwa na maunzi salama yaliyotengwa na sehemu nyingine ya mfumo.
+  - Kufuli ya msimbo hufanya kazi tu simu ikiwa imefunguliwa. Simu ikiwa imefungwa, data haiwezi kusimbuliwa, hata na Wallet Watch.
 - **Nasibu mpya kwa kila uhifadhi:** kila uhifadhi husimbwa kwa thamani mpya ya nasibu, kwa hivyo kuhifadhi data ileile mara mbili hakutoi kamwe faili ileile iliyosimbwa.
 
 ### Mtu akinakili faili kutoka simu yangu, anaweza kusoma data yangu?
-Hapana. Atapata data iliyosimbwa tu. Bila ufunguo, ambao hauwezi kutolewa kwenye Keystore ya simu yako, haiwezi kusimbuliwa.
+Hapana. Wangepata data iliyosimbwa tu. Bila msimbo, mchoro au kufuli ya skrini yako, na bila funguo zisizoweza kutolewa kwenye Keystore ya simu yako, haiwezi kusimbuliwa.
 
 ### Je, msimbo au mchoro wa programu yangu unahifadhiwa?
-Kamwe. Wallet Watch huhifadhi tu alama ya kidole ya njia moja yake, na ya asili haiwezi kupatikana tena kutoka kwayo:
-- msimbo au mchoro kwanza hupitishwa kwenye PBKDF2-SHA256 (mizunguko 60,000) pamoja na salt ya nasibu, jambo linalofanya kukisia kuwe polepole;
+Kamwe. Badala yake, ndio unaofunga ufunguo wa data:
+- msimbo au mchoro kwanza hupitishwa kwenye PBKDF2-SHA256 pamoja na chumvi ya nasibu, uliorekebishwa ili kila jaribio lichukue takriban sekunde 0.7 kwenye simu yako, hivyo kubahatisha huwa polepole;
 - kisha matokeo hufungwa kwa HMAC-SHA256, kwa kutumia ufunguo wa pili unaokaa kwenye Android Keystore na hauwezi kuhamishwa.
 
-Kwa hivyo hata nakala ya alama ya kidole iliyohifadhiwa haiwezi kukisiwa kwenye kifaa kingine.
+Ufunguo wa data hufungwa kwa matokeo hayo. Kwa hiyo kubahatisha kunaweza kufanyika kwenye simu yako tu, jaribio moja la polepole kwa wakati, na bila msimbo au mchoro sahihi ufunguo wa data hauwezi kurejeshwa, hata na mtu mwenye udhibiti kamili wa simu.
 
 ### Kufungua kwa alama ya kidole au uso kunawekwa salama vipi?
-Kila ufunguaji unathibitishwa na maunzi salama ya simu yako. Kila ombi hutoa ufunguo wa matumizi ya mara moja ambao ukaguzi halisi wa alama ya kidole, uso au kufuli ya skrini pekee unaweza kuufungua. Kwenye simu iliyochezewa, kughushi ujumbe wa "imefaulu" hakutoshi kufungua programu. Ikiwa maunzi salama hayawezi kukukagua, Wallet Watch inabaki imefungwa.
+Maunzi salama ya simu yako hukagua alama ya kidole, uso au kufuli ya skrini yenyewe, na ndipo tu hutoa ufunguo unaofungua data yako, kwa hiyo kughushi ujumbe wa "imefaulu" kwenye simu iliyochezewa hakutoshi. Simu pia hupunguza majaribio yasiyo sahihi yanayorudiwa. Ukifungua kwa alama ya kidole na ukaondoa kufuli ya skrini ya simu, Android hufuta ufunguo huo na data haiwezi kufunguliwa tena.
 
 ### Nini hutokea kwa usimbaji ninapofuta data yangu?
 Kufuta data yako kuna hatua mbili:
 1. Kila nakala ya faili zilizosimbwa huandikwa juu kwa baiti za nasibu, kisha hufutwa.
-2. Ufunguo wa usimbaji wenyewe huharibiwa.
+2. Ufunguo wa data hubadilishwa na mpya.
 
 Hifadhi ya simu wakati mwingine inaweza kubaki na vipande vya zamani hata baada ya faili kuandikwa juu. Lakini ufunguo ukishaondoka, kipande chochote kilichobaki hakiwezi kusimbuliwa kamwe. Ukichagua kubaki na mipangilio yako, inahifadhiwa tena chini ya ufunguo mpya kabisa.
 
@@ -279,8 +279,8 @@ Hifadhi ya simu wakati mwingine inaweza kubaki na vipande vya zamani hata baada 
 ### Ninafunga programu vipi?
 Wallet Watch hufunguka ikiwa imefungwa kila wakati. Unapoitumia mara ya kwanza, unachagua jinsi ya kuifungua:
 - **alama ya kidole au uso**, pamoja na kufuli ya skrini ya simu yako kama mbadala;
-- **msimbo** wa Wallet Watch pekee, tarakimu 4 hadi 8 (misimbo rahisi kama 1234 haikubaliwi);
-- **mchoro** wa Wallet Watch pekee, ukiunganisha angalau nukta 4.
+- **msimbo** wa Wallet Watch pekee, tarakimu 6 hadi 8 (misimbo rahisi kama 123456 haikubaliwi);
+- **mchoro** wa Wallet Watch pekee, ukiunganisha angalau nukta 6.
 
 Unaweza kubadilisha hili baadaye katika **Mipangilio → Kufuli ya programu**. Utaombwa kuthibitisha kuwa ni wewe kwanza.
 
@@ -288,7 +288,7 @@ Unaweza kubadilisha hili baadaye katika **Mipangilio → Kufuli ya programu**. U
 Mara tu unapoiacha programu: kuhamia programu nyingine, kwenda skrini ya kwanza au kuzima skrini. Inabaki wazi kwa muda mfupi unapochagua faili za kuleta au mahali pa kuhifadhi uhamishaji. Vivyo hivyo wakati orodha ya kushiriki iko wazi. Ukitumia kurudi nyuma kwenye dashibodi, unaulizwa kama unataka **Ondoka** kwenye programu au **Funga**, jambo linaloiacha wazi nyuma ya kufuli.
 
 ### Itakuwaje mtu akiendelea kukisia msimbo au mchoro wangu?
-Baada ya majaribio 5 yasiyo sahihi, kila jaribio lisilo sahihi linalofuata linaleta muda wa kusubiri. Kusubiri kwa kwanza ni sekunde 30, na kila kunakofuata huongezeka mara mbili, hadi takriban dakika 32. Kubadilisha saa ya simu hakupunguzi muda wa kusubiri.
+Baada ya majaribio 5 yasiyo sahihi, kila jaribio lisilo sahihi linalofuata linaleta muda wa kusubiri. Kusubiri kwa kwanza ni sekunde 30, na kila kunakofuata huongezeka mara mbili, hadi takriban dakika 32. Kubadilisha saa ya simu hakupunguzi muda wa kusubiri. Kila jaribio pia linahitaji kazi ya ziada kwa makusudi, kwa hiyo kubahatisha kunabaki polepole hata kwa mtu anayekwepa muda wa kusubiri.
 
 ### Nimesahau msimbo au mchoro wangu. Sasa nifanye nini?
 Gusa **Umesahau msimbo wako?** au **Umesahau mchoro wako?** kwenye skrini ya kufuli:

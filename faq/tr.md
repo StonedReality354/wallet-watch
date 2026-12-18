@@ -246,29 +246,29 @@ Evet. Wallet Watch'ın kaydettiği her şey depolamaya yazılmadan önce şifrel
 
 ### Nasıl şifreleniyor?
 - **Şifre algoritması:** yaygın olarak kullanılan bir standart olan AES-256-GCM. AES-256 verileri gizli tutar. GCM ayrıca kayıtlı dosyanın kurcalanıp kurcalanmadığını da yakalar; böylece değiştirilmiş veriler yüklenmek yerine reddedilir.
-- **Anahtar:** telefonunuzda Android Keystore tarafından oluşturulan 256 bitlik bir anahtar.
-  - Anahtar Keystore'dan asla çıkmaz, bu yüzden Wallet Watch bile anahtarın kendisini asla görmez; yalnızca Keystore'dan şifrelemesini veya şifresini çözmesini isteyebilir.
-  - Çoğu telefonda Keystore, sistemin geri kalanından ayrı tutulan güvenli bir donanımla desteklenir.
-  - Anahtar yalnızca telefonunuzun kilidi açıkken çalışır. Telefon kilitliyken verilerin şifresi çözülemez, Wallet Watch tarafından bile.
+- **Anahtar:** uygulama kilidini kurduğunuzda telefonunuzda oluşturulan rastgele 256 bitlik bir veri anahtarı.
+  - Asla olduğu gibi saklanmaz. Kodunuz ya da deseniniz ve telefonunuzun ekran kilidiyle kilitli kalır ve yalnızca uygulamanın kilidi açıkken bellekte bulunur.
+  - Bu kilitler, Android Keystore'da tutulan anahtarları kullanır; Keystore çoğu telefonda sistemin geri kalanından ayrı, güvenli donanımla korunur.
+  - Kod kilidi yalnızca telefonunuzun kilidi açıkken çalışır. Telefon kilitliyken veriler Wallet Watch tarafından bile çözülemez.
 - **Her kayıtta yeni rastgelelik:** her kayıt yeni bir rastgele değerle şifrelenir; bu yüzden aynı verileri iki kez kaydetmek asla aynı şifreli dosyayı üretmez.
 
 ### Biri telefonumdaki dosyaları kopyalarsa verilerimi okuyabilir mi?
-Hayır. Yalnızca şifreli verilere ulaşır. Telefonunuzun Keystore'undan çıkarılamayan anahtar olmadan şifresi çözülemez.
+Hayır. Yalnızca şifrelenmiş veri elde ederler. Kodunuz, deseniniz ya da ekran kilidiniz olmadan ve telefonun Keystore'undan çıkarılamayan anahtarlar olmadan veriler çözülemez.
 
 ### Uygulama kodum veya desenim saklanıyor mu?
-Asla. Wallet Watch yalnızca tek yönlü bir parmak izini tutar ve aslı bundan geri elde edilemez:
-- kod veya desen önce rastgele bir salt ile PBKDF2-SHA256'dan (60.000 tur) geçirilir, bu da tahmin etmeyi yavaşlatır;
+Asla. Bunun yerine, veri anahtarını kilitleyen odur:
+- kod ya da desen önce rastgele bir tuzla PBKDF2-SHA256'dan geçirilir; her deneme telefonunuzda yaklaşık 0,7 saniye sürecek şekilde ayarlanmıştır, bu da tahmini yavaşlatır;
 - ardından sonuç, Android Keystore'da duran ve dışa aktarılamayan ikinci bir anahtarla HMAC-SHA256 kullanılarak mühürlenir.
 
-Bu yüzden saklanan parmak izinin bir kopyası bile başka bir cihazda tahmin yoluyla çözülemez.
+Veri anahtarı bu sonuçla kilitlenir. Bu yüzden tahmin yalnızca telefonunuzda, her seferinde yavaş bir denemeyle yapılabilir ve doğru kod ya da desen olmadan veri anahtarı, telefonu tamamen ele geçiren biri tarafından bile kurtarılamaz.
 
 ### Parmak izi veya yüzle kilit açma nasıl güvende tutuluyor?
-Her kilit açma işlemi telefonunuzun güvenli donanımı tarafından doğrulanır. Her istem, yalnızca gerçek bir parmak izi, yüz veya ekran kilidi doğrulamasının açabileceği tek kullanımlık bir anahtar verir. Kurcalanmış bir telefonda sahte bir "başarılı" mesajı göstermek uygulamayı açmaya yetmez. Güvenli donanım sizi doğrulayamazsa Wallet Watch kilitli kalır.
+Telefonunuzun güvenli donanımı parmak izinizi, yüzünüzü ya da ekran kilidinizi kendisi kontrol eder ve verilerinizi açan anahtarı ancak bundan sonra verir; bu yüzden kurcalanmış bir telefonda sahte bir "başarılı" mesajı yetmez. Telefon tekrarlanan yanlış denemeleri de sınırlar. Parmak iziyle kilit açıyorsanız ve telefonunuzun ekran kilidini kaldırırsanız, Android bu anahtarı siler ve veriler bir daha açılamaz.
 
 ### Verilerimi sildiğimde şifrelemeye ne olur?
 Verilerinizi silmenin iki adımı vardır:
 1. Şifreli dosyaların her kopyasının üzerine rastgele baytlar yazılır, ardından silinir.
-2. Şifreleme anahtarının kendisi yok edilir.
+2. Veri anahtarı yenisiyle değiştirilir.
 
 Telefon depolaması, bir dosyanın üzerine yazıldıktan sonra bile bazen eski parçaları tutabilir. Ancak anahtar yok olduktan sonra kalan hiçbir parçanın şifresi asla çözülemez. Ayarlarınızı tutmayı seçtiyseniz, bunlar tamamen yeni bir anahtarla yeniden kaydedilir.
 
@@ -279,8 +279,8 @@ Telefon depolaması, bir dosyanın üzerine yazıldıktan sonra bile bazen eski 
 ### Uygulamayı nasıl kilitlerim?
 Wallet Watch her zaman kilitli açılır. İlk kullanımda kilidini nasıl açacağınızı seçersiniz:
 - yedek olarak telefonunuzun ekran kilidiyle **parmak izi veya yüz**;
-- yalnızca Wallet Watch için 4 ila 8 haneli **bir kod** (1234 gibi kolay kodlar kabul edilmez);
-- yalnızca Wallet Watch için en az 4 noktayı birleştiren **bir desen**.
+- yalnızca Wallet Watch için 6 ila 8 haneli **bir kod** (123456 gibi kolay kodlar kabul edilmez);
+- yalnızca Wallet Watch için en az 6 noktayı birleştiren **bir desen**.
 
 Bunu daha sonra **Ayarlar → Uygulama kilidi** bölümünden değiştirebilirsiniz. Önce sizin olduğunuzu doğrulamanız istenir.
 
@@ -288,7 +288,7 @@ Bunu daha sonra **Ayarlar → Uygulama kilidi** bölümünden değiştirebilirsi
 Uygulamadan çıkar çıkmaz: başka bir uygulamaya geçmek, ana ekrana gitmek veya ekranı kapatmak. İçe aktarmak için dosya seçerken veya bir dışa aktarmanın nereye kaydedileceğini seçerken kısa bir süre kilitsiz kalır. Paylaşım listesi açıkken de aynısı geçerlidir. Panoda geri tuşunu kullandığınızda uygulamadan **Çık** mı yoksa uygulamayı kilidin arkasında açık tutan **Kilitle** mi seçeceğiniz sorulur.
 
 ### Biri kodumu veya desenimi tahmin etmeye devam ederse ne olur?
-5 yanlış denemeden sonra, sonraki her yanlış deneme bir bekleme süresi başlatır. İlk bekleme 30 saniyedir ve sonrakilerin her biri iki katına çıkar, yaklaşık 32 dakikaya kadar. Telefonun saatini değiştirmek beklemeyi kısaltmaz.
+5 yanlış denemeden sonra, sonraki her yanlış deneme bir bekleme süresi başlatır. İlk bekleme 30 saniyedir ve sonrakilerin her biri iki katına çıkar, yaklaşık 32 dakikaya kadar. Telefonun saatini değiştirmek beklemeyi kısaltmaz. Her deneme ayrıca kasıtlı ek iş gerektirir; böylece bekleme sürelerini atlatan biri için bile tahmin yavaş kalır.
 
 ### Kodumu veya desenimi unuttum. Ne yapmalıyım?
 Kilit ekranında **Kodunuzu mu unuttunuz?** veya **Deseninizi mi unuttunuz?** seçeneğine dokunun:

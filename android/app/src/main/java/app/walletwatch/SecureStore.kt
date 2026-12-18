@@ -1,55 +1,46 @@
 package app.walletwatch
 
 import android.content.Context
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
 import android.util.AtomicFile
 import android.webkit.JavascriptInterface
 import java.io.File
 import java.io.RandomAccessFile
-import java.security.SecureRandom
 import java.security.KeyStore
+import java.security.SecureRandom
 import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 /**
  * Encrypted storage for the dashboard, exposed to the page as window.SecureStore.
  *
- * Data is encrypted with AES-256-GCM using a key that lives in the Android Keystore
- * (hardware-backed on most phones). The key never leaves the secure hardware and can only
- * be used while the phone is unlocked. The ciphertext sits in the app's private files
- * folder, which is excluded from backups.
+ * Data is encrypted with AES-256-GCM using the data key, which exists only in memory while the app is unlocked:
+ * it is recovered from the code or the phone's screen lock at each unlock (see [LockStore]). The ciphertext sits
+ * in the app's private files folder, which is excluded from backups.
  *
- * The page can only use it while the app is unlocked ([isUnlocked]); the app itself can always
- * erase everything with [wipeNow].
+ * Files written before the data key existed were encrypted with a Keystore key directly; [adoptOldFiles] moves
+ * them to the data key at the first unlock and then destroys that old key.
+ *
+ * The page can only use it while the app is unlocked; the app itself can always erase everything with [wipeNow].
  */
-class SecureStore(context: Context, private val isUnlocked: () -> Boolean) {
+class SecureStore(
+    context: Context,
+    private val isUnlocked: () -> Boolean,
+    private val dataKey: () -> ByteArray?,
+    /** Locks a replacement data key with the current unlock method; false keeps the old key. */
+    private val rekey: (ByteArray) -> Boolean,
+) {
 
     private val dataFile = AtomicFile(File(context.filesDir, "data.bin"))
     private val settingsFile = AtomicFile(File(context.filesDir, "settings.bin"))
 
-    private fun key(): SecretKey {
-        val ks = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
-        (ks.getEntry(ALIAS, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val gen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE)
-        gen.init(
-            KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setKeySize(256)
-                .setUnlockedDeviceRequired(true)
-                .build()
-        )
-        return gen.generateKey()
-    }
-
-    private fun write(file: AtomicFile, text: String): Boolean = try {
-        val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, key()) }
+    private fun write(file: AtomicFile, text: String, key: ByteArray? = dataKey()): Boolean = try {
+        val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, SecretKeySpec(key ?: return false, "AES")) }
         val ct = cipher.doFinal(text.toByteArray(Charsets.UTF_8))
         val out = file.startWrite()
         try {
+            out.write(MAGIC)
             out.write(cipher.iv.size)
             out.write(cipher.iv)
             out.write(ct)
@@ -66,16 +57,47 @@ class SecureStore(context: Context, private val isUnlocked: () -> Boolean) {
     private fun read(file: AtomicFile): String? = try {
         if (!file.baseFile.exists()) "" else {
             val bytes = file.readFully()
-            val ivLen = bytes[0].toInt()
-            val iv = bytes.copyOfRange(1, 1 + ivLen)
-            val cipher = Cipher.getInstance(TRANSFORM).apply {
-                init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, iv))
-            }
-            String(cipher.doFinal(bytes, 1 + ivLen, bytes.size - 1 - ivLen), Charsets.UTF_8)
+            if (bytes[0] == MAGIC.toByte()) {
+                val ivLen = bytes[1].toInt()
+                val cipher = Cipher.getInstance(TRANSFORM).apply {
+                    init(Cipher.DECRYPT_MODE, SecretKeySpec(dataKey()!!, "AES"), GCMParameterSpec(128, bytes, 2, ivLen))
+                }
+                String(cipher.doFinal(bytes, 2 + ivLen, bytes.size - 2 - ivLen), Charsets.UTF_8)
+            } else readOld(bytes)
         }
     } catch (e: Exception) {
         null
     }
+
+    /** The format before the data key: the IV length, the IV, then ciphertext under the old Keystore key. */
+    private fun readOld(bytes: ByteArray): String {
+        val key = (KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }.getEntry(OLD_ALIAS, null) as KeyStore.SecretKeyEntry).secretKey
+        val ivLen = bytes[0].toInt()
+        val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.DECRYPT_MODE, key as SecretKey, GCMParameterSpec(128, bytes, 1, ivLen)) }
+        return String(cipher.doFinal(bytes, 1 + ivLen, bytes.size - 1 - ivLen), Charsets.UTF_8)
+    }
+
+    private fun isOld(file: AtomicFile) = file.baseFile.exists() && file.readFully().let { it.isNotEmpty() && it[0] != MAGIC.toByte() }
+
+    /**
+     * Re-encrypts files in the old format with the data key, then destroys the old Keystore key. A file that can't
+     * be read is left as it is (with the old key) so nothing is lost; the page then reports it.
+     */
+    @Synchronized
+    fun adoptOldFiles(): Boolean {
+        var allMoved = true
+        for (f in listOf(dataFile, settingsFile)) {
+            if (!isOld(f)) continue
+            val text = try { readOld(f.readFully()) } catch (e: Exception) { null }
+            if (text == null || !write(f, text)) allMoved = false
+        }
+        if (allMoved) deleteOldKey()
+        return allMoved
+    }
+
+    private fun deleteOldKey() = try {
+        KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }.deleteEntry(OLD_ALIAS)
+    } catch (_: Exception) { }
 
     /**
      * Set when the saved data couldn't be decrypted. Until the app restarts or everything is wiped, nothing
@@ -103,24 +125,23 @@ class SecureStore(context: Context, private val isUnlocked: () -> Boolean) {
      * Securely deletes the imported data:
      *  1. every copy of the encrypted files (including AtomicFile's temporary and backup copies) is
      *     overwritten with random bytes, flushed to storage, then deleted;
-     *  2. the Keystore key that encrypted them is destroyed. Flash storage can keep old blocks after an
-     *     overwrite, but without the key any leftover ciphertext can never be decrypted.
-     * With keepSettings, the display settings (not imported data) are re-saved under a brand-new key.
+     *  2. the data key that encrypted them is replaced by a new one (and any old-format key destroyed). Flash
+     *     storage can keep old blocks after an overwrite, but without that key leftover ciphertext can't be decrypted.
+     * With keepSettings, the display settings (not imported data) are re-saved under the new key.
      */
     @JavascriptInterface
-    fun wipe(keepSettings: Boolean): Boolean = isUnlocked() && wipeNow(keepSettings)
+    fun wipe(keepSettings: Boolean): Boolean = isUnlocked() && wipeNow(keepSettings, newKey = true)
 
+    /** [newKey] false when the caller forgets the unlock method too, so there is nothing to lock a new key with. */
     @Synchronized
-    fun wipeNow(keepSettings: Boolean): Boolean {
+    fun wipeNow(keepSettings: Boolean, newKey: Boolean): Boolean {
         val settings = if (keepSettings) read(settingsFile).orEmpty() else ""
         dataUnreadable = false
         shred(dataFile)
         shred(settingsFile)
-        val keyGone = try {
-            val ks = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
-            ks.deleteEntry(ALIAS)
-            !ks.containsAlias(ALIAS)
-        } catch (e: Exception) { false }
+        deleteOldKey()
+        val fresh = if (newKey) ByteArray(32).also { SecureRandom().nextBytes(it) } else null
+        val keyGone = fresh != null && rekey(fresh) || !newKey
         if (settings.isNotEmpty()) write(settingsFile, settings)
         return keyGone && !dataFile.baseFile.exists()
     }
@@ -147,7 +168,7 @@ class SecureStore(context: Context, private val isUnlocked: () -> Boolean) {
                 }
                 raf.fd.sync()
             }
-        } catch (e: Exception) { /* still deleted below; the key is destroyed anyway */ }
+        } catch (e: Exception) { /* still deleted below; the key is replaced anyway */ }
         f.delete()
     }
 
@@ -157,12 +178,15 @@ class SecureStore(context: Context, private val isUnlocked: () -> Boolean) {
     @JavascriptInterface @Synchronized
     fun loadSettings(): String = if (isUnlocked()) read(settingsFile).orEmpty() else ""
 
-    private companion object {
-        const val ANDROID_KEYSTORE = "AndroidKeyStore"
-        const val ALIAS = "data_key"
-        const val TRANSFORM = "AES/GCM/NoPadding"
-        const val MAX_SETTINGS = 16 * 1024
-        const val MAX_DATA = 48 * 1024 * 1024
-        const val UNREADABLE = "!unreadable"
+    companion object {
+        fun newDataKey() = ByteArray(32).also { SecureRandom().nextBytes(it) }
+        private const val ANDROID_KEYSTORE = "AndroidKeyStore"
+        private const val OLD_ALIAS = "data_key"
+        private const val TRANSFORM = "AES/GCM/NoPadding"
+        /** First byte of a file encrypted with the data key; old files start with their IV length (12). */
+        private const val MAGIC = 0x57
+        private const val MAX_SETTINGS = 16 * 1024
+        private const val MAX_DATA = 48 * 1024 * 1024
+        private const val UNREADABLE = "!unreadable"
     }
 }

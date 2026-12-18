@@ -246,29 +246,29 @@ Yes. Everything Wallet Watch saves is encrypted before it's written to storage: 
 
 ### How is it encrypted?
 - **The cipher:** AES-256-GCM, a widely used standard. AES-256 keeps the data secret. GCM also detects whether the saved file has been tampered with, so altered data is refused instead of being loaded.
-- **The key:** a 256-bit key created on your phone by the Android Keystore.
-  - The key never leaves the Keystore, so even Wallet Watch never sees the key itself; it can only ask the Keystore to encrypt or decrypt.
-  - On most phones the Keystore is backed by secure hardware, kept apart from the rest of the system.
-  - The key works only while your phone is unlocked. With the phone locked, the data can't be decrypted, even by Wallet Watch.
+- **The key:** a random 256-bit data key, created on your phone when you set up the app lock.
+  - It's never stored as it is. It's kept locked by your code or pattern and by your phone's screen lock, and it's only in memory while the app is unlocked.
+  - Those locks use keys held in the Android Keystore, which on most phones is backed by secure hardware kept apart from the rest of the system.
+  - The code lock works only while your phone is unlocked. With the phone locked, the data can't be decrypted, even by Wallet Watch.
 - **Fresh randomness for every save:** each save is encrypted with a new random value, so saving the same data twice never produces the same encrypted file.
 
 ### Could someone read my data if they copied the files off my phone?
-No. They would get only encrypted data. Without the key, which can't be taken out of your phone's Keystore, it can't be decrypted.
+No. They would get only encrypted data. Without your code, pattern or screen lock, and keys that can't be taken out of your phone's Keystore, it can't be decrypted.
 
 ### Is my app code or pattern stored?
-Never. Wallet Watch keeps only a one-way fingerprint of it, and the original can't be worked back out from that:
-- the code or pattern is first run through PBKDF2-SHA256 with a random salt (60,000 rounds), which makes guessing slow;
+Never. Instead, it's what locks the data key:
+- the code or pattern is first run through PBKDF2-SHA256 with a random salt, tuned so each try takes about 0.7 seconds on your phone, which makes guessing slow;
 - the result is then sealed with HMAC-SHA256, using a second key that lives in the Android Keystore and can't be exported.
 
-So even a copy of the stored fingerprint can't be guessed at on another device.
+The data key is locked with that result. So guessing can only happen on your phone, one slow try at a time, and without the right code or pattern the data key can't be recovered, even by someone with full control of the phone.
 
 ### How does fingerprint or face unlock stay secure?
-Each unlock is confirmed by your phone's secure hardware. Every prompt releases a one-time key that only a real fingerprint, face or screen-lock check can unlock. Simply faking a "success" message on a tampered phone isn't enough to open the app. If the secure hardware can't check you, Wallet Watch stays locked.
+Your phone's secure hardware checks your fingerprint, face or screen lock itself, and only then releases the key that opens your data, so faking a "success" message on a tampered phone isn't enough. The phone also limits repeated wrong attempts. If you use fingerprint unlock and remove your phone's screen lock, Android erases that key and the data can't be opened again.
 
 ### What happens to the encryption when I delete my data?
 Deleting your data has two steps:
 1. Every copy of the encrypted files is overwritten with random bytes, then deleted.
-2. The encryption key itself is destroyed.
+2. The data key is replaced with a new one.
 
 Phone storage can sometimes keep old fragments after a file is overwritten. Once the key is gone, though, any fragment that's left can never be decrypted. If you chose to keep your settings, they're saved again under a brand-new key.
 
@@ -279,8 +279,8 @@ Phone storage can sometimes keep old fragments after a file is overwritten. Once
 ### How do I lock the app?
 Wallet Watch always opens locked. The first time you use it, you choose how to unlock it:
 - **Fingerprint or face**, with your phone's screen lock as a fallback;
-- **A code** just for Wallet Watch, 4 to 8 digits (easy codes like 1234 are refused);
-- **A pattern** just for Wallet Watch, connecting at least 4 dots.
+- **A code** just for Wallet Watch, 6 to 8 digits (easy codes like 123456 are refused);
+- **A pattern** just for Wallet Watch, connecting at least 6 dots.
 
 You can change this later in **Settings → App lock**. You'll be asked to confirm it's you first.
 
@@ -288,7 +288,7 @@ You can change this later in **Settings → App lock**. You'll be asked to confi
 As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. The same applies while the share list is open. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock.
 
 ### What if someone keeps guessing my code or pattern?
-After 5 wrong tries, each further wrong try brings a wait. The first wait is 30 seconds, and each one after that doubles, up to about 32 minutes. Changing the phone's clock doesn't shorten the wait.
+After 5 wrong tries, each further wrong try brings a wait. The first wait is 30 seconds, and each one after that doubles, up to about 32 minutes. Changing the phone's clock doesn't shorten the wait. Each try also takes deliberate extra work, so guessing stays slow even for someone who gets around the waits.
 
 ### I forgot my code or pattern. What now?
 Tap **Forgot your code?** or **Forgot your pattern?** on the lock screen:

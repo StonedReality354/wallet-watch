@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">אשרו כדי לסיים</string>
     <string name="create_code">יצירת קוד</string>
     <string name="draw_new_pattern">ציירו קו ביטול נעילה חדש</string>
-    <string name="code_hint">השתמשו ב-4 עד 8 ספרות. הימנעו מקודים קלים כמו 1234.</string>
-    <string name="pattern_hint">חברו לפחות 4 נקודות.</string>
+    <string name="code_hint">השתמשו ב-6 עד 8 ספרות. הימנעו מקודים קלים כמו 123456.</string>
+    <string name="pattern_hint">חברו לפחות 6 נקודות.</string>
     <string name="weak_code">קל מדי לנחש את הקוד הזה. נסו קוד אחר.</string>
     <string name="enter_again">הזינו אותו שוב</string>
     <string name="draw_again">ציירו אותו שוב</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">הזיהוי הביומטרי של הטלפון, עם נעילת המסך כגיבוי</string>
     <string name="opt_bio_off">קודם הוסיפו טביעת אצבע או פנים בהגדרות הטלפון</string>
     <string name="opt_code">קוד</string>
-    <string name="opt_code_desc">קוד של 4 עד 8 ספרות לאפליקציה הזו בלבד</string>
+    <string name="opt_code_desc">קוד של 6 עד 8 ספרות לאפליקציה הזו בלבד</string>
     <string name="opt_pattern">קו ביטול נעילה</string>
-    <string name="opt_pattern_desc">חברו לפחות 4 נקודות, לאפליקציה הזו בלבד</string>
+    <string name="opt_pattern_desc">חברו לפחות 6 נקודות, לאפליקציה הזו בלבד</string>
     <string name="in_use">בשימוש</string>
-    <string name="connect_4">חברו לפחות 4 נקודות</string>
+    <string name="connect_min">חברו לפחות 6 נקודות</string>
     <string name="key_delete">מחיקה</string>
     <string name="key_done">סיום</string>
     <string name="key_ok">אישור</string>
-    <string name="min_digits">הזינו לפחות 4 ספרות</string>
-    <string name="pattern_grid">רשת קו ביטול הנעילה. חברו לפחות 4 נקודות.</string>
+    <string name="min_digits">הזינו לפחות 6 ספרות</string>
+    <string name="pattern_grid">רשת קו ביטול הנעילה. חברו לפחות 6 נקודות.</string>
     <plurals name="digits_entered">
         <item quantity="one">ספרות שהוזנו: %d</item>
         <item quantity="two">ספרות שהוזנו: %d</item>
@@ -91,4 +91,7 @@
         <item quantity="two">קו ביטול נעילה שגוי. ניסיונות שנותרו לפני המתנה: %d</item>
         <item quantity="other">קו ביטול נעילה שגוי. ניסיונות שנותרו לפני המתנה: %d</item>
     </plurals>
+    <string name="longer_needed">כדי להגן טוב יותר על הנתונים שלכם, קודים וקווי ביטול נעילה צריכים עכשיו לפחות 6 ספרות או נקודות. בחרו חדש כדי להמשיך.</string>
+    <string name="key_lost_title">לא ניתן לפתוח את הנתונים שלכם</string>
+    <string name="key_lost">Android מחק את המפתח שמגן על הנתונים שלכם, וזה קורה כשמסירים את נעילת המסך של הטלפון. כדי להמשיך להשתמש ב-Wallet Watch, מחקו את הנתונים והתחילו מחדש.</string>
 </resources>

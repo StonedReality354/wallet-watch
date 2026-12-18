@@ -246,29 +246,29 @@ Da. Tot ce salvează Wallet Watch este criptat înainte de a fi scris în stocar
 
 ### Cum sunt criptate?
 - **Cifrul:** AES-256-GCM, un standard folosit pe scară largă. AES-256 păstrează datele secrete. GCM detectează și dacă fișierul salvat a fost modificat, așa că datele modificate sunt respinse în loc să fie încărcate.
-- **Cheia:** o cheie de 256 de biți creată de Android Keystore pe telefonul tău.
-  - Cheia nu părăsește niciodată Keystore, așa că nici Wallet Watch nu o vede vreodată; poate doar să ceară Keystore să cripteze sau să decripteze.
-  - Pe majoritatea telefoanelor, Keystore se bazează pe hardware securizat, izolat de restul sistemului.
-  - Cheia funcționează doar când telefonul este deblocat. Cât timp telefonul este blocat, datele nu pot fi decriptate, nici măcar de Wallet Watch.
+- **Cheia:** o cheie de date aleatorie de 256 de biți, creată pe telefon când configurezi blocarea aplicației.
+  - Nu e salvată niciodată ca atare. Rămâne încuiată cu codul sau modelul tău și cu blocarea ecranului telefonului și există în memorie doar cât timp aplicația e deblocată.
+  - Aceste încuietori folosesc chei păstrate în depozitul de chei Android (Android Keystore), care pe majoritatea telefoanelor se bazează pe hardware securizat, separat de restul sistemului.
+  - Încuietoarea cu cod funcționează doar cât timp telefonul e deblocat. Cu telefonul blocat, datele nu pot fi decriptate, nici măcar de Wallet Watch.
 - **Aleatoriu nou la fiecare salvare:** fiecare salvare este criptată cu o valoare aleatorie nouă, așa că salvarea acelorași date de două ori nu produce niciodată același fișier criptat.
 
 ### Dacă cineva copiază fișierele de pe telefonul meu, îmi poate citi datele?
-Nu. Ar obține doar date criptate. Fără cheie, care nu poate fi extrasă din Keystore-ul telefonului, ele nu pot fi decriptate.
+Nu. Ar obține doar date criptate. Fără codul, modelul sau blocarea ecranului tău și fără chei care nu pot fi scoase din depozitul de chei al telefonului, ele nu pot fi decriptate.
 
 ### Este stocat codul sau modelul aplicației?
-Niciodată. Wallet Watch păstrează doar o amprentă unidirecțională a acestuia, din care originalul nu poate fi refăcut:
-- codul sau modelul trece mai întâi prin PBKDF2-SHA256 (60.000 de runde) cu o sare aleatorie, ceea ce încetinește ghicirea;
+Niciodată. În schimb, el e cel care încuie cheia de date:
+- codul sau modelul trece mai întâi prin PBKDF2-SHA256 cu o sare aleatorie, reglat astfel încât fiecare încercare să dureze cam 0,7 secunde pe telefonul tău, ceea ce face ghicitul lent;
 - apoi rezultatul este sigilat cu HMAC-SHA256 folosind o a doua cheie, care se află în Android Keystore și nu poate fi exportată.
 
-Așadar nici măcar o copie a amprentei stocate nu poate fi ghicită pe alt dispozitiv.
+Cheia de date e încuiată cu acest rezultat. Așa că se poate ghici doar pe telefonul tău, câte o încercare lentă pe rând, iar fără codul sau modelul corect cheia de date nu poate fi recuperată, nici de cineva care controlează complet telefonul.
 
 ### Cum este protejată deblocarea cu amprentă sau față?
-Fiecare deblocare este confirmată de hardware-ul securizat al telefonului. De fiecare dată se eliberează o cheie de unică folosință pe care doar o verificare reală a amprentei, a feței sau a blocării ecranului o poate deschide. Pe un telefon modificat, falsificarea unui mesaj de „reușită” nu este suficientă pentru a deschide aplicația. Dacă hardware-ul securizat nu te poate verifica, Wallet Watch rămâne blocat.
+Hardware-ul securizat al telefonului verifică singur amprenta, fața sau blocarea ecranului și abia apoi eliberează cheia care îți deschide datele, așa că un mesaj fals de „reușită” pe un telefon modificat nu e de ajuns. Telefonul limitează și încercările greșite repetate. Dacă deblochezi cu amprenta și elimini blocarea ecranului telefonului, Android șterge acea cheie, iar datele nu mai pot fi deschise.
 
 ### Ce se întâmplă cu criptarea când îmi șterg datele?
 Ștergerea datelor are doi pași:
 1. Fiecare copie a fișierelor criptate este suprascrisă cu octeți aleatorii, apoi ștearsă.
-2. Cheia de criptare însăși este distrusă.
+2. Cheia de date e înlocuită cu una nouă.
 
 Stocarea telefonului poate păstra uneori fragmente vechi chiar și după suprascrierea unui fișier. Dar odată ce cheia a dispărut, niciun fragment rămas nu mai poate fi decriptat vreodată. Dacă ai ales să-ți păstrezi setările, ele sunt salvate din nou sub o cheie complet nouă.
 
@@ -279,8 +279,8 @@ Stocarea telefonului poate păstra uneori fragmente vechi chiar și după supras
 ### Cum blochez aplicația?
 Wallet Watch se deschide mereu blocat. La prima utilizare alegi cum îl deblochezi:
 - **amprentă sau față**, cu blocarea ecranului telefonului ca rezervă;
-- **un cod** doar pentru Wallet Watch, de 4 până la 8 cifre (codurile simple precum 1234 nu sunt acceptate);
-- **un model** doar pentru Wallet Watch, care unește cel puțin 4 puncte.
+- **un cod** doar pentru Wallet Watch, de 6 până la 8 cifre (codurile simple precum 123456 nu sunt acceptate);
+- **un model** doar pentru Wallet Watch, care unește cel puțin 6 puncte.
 
 Poți schimba asta mai târziu în **Setări → Blocarea aplicației**. Mai întâi ți se va cere să confirmi că ești tu.
 
@@ -288,7 +288,7 @@ Poți schimba asta mai târziu în **Setări → Blocarea aplicației**. Mai în
 Imediat ce părăsești aplicația: când treci la altă aplicație, mergi la ecranul principal sau stingi ecranul. Rămâne deblocată pentru scurt timp cât alegi fișiere de importat sau locul unde salvezi un export. La fel se întâmplă cât timp lista de distribuire este deschisă. Când folosești înapoi pe tablou, ești întrebat dacă vrei **Ieșire** din aplicație sau **Blochează**, care o lasă deschisă în spatele blocării.
 
 ### Ce se întâmplă dacă cineva tot ghicește codul sau modelul meu?
-După 5 încercări greșite, fiecare încercare greșită următoare impune o așteptare. Prima așteptare este de 30 de secunde, iar fiecare următoare se dublează, până la aproximativ 32 de minute. Schimbarea ceasului telefonului nu scurtează așteptarea.
+După 5 încercări greșite, fiecare încercare greșită următoare impune o așteptare. Prima așteptare este de 30 de secunde, iar fiecare următoare se dublează, până la aproximativ 32 de minute. Schimbarea ceasului telefonului nu scurtează așteptarea. Fiecare încercare cere în plus și o muncă suplimentară intenționată, așa că ghicitul rămâne lent chiar și pentru cine ocolește așteptările.
 
 ### Mi-am uitat codul sau modelul. Ce fac acum?
 Atinge **Ai uitat codul?** sau **Ai uitat modelul?** pe ecranul de blocare:

@@ -99,6 +99,12 @@ class MainActivity : AppCompatActivity() {
 
     @Volatile private var unlocked = false
         set(v) { field = v; pageBack.isEnabled = v }
+
+    /** The data key, only in memory and only from an unlock until the app locks again. */
+    @Volatile private var dataKey: ByteArray? = null
+
+    /** A data key waiting for a new unlock method: a first run, or after "Forgot your code?". */
+    private var pendingKey: ByteArray? = null
     private var pageLoaded = false
     private var webGone = false
     private var authInProgress = false
@@ -415,6 +421,9 @@ class MainActivity : AppCompatActivity() {
     private fun lock() {
         unlocked = false
         changeFlow = false
+        val k = dataKey; dataKey = null; k?.fill(0)
+        pendingKey?.fill(0); pendingKey = null
+        lockStore.forget()
         showLockLayer()
         showLockedMessage()
         // The page's timers and work stop until the next unlock.
@@ -422,8 +431,9 @@ class MainActivity : AppCompatActivity() {
         web.pauseTimers()
     }
 
-    private fun onUnlocked() {
+    private fun onUnlocked(key: ByteArray) {
         if (!onScreen) { lock(); return }
+        if (dataKey !== key) { dataKey?.fill(0); dataKey = key }
         unlocked = true
         web.resumeTimers()
         web.onResume()
@@ -461,8 +471,21 @@ class MainActivity : AppCompatActivity() {
             ui.showMessage(s(R.string.no_lock_title), s(R.string.no_lock), s(R.string.open_settings) to { openSecuritySettings() })
             return
         }
-        systemPrompt(s(R.string.unlock_title), s(R.string.unlock_subtitle),
-            BIOMETRIC_STRONG or DEVICE_CREDENTIAL, onOk = { onUnlocked() }, onErr = { showLockedMessage() })
+        if (!lockStore.hasScreenCopy) { // set up before the data key existed: unlock as before, then move the data over
+            systemPrompt(s(R.string.unlock_title), s(R.string.unlock_subtitle), BIOMETRIC_STRONG or DEVICE_CREDENTIAL,
+                onOk = {
+                    val key = SecureStore.newDataKey()
+                    worker.execute {
+                        val ok = lockStore.ensureScreenCopy(key)
+                        if (ok) { dataKey = key; store.adoptOldFiles(); deleteProofKey() }
+                        runOnUiThread { if (ok) onUnlocked(key) else { toast(s(R.string.auth_unavailable)); showLockedMessage() } }
+                    }
+                },
+                onErr = { showLockedMessage() })
+            return
+        }
+        screenPrompt(s(R.string.unlock_title), s(R.string.unlock_subtitle), BIOMETRIC_STRONG or DEVICE_CREDENTIAL,
+            onOk = { key -> onUnlocked(key) }, onErr = { showLockedMessage() })
     }
 
     private fun openSecuritySettings() {
@@ -477,22 +500,45 @@ class MainActivity : AppCompatActivity() {
         lateinit var entry: LockUi.Entry
         entry = ui.showEntry(
             m, s(if (m == PATTERN) R.string.draw_pattern else R.string.enter_code), s(R.string.unlock_title),
-            listOf(s(if (m == PATTERN) R.string.forgot_pattern else R.string.forgot_code) to { forgot(m) })
-        ) { secret -> check(m, entry, secret) { onUnlocked() } }
+            listOf(s(if (m == PATTERN) R.string.forgot_pattern else R.string.forgot_code) to { forgot(m) }),
+            LockStore.LEGACY_MIN_LEN
+        ) { secret ->
+            check(m, entry, secret) { key ->
+                // a code or pattern from before the 6-digit minimum works once more, then has to be replaced
+                if (length(m, secret) < LockStore.MIN_LEN) setupMethod(m, key, onDone = { onUnlocked(it) }, onCancel = { }, reason = s(R.string.longer_needed))
+                else onUnlocked(key)
+            }
+        }
         if (lockStore.lockoutRemainingMs() > 0) startCountdown(entry)
     }
 
-    /** Verifies [secret] off the main thread, then runs [onOk] or shows what went wrong. */
-    private fun check(m: String, entry: LockUi.Entry, secret: String, onOk: () -> Unit) {
+    private fun length(m: String, secret: String) = if (m == PATTERN) secret.split("-").size else secret.length
+
+    /**
+     * Checks [secret] off the main thread and recovers the data key, then runs [onOk] with it or shows what went
+     * wrong. A code or pattern from before the data key existed gets a new data key here, and the data moves to it.
+     */
+    private fun check(m: String, entry: LockUi.Entry, secret: String, onOk: (ByteArray) -> Unit) {
         if (lockStore.lockoutRemainingMs() > 0) { startCountdown(entry); return }
         entry.setEnabled(false); entry.setStatus(s(R.string.checking))
         worker.execute {
-            val ok = lockStore.verify(secret)
+            var broken = false
+            var key = try { lockStore.unlock(secret) } catch (e: Exception) { broken = true; null }
+            if (key != null) try {
+                if (key.isEmpty()) {
+                    key = SecureStore.newDataKey()
+                    lockStore.setSecret(m, secret, key)
+                    dataKey = key
+                    store.adoptOldFiles()
+                }
+                if (deviceSecure()) lockStore.ensureScreenCopy(key) else lockStore.dropScreenCopy()
+            } catch (e: Exception) { broken = true; key = null }
             runOnUiThread {
                 if (!entry.isCurrent) return@runOnUiThread // the screen changed (e.g. the app was locked) meanwhile
                 entry.setEnabled(true)
                 when {
-                    ok -> onOk()
+                    key != null -> onOk(key)
+                    broken -> entry.fail(s(R.string.auth_unavailable))
                     lockStore.lockoutRemainingMs() > 0 ->
                         { entry.fail(s(if (m == PATTERN) R.string.wrong_pattern else R.string.wrong_code)); startCountdown(entry) }
                     lockStore.attemptsLeft() <= 2 -> lockStore.attemptsLeft().let { n ->
@@ -527,42 +573,64 @@ class MainActivity : AppCompatActivity() {
 
     private fun stopCountdown() { countdown?.let { lockHost.removeCallbacks(it) }; countdown = null }
 
+    /**
+     * The phone's own screen lock opens the screen-lock copy of the data key, so a new method can be chosen and the
+     * data kept. The old code keeps working until a new method is saved.
+     */
     private fun forgot(m: String) {
         val title = s(if (m == PATTERN) R.string.forgot_pattern else R.string.forgot_code)
-        if (deviceSecure()) {
+        val back = { secretUnlock(m) }
+        val canReset = deviceSecure() && (lockStore.hasScreenCopy || lockStore.legacy)
+        if (canReset) {
             ui.showMessage(
                 title, s(R.string.forgot_body_secure),
                 s(R.string.use_screen_lock) to {
-                    systemPrompt(s(R.string.reset_lock_title), s(R.string.reset_lock_sub), DEVICE_CREDENTIAL,
-                        onOk = { lockStore.clearAll(); showChooser(firstRun = false) },
-                        onErr = { secretUnlock(m) })
+                    if (lockStore.hasScreenCopy) {
+                        screenPrompt(s(R.string.reset_lock_title), s(R.string.reset_lock_sub), DEVICE_CREDENTIAL,
+                            onOk = { key -> lockStore.clearLockout(); pendingKey = key; showChooser(firstRun = false) },
+                            onErr = back)
+                    } else {
+                        systemPrompt(s(R.string.reset_lock_title), s(R.string.reset_lock_sub), DEVICE_CREDENTIAL,
+                            onOk = { lockStore.clearLockout(); pendingKey = SecureStore.newDataKey(); showChooser(firstRun = false) },
+                            onErr = back)
+                    }
                 },
-                s(R.string.back) to { secretUnlock(m) }
+                s(R.string.back) to back
             )
         } else {
             ui.showMessage(
                 title, s(R.string.forgot_body_nolock),
-                s(R.string.erase_start_again) to { confirmErase(m) },
-                s(R.string.back) to { secretUnlock(m) }
+                s(R.string.erase_start_again) to { confirmErase(back) },
+                s(R.string.back) to back
             )
         }
     }
 
-    private fun confirmErase(m: String) {
+    /** Android erased the screen-lock key (the phone's screen lock was removed), so the data can't be opened. */
+    private fun showKeyLost() {
+        ui.showMessage(
+            s(R.string.key_lost_title), s(R.string.key_lost),
+            s(R.string.erase_start_again) to { confirmErase { showKeyLost() } },
+            s(R.string.open_settings) to { openSecuritySettings() }
+        )
+    }
+
+    private fun confirmErase(back: () -> Unit) {
         AlertDialog.Builder(this)
             .setTitle(s(R.string.erase_title))
             .setMessage(s(R.string.erase_body))
-            .setNegativeButton(s(R.string.cancel)) { _, _ -> secretUnlock(m) }
+            .setNegativeButton(s(R.string.cancel)) { _, _ -> back() }
             .setPositiveButton(s(R.string.erase)) { _, _ ->
-                store.wipeNow(keepSettings = false) // overwrite, delete and destroy the key
+                store.wipeNow(keepSettings = false, newKey = false) // overwrite and delete; the keys go below
                 web.loadUrl("about:blank")
                 clearWebData()
                 lockStore.clearAll()
+                deleteProofKey()
                 uiPrefs.edit { clear() }; refreshLang()
                 pageLoaded = false // the page is loaded afresh, so nothing old stays in memory
                 showChooser(firstRun = true)
             }
-            .setOnCancelListener { secretUnlock(m) }
+            .setOnCancelListener { back() }
             .create()
             .apply {
                 window?.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
@@ -575,43 +643,68 @@ class MainActivity : AppCompatActivity() {
     // ---------- choosing and setting up a method ----------
 
     private fun showChooser(firstRun: Boolean) {
+        val key = pendingKey ?: SecureStore.newDataKey().also { pendingKey = it }
         ui.showChooser(
             s(R.string.choose_title),
             (if (firstRun) s(R.string.choose_intro) + " " else "") + s(R.string.choose_body),
             biometricAvailable(), null,
-            onPick = { m -> setupMethod(m, onDone = { onUnlocked() }, onCancel = { showChooser(firstRun) }) },
+            onPick = { m ->
+                setupMethod(m, key, onDone = { pendingKey = null; onUnlocked(it) }, onCancel = { showChooser(firstRun) })
+            },
             onCancel = null
         )
     }
 
-    private fun setupMethod(m: String, onDone: () -> Unit, onCancel: () -> Unit) {
+    /**
+     * Saves [m] as the unlock method, with [key] as the data key it protects. Data still in the old format moves to
+     * the key once the new method is saved, never before, so leaving halfway keeps the old way in working.
+     * With [reason], the method has to be replaced: the reason is shown and there is no Cancel.
+     */
+    private fun setupMethod(m: String, key: ByteArray, onDone: (ByteArray) -> Unit, onCancel: () -> Unit, reason: String? = null) {
         if (m == BIOMETRIC) {
-            systemPrompt(s(R.string.bio_setup_title), s(R.string.bio_setup_sub), BIOMETRIC_STRONG,
-                onOk = { lockStore.setBiometric(); onDone() }, onErr = onCancel)
+            worker.execute {
+                val ok = lockStore.ensureScreenCopy(key, force = true)
+                runOnUiThread {
+                    if (!ok) { toast(s(R.string.auth_unavailable)); onCancel(); return@runOnUiThread }
+                    screenPrompt(s(R.string.bio_setup_title), s(R.string.bio_setup_sub), BIOMETRIC_STRONG,
+                        onOk = {
+                            worker.execute {
+                                lockStore.setBiometric()
+                                dataKey = key; store.adoptOldFiles(); deleteProofKey()
+                                runOnUiThread { onDone(key) }
+                            }
+                        },
+                        onErr = onCancel)
+                }
+            }
             return
         }
         val pin = m == PIN
+        val links = if (reason == null) listOf(s(R.string.cancel) to onCancel) else emptyList()
         lateinit var first: LockUi.Entry
         first = ui.showEntry(
             m, s(if (pin) R.string.create_code else R.string.draw_new_pattern),
-            s(if (pin) R.string.code_hint else R.string.pattern_hint),
-            listOf(s(R.string.cancel) to onCancel)
+            reason ?: s(if (pin) R.string.code_hint else R.string.pattern_hint),
+            links, LockStore.MIN_LEN
         ) { s1 ->
             if (pin && isWeakCode(s1)) { first.fail(s(R.string.weak_code)); return@showEntry }
             lateinit var second: LockUi.Entry
             second = ui.showEntry(
                 m, s(if (pin) R.string.enter_again else R.string.draw_again), s(R.string.make_sure),
-                listOf(s(R.string.start_over) to { setupMethod(m, onDone, onCancel) }, s(R.string.cancel) to onCancel)
+                listOf(s(R.string.start_over) to { setupMethod(m, key, onDone, onCancel, reason) }) + links,
+                LockStore.MIN_LEN
             ) { s2 ->
                 if (s2 != s1) {
                     second.fail(s(if (pin) R.string.codes_no_match else R.string.patterns_no_match))
-                    lockHost.postDelayed({ if (second.isCurrent) setupMethod(m, onDone, onCancel) }, 900)
+                    lockHost.postDelayed({ if (second.isCurrent) setupMethod(m, key, onDone, onCancel, reason) }, 900)
                     return@showEntry
                 }
                 second.setEnabled(false); second.setStatus(s(R.string.saving))
                 worker.execute {
-                    lockStore.setSecret(m, s1)
-                    runOnUiThread { if (second.isCurrent) onDone() }
+                    lockStore.setSecret(m, s1, key)
+                    if (deviceSecure()) lockStore.ensureScreenCopy(key, force = true) else lockStore.dropScreenCopy()
+                    dataKey = key; store.adoptOldFiles(); deleteProofKey()
+                    runOnUiThread { if (second.isCurrent) onDone(key) }
                 }
             }
         }
@@ -635,16 +728,15 @@ class MainActivity : AppCompatActivity() {
         changeFlow = true
         showLockLayer()
         verifyCurrent(
-            onOk = { setupMethod(target, onDone = { finishChange(true) }, onCancel = { finishChange(false) }) },
+            onOk = { key -> setupMethod(target, key, onDone = { finishChange(true) }, onCancel = { finishChange(false) }) },
             onCancel = { finishChange(false) }
         )
     }
 
-    private fun verifyCurrent(onOk: () -> Unit, onCancel: () -> Unit) {
+    private fun verifyCurrent(onOk: (ByteArray) -> Unit, onCancel: () -> Unit) {
         val m = lockStore.method ?: BIOMETRIC
         if (m == BIOMETRIC) {
-            if (!deviceSecure()) { onOk(); return }
-            systemPrompt(s(R.string.confirm_title), s(R.string.confirm_sub),
+            screenPrompt(s(R.string.confirm_title), s(R.string.confirm_sub),
                 BIOMETRIC_STRONG or DEVICE_CREDENTIAL, onOk = onOk, onErr = onCancel)
             return
         }
@@ -652,7 +744,7 @@ class MainActivity : AppCompatActivity() {
         entry = ui.showEntry(
             m, s(if (m == PATTERN) R.string.draw_current_pattern else R.string.enter_current_code),
             s(R.string.confirm_body),
-            listOf(s(R.string.cancel) to onCancel)
+            listOf(s(R.string.cancel) to onCancel), LockStore.LEGACY_MIN_LEN
         ) { secret -> check(m, entry, secret, onOk) }
         if (lockStore.lockoutRemainingMs() > 0) startCountdown(entry)
     }
@@ -669,12 +761,30 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // ---------- system prompts ----------
+
     /**
-     * A cipher whose Keystore key works only after the secure hardware itself confirms a strong biometric or
-     * the screen lock, once per use. A prompt counts as passed only if this cipher then works, so a faked
-     * "success" callback without a real authentication can't unlock the app.
+     * Asks the secure hardware to check a strong biometric or the screen lock, then opens the screen-lock copy of
+     * the data key with the cipher it authorised. Without a real check the cipher doesn't work, so a faked
+     * "success" can't unlock anything.
      */
-    private fun authCipher(): Cipher? = try {
+    private fun screenPrompt(title: String, subtitle: String, authenticators: Int, onOk: (ByteArray) -> Unit, onErr: () -> Unit) {
+        val cipher = lockStore.screenCipher()
+        if (cipher == null) {
+            if (lockStore.screenKeyLost) showKeyLost() else { toast(s(R.string.auth_unavailable)); onErr() }
+            return
+        }
+        prompt(title, subtitle, authenticators, cipher) { c ->
+            val key = c?.let { lockStore.openScreenCopy(it) }
+            if (key != null) onOk(key) else onErr()
+        }.also { if (!it) onErr() }
+    }
+
+    /**
+     * For an app lock set up before the data key existed, which has no screen-lock copy yet: a throwaway key that
+     * works only after the secure hardware checked the user proves the prompt was really passed.
+     */
+    private fun proofCipher(): Cipher? = try {
         val ks = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
         fun create(): SecretKey = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE).run {
             init(
@@ -693,7 +803,7 @@ class MainActivity : AppCompatActivity() {
         try {
             cipher.init(Cipher.ENCRYPT_MODE, key)
         } catch (e: KeyPermanentlyInvalidatedException) {
-            ks.deleteEntry(AUTH_ALIAS) // a fingerprint was added or removed; the new key needs the same proof
+            ks.deleteEntry(AUTH_ALIAS)
             cipher.init(Cipher.ENCRYPT_MODE, create())
         }
         cipher
@@ -701,30 +811,40 @@ class MainActivity : AppCompatActivity() {
         null
     }
 
+    private fun deleteProofKey() = try {
+        KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }.deleteEntry(AUTH_ALIAS)
+    } catch (_: Exception) { }
+
     private fun systemPrompt(title: String, subtitle: String, authenticators: Int, onOk: () -> Unit, onErr: () -> Unit) {
-        val cipher = authCipher()
+        val cipher = proofCipher()
         if (cipher == null) { toast(s(R.string.auth_unavailable)); onErr(); return }
+        prompt(title, subtitle, authenticators, cipher) { c ->
+            val proven = try {
+                c != null && c.doFinal(ByteArray(32).also { SecureRandom().nextBytes(it) }).isNotEmpty()
+            } catch (e: Exception) { false }
+            if (proven) onOk() else onErr()
+        }
+    }
+
+    /** Shows the system prompt; [done] gets the authorised cipher, or null when it was cancelled or failed. */
+    private fun prompt(title: String, subtitle: String, authenticators: Int, cipher: Cipher, done: (Cipher?) -> Unit): Boolean {
         authInProgress = true
-        val prompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this),
+        val p = BiometricPrompt(this, ContextCompat.getMainExecutor(this),
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     authInProgress = false
-                    val proven = try {
-                        val c = result.cryptoObject?.cipher
-                        c != null && c.doFinal(ByteArray(32).also { SecureRandom().nextBytes(it) }).isNotEmpty()
-                    } catch (e: Exception) { false }
-                    if (!onScreen) lock() else if (proven) onOk() else onErr()
+                    if (!onScreen) lock() else done(result.cryptoObject?.cipher)
                 }
 
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
                     authInProgress = false
-                    if (onScreen) onErr() else lock()
+                    if (onScreen) done(null) else lock()
                 }
             })
         val info = BiometricPrompt.PromptInfo.Builder()
             .setTitle(title).setSubtitle(subtitle).setAllowedAuthenticators(authenticators)
         if (authenticators and DEVICE_CREDENTIAL == 0) info.setNegativeButtonText(s(R.string.cancel))
-        prompt.authenticate(info.build(), BiometricPrompt.CryptoObject(cipher))
+        return try { p.authenticate(info.build(), BiometricPrompt.CryptoObject(cipher)); true } catch (e: Exception) { authInProgress = false; false }
     }
 
     // ---------- web view ----------
@@ -743,7 +863,9 @@ class MainActivity : AppCompatActivity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             cacheMode = WebSettings.LOAD_NO_CACHE
         }
-        store = SecureStore(applicationContext) { unlocked }
+        store = SecureStore(applicationContext, { unlocked }, { dataKey }) { k ->
+            lockStore.rekey(k, deviceSecure()).also { ok -> if (ok) { val old = dataKey; dataKey = k; old?.fill(0) } }
+        }
         web.addJavascriptInterface(store, "SecureStore")
         web.addJavascriptInterface(AppUi(), "AppUi")
 
@@ -969,7 +1091,7 @@ class MainActivity : AppCompatActivity() {
             "application/vnd.oasis.opendocument.spreadsheet"
         )
         const val PICKER_GRACE_MS = 2 * 60 * 1000L
-        val LANGS = setOf("en", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi", "zh", "bn", "ru", "ur", "id", "ja", "mr", "te", "tr", "ta", "vi", "ko", "fa", "sw", "fil", "ms", "th", "gu", "pa", "pl", "uk", "ro", "el", "hu", "cs", "he", "da", "fi", "nb")
+        val LANGS = setOf("en", "en-US", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi", "zh", "bn", "ru", "ur", "id", "ja", "mr", "te", "tr", "ta", "vi", "ko", "fa", "sw", "fil", "ms", "th", "gu", "pa", "pl", "uk", "ro", "el", "hu", "cs", "he", "da", "fi", "nb")
         val RTL_LANGS = setOf("ar", "ur", "fa", "he")
         val LOGOS = listOf("A", "B", "C", "D", "AM", "BM", "CM", "DM")
         val NIGHT = "#1A0F1F".toColorInt()

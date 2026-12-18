@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Sahkan untuk selesai</string>
     <string name="create_code">Cipta kod</string>
     <string name="draw_new_pattern">Lukis corak baharu</string>
-    <string name="code_hint">Gunakan 4 hingga 8 digit. Elakkan kod mudah seperti 1234.</string>
-    <string name="pattern_hint">Sambungkan sekurang-kurangnya 4 titik.</string>
+    <string name="code_hint">Gunakan 6 hingga 8 digit. Elakkan kod mudah seperti 123456.</string>
+    <string name="pattern_hint">Sambungkan sekurang-kurangnya 6 titik.</string>
     <string name="weak_code">Kod itu terlalu mudah diteka. Cuba yang lain.</string>
     <string name="enter_again">Masukkan sekali lagi</string>
     <string name="draw_again">Lukis sekali lagi</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Biometrik telefon anda, dengan kunci skrin sebagai sandaran</string>
     <string name="opt_bio_off">Tambah cap jari atau wajah dalam tetapan telefon anda dahulu</string>
     <string name="opt_code">Kod</string>
-    <string name="opt_code_desc">Kod 4 hingga 8 digit khas untuk aplikasi ini</string>
+    <string name="opt_code_desc">Kod 6 hingga 8 digit khas untuk aplikasi ini</string>
     <string name="opt_pattern">Corak</string>
-    <string name="opt_pattern_desc">Sambungkan sekurang-kurangnya 4 titik, khas untuk aplikasi ini</string>
+    <string name="opt_pattern_desc">Sambungkan sekurang-kurangnya 6 titik, khas untuk aplikasi ini</string>
     <string name="in_use">Sedang digunakan</string>
-    <string name="connect_4">Sambungkan sekurang-kurangnya 4 titik</string>
+    <string name="connect_min">Sambungkan sekurang-kurangnya 6 titik</string>
     <string name="key_delete">Padam</string>
     <string name="key_done">Selesai</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Masukkan sekurang-kurangnya 4 digit</string>
-    <string name="pattern_grid">Grid corak. Sambungkan sekurang-kurangnya 4 titik.</string>
+    <string name="min_digits">Masukkan sekurang-kurangnya 6 digit</string>
+    <string name="pattern_grid">Grid corak. Sambungkan sekurang-kurangnya 6 titik.</string>
     <plurals name="digits_entered">
         <item quantity="other">%d digit dimasukkan</item>
     </plurals>
@@ -85,4 +85,7 @@
     <plurals name="wrong_pattern_left">
         <item quantity="other">Corak salah. %d lagi cubaan sebelum perlu menunggu.</item>
     </plurals>
+    <string name="longer_needed">Untuk melindungi data anda dengan lebih baik, kod dan corak kini memerlukan sekurang-kurangnya 6 digit atau titik. Pilih yang baharu untuk meneruskan.</string>
+    <string name="key_lost_title">Data anda tidak dapat dibuka</string>
+    <string name="key_lost">Android telah memadamkan kunci yang melindungi data anda, yang berlaku apabila kunci skrin telefon dibuang. Padamkan data anda dan mulakan semula untuk terus menggunakan Wallet Watch.</string>
 </resources>

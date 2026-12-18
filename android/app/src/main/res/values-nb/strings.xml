@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Bekreft for å fullføre</string>
     <string name="create_code">Opprett en kode</string>
     <string name="draw_new_pattern">Tegn et nytt mønster</string>
-    <string name="code_hint">Bruk 4 til 8 sifre. Unngå enkle koder som 1234.</string>
-    <string name="pattern_hint">Koble sammen minst 4 prikker.</string>
+    <string name="code_hint">Bruk 6 til 8 sifre. Unngå enkle koder som 123456.</string>
+    <string name="pattern_hint">Koble sammen minst 6 prikker.</string>
     <string name="weak_code">Den koden er for lett å gjette. Prøv en annen.</string>
     <string name="enter_again">Skriv den inn igjen</string>
     <string name="draw_again">Tegn det igjen</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Telefonens biometri, med skjermlåsen som reserve</string>
     <string name="opt_bio_off">Legg først til fingeravtrykk eller ansikt i telefoninnstillingene</string>
     <string name="opt_code">Kode</string>
-    <string name="opt_code_desc">En kode på 4 til 8 sifre bare for denne appen</string>
+    <string name="opt_code_desc">En kode på 6 til 8 sifre bare for denne appen</string>
     <string name="opt_pattern">Mønster</string>
-    <string name="opt_pattern_desc">Koble sammen minst 4 prikker, bare for denne appen</string>
+    <string name="opt_pattern_desc">Koble sammen minst 6 prikker, bare for denne appen</string>
     <string name="in_use">I bruk</string>
-    <string name="connect_4">Koble sammen minst 4 prikker</string>
+    <string name="connect_min">Koble sammen minst 6 prikker</string>
     <string name="key_delete">Slett</string>
     <string name="key_done">Ferdig</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Skriv inn minst 4 sifre</string>
-    <string name="pattern_grid">Mønsterrutenett. Koble sammen minst 4 prikker.</string>
+    <string name="min_digits">Skriv inn minst 6 sifre</string>
+    <string name="pattern_grid">Mønsterrutenett. Koble sammen minst 6 prikker.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d siffer skrevet inn</item>
         <item quantity="other">%d sifre skrevet inn</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Feil mønster. %d forsøk igjen før du må vente.</item>
         <item quantity="other">Feil mønster. %d forsøk igjen før du må vente.</item>
     </plurals>
+    <string name="longer_needed">Koder og mønstre må nå ha minst 6 sifre eller prikker, slik at dataene dine er bedre beskyttet. Velg en ny for å fortsette.</string>
+    <string name="key_lost_title">Dataene dine kan ikke åpnes</string>
+    <string name="key_lost">Android har slettet nøkkelen som beskytter dataene dine. Det skjer når skjermlåsen på telefonen fjernes. Slett dataene dine og begynn på nytt for å fortsette å bruke Wallet Watch.</string>
 </resources>

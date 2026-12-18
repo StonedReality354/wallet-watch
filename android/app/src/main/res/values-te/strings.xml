@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">పూర్తి చేయడానికి నిర్ధారించండి</string>
     <string name="create_code">కోడ్‌ను సృష్టించండి</string>
     <string name="draw_new_pattern">కొత్త ప్యాటర్న్‌ను గీయండి</string>
-    <string name="code_hint">4 నుండి 8 అంకెలను ఉపయోగించండి. 1234 వంటి సులభమైన కోడ్‌లను నివారించండి.</string>
-    <string name="pattern_hint">కనీసం 4 చుక్కలను కలపండి.</string>
+    <string name="code_hint">6 నుండి 8 అంకెలను ఉపయోగించండి. 123456 వంటి సులభమైన కోడ్‌లను నివారించండి.</string>
+    <string name="pattern_hint">కనీసం 6 చుక్కలను కలపండి.</string>
     <string name="weak_code">ఆ కోడ్‌ను ఊహించడం చాలా సులభం. మరొకటి ప్రయత్నించండి.</string>
     <string name="enter_again">దాన్ని మళ్లీ నమోదు చేయండి</string>
     <string name="draw_again">దాన్ని మళ్లీ గీయండి</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">మీ ఫోన్ బయోమెట్రిక్స్, స్క్రీన్ లాక్ బ్యాకప్‌గా</string>
     <string name="opt_bio_off">ముందుగా మీ ఫోన్ సెట్టింగ్‌లలో వేలిముద్ర లేదా ముఖాన్ని జోడించండి</string>
     <string name="opt_code">కోడ్</string>
-    <string name="opt_code_desc">ఈ యాప్ కోసం మాత్రమే 4 నుండి 8 అంకెల కోడ్</string>
+    <string name="opt_code_desc">ఈ యాప్ కోసం మాత్రమే 6 నుండి 8 అంకెల కోడ్</string>
     <string name="opt_pattern">ప్యాటర్న్</string>
-    <string name="opt_pattern_desc">కనీసం 4 చుక్కలను కలపండి, ఈ యాప్ కోసం మాత్రమే</string>
+    <string name="opt_pattern_desc">కనీసం 6 చుక్కలను కలపండి, ఈ యాప్ కోసం మాత్రమే</string>
     <string name="in_use">ఉపయోగంలో ఉంది</string>
-    <string name="connect_4">కనీసం 4 చుక్కలను కలపండి</string>
+    <string name="connect_min">కనీసం 6 చుక్కలను కలపండి</string>
     <string name="key_delete">తొలగించు</string>
     <string name="key_done">పూర్తయింది</string>
     <string name="key_ok">సరే</string>
-    <string name="min_digits">కనీసం 4 అంకెలను నమోదు చేయండి</string>
-    <string name="pattern_grid">ప్యాటర్న్ గ్రిడ్. కనీసం 4 చుక్కలను కలపండి.</string>
+    <string name="min_digits">కనీసం 6 అంకెలను నమోదు చేయండి</string>
+    <string name="pattern_grid">ప్యాటర్న్ గ్రిడ్. కనీసం 6 చుక్కలను కలపండి.</string>
     <plurals name="digits_entered">
         <item quantity="one">నమోదు చేసిన అంకెలు: %d</item>
         <item quantity="other">నమోదు చేసిన అంకెలు: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">తప్పు ప్యాటర్న్. వేచి ఉండాల్సిన ముందు మిగిలిన ప్రయత్నాలు: %d</item>
         <item quantity="other">తప్పు ప్యాటర్న్. వేచి ఉండాల్సిన ముందు మిగిలిన ప్రయత్నాలు: %d</item>
     </plurals>
+    <string name="longer_needed">మీ డేటాను మరింత బాగా రక్షించడానికి కోడ్‌లు, ప్యాటర్న్‌లకు ఇప్పుడు కనీసం 6 అంకెలు లేదా చుక్కలు అవసరం. కొనసాగించడానికి కొత్తదాన్ని ఎంచుకోండి.</string>
+    <string name="key_lost_title">మీ డేటాను తెరవడం సాధ్యం కాదు</string>
+    <string name="key_lost">మీ డేటాను రక్షించే కీని Android తొలగించింది. ఫోన్ స్క్రీన్ లాక్‌ను తీసివేసినప్పుడు ఇలా జరుగుతుంది. Wallet Watch‌ను ఉపయోగించడం కొనసాగించడానికి మీ డేటాను తొలగించి మళ్లీ ప్రారంభించండి.</string>
 </resources>

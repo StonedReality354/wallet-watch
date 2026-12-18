@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Confirmă pentru a termina</string>
     <string name="create_code">Creează un cod</string>
     <string name="draw_new_pattern">Desenează un model nou</string>
-    <string name="code_hint">Folosește între 4 și 8 cifre. Evită codurile simple precum 1234.</string>
-    <string name="pattern_hint">Unește cel puțin 4 puncte.</string>
+    <string name="code_hint">Folosește între 6 și 8 cifre. Evită codurile simple precum 123456.</string>
+    <string name="pattern_hint">Unește cel puțin 6 puncte.</string>
     <string name="weak_code">Codul acesta e prea ușor de ghicit. Încearcă altul.</string>
     <string name="enter_again">Introdu-l din nou</string>
     <string name="draw_again">Desenează-l din nou</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Biometria telefonului, cu blocarea ecranului ca rezervă</string>
     <string name="opt_bio_off">Adaugă mai întâi o amprentă sau fața în setările telefonului</string>
     <string name="opt_code">Cod</string>
-    <string name="opt_code_desc">Un cod de 4 până la 8 cifre doar pentru această aplicație</string>
+    <string name="opt_code_desc">Un cod de 6 până la 8 cifre doar pentru această aplicație</string>
     <string name="opt_pattern">Model</string>
-    <string name="opt_pattern_desc">Unește cel puțin 4 puncte, doar pentru această aplicație</string>
+    <string name="opt_pattern_desc">Unește cel puțin 6 puncte, doar pentru această aplicație</string>
     <string name="in_use">În uz</string>
-    <string name="connect_4">Unește cel puțin 4 puncte</string>
+    <string name="connect_min">Unește cel puțin 6 puncte</string>
     <string name="key_delete">Șterge</string>
     <string name="key_done">Gata</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Introdu cel puțin 4 cifre</string>
-    <string name="pattern_grid">Grila modelului. Unește cel puțin 4 puncte.</string>
+    <string name="min_digits">Introdu cel puțin 6 cifre</string>
+    <string name="pattern_grid">Grila modelului. Unește cel puțin 6 puncte.</string>
     <plurals name="digits_entered">
         <item quantity="one">Cifre introduse: %d</item>
         <item quantity="few">Cifre introduse: %d</item>
@@ -91,4 +91,7 @@
         <item quantity="few">Model greșit. Încercări rămase până la așteptare: %d</item>
         <item quantity="other">Model greșit. Încercări rămase până la așteptare: %d</item>
     </plurals>
+    <string name="longer_needed">Pentru a-ți proteja mai bine datele, codurile și modelele au nevoie acum de cel puțin 6 cifre sau puncte. Alege unul nou ca să continui.</string>
+    <string name="key_lost_title">Datele tale nu pot fi deschise</string>
+    <string name="key_lost">Android a șters cheia care îți protejează datele, lucru care se întâmplă când se elimină blocarea ecranului telefonului. Șterge datele și începe din nou ca să folosești în continuare Wallet Watch.</string>
 </resources>

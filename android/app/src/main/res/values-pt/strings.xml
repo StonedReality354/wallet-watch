@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Confirme para terminar</string>
     <string name="create_code">Crie um código</string>
     <string name="draw_new_pattern">Desenhe um padrão novo</string>
-    <string name="code_hint">Use 4 a 8 dígitos. Evite os fáceis como 1234.</string>
-    <string name="pattern_hint">Ligue pelo menos 4 pontos.</string>
+    <string name="code_hint">Use 6 a 8 dígitos. Evite os fáceis como 123456.</string>
+    <string name="pattern_hint">Ligue pelo menos 6 pontos.</string>
     <string name="weak_code">Esse código é demasiado fácil de adivinhar. Experimente outro.</string>
     <string name="enter_again">Introduza-o novamente</string>
     <string name="draw_again">Desenhe-o novamente</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">A biometria do telemóvel, com o bloqueio de ecrã como alternativa</string>
     <string name="opt_bio_off">Adicione primeiro uma impressão digital ou o rosto nas definições do telemóvel</string>
     <string name="opt_code">Código</string>
-    <string name="opt_code_desc">Um código de 4 a 8 dígitos só para esta app</string>
+    <string name="opt_code_desc">Um código de 6 a 8 dígitos só para esta app</string>
     <string name="opt_pattern">Padrão</string>
-    <string name="opt_pattern_desc">Ligue pelo menos 4 pontos, só para esta app</string>
+    <string name="opt_pattern_desc">Ligue pelo menos 6 pontos, só para esta app</string>
     <string name="in_use">Em uso</string>
-    <string name="connect_4">Ligue pelo menos 4 pontos</string>
+    <string name="connect_min">Ligue pelo menos 6 pontos</string>
     <string name="key_delete">Apagar</string>
     <string name="key_done">Concluído</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Introduza pelo menos 4 dígitos</string>
-    <string name="pattern_grid">Grelha do padrão. Ligue pelo menos 4 pontos.</string>
+    <string name="min_digits">Introduza pelo menos 6 dígitos</string>
+    <string name="pattern_grid">Grelha do padrão. Ligue pelo menos 6 pontos.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d dígito introduzido</item>
         <item quantity="many">%d dígitos introduzidos</item>
@@ -91,4 +91,7 @@
         <item quantity="many">Padrão errado. Mais %d tentativas antes de uma espera.</item>
         <item quantity="other">Padrão errado. Mais %d tentativas antes de uma espera.</item>
     </plurals>
+    <string name="longer_needed">Códigos e padrões agora precisam de pelo menos 6 dígitos ou pontos, para proteger melhor os seus dados. Escolha um novo para continuar.</string>
+    <string name="key_lost_title">Não é possível abrir os seus dados</string>
+    <string name="key_lost">O Android apagou a chave que protege os seus dados, o que acontece quando o bloqueio de ecrã do telemóvel é removido. Apague os dados e comece de novo para continuar a usar o Wallet Watch.</string>
 </resources>

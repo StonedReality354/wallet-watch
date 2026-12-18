@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Vahvista viimeistelläksesi</string>
     <string name="create_code">Luo koodi</string>
     <string name="draw_new_pattern">Piirrä uusi kuvio</string>
-    <string name="code_hint">Käytä 4–8 numeroa. Vältä helppoja koodeja, kuten 1234.</string>
-    <string name="pattern_hint">Yhdistä vähintään 4 pistettä.</string>
+    <string name="code_hint">Käytä 6–8 numeroa. Vältä helppoja koodeja, kuten 123456.</string>
+    <string name="pattern_hint">Yhdistä vähintään 6 pistettä.</string>
     <string name="weak_code">Tuo koodi on liian helppo arvata. Kokeile toista.</string>
     <string name="enter_again">Anna se uudelleen</string>
     <string name="draw_again">Piirrä se uudelleen</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Puhelimen biometriikka, näytön lukitus varalla</string>
     <string name="opt_bio_off">Lisää ensin sormenjälki tai kasvot puhelimen asetuksissa</string>
     <string name="opt_code">Koodi</string>
-    <string name="opt_code_desc">4–8-numeroinen koodi vain tälle sovellukselle</string>
+    <string name="opt_code_desc">6–8-numeroinen koodi vain tälle sovellukselle</string>
     <string name="opt_pattern">Kuvio</string>
-    <string name="opt_pattern_desc">Yhdistä vähintään 4 pistettä, vain tälle sovellukselle</string>
+    <string name="opt_pattern_desc">Yhdistä vähintään 6 pistettä, vain tälle sovellukselle</string>
     <string name="in_use">Käytössä</string>
-    <string name="connect_4">Yhdistä vähintään 4 pistettä</string>
+    <string name="connect_min">Yhdistä vähintään 6 pistettä</string>
     <string name="key_delete">Poista</string>
     <string name="key_done">Valmis</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Anna vähintään 4 numeroa</string>
-    <string name="pattern_grid">Kuvioruudukko. Yhdistä vähintään 4 pistettä.</string>
+    <string name="min_digits">Anna vähintään 6 numeroa</string>
+    <string name="pattern_grid">Kuvioruudukko. Yhdistä vähintään 6 pistettä.</string>
     <plurals name="digits_entered">
         <item quantity="one">Annettuja numeroita: %d</item>
         <item quantity="other">Annettuja numeroita: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Väärä kuvio. Yrityksiä jäljellä ennen odotusta: %d</item>
         <item quantity="other">Väärä kuvio. Yrityksiä jäljellä ennen odotusta: %d</item>
     </plurals>
+    <string name="longer_needed">Jotta tietosi olisivat paremmin suojassa, koodeissa ja kuvioissa on nyt oltava vähintään 6 numeroa tai pistettä. Jatka valitsemalla uusi.</string>
+    <string name="key_lost_title">Tietojasi ei voi avata</string>
+    <string name="key_lost">Android poisti avaimen, joka suojaa tietojasi. Näin käy, kun puhelimen näytön lukitus poistetaan. Jos haluat jatkaa Wallet Watchin käyttöä, poista tietosi ja aloita alusta.</string>
 </resources>

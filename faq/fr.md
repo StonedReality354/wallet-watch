@@ -246,29 +246,29 @@ Oui. Tout ce que Wallet Watch enregistre est chiffré avant d’être écrit dan
 
 ### Comment sont-elles chiffrées ?
 - **L’algorithme :** AES-256-GCM, une norme très répandue. AES-256 garde les données secrètes. GCM détecte en plus si le fichier enregistré a été modifié, afin que des données altérées soient refusées au lieu d’être chargées.
-- **La clé :** une clé de 256 bits créée sur votre téléphone par le magasin de clés d’Android (Android Keystore).
-  - La clé ne quitte jamais le magasin de clés : même Wallet Watch ne voit jamais la clé elle-même ; il peut seulement demander au magasin de clés de chiffrer ou de déchiffrer.
-  - Sur la plupart des téléphones, le magasin de clés s’appuie sur du matériel sécurisé, séparé du reste du système.
-  - La clé ne fonctionne que lorsque votre téléphone est déverrouillé. Téléphone verrouillé, les données ne peuvent pas être déchiffrées, même par Wallet Watch.
+- **La clé :** une clé de données aléatoire de 256 bits, créée sur votre téléphone quand vous configurez le verrouillage de l'app.
+  - Elle n'est jamais enregistrée telle quelle. Elle reste verrouillée par votre code ou schéma et par le verrouillage de l'écran du téléphone, et n'existe en mémoire que lorsque l'app est déverrouillée.
+  - Ces verrous utilisent des clés conservées dans le magasin de clés Android (Android Keystore), qui sur la plupart des téléphones s'appuie sur du matériel sécurisé, isolé du reste du système.
+  - Le verrou par code ne fonctionne que lorsque le téléphone est déverrouillé. Téléphone verrouillé, les données ne peuvent pas être déchiffrées, même par Wallet Watch.
 - **Un nouvel aléa à chaque enregistrement :** chaque enregistrement est chiffré avec une nouvelle valeur aléatoire, donc enregistrer deux fois les mêmes données ne produit jamais le même fichier chiffré.
 
 ### Quelqu’un pourrait-il lire mes données en copiant les fichiers de mon téléphone ?
-Non. Il n’obtiendrait que des données chiffrées. Sans la clé, qui ne peut pas sortir du magasin de clés de votre téléphone, elles ne peuvent pas être déchiffrées.
+Non. Elle n'obtiendrait que des données chiffrées. Sans votre code, votre schéma ou le verrouillage de l'écran, et sans des clés qu'on ne peut pas sortir du magasin de clés du téléphone, elles ne peuvent pas être déchiffrées.
 
 ### Mon code ou mon schéma de l’app est-il enregistré ?
-Jamais. Wallet Watch ne garde qu’une empreinte à sens unique, à partir de laquelle l’original ne peut pas être retrouvé :
-- le code ou le schéma passe d’abord par PBKDF2-SHA256 avec un sel aléatoire (60 000 itérations), ce qui ralentit toute tentative de devinette ;
+Jamais. C'est lui, au contraire, qui verrouille la clé de données :
+- le code ou le schéma passe d'abord par PBKDF2-SHA256 avec un sel aléatoire, réglé pour que chaque essai prenne environ 0,7 seconde sur votre téléphone, ce qui ralentit les tentatives ;
 - le résultat est ensuite scellé avec HMAC-SHA256, à l’aide d’une seconde clé qui se trouve dans le magasin de clés d’Android et ne peut pas être exportée.
 
-Ainsi, même une copie de l’empreinte enregistrée ne permet pas de deviner le code sur un autre appareil.
+La clé de données est verrouillée avec ce résultat. Les tentatives ne peuvent donc se faire que sur votre téléphone, un essai lent après l'autre, et sans le bon code ou schéma la clé de données est irrécupérable, même pour quelqu'un qui contrôle entièrement le téléphone.
 
 ### Comment le déverrouillage par empreinte ou visage reste-t-il sûr ?
-Chaque déverrouillage est confirmé par le matériel sécurisé de votre téléphone. Chaque demande libère une clé à usage unique que seule une vraie vérification d’empreinte, de visage ou de verrouillage de l’écran peut débloquer. Simuler un message de « réussite » sur un téléphone trafiqué ne suffit pas pour ouvrir l’app. Si le matériel sécurisé ne peut pas vous vérifier, Wallet Watch reste verrouillé.
+Le matériel sécurisé du téléphone vérifie lui-même votre empreinte, votre visage ou le verrouillage de l'écran, et ne libère qu'ensuite la clé qui ouvre vos données : simuler un message de « réussite » sur un téléphone trafiqué ne suffit donc pas. Le téléphone limite aussi les erreurs répétées. Si vous utilisez le déverrouillage par empreinte et supprimez le verrouillage de l'écran du téléphone, Android efface cette clé et les données ne peuvent plus être ouvertes.
 
 ### Que devient le chiffrement quand je supprime mes données ?
 La suppression de vos données se fait en deux étapes :
 1. Chaque copie des fichiers chiffrés est écrasée avec des octets aléatoires, puis supprimée.
-2. La clé de chiffrement elle-même est détruite.
+2. La clé de données est remplacée par une nouvelle.
 
 Le stockage du téléphone peut parfois garder d’anciens fragments après l’écrasement d’un fichier. Mais une fois la clé détruite, aucun fragment restant ne pourra jamais être déchiffré. Si vous avez choisi de garder vos réglages, ils sont enregistrés de nouveau avec une toute nouvelle clé.
 
@@ -279,8 +279,8 @@ Le stockage du téléphone peut parfois garder d’anciens fragments après l’
 ### Comment verrouiller l’app ?
 Wallet Watch s’ouvre toujours verrouillé. La première fois, vous choisissez comment le déverrouiller :
 - **Empreinte ou visage**, avec le verrouillage de l’écran du téléphone en secours ;
-- **Un code** propre à Wallet Watch, de 4 à 8 chiffres (les codes trop simples comme 1234 sont refusés) ;
-- **Un schéma** propre à Wallet Watch, reliant au moins 4 points.
+- **Un code** propre à Wallet Watch, de 6 à 8 chiffres (les codes trop simples comme 123456 sont refusés) ;
+- **Un schéma** propre à Wallet Watch, reliant au moins 6 points.
 
 Vous pourrez le changer plus tard dans **Réglages → Verrouillage de l’app**. On vous demandera d’abord de confirmer que c’est bien vous.
 
@@ -288,7 +288,7 @@ Vous pourrez le changer plus tard dans **Réglages → Verrouillage de l’app**
 Dès que vous quittez l’app : en changeant d’app, en revenant à l’écran d’accueil ou en éteignant l’écran. Il reste déverrouillé un court instant pendant que vous choisissez des fichiers à importer ou l’emplacement d’un export. C’est pareil tant que la liste de partage est ouverte. Quand vous faites Retour sur le tableau de bord, on vous demande si vous voulez **Quitter** l’app ou la **Verrouiller**, ce qui la garde ouverte derrière le verrou.
 
 ### Et si quelqu’un essaie de deviner mon code ou mon schéma ?
-Après 5 essais erronés, chaque nouvelle erreur impose une attente. La première attente est de 30 secondes, et chaque attente suivante double, jusqu’à environ 32 minutes. Changer l’heure du téléphone ne raccourcit pas l’attente.
+Après 5 essais erronés, chaque nouvelle erreur impose une attente. La première attente est de 30 secondes, et chaque attente suivante double, jusqu’à environ 32 minutes. Changer l’heure du téléphone ne raccourcit pas l’attente. Chaque essai demande aussi un calcul supplémentaire volontaire, si bien que deviner reste lent, même pour quelqu'un qui contourne les attentes.
 
 ### J’ai oublié mon code ou mon schéma. Que faire ?
 Touchez **Code oublié ?** ou **Schéma oublié ?** sur l’écran de verrouillage :

@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">ยืนยันเพื่อดำเนินการให้เสร็จ</string>
     <string name="create_code">สร้างรหัส</string>
     <string name="draw_new_pattern">วาดรูปแบบใหม่</string>
-    <string name="code_hint">ใช้ตัวเลข 4 ถึง 8 หลัก หลีกเลี่ยงรหัสที่เดาง่ายอย่าง 1234</string>
-    <string name="pattern_hint">ลากเชื่อมอย่างน้อย 4 จุด</string>
+    <string name="code_hint">ใช้ตัวเลข 6 ถึง 8 หลัก หลีกเลี่ยงรหัสที่เดาง่ายอย่าง 123456</string>
+    <string name="pattern_hint">ลากเชื่อมอย่างน้อย 6 จุด</string>
     <string name="weak_code">รหัสนี้เดาง่ายเกินไป ลองรหัสอื่น</string>
     <string name="enter_again">ป้อนอีกครั้ง</string>
     <string name="draw_again">วาดอีกครั้ง</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">ไบโอเมตริกของโทรศัพท์ โดยมีการล็อกหน้าจอเป็นสำรอง</string>
     <string name="opt_bio_off">เพิ่มลายนิ้วมือหรือใบหน้าในการตั้งค่าโทรศัพท์ก่อน</string>
     <string name="opt_code">รหัส</string>
-    <string name="opt_code_desc">รหัส 4 ถึง 8 หลักสำหรับแอปนี้โดยเฉพาะ</string>
+    <string name="opt_code_desc">รหัส 6 ถึง 8 หลักสำหรับแอปนี้โดยเฉพาะ</string>
     <string name="opt_pattern">รูปแบบ</string>
-    <string name="opt_pattern_desc">ลากเชื่อมอย่างน้อย 4 จุด สำหรับแอปนี้โดยเฉพาะ</string>
+    <string name="opt_pattern_desc">ลากเชื่อมอย่างน้อย 6 จุด สำหรับแอปนี้โดยเฉพาะ</string>
     <string name="in_use">ใช้อยู่</string>
-    <string name="connect_4">ลากเชื่อมอย่างน้อย 4 จุด</string>
+    <string name="connect_min">ลากเชื่อมอย่างน้อย 6 จุด</string>
     <string name="key_delete">ลบ</string>
     <string name="key_done">เสร็จ</string>
     <string name="key_ok">ตกลง</string>
-    <string name="min_digits">ป้อนอย่างน้อย 4 หลัก</string>
-    <string name="pattern_grid">ตารางรูปแบบ ลากเชื่อมอย่างน้อย 4 จุด</string>
+    <string name="min_digits">ป้อนอย่างน้อย 6 หลัก</string>
+    <string name="pattern_grid">ตารางรูปแบบ ลากเชื่อมอย่างน้อย 6 จุด</string>
     <plurals name="digits_entered">
         <item quantity="other">ป้อนแล้ว %d หลัก</item>
     </plurals>
@@ -85,4 +85,7 @@
     <plurals name="wrong_pattern_left">
         <item quantity="other">รูปแบบไม่ถูกต้อง ลองได้อีก %d ครั้งก่อนต้องรอ</item>
     </plurals>
+    <string name="longer_needed">เพื่อปกป้องข้อมูลของคุณได้ดีขึ้น รหัสและรูปแบบต้องมีอย่างน้อย 6 หลักหรือ 6 จุด เลือกอันใหม่เพื่อดำเนินการต่อ</string>
+    <string name="key_lost_title">เปิดข้อมูลของคุณไม่ได้</string>
+    <string name="key_lost">Android ลบคีย์ที่ปกป้องข้อมูลของคุณแล้ว ซึ่งเกิดขึ้นเมื่อมีการนำการล็อกหน้าจอของโทรศัพท์ออก ลบข้อมูลแล้วเริ่มใหม่เพื่อใช้ Wallet Watch ต่อ</string>
 </resources>

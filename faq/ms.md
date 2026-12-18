@@ -246,29 +246,29 @@ Ya. Semua yang disimpan oleh Wallet Watch disulitkan sebelum ditulis ke storan: 
 
 ### Bagaimanakah ia disulitkan?
 - **Sifer:** AES-256-GCM, piawaian yang digunakan secara meluas. AES-256 memastikan data kekal rahsia. GCM juga mengesan sama ada fail yang disimpan telah diusik, jadi data yang diubah ditolak dan bukannya dimuatkan.
-- **Kunci:** kunci 256 bit yang dicipta oleh Android Keystore pada telefon anda.
-  - Kunci tidak sekali-kali meninggalkan Keystore, jadi Wallet Watch sendiri pun tidak pernah melihat kunci itu; ia hanya boleh meminta Keystore menyulitkan atau menyahsulit.
-  - Pada kebanyakan telefon, Keystore disokong oleh perkakasan selamat, yang diasingkan daripada bahagian lain sistem.
-  - Kunci hanya berfungsi semasa telefon anda tidak berkunci. Apabila telefon berkunci, data tidak boleh dinyahsulit, walaupun oleh Wallet Watch.
+- **Kunci:** kunci data rawak 256-bit, yang dicipta pada telefon anda apabila anda menyediakan kunci aplikasi.
+  - Ia tidak pernah disimpan seadanya. Ia kekal dikunci oleh kod atau corak anda dan oleh kunci skrin telefon, dan hanya ada dalam memori semasa aplikasi tidak berkunci.
+  - Kunci tersebut menggunakan kunci yang disimpan dalam Android Keystore, yang pada kebanyakan telefon disokong oleh perkakasan selamat yang terasing daripada bahagian lain sistem.
+  - Kunci kod hanya berfungsi semasa telefon anda tidak berkunci. Apabila telefon berkunci, data tidak dapat dinyahsulit, walaupun oleh Wallet Watch.
 - **Kerawakan baharu untuk setiap simpanan:** setiap simpanan disulitkan dengan nilai rawak baharu, jadi menyimpan data yang sama dua kali tidak sekali-kali menghasilkan fail tersulit yang sama.
 
 ### Jika seseorang menyalin fail daripada telefon saya, bolehkah mereka membaca data saya?
-Tidak. Mereka hanya akan mendapat data tersulit. Tanpa kunci, yang tidak boleh dikeluarkan daripada Keystore telefon anda, ia tidak boleh dinyahsulit.
+Tidak. Mereka hanya akan mendapat data yang disulitkan. Tanpa kod, corak atau kunci skrin anda, dan tanpa kunci yang tidak boleh dikeluarkan daripada Keystore telefon anda, ia tidak dapat dinyahsulit.
 
 ### Adakah kod atau corak aplikasi saya disimpan?
-Tidak sekali-kali. Wallet Watch hanya menyimpan cap jari sehala daripadanya, dan yang asal tidak boleh dipulihkan daripadanya:
-- kod atau corak mula-mula dijalankan melalui PBKDF2-SHA256 (60,000 pusingan) dengan salt rawak, yang memperlahankan tekaan;
+Tidak sekali-kali. Sebaliknya, ia yang mengunci kunci data:
+- kod atau corak mula-mula melalui PBKDF2-SHA256 dengan garam rawak, ditala supaya setiap cubaan mengambil kira-kira 0.7 saat pada telefon anda, menjadikan tekaan perlahan;
 - kemudian hasilnya dimeterai dengan HMAC-SHA256, menggunakan kunci kedua yang berada dalam Android Keystore dan tidak boleh dieksport.
 
-Jadi walaupun salinan cap jari yang disimpan tidak boleh diteka pada peranti lain.
+Kunci data dikunci dengan hasil itu. Jadi tekaan hanya boleh berlaku pada telefon anda, satu cubaan perlahan pada satu masa, dan tanpa kod atau corak yang betul kunci data tidak dapat dipulihkan, walaupun oleh seseorang yang mengawal telefon sepenuhnya.
 
 ### Bagaimanakah buka kunci dengan cap jari atau wajah dikekalkan selamat?
-Setiap buka kunci disahkan oleh perkakasan selamat telefon anda. Setiap gesaan mengeluarkan kunci sekali guna yang hanya semakan cap jari, wajah atau kunci skrin sebenar boleh membukanya. Pada telefon yang diusik, memalsukan mesej "berjaya" tidak cukup untuk membuka aplikasi. Jika perkakasan selamat tidak dapat menyemak anda, Wallet Watch kekal berkunci.
+Perkakasan selamat telefon anda sendiri menyemak cap jari, wajah atau kunci skrin anda, dan hanya selepas itu melepaskan kunci yang membuka data anda, jadi memalsukan mesej "berjaya" pada telefon yang diusik tidak memadai. Telefon juga mengehadkan cubaan salah yang berulang. Jika anda membuka kunci dengan cap jari dan membuang kunci skrin telefon, Android memadamkan kunci itu dan data tidak dapat dibuka lagi.
 
 ### Apakah yang berlaku pada penyulitan apabila saya memadam data saya?
 Memadam data anda mempunyai dua langkah:
 1. Setiap salinan fail tersulit ditulis ganti dengan bait rawak, kemudian dipadam.
-2. Kunci penyulitan itu sendiri dimusnahkan.
+2. Kunci data digantikan dengan yang baharu.
 
 Storan telefon kadangkala boleh menyimpan serpihan lama walaupun selepas fail ditulis ganti. Tetapi setelah kunci hilang, tiada serpihan yang tinggal boleh dinyahsulit. Jika anda memilih untuk mengekalkan tetapan anda, ia disimpan semula di bawah kunci yang benar-benar baharu.
 
@@ -279,8 +279,8 @@ Storan telefon kadangkala boleh menyimpan serpihan lama walaupun selepas fail di
 ### Bagaimanakah saya mengunci aplikasi?
 Wallet Watch sentiasa dibuka dalam keadaan berkunci. Pada penggunaan pertama, anda memilih cara membuka kuncinya:
 - **cap jari atau wajah**, dengan kunci skrin telefon anda sebagai sandaran;
-- **kod** untuk Wallet Watch sahaja, 4 hingga 8 digit (kod mudah seperti 1234 tidak diterima);
-- **corak** untuk Wallet Watch sahaja, menyambungkan sekurang-kurangnya 4 titik.
+- **kod** untuk Wallet Watch sahaja, 6 hingga 8 digit (kod mudah seperti 123456 tidak diterima);
+- **corak** untuk Wallet Watch sahaja, menyambungkan sekurang-kurangnya 6 titik.
 
 Anda boleh mengubahnya kemudian dalam **Tetapan → Kunci aplikasi**. Anda akan diminta mengesahkan bahawa itu anda terlebih dahulu.
 
@@ -288,7 +288,7 @@ Anda boleh mengubahnya kemudian dalam **Tetapan → Kunci aplikasi**. Anda akan 
 Sebaik sahaja anda meninggalkan aplikasi: bertukar aplikasi, pergi ke skrin utama atau mematikan skrin. Ia kekal tidak berkunci seketika semasa anda memilih fail untuk diimport atau tempat menyimpan eksport. Begitu juga semasa senarai perkongsian dibuka. Apabila anda menggunakan kembali pada papan pemuka, anda ditanya sama ada mahu **Keluar** daripada aplikasi atau **Kunci**, yang mengekalkannya terbuka di sebalik kunci.
 
 ### Bagaimana jika seseorang terus meneka kod atau corak saya?
-Selepas 5 cubaan salah, setiap cubaan salah seterusnya memerlukan penantian. Penantian pertama ialah 30 saat, dan setiap yang berikutnya berganda, sehingga kira-kira 32 minit. Menukar jam telefon tidak memendekkan penantian.
+Selepas 5 cubaan salah, setiap cubaan salah seterusnya memerlukan penantian. Penantian pertama ialah 30 saat, dan setiap yang berikutnya berganda, sehingga kira-kira 32 minit. Menukar jam telefon tidak memendekkan penantian. Setiap cubaan juga memerlukan kerja tambahan yang disengajakan, jadi tekaan kekal perlahan walaupun bagi seseorang yang dapat mengelak masa menunggu.
 
 ### Saya terlupa kod atau corak saya. Apa sekarang?
 Ketik **Terlupa kod?** atau **Terlupa corak?** pada skrin kunci:

@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Zum Abschließen bestätigen</string>
     <string name="create_code">Code erstellen</string>
     <string name="draw_new_pattern">Zeichne ein neues Muster</string>
-    <string name="code_hint">Nutze 4 bis 8 Ziffern. Vermeide einfache wie 1234.</string>
-    <string name="pattern_hint">Verbinde mindestens 4 Punkte.</string>
+    <string name="code_hint">Nutze 6 bis 8 Ziffern. Vermeide einfache wie 123456.</string>
+    <string name="pattern_hint">Verbinde mindestens 6 Punkte.</string>
     <string name="weak_code">Dieser Code ist zu leicht zu erraten. Versuch einen anderen.</string>
     <string name="enter_again">Gib ihn noch einmal ein</string>
     <string name="draw_again">Zeichne es noch einmal</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Die Biometrie des Telefons, mit der Bildschirmsperre als Reserve</string>
     <string name="opt_bio_off">Füge zuerst in den Telefoneinstellungen einen Fingerabdruck oder ein Gesicht hinzu</string>
     <string name="opt_code">Code</string>
-    <string name="opt_code_desc">Ein 4- bis 8-stelliger Code nur für diese App</string>
+    <string name="opt_code_desc">Ein 6- bis 8-stelliger Code nur für diese App</string>
     <string name="opt_pattern">Muster</string>
-    <string name="opt_pattern_desc">Verbinde mindestens 4 Punkte, nur für diese App</string>
+    <string name="opt_pattern_desc">Verbinde mindestens 6 Punkte, nur für diese App</string>
     <string name="in_use">Aktiv</string>
-    <string name="connect_4">Verbinde mindestens 4 Punkte</string>
+    <string name="connect_min">Verbinde mindestens 6 Punkte</string>
     <string name="key_delete">Löschen</string>
     <string name="key_done">Fertig</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Gib mindestens 4 Ziffern ein</string>
-    <string name="pattern_grid">Musterraster. Verbinde mindestens 4 Punkte.</string>
+    <string name="min_digits">Gib mindestens 6 Ziffern ein</string>
+    <string name="pattern_grid">Musterraster. Verbinde mindestens 6 Punkte.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d Ziffer eingegeben</item>
         <item quantity="other">%d Ziffern eingegeben</item>
@@ -88,4 +88,7 @@
         <item quantity="one">Falsches Muster. Noch %d Versuch vor einer Wartezeit.</item>
         <item quantity="other">Falsches Muster. Noch %d Versuche vor einer Wartezeit.</item>
     </plurals>
+    <string name="longer_needed">Codes und Muster brauchen jetzt mindestens 6 Ziffern oder Punkte, damit deine Daten besser geschützt sind. Wähle einen neuen Code oder ein neues Muster, um fortzufahren.</string>
+    <string name="key_lost_title">Deine Daten können nicht geöffnet werden</string>
+    <string name="key_lost">Android hat den Schlüssel gelöscht, der deine Daten schützt. Das passiert, wenn die Displaysperre des Handys entfernt wird. Lösche deine Daten und fang neu an, um Wallet Watch weiter zu nutzen.</string>
 </resources>

@@ -246,29 +246,29 @@ Ano. Vše, co Wallet Watch ukládá, je před zápisem do úložiště zašifrov
 
 ### Jak se šifrují?
 - **Šifra:** AES-256-GCM, široce používaný standard. AES-256 udržuje data v tajnosti. GCM navíc odhalí, zda byl uložený soubor pozměněn, takže pozměněná data jsou odmítnuta místo načtení.
-- **Klíč:** 256bitový klíč vytvořený službou Android Keystore ve vašem telefonu.
-  - Klíč nikdy neopustí Keystore, takže ani Wallet Watch ho nikdy nevidí; může jen požádat Keystore o zašifrování nebo dešifrování.
-  - Ve většině telefonů je Keystore podložen zabezpečeným hardwarem odděleným od zbytku systému.
-  - Klíč funguje jen tehdy, když je telefon odemčený. Dokud je telefon zamčený, data nelze dešifrovat, ani pomocí Wallet Watch.
+- **Klíč:** náhodný 256bitový datový klíč, vytvořený v telefonu při nastavení zámku aplikace.
+  - Nikdy se neukládá tak, jak je. Zůstává zamčený vaším kódem nebo gestem a zámkem obrazovky telefonu a je v paměti jen po dobu, kdy je aplikace odemčená.
+  - Tyto zámky používají klíče uložené v úložišti klíčů Androidu (Android Keystore), které má ve většině telefonů oporu v zabezpečeném hardwaru odděleném od zbytku systému.
+  - Zámek kódem funguje jen při odemčeném telefonu. Při zamčeném telefonu nelze data dešifrovat, ani samotnou aplikací Wallet Watch.
 - **Nová náhodnost při každém uložení:** každé uložení se šifruje s novou náhodnou hodnotou, takže dvojí uložení stejných dat nikdy nevytvoří stejný zašifrovaný soubor.
 
 ### Když někdo zkopíruje soubory z mého telefonu, může si přečíst moje data?
-Ne. Získal by jen zašifrovaná data. Bez klíče, který nelze z Keystore vašeho telefonu vyjmout, je nelze dešifrovat.
+Ne. Získal by jen zašifrovaná data. Bez vašeho kódu, gesta nebo zámku obrazovky a bez klíčů, které nejde z úložiště klíčů telefonu vyjmout, je nelze dešifrovat.
 
 ### Ukládá se kód nebo gesto aplikace?
-Nikdy. Wallet Watch uchovává jen jeho jednosměrný otisk, ze kterého nelze původní hodnotu obnovit:
-- kód nebo gesto nejprve projde funkcí PBKDF2-SHA256 (60 000 kol) s náhodnou solí, což zpomaluje hádání;
+Nikdy. Naopak právě on zamyká datový klíč:
+- kód nebo gesto nejprve projde funkcí PBKDF2-SHA256 s náhodnou solí, nastavenou tak, aby každý pokus trval ve vašem telefonu asi 0,7 sekundy, což hádání zpomaluje;
 - výsledek se pak zapečetí pomocí HMAC-SHA256 druhým klíčem, který je uložen v Android Keystore a nelze ho exportovat.
 
-Ani kopii uloženého otisku tedy nelze uhodnout na jiném zařízení.
+Tímto výsledkem se zamyká datový klíč. Hádat lze proto jen ve vašem telefonu, jeden pomalý pokus po druhém, a bez správného kódu nebo gesta nelze datový klíč obnovit, ani s plnou kontrolou nad telefonem.
 
 ### Jak je chráněno odemykání otiskem prstu nebo obličejem?
-Každé odemčení potvrzuje zabezpečený hardware telefonu. Pokaždé se uvolní jednorázový klíč, který dokáže otevřít jen skutečné ověření otisku prstu, obličeje nebo zámku obrazovky. Na upraveném telefonu nestačí k otevření aplikace podvržená zpráva „úspěch“. Pokud vás zabezpečený hardware nedokáže ověřit, Wallet Watch zůstane zamčený.
+Zabezpečený hardware telefonu sám ověří otisk prstu, obličej nebo zámek obrazovky a teprve potom uvolní klíč, který otevírá vaše data, takže podvržená zpráva o „úspěchu“ na upraveném telefonu nestačí. Telefon také omezuje opakované chybné pokusy. Pokud odemykáte otiskem prstu a odeberete zámek obrazovky telefonu, Android tento klíč smaže a data už nepůjde otevřít.
 
 ### Co se stane se šifrováním, když svá data smažu?
 Smazání dat má dva kroky:
 1. Každá kopie zašifrovaných souborů se přepíše náhodnými bajty a poté smaže.
-2. Samotný šifrovací klíč se zničí.
+2. Datový klíč se nahradí novým.
 
 Úložiště telefonu může někdy uchovat staré fragmenty i po přepsání souboru. Jakmile je ale klíč pryč, žádný zbylý fragment už nikdy nelze dešifrovat. Pokud jste se rozhodli ponechat si nastavení, uloží se znovu pod zcela novým klíčem.
 
@@ -279,8 +279,8 @@ Smazání dat má dva kroky:
 ### Jak aplikaci zamknu?
 Wallet Watch se vždy otevírá zamčený. Při prvním použití zvolíte, jak ho budete odemykat:
 - **otiskem prstu nebo obličejem**, se zámkem obrazovky telefonu jako zálohou;
-- **kódem** jen pro Wallet Watch, o 4 až 8 číslicích (jednoduché kódy jako 1234 nejsou přijímány);
-- **gestem** jen pro Wallet Watch, které spojuje alespoň 4 body.
+- **kódem** jen pro Wallet Watch, o 6 až 8 číslicích (jednoduché kódy jako 123456 nejsou přijímány);
+- **gestem** jen pro Wallet Watch, které spojuje alespoň 6 bodů.
 
 Později to můžete změnit v **Nastavení → Zámek aplikace**. Nejprve budete požádáni o potvrzení, že jste to vy.
 
@@ -288,7 +288,7 @@ Později to můžete změnit v **Nastavení → Zámek aplikace**. Nejprve budet
 Jakmile aplikaci opustíte: přepnete do jiné aplikace, přejdete na domovskou obrazovku nebo vypnete obrazovku. Krátce zůstane odemčená, zatímco vybíráte soubory k importu nebo místo pro uložení exportu. Totéž platí, dokud je otevřený seznam pro sdílení. Když v přehledu použijete zpět, zobrazí se dotaz, zda chcete aplikaci **Ukončit**, nebo **Zamknout**, což ji ponechá otevřenou za zámkem.
 
 ### Co když někdo opakovaně hádá můj kód nebo gesto?
-Po 5 chybných pokusech následuje po každém dalším chybném pokusu čekání. První čekání trvá 30 sekund a každé další se zdvojnásobí, až na přibližně 32 minut. Změna hodin v telefonu čekání nezkrátí.
+Po 5 chybných pokusech následuje po každém dalším chybném pokusu čekání. První čekání trvá 30 sekund a každé další se zdvojnásobí, až na přibližně 32 minut. Změna hodin v telefonu čekání nezkrátí. Každý pokus navíc vyžaduje záměrnou práci navíc, takže hádání zůstává pomalé i pro toho, kdo obejde čekání.
 
 ### Zapomněl(a) jsem kód nebo gesto. Co teď?
 Klepněte na **Zapomněli jste kód?** nebo **Zapomněli jste gesto?** na zamykací obrazovce:

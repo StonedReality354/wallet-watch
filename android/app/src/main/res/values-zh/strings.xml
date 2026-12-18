@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">确认以完成设置</string>
     <string name="create_code">创建密码</string>
     <string name="draw_new_pattern">绘制新图案</string>
-    <string name="code_hint">使用 4 到 8 位数字。避免 1234 这类简单密码。</string>
-    <string name="pattern_hint">至少连接 4 个点。</string>
+    <string name="code_hint">使用 6 到 8 位数字。避免 123456 这类简单密码。</string>
+    <string name="pattern_hint">至少连接 6 个点。</string>
     <string name="weak_code">该密码太容易被猜到。请换一个。</string>
     <string name="enter_again">再次输入</string>
     <string name="draw_again">再次绘制</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">使用手机的生物识别，屏幕锁作为备用</string>
     <string name="opt_bio_off">请先在手机设置中添加指纹或面部</string>
     <string name="opt_code">密码</string>
-    <string name="opt_code_desc">仅用于此应用的 4 到 8 位数字密码</string>
+    <string name="opt_code_desc">仅用于此应用的 6 到 8 位数字密码</string>
     <string name="opt_pattern">图案</string>
-    <string name="opt_pattern_desc">连接至少 4 个点，仅用于此应用</string>
+    <string name="opt_pattern_desc">连接至少 6 个点，仅用于此应用</string>
     <string name="in_use">使用中</string>
-    <string name="connect_4">至少连接 4 个点</string>
+    <string name="connect_min">至少连接 6 个点</string>
     <string name="key_delete">删除</string>
     <string name="key_done">完成</string>
     <string name="key_ok">确定</string>
-    <string name="min_digits">请至少输入 4 位数字</string>
-    <string name="pattern_grid">图案网格。至少连接 4 个点。</string>
+    <string name="min_digits">请至少输入 6 位数字</string>
+    <string name="pattern_grid">图案网格。至少连接 6 个点。</string>
     <plurals name="digits_entered">
         <item quantity="other">已输入 %d 位数字</item>
     </plurals>
@@ -85,4 +85,7 @@
     <plurals name="wrong_pattern_left">
         <item quantity="other">图案错误。再错 %d 次后需要等待。</item>
     </plurals>
+    <string name="longer_needed">为了更好地保护你的数据，密码和图案现在至少需要 6 位数字或 6 个点。请设置新的密码或图案以继续。</string>
+    <string name="key_lost_title">无法打开你的数据</string>
+    <string name="key_lost">Android 已删除保护你数据的密钥，移除手机屏幕锁时就会这样。请清除数据并重新开始，以继续使用 Wallet Watch。</string>
 </resources>

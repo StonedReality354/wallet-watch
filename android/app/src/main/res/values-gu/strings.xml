@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">પૂર્ણ કરવા માટે પુષ્ટિ કરો</string>
     <string name="create_code">કોડ બનાવો</string>
     <string name="draw_new_pattern">નવી પૅટર્ન દોરો</string>
-    <string name="code_hint">4 થી 8 અંક વાપરો. 1234 જેવા સરળ કોડ ટાળો.</string>
-    <string name="pattern_hint">ઓછામાં ઓછાં 4 ટપકાં જોડો.</string>
+    <string name="code_hint">6 થી 8 અંક વાપરો. 123456 જેવા સરળ કોડ ટાળો.</string>
+    <string name="pattern_hint">ઓછામાં ઓછાં 6 ટપકાં જોડો.</string>
     <string name="weak_code">એ કોડ ધારી લેવો બહુ સરળ છે. બીજો અજમાવો.</string>
     <string name="enter_again">તે ફરી દાખલ કરો</string>
     <string name="draw_again">તે ફરી દોરો</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">તમારા ફોનનું બાયોમેટ્રિક્સ, સ્ક્રીન લૉક બૅકઅપ તરીકે</string>
     <string name="opt_bio_off">પહેલાં તમારા ફોનનાં સેટિંગ્સમાં ફિંગરપ્રિન્ટ કે ચહેરો ઉમેરો</string>
     <string name="opt_code">કોડ</string>
-    <string name="opt_code_desc">ફક્ત આ ઍપ માટે 4 થી 8 અંકનો કોડ</string>
+    <string name="opt_code_desc">ફક્ત આ ઍપ માટે 6 થી 8 અંકનો કોડ</string>
     <string name="opt_pattern">પૅટર્ન</string>
-    <string name="opt_pattern_desc">ઓછામાં ઓછાં 4 ટપકાં જોડો, ફક્ત આ ઍપ માટે</string>
+    <string name="opt_pattern_desc">ઓછામાં ઓછાં 6 ટપકાં જોડો, ફક્ત આ ઍપ માટે</string>
     <string name="in_use">ઉપયોગમાં</string>
-    <string name="connect_4">ઓછામાં ઓછાં 4 ટપકાં જોડો</string>
+    <string name="connect_min">ઓછામાં ઓછાં 6 ટપકાં જોડો</string>
     <string name="key_delete">ડિલીટ કરો</string>
     <string name="key_done">થઈ ગયું</string>
     <string name="key_ok">ઠીક છે</string>
-    <string name="min_digits">ઓછામાં ઓછા 4 અંક દાખલ કરો</string>
-    <string name="pattern_grid">પૅટર્ન ગ્રિડ. ઓછામાં ઓછાં 4 ટપકાં જોડો.</string>
+    <string name="min_digits">ઓછામાં ઓછા 6 અંક દાખલ કરો</string>
+    <string name="pattern_grid">પૅટર્ન ગ્રિડ. ઓછામાં ઓછાં 6 ટપકાં જોડો.</string>
     <plurals name="digits_entered">
         <item quantity="one">દાખલ કરેલા અંક: %d</item>
         <item quantity="other">દાખલ કરેલા અંક: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">ખોટી પૅટર્ન. રાહ જોવી પડે તે પહેલાં બાકી પ્રયાસો: %d</item>
         <item quantity="other">ખોટી પૅટર્ન. રાહ જોવી પડે તે પહેલાં બાકી પ્રયાસો: %d</item>
     </plurals>
+    <string name="longer_needed">તમારા ડેટાને વધુ સારી રીતે સુરક્ષિત રાખવા માટે કોડ અને પૅટર્નમાં હવે ઓછામાં ઓછા 6 અંક અથવા ટપકાં જોઈએ. ચાલુ રાખવા માટે નવું પસંદ કરો.</string>
+    <string name="key_lost_title">તમારો ડેટા ખોલી શકાતો નથી</string>
+    <string name="key_lost">તમારા ડેટાનું રક્ષણ કરતી કી Android એ ભૂંસી નાખી છે. ફોનનું સ્ક્રીન લૉક દૂર કરવાથી આવું થાય છે. Wallet Watch વાપરવાનું ચાલુ રાખવા માટે તમારો ડેટા ભૂંસીને ફરી શરૂ કરો.</string>
 </resources>

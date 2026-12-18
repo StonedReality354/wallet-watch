@@ -1,10 +1,11 @@
 # Puts the questions and answers into the FAQ page of index.html (the #faqbody block), one block per language:
-# FAQ.md is English, faq\<language code>.md holds each translation. The app shows the block for the chosen language.
+# FAQ.md is UK English, faq\<language code>.md holds each translation, and US English is FAQ.md with the page's US_SP spellings.
+# The app shows the block for the chosen language.
 # Each "## " heading becomes a collapsible section showing its question count, each "### " a collapsible question;
 # lists, tables and **bold** are kept. Run it after editing any of the files, then build as usual.
 param([string]$Page = (Join-Path $PSScriptRoot '..\index.html'))
 $root = Join-Path $PSScriptRoot '..'
-$langs = 'en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'sv', 'ar', 'hi', 'zh', 'bn', 'ru', 'ur', 'id', 'ja', 'mr', 'te', 'tr', 'ta', 'vi', 'ko', 'fa', 'sw', 'fil', 'ms', 'th', 'gu', 'pa', 'pl', 'uk', 'ro', 'el', 'hu', 'cs', 'he', 'da', 'fi', 'nb'
+$langs = 'en', 'en-US', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'sv', 'ar', 'hi', 'zh', 'bn', 'ru', 'ur', 'id', 'ja', 'mr', 'te', 'tr', 'ta', 'vi', 'ko', 'fa', 'sw', 'fil', 'ms', 'th', 'gu', 'pa', 'pl', 'uk', 'ro', 'el', 'hu', 'cs', 'he', 'da', 'fi', 'nb'
 function Format-Inline([string]$s) {
   $s = $s.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;')
   [regex]::Replace($s, '\*\*(.+?)\*\*', '<strong>$1</strong>')
@@ -46,10 +47,16 @@ function Close-Sec {
 }
 $all = New-Object Text.StringBuilder
 $report = @(); $counts = [ordered]@{}
+if ([IO.File]::ReadAllText($Page, [Text.Encoding]::UTF8) -notmatch 'const US_SP=\{([^}]+)\}') { throw 'US_SP was not found in the page.' }
+$usSp = @{}; foreach ($m in [regex]::Matches($Matches[1], "(\w+):'(\w+)'")) { $usSp[$m.Groups[1].Value] = $m.Groups[2].Value }
+function ConvertTo-UsEnglish([string]$s) {
+  [regex]::Replace($s, '[A-Za-z]+', { param($m) $w = $m.Value; $u = $usSp[$w.ToLowerInvariant()]; if (-not $u) { $w } elseif ($w[0] -cne [char]::ToLowerInvariant($w[0])) { [string][char]::ToUpperInvariant($u[0]) + $u.Substring(1) } else { $u } })
+}
 foreach ($lang in $langs) {
-  $file = if ($lang -eq 'en') { Join-Path $root 'FAQ.md' } else { Join-Path $root "faq\$lang.md" }
+  $file = if ($lang -in 'en', 'en-US') { Join-Path $root 'FAQ.md' } else { Join-Path $root "faq\$lang.md" }
   if (-not (Test-Path $file)) { Write-Warning "No FAQ for '$lang' ($file); that language will show the English one."; continue }
   $lines = [IO.File]::ReadAllLines($file, [Text.Encoding]::UTF8)
+  if ($lang -eq 'en-US') { $lines = @($lines | ForEach-Object { ConvertTo-UsEnglish $_ }) }
   $sb = New-Object Text.StringBuilder
   $inSec = $false; $secAt = 0; $qCount = 0; $inQ = $false; $para = @(); $list = $null; $table = @()
   foreach ($l in $lines) {

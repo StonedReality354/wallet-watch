@@ -246,29 +246,29 @@ Sim. Tudo o que o Wallet Watch guarda é encriptado antes de ser escrito no arma
 
 ### Como são encriptados?
 - **O algoritmo:** AES-256-GCM, uma norma muito utilizada. O AES-256 mantém os dados em segredo. O GCM deteta também se o ficheiro guardado foi adulterado, para que os dados alterados sejam recusados em vez de carregados.
-- **A chave:** uma chave de 256 bits criada no seu telemóvel pelo armazenamento de chaves do Android (Android Keystore).
-  - A chave nunca sai do armazenamento de chaves, por isso nem o Wallet Watch vê a própria chave; só pode pedir ao armazenamento de chaves que encripte ou desencripte.
-  - Na maioria dos telemóveis, o armazenamento de chaves é suportado por hardware seguro, separado do resto do sistema.
-  - A chave só funciona enquanto o telemóvel está desbloqueado. Com o telemóvel bloqueado, os dados não podem ser desencriptados, nem pelo Wallet Watch.
+- **A chave:** uma chave de dados aleatória de 256 bits, criada no seu telemóvel quando configura o bloqueio da app.
+  - Nunca é guardada tal como é. Fica bloqueada pelo seu código ou padrão e pelo bloqueio de ecrã do telemóvel, e só está em memória enquanto a app está desbloqueada.
+  - Esses bloqueios usam chaves guardadas no armazenamento de chaves do Android (Android Keystore), que na maioria dos telemóveis é suportado por hardware seguro, separado do resto do sistema.
+  - O bloqueio por código só funciona enquanto o telemóvel está desbloqueado. Com o telemóvel bloqueado, os dados não podem ser desencriptados, nem pelo Wallet Watch.
 - **Um novo valor aleatório em cada gravação:** cada gravação é encriptada com um novo valor aleatório, por isso guardar os mesmos dados duas vezes nunca produz o mesmo ficheiro encriptado.
 
 ### Alguém poderia ler os meus dados se copiasse os ficheiros do meu telemóvel?
-Não. Obteria apenas dados encriptados. Sem a chave, que não pode ser retirada do armazenamento de chaves do telemóvel, não podem ser desencriptados.
+Não. Só obteria dados encriptados. Sem o seu código, padrão ou bloqueio de ecrã, e sem chaves que não podem ser retiradas do armazenamento de chaves do telemóvel, não podem ser desencriptados.
 
 ### O meu código ou padrão da app é guardado?
-Nunca. O Wallet Watch guarda apenas uma impressão de sentido único, a partir da qual não é possível recuperar o original:
-- primeiro, o código ou o padrão passa pelo PBKDF2-SHA256 com um sal aleatório (60 000 iterações), o que torna as tentativas de adivinhar lentas;
+Nunca. Em vez disso, é ele que bloqueia a chave de dados:
+- o código ou padrão passa primeiro por PBKDF2-SHA256 com um sal aleatório, ajustado para que cada tentativa demore cerca de 0,7 segundos no seu telemóvel, o que torna lento adivinhar;
 - depois, o resultado é selado com HMAC-SHA256, usando uma segunda chave que fica no armazenamento de chaves do Android e não pode ser exportada.
 
-Assim, nem uma cópia da impressão guardada serve para adivinhar o código noutro dispositivo.
+A chave de dados fica bloqueada com esse resultado. Por isso, só se pode adivinhar no seu telemóvel, uma tentativa lenta de cada vez, e sem o código ou padrão certo a chave de dados não pode ser recuperada, nem por alguém com controlo total do telemóvel.
 
 ### Como se mantém seguro o desbloqueio por impressão digital ou rosto?
-Cada desbloqueio é confirmado pelo hardware seguro do telemóvel. Cada pedido liberta uma chave de utilização única que só uma verificação real de impressão digital, rosto ou bloqueio de ecrã consegue desbloquear. Simular uma mensagem de «sucesso» num telemóvel adulterado não chega para abrir a app. Se o hardware seguro não conseguir verificá-lo, o Wallet Watch continua bloqueado.
+O hardware seguro do telemóvel verifica ele próprio a sua impressão digital, rosto ou bloqueio de ecrã, e só então liberta a chave que abre os seus dados, por isso simular uma mensagem de "sucesso" num telemóvel adulterado não chega. O telemóvel também limita tentativas erradas repetidas. Se usar o desbloqueio por impressão digital e remover o bloqueio de ecrã do telemóvel, o Android apaga essa chave e os dados deixam de poder ser abertos.
 
 ### O que acontece à encriptação quando apago os meus dados?
 Apagar os seus dados tem dois passos:
 1. Cada cópia dos ficheiros encriptados é substituída por bytes aleatórios e depois apagada.
-2. A própria chave de encriptação é destruída.
+2. A chave de dados é substituída por uma nova.
 
 O armazenamento do telemóvel pode por vezes guardar fragmentos antigos depois de um ficheiro ser substituído. No entanto, depois de a chave ser destruída, nenhum fragmento que reste pode alguma vez ser desencriptado. Se escolheu manter as suas definições, estas voltam a ser guardadas com uma chave totalmente nova.
 
@@ -279,8 +279,8 @@ O armazenamento do telemóvel pode por vezes guardar fragmentos antigos depois d
 ### Como bloqueio a app?
 O Wallet Watch abre sempre bloqueado. Na primeira utilização, escolhe como o desbloquear:
 - **Impressão digital ou rosto**, com o bloqueio de ecrã do telemóvel como alternativa;
-- **Um código** só para o Wallet Watch, de 4 a 8 algarismos (códigos fáceis como 1234 são recusados);
-- **Um padrão** só para o Wallet Watch, ligando pelo menos 4 pontos.
+- **Um código** só para o Wallet Watch, de 6 a 8 algarismos (códigos fáceis como 123456 são recusados);
+- **Um padrão** só para o Wallet Watch, ligando pelo menos 6 pontos.
 
 Pode mudar isto mais tarde em **Definições → Bloqueio da app**. Antes, ser-lhe-á pedido que confirme que é você.
 
@@ -288,7 +288,7 @@ Pode mudar isto mais tarde em **Definições → Bloqueio da app**. Antes, ser-l
 Assim que sai da app: ao mudar de app, ao ir para o ecrã principal ou ao desligar o ecrã. Fica desbloqueado por um breve momento enquanto escolhe ficheiros para importar ou onde guardar uma exportação. O mesmo acontece enquanto a lista de partilha está aberta. Quando usa Voltar no painel, é-lhe perguntado se quer **Sair** da app ou **Bloquear**, o que a mantém aberta atrás do bloqueio.
 
 ### E se alguém continuar a tentar adivinhar o meu código ou padrão?
-Após 5 tentativas erradas, cada novo erro obriga a esperar. A primeira espera é de 30 segundos e cada uma das seguintes duplica, até cerca de 32 minutos. Mudar a hora do telemóvel não encurta a espera.
+Após 5 tentativas erradas, cada novo erro obriga a esperar. A primeira espera é de 30 segundos e cada uma das seguintes duplica, até cerca de 32 minutos. Mudar a hora do telemóvel não encurta a espera. Cada tentativa exige também trabalho extra propositado, por isso adivinhar continua lento mesmo para quem contorne as esperas.
 
 ### Esqueci-me do código ou do padrão. E agora?
 Toque em **Esqueceu-se do código?** ou **Esqueceu-se do padrão?** no ecrã de bloqueio:

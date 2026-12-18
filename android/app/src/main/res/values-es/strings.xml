@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Confirma para terminar</string>
     <string name="create_code">Crea un código</string>
     <string name="draw_new_pattern">Dibuja un patrón nuevo</string>
-    <string name="code_hint">Usa de 4 a 8 cifras. Evita los fáciles como 1234.</string>
-    <string name="pattern_hint">Une al menos 4 puntos.</string>
+    <string name="code_hint">Usa de 6 a 8 cifras. Evita los fáciles como 123456.</string>
+    <string name="pattern_hint">Une al menos 6 puntos.</string>
     <string name="weak_code">Ese código es demasiado fácil de adivinar. Prueba otro.</string>
     <string name="enter_again">Introdúcelo otra vez</string>
     <string name="draw_again">Dibújalo otra vez</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">La biometría del teléfono, con su bloqueo de pantalla como respaldo</string>
     <string name="opt_bio_off">Primero añade una huella o tu cara en los ajustes del teléfono</string>
     <string name="opt_code">Código</string>
-    <string name="opt_code_desc">Un código de 4 a 8 cifras solo para esta app</string>
+    <string name="opt_code_desc">Un código de 6 a 8 cifras solo para esta app</string>
     <string name="opt_pattern">Patrón</string>
-    <string name="opt_pattern_desc">Une al menos 4 puntos, solo para esta app</string>
+    <string name="opt_pattern_desc">Une al menos 6 puntos, solo para esta app</string>
     <string name="in_use">En uso</string>
-    <string name="connect_4">Une al menos 4 puntos</string>
+    <string name="connect_min">Une al menos 6 puntos</string>
     <string name="key_delete">Borrar</string>
     <string name="key_done">Listo</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Introduce al menos 4 cifras</string>
-    <string name="pattern_grid">Cuadrícula de patrón. Une al menos 4 puntos.</string>
+    <string name="min_digits">Introduce al menos 6 cifras</string>
+    <string name="pattern_grid">Cuadrícula de patrón. Une al menos 6 puntos.</string>
     <plurals name="digits_entered">
         <item quantity="one">%d cifra introducida</item>
         <item quantity="many">%d cifras introducidas</item>
@@ -91,4 +91,7 @@
         <item quantity="many">Patrón incorrecto. Te quedan %d intentos antes de esperar.</item>
         <item quantity="other">Patrón incorrecto. Te quedan %d intentos antes de esperar.</item>
     </plurals>
+    <string name="longer_needed">Los códigos y patrones ahora necesitan al menos 6 cifras o puntos para proteger mejor tus datos. Elige uno nuevo para continuar.</string>
+    <string name="key_lost_title">No se pueden abrir tus datos</string>
+    <string name="key_lost">Android borró la clave que protege tus datos, algo que ocurre al quitar el bloqueo de pantalla del teléfono. Borra tus datos y empieza de nuevo para seguir usando Wallet Watch.</string>
 </resources>

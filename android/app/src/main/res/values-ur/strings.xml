@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">مکمل کرنے کے لیے تصدیق کریں</string>
     <string name="create_code">کوڈ بنائیں</string>
     <string name="draw_new_pattern">نیا پیٹرن بنائیں</string>
-    <string name="code_hint">4 سے 8 ہندسے استعمال کریں۔ 1234 جیسے آسان کوڈ سے بچیں۔</string>
-    <string name="pattern_hint">کم از کم 4 نقطے جوڑیں۔</string>
+    <string name="code_hint">6 سے 8 ہندسے استعمال کریں۔ 123456 جیسے آسان کوڈ سے بچیں۔</string>
+    <string name="pattern_hint">کم از کم 6 نقطے جوڑیں۔</string>
     <string name="weak_code">اس کوڈ کا اندازہ لگانا بہت آسان ہے۔ کوئی اور آزمائیں۔</string>
     <string name="enter_again">اسے دوبارہ درج کریں</string>
     <string name="draw_again">اسے دوبارہ بنائیں</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">آپ کے فون کی بایومیٹرکس، اسکرین لاک بطور بیک اپ</string>
     <string name="opt_bio_off">پہلے اپنے فون کی ترتیبات میں فنگر پرنٹ یا چہرہ شامل کریں</string>
     <string name="opt_code">کوڈ</string>
-    <string name="opt_code_desc">صرف اس ایپ کے لیے 4 سے 8 ہندسوں کا کوڈ</string>
+    <string name="opt_code_desc">صرف اس ایپ کے لیے 6 سے 8 ہندسوں کا کوڈ</string>
     <string name="opt_pattern">پیٹرن</string>
-    <string name="opt_pattern_desc">کم از کم 4 نقطے جوڑیں، صرف اس ایپ کے لیے</string>
+    <string name="opt_pattern_desc">کم از کم 6 نقطے جوڑیں، صرف اس ایپ کے لیے</string>
     <string name="in_use">استعمال میں</string>
-    <string name="connect_4">کم از کم 4 نقطے جوڑیں</string>
+    <string name="connect_min">کم از کم 6 نقطے جوڑیں</string>
     <string name="key_delete">حذف کریں</string>
     <string name="key_done">ہو گیا</string>
     <string name="key_ok">ٹھیک ہے</string>
-    <string name="min_digits">کم از کم 4 ہندسے درج کریں</string>
-    <string name="pattern_grid">پیٹرن گرڈ۔ کم از کم 4 نقطے جوڑیں۔</string>
+    <string name="min_digits">کم از کم 6 ہندسے درج کریں</string>
+    <string name="pattern_grid">پیٹرن گرڈ۔ کم از کم 6 نقطے جوڑیں۔</string>
     <plurals name="digits_entered">
         <item quantity="one">درج کیے گئے ہندسے: %d</item>
         <item quantity="other">درج کیے گئے ہندسے: %d</item>
@@ -88,4 +88,7 @@
         <item quantity="one">غلط پیٹرن۔ انتظار سے پہلے باقی کوششیں: %d</item>
         <item quantity="other">غلط پیٹرن۔ انتظار سے پہلے باقی کوششیں: %d</item>
     </plurals>
+    <string name="longer_needed">آپ کے ڈیٹا کی بہتر حفاظت کے لیے اب کوڈ اور پیٹرن میں کم از کم 6 ہندسے یا نقطے ضروری ہیں۔ جاری رکھنے کے لیے نیا منتخب کریں۔</string>
+    <string name="key_lost_title">آپ کا ڈیٹا نہیں کھل سکتا</string>
+    <string name="key_lost">Android نے وہ کلید مٹا دی جو آپ کے ڈیٹا کی حفاظت کرتی ہے، ایسا فون کا اسکرین لاک ہٹانے پر ہوتا ہے۔ Wallet Watch استعمال کرتے رہنے کے لیے اپنا ڈیٹا مٹائیں اور دوبارہ شروع کریں۔</string>
 </resources>

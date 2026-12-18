@@ -41,8 +41,8 @@
     <string name="bio_setup_sub">Xác nhận để hoàn tất</string>
     <string name="create_code">Tạo mã</string>
     <string name="draw_new_pattern">Vẽ hình mở khóa mới</string>
-    <string name="code_hint">Dùng 4 đến 8 chữ số. Tránh các mã dễ đoán như 1234.</string>
-    <string name="pattern_hint">Nối ít nhất 4 điểm.</string>
+    <string name="code_hint">Dùng 6 đến 8 chữ số. Tránh các mã dễ đoán như 123456.</string>
+    <string name="pattern_hint">Nối ít nhất 6 điểm.</string>
     <string name="weak_code">Mã đó quá dễ đoán. Hãy thử mã khác.</string>
     <string name="enter_again">Nhập lại</string>
     <string name="draw_again">Vẽ lại</string>
@@ -66,16 +66,16 @@
     <string name="opt_bio_desc">Sinh trắc học của điện thoại, khóa màn hình làm dự phòng</string>
     <string name="opt_bio_off">Hãy thêm vân tay hoặc khuôn mặt trong cài đặt điện thoại trước</string>
     <string name="opt_code">Mã</string>
-    <string name="opt_code_desc">Mã 4 đến 8 chữ số riêng cho ứng dụng này</string>
+    <string name="opt_code_desc">Mã 6 đến 8 chữ số riêng cho ứng dụng này</string>
     <string name="opt_pattern">Hình mở khóa</string>
-    <string name="opt_pattern_desc">Nối ít nhất 4 điểm, riêng cho ứng dụng này</string>
+    <string name="opt_pattern_desc">Nối ít nhất 6 điểm, riêng cho ứng dụng này</string>
     <string name="in_use">Đang dùng</string>
-    <string name="connect_4">Nối ít nhất 4 điểm</string>
+    <string name="connect_min">Nối ít nhất 6 điểm</string>
     <string name="key_delete">Xóa</string>
     <string name="key_done">Xong</string>
     <string name="key_ok">OK</string>
-    <string name="min_digits">Nhập ít nhất 4 chữ số</string>
-    <string name="pattern_grid">Lưới hình mở khóa. Nối ít nhất 4 điểm.</string>
+    <string name="min_digits">Nhập ít nhất 6 chữ số</string>
+    <string name="pattern_grid">Lưới hình mở khóa. Nối ít nhất 6 điểm.</string>
     <plurals name="digits_entered">
         <item quantity="other">Đã nhập %d chữ số</item>
     </plurals>
@@ -85,4 +85,7 @@
     <plurals name="wrong_pattern_left">
         <item quantity="other">Sai hình mở khóa. Còn %d lần thử trước khi phải chờ.</item>
     </plurals>
+    <string name="longer_needed">Để bảo vệ dữ liệu tốt hơn, mã và hình mở khóa giờ cần ít nhất 6 chữ số hoặc 6 điểm. Hãy chọn mã mới để tiếp tục.</string>
+    <string name="key_lost_title">Không thể mở dữ liệu của bạn</string>
+    <string name="key_lost">Android đã xóa khóa bảo vệ dữ liệu của bạn, điều này xảy ra khi khóa màn hình của điện thoại bị gỡ bỏ. Hãy xóa dữ liệu và bắt đầu lại để tiếp tục dùng Wallet Watch.</string>
 </resources>

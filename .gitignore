@@ -16,3 +16,6 @@ local.properties
 # APK copies kept by tools/github-release.ps1, uploaded as GitHub releases
 releases/
 NEXT-CHANGES.md
+
+# reports written by tests/run-tests.ps1
+tests/results/
