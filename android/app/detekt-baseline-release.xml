@@ -1,0 +1,135 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:LockUi.kt:LockUi$fun showEntry: Entry</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$private fun check</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$private fun setupMethod</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity.AppUi$@JavascriptInterface fun shareFile</ID>
+    <ID>LargeClass:MainActivity.kt:MainActivity : AppCompatActivity</ID>
+    <ID>LongMethod:LockUi.kt:LockUi$fun showEntry: Entry</ID>
+    <ID>LongParameterList:LockUi.kt:LockUi$fun showChooser</ID>
+    <ID>LongParameterList:LockUi.kt:LockUi$fun showEntry: Entry</ID>
+    <ID>LoopWithTooManyJumpStatements:MainActivity.kt:MainActivity$for</ID>
+    <ID>MagicNumber:LockStore.kt:LockStore$12</ID>
+    <ID>MagicNumber:LockStore.kt:LockStore$128</ID>
+    <ID>MagicNumber:LockStore.kt:LockStore$2048</ID>
+    <ID>MagicNumber:LockStore.kt:LockStore$256</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$1.2f</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$10</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$12</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$15f</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$16</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$16f</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$2</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$24</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$24f</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$250</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$300</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$32</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$4</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$40</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$48</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$480</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$52</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$76</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi$8</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi.Entry$0.4f</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi.Entry$10</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi.Entry$50</ID>
+    <ID>MagicNumber:LockUi.kt:LockUi.Entry$700</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$0.6f</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$1.5f</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$1100</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$160</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$2</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$250</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$256</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$300</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$4</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$80</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$900</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity$96</ID>
+    <ID>MagicNumber:MainActivity.kt:MainActivity.&lt;no name provided&gt;$403</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$0.5f</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$14</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$200</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$255</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$3</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$3f</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$6</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$60</ID>
+    <ID>MagicNumber:PatternView.kt:PatternView$8</ID>
+    <ID>MagicNumber:SecureStore.kt:SecureStore.Companion$32</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$.</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$Cipher.getInstance(AES_TRANSFORM).apply { init(Cipher.DECRYPT_MODE, SecretKeySpec(k, "AES"), GCMParameterSpec(128, sealed, 0, 12)) }</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$Cipher.getInstance(AES_TRANSFORM).apply { init(Cipher.DECRYPT_MODE, slotKey(), GCMParameterSpec(128, sealed, 0, 12)) }</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$KeyGenParameterSpec.Builder(SCREEN_ALIAS, KeyProperties.PURPOSE_DECRYPT or KeyProperties.PURPOSE_ENCRYPT)</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$prefs.edit(commit = true) { putString(K_METHOD, BIOMETRIC).remove(K_SALT).remove(K_ROUNDS).remove(K_CODE).remove(K_HASH).clearLockout() }</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$putString(K_METHOD, method).putString(K_SALT, b64(salt)).putInt(K_ROUNDS, rounds).putString(K_CODE, b64(sealed))</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$val pub = KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(ks.getCertificate(SCREEN_ALIAS).publicKey.encoded))</ID>
+    <ID>MaxLineLength:LockStore.kt:LockStore$val valid = ks.containsAlias(SCREEN_ALIAS) &amp;&amp; try { decryptCipher(ks); true } catch (e: KeyPermanentlyInvalidatedException) { false }</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi$"⌫" -&gt; key(l, s(R.string.key_delete)) { if (e.code.isNotEmpty()) { e.code.setLength(e.code.length - 1); e.refreshDots() } }</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi$// Text, then the keypad or pattern, then links; on a short wide screen the keypad or pattern moves beside the text.</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi$if (e.code.length &lt; minLen) e.setStatus(s(R.string.min_digits), true) else onSubmit(e.code.toString())</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi$key(l, l) { val d = self?.text ?: return@key; if (e.code.length &lt; 8) { e.code.append(d); e.refreshDots() } }</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi$setOnClickListener { performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); e.beginInput(); action() }</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi$side.layoutParams = LinearLayout.LayoutParams(if (wide) -2 else -1, -2).apply { if (wide) marginStart = px(32) }</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi$val d = if (shuffle) (0..9).map { it.toString() }.toMutableList().also { it.shuffle(rng) } else labels.filter { it.length == 1 &amp;&amp; it[0].isDigit() }</ID>
+    <ID>MaxLineLength:LockUi.kt:LockUi.Entry$dots?.contentDescription = tr.resources.getQuantityString(R.plurals.digits_entered, code.length, code.length)</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$*</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$.</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$BiometricManager.from(this).canAuthenticate(BIOMETRIC_STRONG or DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime()</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$files</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$fill.layoutParams = fill.layoutParams.apply { width = ((160 * dp) * (a.animatedValue as Float)).toInt() }</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$if</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$listOf(s(R.string.cancel) to onCancel)</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$onOk = { key -&gt; setupMethod(target, key, onDone = { finishChange(true) }, onCancel = { finishChange(false) }) }</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$onOk = { lockStore.clearLockout(); pendingKey = SecureStore.newDataKey(); showChooser(firstRun = false) }</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$pm.setComponentEnabledSetting(entry(k), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$pm.setComponentEnabledSetting(entry(key), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$private</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$return try { p.authenticate(info.build(), BiometricPrompt.CryptoObject(cipher)); true } catch (e: Exception) { authInProgress = false; false }</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$runOnUiThread { if (ok) onUnlocked(key) else { toast(s(R.string.auth_unavailable)); showLockedMessage() } }</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$setupMethod(m, key, onDone = { pendingKey = null; onUnlocked(it) }, onCancel = { showChooser(firstRun) })</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$ui.showMessage(s(R.string.no_lock_title), s(R.string.no_lock), s(R.string.open_settings) to { openSecuritySettings() })</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$val bom16 = b.size &gt;= 2 &amp;&amp; ((b[0] == 0xFF.toByte() &amp;&amp; b[1] == 0xFE.toByte()) || (b[0] == 0xFE.toByte() &amp;&amp; b[1] == 0xFF.toByte()))</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity${ entry.fail(s(if (m == PATTERN) R.string.wrong_pattern else R.string.wrong_code)); startCountdown(entry) }</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity.&lt;no name provided&gt;$"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity.&lt;no name provided&gt;$"application/x-ofx"</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity.&lt;no name provided&gt;$if (secs &gt;= 60) s(R.string.time_min_sec, secs / 60, secs % 60) else s(R.string.time_sec, secs)</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity.AppUi$*</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity.Companion$val LANGS = setOf("en", "en-US", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi", "zh", "bn", "ru", "ur", "id", "ja", "mr", "te", "tr", "ta", "vi", "ko", "fa", "sw", "fil", "ms", "th", "gu", "pa", "pl", "uk", "ro", "el", "hu", "cs", "he", "da", "fi", "nb")</ID>
+    <ID>MaxLineLength:SecureStore.kt:SecureStore$private fun isOld</ID>
+    <ID>MaxLineLength:SecureStore.kt:SecureStore$val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.DECRYPT_MODE, key as SecretKey, GCMParameterSpec(128, bytes, 1, ivLen)) }</ID>
+    <ID>MaxLineLength:SecureStore.kt:SecureStore$val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, SecretKeySpec(key ?: return false, "AES")) }</ID>
+    <ID>MaxLineLength:SecureStore.kt:SecureStore$val key = (KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }.getEntry(OLD_ALIAS, null) as KeyStore.SecretKeyEntry).secretKey</ID>
+    <ID>NoNameShadowing:LockUi.kt:LockUi$b</ID>
+    <ID>ReturnCount:LockStore.kt:LockStore$@Synchronized fun lockoutRemainingMs: Long</ID>
+    <ID>ReturnCount:PatternView.kt:PatternView$@SuppressLint("ClickableViewAccessibility") override fun onTouchEvent: Boolean</ID>
+    <ID>ReturnCount:SecureStore.kt:SecureStore$@JavascriptInterface @Synchronized fun load: String</ID>
+    <ID>SwallowedException:LockStore.kt:LockStore$e: AEADBadTagException</ID>
+    <ID>SwallowedException:LockStore.kt:LockStore$e: Exception</ID>
+    <ID>SwallowedException:LockStore.kt:LockStore$e: KeyPermanentlyInvalidatedException</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity$e: CharacterCodingException</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity$e: Exception</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity$e: FileTooLarge</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity$e: KeyPermanentlyInvalidatedException</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity.&lt;no name provided&gt;$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity.AppUi$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity.AppUi$e: Exception</ID>
+    <ID>SwallowedException:MainActivity.kt:MainActivity.AppUi$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:SecureStore.kt:SecureStore$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LockStore.kt:LockStore$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt:MainActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt:MainActivity.AppUi$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SecureStore.kt:SecureStore$e: Exception</ID>
+    <ID>TooManyFunctions:LockStore.kt:LockStore</ID>
+    <ID>TooManyFunctions:LockUi.kt:LockUi</ID>
+    <ID>TooManyFunctions:MainActivity.kt:MainActivity : AppCompatActivity</ID>
+    <ID>TooManyFunctions:MainActivity.kt:MainActivity$AppUi</ID>
+    <ID>TooManyFunctions:SecureStore.kt:SecureStore</ID>
+  </CurrentIssues>
+</SmellBaseline>

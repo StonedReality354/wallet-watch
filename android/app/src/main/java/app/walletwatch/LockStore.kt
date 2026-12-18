@@ -99,8 +99,9 @@ class LockStore(context: Context) {
     fun unlock(secret: String): ByteArray? = synchronized(verifying) {
         if (lockoutRemainingMs() > 0) return null
         val salt = prefs.getString(K_SALT, null)?.let(::unb64) ?: return null
-        val result: ByteArray? = if (legacy) {
-            val hash = unb64(prefs.getString(K_HASH, null)!!)
+        val oldHash = prefs.getString(K_HASH, null)
+        val result: ByteArray? = if (oldHash != null) {
+            val hash = unb64(oldHash)
             if (MessageDigest.isEqual(derive(secret, salt, LEGACY_ROUNDS), hash)) LEGACY_OK else null
         } else {
             val sealed = prefs.getString(K_CODE, null)?.let(::unb64) ?: return null
@@ -160,7 +161,7 @@ class LockStore(context: Context) {
 
     /** The data key, from a cipher the system prompt has authorised. */
     fun openScreenCopy(cipher: Cipher): ByteArray? = try {
-        cipher.doFinal(unb64(prefs.getString(K_SCREEN, null)!!))
+        prefs.getString(K_SCREEN, null)?.let { cipher.doFinal(unb64(it)) }
     } catch (e: Exception) { null }
 
     /** Clears waits after the phone's own screen lock proved who the user is. */

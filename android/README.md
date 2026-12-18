@@ -12,7 +12,7 @@ Wallet Watch as a private, offline Android app. It runs on Android 11 or newer a
 | Code and pattern | Never stored. The code or pattern itself, with a key that can't leave the phone's Keystore, unlocks the data key, through deliberately slow key stretching (about 0.7 seconds a try). The code keypad can shuffle its digits each time it appears (Settings → App lock). Repeated wrong tries bring waits of up to about 32 minutes, timed so that changing the phone's clock doesn't shorten them. |
 | Hidden from screenshots | `FLAG_SECURE` blocks screenshots and screen recording, and blanks the app in the recent-apps view. |
 | No backups | Cloud backup and phone-to-phone transfer are turned off, so the data can't leave in a backup. |
-| Locked-down web view | Only the bundled page can load. Navigation to other pages, file access and content access are blocked. Picked files are read by the app's own code and passed to the page. Web debugging is turned off in release builds. Release builds are shrunk with R8. |
+| Locked-down web view | Only the bundled page can load. Navigation to other pages, file access and content access are blocked. Picked files are read by the app's own code and passed to the page. Web debugging is turned off in release builds. Release builds are shrunk with R8, which also removes every call that writes to the system log, including those inside libraries. |
 | Sharing files | Only when you tap Share to an app. The file is written to a private cache folder and offered through the app's own FileProvider, with read access for the app you pick only. The folder is emptied before each share and when the app starts. The app stays unlocked while the share list is open, for up to two minutes, like the file picker. |
 
 ## Build and install

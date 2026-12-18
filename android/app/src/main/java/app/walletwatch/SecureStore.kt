@@ -54,13 +54,14 @@ class SecureStore(
     }
 
     /** "" when nothing is saved, null when the file is there but can't be decrypted. */
-    private fun read(file: AtomicFile): String? = try {
+    private fun read(file: AtomicFile, key: ByteArray? = dataKey()): String? = try {
         if (!file.baseFile.exists()) "" else {
             val bytes = file.readFully()
             if (bytes[0] == MAGIC.toByte()) {
                 val ivLen = bytes[1].toInt()
+                val k = key ?: return null
                 val cipher = Cipher.getInstance(TRANSFORM).apply {
-                    init(Cipher.DECRYPT_MODE, SecretKeySpec(dataKey()!!, "AES"), GCMParameterSpec(128, bytes, 2, ivLen))
+                    init(Cipher.DECRYPT_MODE, SecretKeySpec(k, "AES"), GCMParameterSpec(128, bytes, 2, ivLen))
                 }
                 String(cipher.doFinal(bytes, 2 + ivLen, bytes.size - 2 - ivLen), Charsets.UTF_8)
             } else readOld(bytes)
@@ -113,7 +114,8 @@ class SecureStore(
     @JavascriptInterface @Synchronized
     fun load(): String {
         if (!isUnlocked()) return ""
-        val text = read(dataFile)
+        val key = dataKey() ?: return "" // locked meanwhile, which isn't an unreadable file
+        val text = read(dataFile, key)
         dataUnreadable = text == null
         return text ?: UNREADABLE
     }

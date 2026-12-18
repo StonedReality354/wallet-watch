@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    id("dev.detekt")
 }
 
 // The version lives in ../version.properties, which the web build reads too, so the page and the APK agree.
@@ -68,7 +69,13 @@ base { archivesName.set("Wallet-Watch-v$appVersionName") }
 dependencies {
     implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.activity:activity-ktx:1.13.0")
+    implementation("androidx.activity:activity-ktx:1.13.1")
     implementation("androidx.biometric:biometric:1.4.0")
     implementation("androidx.webkit:webkit:1.18.0")
+}
+
+// ./gradlew :app:detektRelease runs Kotlin static analysis with type resolution; findings already present are kept in detekt-baseline-release.xml.
+detekt {
+    buildUponDefaultConfig = true
+    baseline = file("detekt-baseline.xml")
 }

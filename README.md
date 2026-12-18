@@ -91,6 +91,8 @@ powershell -ExecutionPolicy Bypass -File android\sync-web.ps1
 
 `sync-web.ps1` builds the page (embedding pdf.js and the flag images from [vendor](vendor)), hardens it for offline use and copies it into the app. The APK is written to `android/app/build/outputs/apk/`.
 
+Code checks, none of which runs during a normal build: `.\android\gradlew.bat -p android lintRelease :app:detektRelease` (Android lint and detekt, a Kotlin code analyser; detekt reports only findings not already in `android/app/detekt-baseline-release.xml`), `dependencyUpdates` (newer library and plugin releases) and `dependencyCheckAggregate` (known vulnerabilities in the app's libraries).
+
 ## FAQ text
 
 The FAQ's English text is in [FAQ.md](FAQ.md) and its translations are in [faq](faq), one file per language. After changing any of them, run this to put them into the page; it checks that every language has the same questions and sections:

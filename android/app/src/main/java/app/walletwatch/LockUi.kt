@@ -147,7 +147,6 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
     // ---------- code / pattern entry ----------
 
     inner class Entry internal constructor(
-        private val minLen: Int,
         private val dotsLen: Int,
         private val status: TextView,
         private val dots: TextView?,
@@ -232,7 +231,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
             pv.contentDescription = s(R.string.pattern_grid)
             side.addView(pv, LinearLayout.LayoutParams(-1, -2).apply { topMargin = px(8) })
             pattern = pv
-            e = Entry(minLen, dotsLen, status, null, pv, emptyList()); entry = e
+            e = Entry(dotsLen, status, null, pv, emptyList()); entry = e
         } else {
             val dots = TextView(ctx).apply {
                 textSize = 26f; setTextColor(ROSE); gravity = Gravity.CENTER; letterSpacing = 0.35f
@@ -268,7 +267,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
                 })
             }
             side.addView(grid, LinearLayout.LayoutParams(-2, -2).apply { topMargin = px(8) })
-            e = Entry(minLen, dotsLen, status, dots, null, keys); entry = e
+            e = Entry(dotsLen, status, dots, null, keys); entry = e
             val deal = {
                 val d = if (shuffle) (0..9).map { it.toString() }.toMutableList().also { it.shuffle(rng) } else labels.filter { it.length == 1 && it[0].isDigit() }
                 digitKeys.forEachIndexed { i, b -> b.text = d[i]; b.contentDescription = d[i] }
