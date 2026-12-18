@@ -184,11 +184,11 @@ A Beállításokat az irányítópult tetején lévő menü (három pont) fogask
 | **Felület mérete** | Szöveg, grafikonok és gombok Kicsi, Alapértelmezett, Nagy vagy Nagyon nagy méretben. |
 | **Irányítópult elrendezése** | Mozgasd a szakaszokat fel vagy le, rejtsd el, amelyeket nem használsz, vagy válaszd a **Sorrend visszaállítása** lehetőséget. A **Szakaszok elrendezése** gombbal közvetlenül az irányítópulton is átrendezheted a szakaszokat. |
 | **Kategóriajelölők** | A kategóriákat színként, ikonként vagy mindkettőként jelenítheted meg a gombokon, jelmagyarázatokban, elemleírásokban és a tranzakciólistában. A grafikonok mindig színeket használnak. |
-| **Alkalmazászár** | Hogyan oldod fel az alkalmazást (lásd lent a „Biztonság” részt). |
 | **Saját kategóriáid** | Saját kategóriák hozzáadása, szerkesztése vagy törlése. |
 | **Kategóriaszínek** | Adj bármely kategóriának új színt mintákból, színkörből vagy színkódból. A változás mindenhol érvényes, mindkét sémában. Figyelmeztetést kapsz, ha két kategória nehezen megkülönböztethetővé válik. A **Minden szín visszaállítása** visszahozza az alapértelmezett színeket. |
 | **Számlák** | Számlák átnevezése vagy eltávolítása. |
 | **Alkalmazáslogó** | Négy logó: Éber pénztárca, Pénztárcsa, WW-pulzus és Kiadáslencse. Telefonon a választott logó a kezdőképernyő ikonja is. Mindegyik színes és egyszínű változatban is elérhető. A kezdőképernyő ikonja akkor változik meg, amikor kilépsz az alkalmazásból. |
+| **Alkalmazászár** | Hogyan oldod fel az alkalmazást (lásd lent a „Biztonság” részt). |
 | **Az adataid** | **Minden adatom törlése** (lásd lent). |
 | **Alkalmazás visszaállítása** | Minden beállítást alapértelmezettre állít, és törli a hozzáadott kategóriákat (tartalmuk beépített kategóriákba kerül). A tranzakciók, számlák és célok megmaradnak. |
 
@@ -219,7 +219,7 @@ Telefonon az Android megkérdezi, hová mentse a fájlt. Ha inkább közvetlenü
 Kizárólag a telefonodon, a Wallet Watch saját privát tárhelyén, amelyet más alkalmazások nem tudnak olvasni. A Wallet Watchnak nincsenek szerverei, és semmi sem töltődik fel soha.
 
 ### Elküldheti valahová a Wallet Watch az adataimat?
-Nem. Az alkalmazásnak nincs Android-internetengedélye, így maga az Android blokkol minden kapcsolatot, amelyet az alkalmazás megkísérelne. Második védelemként az alkalmazáson belüli oldal biztonsági szabályzata is blokkolja a hálózati kéréseket. A betűtípusok, a PDF-olvasó és a nyelvi zászlók be vannak építve az alkalmazásba, így használat közben semmi sem töltődik le.
+Nem. Az alkalmazásnak nincs Android-internetengedélye, így maga az Android blokkol minden kapcsolatot, amelyet az alkalmazás megkísérelne. Második védelemként az alkalmazáson belüli oldal biztonsági szabályzata is blokkolja a hálózati kéréseket. Az alkalmazás a telefon saját betűtípusát használja, a PDF-olvasó és a nyelvi zászlók pedig be vannak építve, így használat közben semmi sem töltődik le.
 
 ### Bekerülnek az adataim a telefon biztonsági mentéseibe?
 Nem. A felhőalapú biztonsági mentés és a telefonról telefonra történő átvitel ki van kapcsolva a Wallet Watch számára, így az adataid biztonsági mentésben sem hagyhatják el a telefont.

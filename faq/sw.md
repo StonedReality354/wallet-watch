@@ -184,11 +184,11 @@ Fungua Mipangilio kwa kitufe cha gia kwenye menyu (vitone vitatu) juu ya dashibo
 | **Ukubwa wa kiolesura** | Maandishi, chati na vitufe katika Ndogo, Chaguomsingi, Kubwa au Kubwa sana. |
 | **Mpangilio wa dashibodi** | Sogeza sehemu juu au chini, ficha sehemu usizotumia, au **Rejesha mpangilio**. Unaweza pia kupanga upya sehemu moja kwa moja kutoka dashibodi kwa kitufe cha **Panga sehemu**. |
 | **Alama za aina** | Onyesha aina kama rangi, aikoni au vyote viwili kwenye vibonye, vielelezo, vidokezo na orodha ya miamala. Chati hutumia rangi kila wakati. |
-| **Kufuli ya programu** | Jinsi unavyofungua programu (tazama "Usalama" hapa chini). |
 | **Aina zako** | Ongeza, hariri au futa aina zako mwenyewe. |
 | **Rangi za aina** | Ipe aina yoyote rangi mpya kutoka sampuli, gurudumu la rangi au msimbo wa rangi. Mabadiliko yanatumika kila mahali, katika mipangilio yote miwili. Unaonywa ikiwa aina mbili zitakuwa vigumu kutofautisha. **Rejesha rangi zote** inarudisha rangi chaguomsingi. |
 | **Akaunti** | Badilisha majina ya akaunti au uziondoe. |
 | **Nembo ya programu** | Nembo nne: Pochi makini, Saa ya pesa, Mapigo ya WW na Lenzi ya matumizi. Kwenye simu, nembo unayochagua pia ndiyo aikoni ya skrini ya kwanza. Kila moja ipo kwa rangi na kwa rangi moja. Aikoni ya skrini ya kwanza hubadilika ukishatoka kwenye programu. |
+| **Kufuli ya programu** | Jinsi unavyofungua programu (tazama "Usalama" hapa chini). |
 | **Data yako** | **Futa data yangu yote** (tazama hapa chini). |
 | **Weka upya programu** | Hurudisha kila mpangilio kwenye chaguo-msingi na kuondoa aina ulizoongeza (vilivyomo huhamia aina zilizojengewa ndani). Miamala, akaunti na malengo yako yanahifadhiwa. |
 
@@ -219,7 +219,7 @@ Kwenye simu, Android inauliza mahali pa kuhifadhi faili. Ili kuituma moja kwa mo
 Kwenye simu yako tu, katika hifadhi binafsi ya Wallet Watch ambayo programu nyingine haziwezi kuisoma. Wallet Watch haina seva, na hakuna kinachopakiwa kamwe.
 
 ### Je, Wallet Watch inaweza kutuma data yangu popote?
-Hapana. Programu haina ruhusa ya intaneti ya Android, kwa hivyo Android yenyewe inazuia kila muunganisho ambao programu ingejaribu. Kama kinga ya pili, sera ya usalama ya ukurasa ndani ya programu pia inazuia maombi ya mtandao. Fonti, kisomaji cha PDF na bendera za lugha pia zimejengwa ndani ya programu, kwa hivyo hakuna kinachopakuliwa unapoitumia.
+Hapana. Programu haina ruhusa ya intaneti ya Android, kwa hivyo Android yenyewe inazuia kila muunganisho ambao programu ingejaribu. Kama kinga ya pili, sera ya usalama ya ukurasa ndani ya programu pia inazuia maombi ya mtandao. Programu hutumia fonti ya simu yako yenyewe, na kisomaji cha PDF na bendera za lugha zimejengwa ndani yake, kwa hivyo hakuna kinachopakuliwa unapoitumia.
 
 ### Je, data yangu inajumuishwa kwenye nakala rudufu za simu?
 Hapana. Nakala rudufu za wingu na uhamishaji kutoka simu moja hadi nyingine vimezimwa kwa Wallet Watch, kwa hivyo data yako haiwezi kutoka kwenye simu yako kupitia nakala rudufu.

@@ -184,11 +184,11 @@ Apri le Impostazioni con il pulsante a forma di ingranaggio nel menu (tre puntin
 | **Dimensione dell’interfaccia** | Testi, grafici e pulsanti in dimensione Piccola, Normale, Grande o Molto grande. |
 | **Layout della dashboard** | Sposta le sezioni in su o in giù, nascondi quelle che non usi o tocca **Ripristina ordine**. Puoi anche riordinare le sezioni direttamente dalla dashboard con il pulsante **Riordina le sezioni**. |
 | **Simboli delle categorie** | Mostra le categorie con colori, icone o entrambi nelle etichette, nelle legende, nei suggerimenti e nell’elenco delle transazioni. I grafici usano sempre il colore. |
-| **Blocco dell’app** | Come sblocchi l’app (vedi «Sicurezza» più sotto). |
 | **Le tue categorie** | Aggiungi, modifica o elimina le tue categorie. |
 | **Colori delle categorie** | Dai un nuovo colore a qualsiasi categoria, scegliendolo tra i campioni, dalla ruota dei colori o con un codice colore. La modifica vale ovunque, in entrambi gli schemi. Se due categorie diventano difficili da distinguere, ricevi un avviso. **Ripristina tutti i colori** torna ai colori predefiniti. |
 | **Conti** | Rinomina o rimuovi i conti. |
 | **Logo dell’app** | Quattro loghi: Portafoglio vigile, Quadrante del denaro, Impulso WW e Lente sulle spese. Sul telefono, il logo scelto è anche l’icona della schermata Home. Ognuno è disponibile a colori e monocromatico. L’icona nella schermata Home cambia quando esci dall’app. |
+| **Blocco dell’app** | Come sblocchi l’app (vedi «Sicurezza» più sotto). |
 | **I tuoi dati** | **Elimina tutti i miei dati** (vedi sotto). |
 | **Ripristina app** | Riporta tutte le impostazioni ai valori predefiniti e rimuove le categorie che hai aggiunto (il loro contenuto passa in categorie predefinite). Transazioni, conti e obiettivi vengono conservati. |
 
@@ -219,7 +219,7 @@ Sul telefono, Android ti chiede dove salvare il file. Per inviarlo direttamente 
 Solo sul tuo telefono, nello spazio privato di Wallet Watch, che le altre app non possono leggere. Wallet Watch non ha server e non viene mai caricato nulla.
 
 ### Wallet Watch può inviare i miei dati da qualche parte?
-No. L’app non ha il permesso di accesso a internet di Android, quindi è Android stesso a bloccare qualsiasi connessione che l’app possa tentare. Come seconda protezione, la pagina dentro l’app ha una politica di sicurezza che blocca anche le richieste di rete. Perfino i caratteri, il lettore PDF e le bandiere delle lingue sono integrati nell’app, quindi non viene scaricato nulla mentre la usi.
+No. L’app non ha il permesso di accesso a internet di Android, quindi è Android stesso a bloccare qualsiasi connessione che l’app possa tentare. Come seconda protezione, la pagina dentro l’app ha una politica di sicurezza che blocca anche le richieste di rete. L’app usa il carattere del tuo telefono, e il lettore PDF e le bandiere delle lingue sono integrati nell’app, quindi non viene scaricato nulla mentre la usi.
 
 ### I miei dati sono inclusi nei backup del telefono?
 No. Il backup nel cloud e il trasferimento da un telefono all’altro sono disattivati per Wallet Watch, quindi i tuoi dati non possono lasciare il telefono in un backup.

@@ -15,6 +15,7 @@ import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import java.security.SecureRandom
 import androidx.core.graphics.toColorInt
 
 /** Native lock screens (message, method chooser, code keypad, pattern grid), drawn into [host]. */
@@ -22,6 +23,10 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
 
     /** Context for text, in the language chosen in Settings or the phone's. Set by MainActivity. */
     var tr: Context = ctx
+
+    /** Shuffle the code keypad's digits each time it appears and after a wrong code. Set by MainActivity. */
+    var shuffle = false
+    private val rng = SecureRandom()
     private fun s(id: Int, vararg a: Any) = tr.getString(id, *a)
 
     private val dp = ctx.resources.displayMetrics.density
@@ -143,12 +148,14 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
 
     inner class Entry internal constructor(
         private val minLen: Int,
+        private val dotsLen: Int,
         private val status: TextView,
         private val dots: TextView?,
         private val pattern: PatternView?,
         private val keys: List<View>,
     ) {
         val code = StringBuilder()
+        internal var onFail: (() -> Unit)? = null
         private val shownOn = screen
 
         /** False once another screen has replaced this one. */
@@ -182,12 +189,13 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
                 }.start()
             }
             failed = true
+            onFail?.invoke()
             host.postDelayed({ if (isCurrent && failed) clear() }, 700)
         }
 
         @SuppressLint("SetTextI18n") // dots, not words
         internal fun refreshDots() {
-            dots?.text = "●".repeat(code.length) + "○".repeat(maxOf(0, minLen - code.length))
+            dots?.text = "●".repeat(code.length) + "○".repeat(maxOf(0, dotsLen - code.length))
             dots?.contentDescription = tr.resources.getQuantityString(R.plurals.digits_entered, code.length, code.length)
         }
     }
@@ -196,6 +204,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
         method: String, t: String, b: String,
         links: List<Pair<String, () -> Unit>>,
         minLen: Int,
+        dotsLen: Int = minLen,
         onSubmit: (String) -> Unit,
     ): Entry {
         val p = page()
@@ -223,7 +232,7 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
             pv.contentDescription = s(R.string.pattern_grid)
             side.addView(pv, LinearLayout.LayoutParams(-1, -2).apply { topMargin = px(8) })
             pattern = pv
-            e = Entry(minLen, status, null, pv, emptyList()); entry = e
+            e = Entry(minLen, dotsLen, status, null, pv, emptyList()); entry = e
         } else {
             val dots = TextView(ctx).apply {
                 textSize = 26f; setTextColor(ROSE); gravity = Gravity.CENTER; letterSpacing = 0.35f
@@ -239,13 +248,19 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
                 setOnClickListener { performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); e.beginInput(); action() }
             }
             val labels = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK")
+            val digitKeys = mutableListOf<Button>()
             for (l in labels) {
                 val k = when (l) {
                     "⌫" -> key(l, s(R.string.key_delete)) { if (e.code.isNotEmpty()) { e.code.setLength(e.code.length - 1); e.refreshDots() } }
                     "OK" -> key(s(R.string.key_ok), s(R.string.key_done)) {
                         if (e.code.length < minLen) e.setStatus(s(R.string.min_digits), true) else onSubmit(e.code.toString())
                     }.apply { textSize = 18f }
-                    else -> key(l, l) { if (e.code.length < 8) { e.code.append(l); e.refreshDots() } }
+                    else -> {
+                        // a digit key enters whatever digit it shows, so the keys can be shuffled
+                        var self: Button? = null
+                        key(l, l) { val d = self?.text ?: return@key; if (e.code.length < 8) { e.code.append(d); e.refreshDots() } }
+                            .also { self = it; digitKeys.add(it) }
+                    }
                 }
                 keys.add(k)
                 grid.addView(k, GridLayout.LayoutParams().apply {
@@ -253,7 +268,13 @@ class LockUi(private val ctx: Context, private val host: FrameLayout) {
                 })
             }
             side.addView(grid, LinearLayout.LayoutParams(-2, -2).apply { topMargin = px(8) })
-            e = Entry(minLen, status, dots, null, keys); entry = e
+            e = Entry(minLen, dotsLen, status, dots, null, keys); entry = e
+            val deal = {
+                val d = if (shuffle) (0..9).map { it.toString() }.toMutableList().also { it.shuffle(rng) } else labels.filter { it.length == 1 && it[0].isDigit() }
+                digitKeys.forEachIndexed { i, b -> b.text = d[i]; b.contentDescription = d[i] }
+            }
+            deal()
+            if (shuffle) e.onFail = deal
             e.refreshDots()
         }
         for ((label, action) in links) linksBox.addWide(linkButton(label, action), 4)

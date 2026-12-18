@@ -184,11 +184,11 @@ Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung g
 | **Größe der Oberfläche** | Text, Diagramme und Schaltflächen in Klein, Standard, Groß oder Sehr groß. |
 | **Aufbau der Übersicht** | Verschiebe Bereiche nach oben oder unten, blende ungenutzte aus oder tippe auf **Reihenfolge zurücksetzen**. Du kannst Bereiche auch direkt in der Übersicht mit der Schaltfläche **Bereiche anordnen** umsortieren. |
 | **Kategoriezeichen** | Zeige Kategorien als Farben, Symbole oder beides in den Chips, Legenden, Infofenstern und der Buchungsliste. Diagramme nutzen immer Farbe. |
-| **App-Sperre** | Wie du die App entsperrst (siehe „Sicherheit“ unten). |
 | **Deine Kategorien** | Füge eigene Kategorien hinzu, bearbeite oder lösche sie. |
 | **Kategoriefarben** | Gib jeder Kategorie eine neue Farbe, aus den Farbfeldern, dem Farbkreis oder per Farbcode. Die Änderung gilt überall, in beiden Schemata. Werden zwei Kategorien schwer unterscheidbar, wirst du gewarnt. **Alle Farben zurücksetzen** stellt die Standardfarben wieder her. |
 | **Konten** | Benenne Konten um oder entferne sie. |
 | **App-Logo** | Vier Logos: Wachsames Portemonnaie, Geld-Zifferblatt, WW-Puls und Ausgabenlupe. Auf dem Handy ist das gewählte Logo auch dein Startbildschirm-Symbol. Jedes gibt es farbig und einfarbig. Das Symbol auf dem Startbildschirm ändert sich, sobald du die App verlässt. |
+| **App-Sperre** | Wie du die App entsperrst (siehe „Sicherheit“ unten). |
 | **Deine Daten** | **Alle meine Daten löschen** (siehe unten). |
 | **App zurücksetzen** | Setzt alle Einstellungen auf den Standard zurück und entfernt die Kategorien, die du hinzugefügt hast (ihr Inhalt kommt in vorgegebene Kategorien). Deine Buchungen, Konten und Ziele bleiben erhalten. |
 
@@ -219,7 +219,7 @@ Auf dem Handy fragt Android, wo die Datei gespeichert werden soll. Um sie stattd
 Nur auf deinem Handy, im privaten Speicher von Wallet Watch, den andere Apps nicht lesen können. Wallet Watch hat keine Server, und es wird nie etwas hochgeladen.
 
 ### Kann Wallet Watch meine Daten irgendwohin senden?
-Nein. Die App hat keine Internetberechtigung von Android, also blockiert Android selbst jede Verbindung, die die App versuchen könnte. Als zweite Absicherung hat die Seite in der App eine Sicherheitsrichtlinie, die Netzwerkanfragen ebenfalls blockiert. Sogar die Schriften, der PDF-Leser und die Sprachflaggen sind in die App eingebaut, sodass während der Nutzung nichts heruntergeladen wird.
+Nein. Die App hat keine Internetberechtigung von Android, also blockiert Android selbst jede Verbindung, die die App versuchen könnte. Als zweite Absicherung hat die Seite in der App eine Sicherheitsrichtlinie, die Netzwerkanfragen ebenfalls blockiert. Die App nutzt die Schrift deines Handys, und der PDF-Leser und die Sprachflaggen sind in die App eingebaut, sodass während der Nutzung nichts heruntergeladen wird.
 
 ### Sind meine Daten in Handy-Backups enthalten?
 Nein. Cloud-Backup und Übertragung von Handy zu Handy sind für Wallet Watch ausgeschaltet, sodass deine Daten das Handy nicht in einem Backup verlassen können.

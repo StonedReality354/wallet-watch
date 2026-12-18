@@ -184,11 +184,11 @@ Otwórz Ustawienia przyciskiem z kołem zębatym w menu (trzy kropki) u góry pu
 | **Rozmiar interfejsu** | Tekst, wykresy i przyciski w rozmiarze Mały, Domyślny, Duży lub Bardzo duży. |
 | **Układ pulpitu** | Przesuwaj sekcje w górę lub w dół, ukrywaj nieużywane albo wybierz **Przywróć kolejność**. Sekcje możesz też porządkować bezpośrednio na pulpicie przyciskiem **Uporządkuj sekcje**. |
 | **Znaczniki kategorii** | Pokazuj kategorie jako kolory, ikony lub jedno i drugie na przyciskach, w legendach, podpowiedziach i na liście transakcji. Wykresy zawsze używają kolorów. |
-| **Blokada aplikacji** | Sposób odblokowywania aplikacji (zobacz „Bezpieczeństwo” poniżej). |
 | **Twoje kategorie** | Dodawaj, edytuj lub usuwaj własne kategorie. |
 | **Kolory kategorii** | Nadaj dowolnej kategorii nowy kolor z próbek, koła kolorów lub kodu koloru. Zmiana obowiązuje wszędzie, w obu motywach. Otrzymasz ostrzeżenie, jeśli dwie kategorie staną się trudne do odróżnienia. **Przywróć wszystkie kolory** przywraca kolory domyślne. |
 | **Konta** | Zmieniaj nazwy kont lub je usuwaj. |
 | **Logo aplikacji** | Cztery loga: Czujny portfel, Pokrętło pieniędzy, Puls WW i Soczewka wydatków. Na telefonie wybrane logo jest też ikoną na ekranie głównym. Każde jest dostępne w kolorze i w wersji monochromatycznej. Ikona na ekranie głównym zmienia się, gdy wyjdziesz z aplikacji. |
+| **Blokada aplikacji** | Sposób odblokowywania aplikacji (zobacz „Bezpieczeństwo” poniżej). |
 | **Twoje dane** | **Usuń wszystkie moje dane** (zobacz niżej). |
 | **Zresetuj aplikację** | Przywraca domyślne ustawienia i usuwa dodane przez Ciebie kategorie (ich zawartość trafia do kategorii wbudowanych). Transakcje, konta i cele zostają. |
 
@@ -219,7 +219,7 @@ Na telefonie Android zapyta, gdzie zapisać plik. Aby od razu wysłać go do inn
 Wyłącznie na Twoim telefonie, w prywatnej pamięci Wallet Watch, której inne aplikacje nie mogą odczytać. Wallet Watch nie ma serwerów i nic nigdy nie jest przesyłane.
 
 ### Czy Wallet Watch może gdzieś wysłać moje dane?
-Nie. Aplikacja nie ma uprawnienia Androida do internetu, więc sam Android blokuje każde połączenie, które aplikacja próbowałaby nawiązać. Dodatkowo polityka bezpieczeństwa strony wewnątrz aplikacji również blokuje żądania sieciowe. Czcionki, czytnik PDF i flagi języków są wbudowane w aplikację, więc podczas korzystania nic nie jest pobierane.
+Nie. Aplikacja nie ma uprawnienia Androida do internetu, więc sam Android blokuje każde połączenie, które aplikacja próbowałaby nawiązać. Dodatkowo polityka bezpieczeństwa strony wewnątrz aplikacji również blokuje żądania sieciowe. Aplikacja używa czcionki telefonu, a czytnik PDF i flagi języków są w nią wbudowane, więc podczas korzystania nic nie jest pobierane.
 
 ### Czy moje dane trafiają do kopii zapasowych telefonu?
 Nie. Kopia zapasowa w chmurze i przenoszenie danych między telefonami są dla Wallet Watch wyłączone, więc Twoje dane nie mogą opuścić telefonu w kopii zapasowej.

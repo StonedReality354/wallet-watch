@@ -184,11 +184,11 @@ Buksan ang Mga setting gamit ang gear button sa menu (tatlong tuldok) sa itaas n
 | **Laki ng interface** | Text, mga chart at mga button sa Maliit, Default, Malaki o Napakalaki. |
 | **Layout ng dashboard** | Ilipat pataas o pababa ang mga seksyon, itago ang mga hindi mo ginagamit, o **I-reset ang pagkakasunod**. Puwede mo ring ayusin muli ang mga seksyon nang direkta mula sa dashboard gamit ang button na **Ayusin ang mga seksyon**. |
 | **Mga marka ng kategorya** | Ipakita ang mga kategorya bilang kulay, icon o pareho sa mga chip, legend, tooltip at listahan ng transaksyon. Laging gumagamit ng kulay ang mga chart. |
-| **Lock ng app** | Kung paano mo ina-unlock ang app (tingnan ang "Seguridad" sa ibaba). |
 | **Iyong mga kategorya** | Magdagdag, mag-edit o magbura ng sarili mong mga kategorya. |
 | **Mga kulay ng kategorya** | Bigyan ng bagong kulay ang anumang kategorya mula sa mga swatch, color wheel o color code. Nalalapat ang pagbabago saanman, sa parehong tema. Babalaan ka kung mahihirapang makilala ang dalawang kategorya. Ibinabalik ng **I-reset ang lahat ng kulay** ang mga default na kulay. |
 | **Mga account** | Palitan ang pangalan ng mga account o alisin ang mga ito. |
 | **Logo ng app** | Apat na logo: Mapagbantay na pitaka, Dial ng pera, WW pulso at Lente ng gastos. Sa telepono, ang logong pinili mo ay siya ring icon sa home screen. May kulay at monochrome na bersiyon ang bawat isa. Nagbabago ang icon sa home screen kapag umalis ka sa app. |
+| **Lock ng app** | Kung paano mo ina-unlock ang app (tingnan ang "Seguridad" sa ibaba). |
 | **Ang iyong data** | **Burahin lahat ng data ko** (tingnan sa ibaba). |
 | **I-reset ang app** | Ibinabalik ang bawat setting sa default at inaalis ang mga kategoryang idinagdag mo (lilipat ang laman nila sa mga built-in na kategorya). Mananatili ang iyong mga transaksyon, account at layunin. |
 
@@ -219,7 +219,7 @@ Sa telepono, itatanong ng Android kung saan ise-save ang file. Para ipadala ito 
 Sa telepono mo lang, sa sariling pribadong storage ng Wallet Watch na hindi mababasa ng ibang app. Walang server ang Wallet Watch, at walang kailanmang ina-upload.
 
 ### Puwede bang ipadala ng Wallet Watch ang data ko kahit saan?
-Hindi. Walang pahintulot sa internet ng Android ang app, kaya ang Android mismo ang humaharang sa bawat koneksyong susubukan ng app. Bilang pangalawang pananggalang, hinaharang din ng security policy ng page sa loob ng app ang mga network request. Nakapaloob din sa app ang mga font, ang PDF reader at ang mga watawat ng wika, kaya walang dina-download habang ginagamit mo ito.
+Hindi. Walang pahintulot sa internet ng Android ang app, kaya ang Android mismo ang humaharang sa bawat koneksyong susubukan ng app. Bilang pangalawang pananggalang, hinaharang din ng security policy ng page sa loob ng app ang mga network request. Ginagamit ng app ang sariling font ng iyong telepono, at nakapaloob din dito ang PDF reader at ang mga watawat ng wika, kaya walang dina-download habang ginagamit mo ito.
 
 ### Kasama ba ang data ko sa mga backup ng telepono?
 Hindi. Naka-off para sa Wallet Watch ang cloud backup at ang paglilipat mula telepono sa telepono, kaya hindi makakalabas sa telepono mo ang data mo sa pamamagitan ng backup.

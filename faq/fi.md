@@ -184,11 +184,11 @@ Avaa asetukset kojelaudan yläreunan valikon (kolme pistettä) hammasrataspainik
 | **Käyttöliittymän koko** | Teksti, kaaviot ja painikkeet kokoina Pieni, Oletus, Suuri tai Erittäin suuri. |
 | **Kojelaudan asettelu** | Siirrä osioita ylös tai alas, piilota ne, joita et käytä, tai valitse **Palauta järjestys**. **Järjestä osiot** -painikkeella voit myös järjestää osiot suoraan kojelaudalla. |
 | **Luokkamerkit** | Näytä luokat väreinä, kuvakkeina tai molempina painikkeissa, selitteissä, työkaluvihjeissä ja tapahtumaluettelossa. Kaaviot käyttävät aina värejä. |
-| **Sovelluslukitus** | Miten avaat sovelluksen lukituksen (katso ”Turvallisuus” alempana). |
 | **Omat luokkasi** | Lisää, muokkaa tai poista omia luokkiasi. |
 | **Luokkien värit** | Anna mille tahansa luokalle uusi väri värimalleista, väriympyrästä tai värikoodista. Muutos koskee kaikkia näkymiä molemmissa teemoissa. Saat varoituksen, jos kahta luokkaa on vaikea erottaa toisistaan. **Palauta kaikki värit** palauttaa oletusvärit. |
 | **Tilit** | Nimeä tilejä uudelleen tai poista niitä. |
 | **Sovelluksen logo** | Neljä logoa: Valpas lompakko, Rahavalitsin, WW-pulssi ja Kulutuslinssi. Puhelimessa valitsemasi logo on myös aloitusnäytön kuvake. Jokainen on saatavilla värillisenä ja yksivärisenä. Aloitusnäytön kuvake vaihtuu, kun poistut sovelluksesta. |
+| **Sovelluslukitus** | Miten avaat sovelluksen lukituksen (katso ”Turvallisuus” alempana). |
 | **Tietosi** | **Poista kaikki tietoni** (katso alempana). |
 | **Palauta sovellus** | Palauttaa kaikki asetukset oletuksiin ja poistaa lisäämäsi luokat (niiden sisältö siirtyy valmiisiin luokkiin). Tapahtumat, tilit ja tavoitteet säilyvät. |
 
@@ -219,7 +219,7 @@ Puhelimessa Android kysyy, minne tiedosto tallennetaan. Jos haluat lähettää s
 Vain puhelimessasi, Wallet Watchin omassa yksityisessä tallennustilassa, jota muut sovellukset eivät voi lukea. Wallet Watchilla ei ole palvelimia, eikä mitään koskaan lähetetä verkkoon.
 
 ### Voiko Wallet Watch lähettää tietojani jonnekin?
-Ei. Sovelluksella ei ole Androidin internet-käyttöoikeutta, joten Android itse estää jokaisen yhteyden, jota sovellus yrittäisi muodostaa. Toisena suojana sovelluksen sisäisen sivun tietoturvakäytäntö estää myös verkkopyynnöt. Fontit, PDF-lukija ja kielten liput on rakennettu sovellukseen, joten mitään ei ladata käytön aikana.
+Ei. Sovelluksella ei ole Androidin internet-käyttöoikeutta, joten Android itse estää jokaisen yhteyden, jota sovellus yrittäisi muodostaa. Toisena suojana sovelluksen sisäisen sivun tietoturvakäytäntö estää myös verkkopyynnöt. Sovellus käyttää puhelimesi omaa fonttia, ja PDF-lukija ja kielten liput on rakennettu sovellukseen, joten mitään ei ladata käytön aikana.
 
 ### Sisältyvätkö tietoni puhelimen varmuuskopioihin?
 Eivät. Pilvivarmuuskopiointi ja siirto puhelimesta toiseen on poistettu käytöstä Wallet Watchilta, joten tietosi eivät voi poistua puhelimesta varmuuskopiossa.

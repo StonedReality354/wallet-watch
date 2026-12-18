@@ -184,11 +184,11 @@ Buka Pengaturan dengan tombol roda gigi di menu (tiga titik) di bagian atas dasb
 | **Ukuran tampilan** | Teks, grafik, dan tombol berukuran Kecil, Bawaan, Besar, atau Sangat besar. |
 | **Tata letak dasbor** | Pindahkan bagian ke atas atau ke bawah, sembunyikan bagian yang tidak Anda pakai, atau **Atur ulang urutan**. Anda juga bisa menata ulang bagian langsung dari dasbor dengan tombol **Atur bagian**. |
 | **Penanda kategori** | Tampilkan kategori sebagai warna, ikon, atau keduanya di chip, keterangan, tooltip, dan daftar transaksi. Grafik selalu memakai warna. |
-| **Kunci aplikasi** | Cara Anda membuka kunci aplikasi (lihat "Keamanan" di bawah). |
 | **Kategori Anda** | Tambah, ubah, atau hapus kategori Anda sendiri. |
 | **Warna kategori** | Beri kategori mana pun warna baru, dari contoh warna, roda warna, atau kode warna. Perubahan berlaku di mana-mana, di kedua skema. Jika dua kategori menjadi sulit dibedakan, Anda diberi peringatan. **Atur ulang semua warna** mengembalikan warna bawaan. |
 | **Rekening** | Ganti nama atau hapus rekening. |
 | **Logo aplikasi** | Empat logo: Dompet waspada, Dial uang, Denyut WW, dan Lensa pengeluaran. Di ponsel, logo yang Anda pilih juga menjadi ikon layar beranda. Masing-masing tersedia berwarna dan monokrom. Ikon layar utama berubah setelah Anda keluar dari aplikasi. |
+| **Kunci aplikasi** | Cara Anda membuka kunci aplikasi (lihat "Keamanan" di bawah). |
 | **Data Anda** | **Hapus semua data saya** (lihat di bawah). |
 | **Atur ulang aplikasi** | Mengembalikan semua pengaturan ke default dan menghapus kategori yang Anda tambahkan (isinya pindah ke kategori bawaan). Transaksi, rekening, dan target Anda tetap disimpan. |
 
@@ -219,7 +219,7 @@ Di ponsel, Android menanyakan tempat menyimpan file. Untuk langsung mengirimnya 
 Hanya di ponsel Anda, di dalam penyimpanan pribadi Wallet Watch sendiri, yang tidak bisa dibaca aplikasi lain. Wallet Watch tidak punya server, dan tidak ada yang pernah diunggah.
 
 ### Bisakah Wallet Watch mengirim data saya ke mana pun?
-Tidak. Aplikasi ini tidak memiliki izin internet Android, sehingga Android sendiri memblokir setiap koneksi yang mungkin dicoba aplikasi. Sebagai pengaman kedua, halaman di dalam aplikasi memiliki kebijakan keamanan yang juga memblokir permintaan jaringan. Bahkan font, pembaca PDF, dan bendera bahasa sudah terpasang di dalam aplikasi, sehingga tidak ada yang diunduh saat Anda memakainya.
+Tidak. Aplikasi ini tidak memiliki izin internet Android, sehingga Android sendiri memblokir setiap koneksi yang mungkin dicoba aplikasi. Sebagai pengaman kedua, halaman di dalam aplikasi memiliki kebijakan keamanan yang juga memblokir permintaan jaringan. Aplikasi memakai font bawaan ponsel Anda, dan pembaca PDF serta bendera bahasa sudah terpasang di dalam aplikasi, sehingga tidak ada yang diunduh saat Anda memakainya.
 
 ### Apakah data saya ikut dalam cadangan ponsel?
 Tidak. Cadangan cloud dan transfer antarponsel dinonaktifkan untuk Wallet Watch, sehingga data Anda tidak bisa keluar dari ponsel melalui cadangan.

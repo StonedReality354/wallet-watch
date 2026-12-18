@@ -184,11 +184,11 @@ Transaksjonene på den slettes sammen med den. Du blir bedt om å bekrefte førs
 | **Størrelse på grensesnittet** | Tekst, diagrammer og knapper i størrelsen Liten, Standard, Stor eller Ekstra stor. |
 | **Oppsett av oversikten** | Flytt seksjoner opp eller ned, skjul dem du ikke bruker, eller velg **Tilbakestill rekkefølge**. Med knappen **Ordne seksjoner** kan du også endre rekkefølgen på seksjonene direkte i oversikten. |
 | **Kategorimerker** | Vis kategorier som farger, ikoner eller begge deler på knapper, i forklaringer, verktøytips og i transaksjonslisten. Diagrammer bruker alltid farger. |
-| **Applås** | Hvordan du låser opp appen (se «Sikkerhet» nedenfor). |
 | **Kategoriene dine** | Legg til, rediger eller slett dine egne kategorier. |
 | **Kategorifarger** | Gi en hvilken som helst kategori en ny farge fra fargeprøver, et fargehjul eller en fargekode. Endringen gjelder overalt, i begge temaene. Du får en advarsel hvis to kategorier blir vanskelige å skille fra hverandre. **Tilbakestill alle farger** henter tilbake standardfargene. |
 | **Kontoer** | Gi kontoer nytt navn eller fjern dem. |
 | **Applogo** | Fire logoer: Årvåken lommebok, Pengeskive, WW-puls og Forbrukslinse. På en telefon er logoen du velger, også ikonet på startskjermen. Hver finnes i farger og ensfarget. Ikonet på startskjermen endres når du går ut av appen. |
+| **Applås** | Hvordan du låser opp appen (se «Sikkerhet» nedenfor). |
 | **Dataene dine** | **Slett alle dataene mine** (se nedenfor). |
 | **Tilbakestill appen** | Setter alle innstillinger tilbake til standard og fjerner kategoriene du har lagt til (innholdet flyttes til innebygde kategorier). Transaksjonene, kontoene og målene dine beholdes. |
 
@@ -219,7 +219,7 @@ På en telefon spør Android hvor filen skal lagres. Vil du heller sende den ret
 Bare på telefonen din, i Wallet Watchs eget private lager, som andre apper ikke kan lese. Wallet Watch har ingen servere, og ingenting lastes noen gang opp.
 
 ### Kan Wallet Watch sende dataene mine noe sted?
-Nei. Appen har ikke Androids internettillatelse, så Android selv blokkerer enhver tilkobling appen måtte prøve å opprette. Som en ekstra beskyttelse blokkerer sikkerhetspolicyen for siden inne i appen også nettverksforespørsler. Skrifttyper, PDF-leseren og språkflaggene er innebygd i appen, så ingenting lastes ned mens du bruker den.
+Nei. Appen har ikke Androids internettillatelse, så Android selv blokkerer enhver tilkobling appen måtte prøve å opprette. Som en ekstra beskyttelse blokkerer sikkerhetspolicyen for siden inne i appen også nettverksforespørsler. Appen bruker telefonens egen skrifttype, og PDF-leseren og språkflaggene er innebygd i den, så ingenting lastes ned mens du bruker den.
 
 ### Kommer dataene mine med i telefonens sikkerhetskopier?
 Nei. Sikkerhetskopiering til skyen og overføring fra telefon til telefon er slått av for Wallet Watch, så dataene dine kan ikke forlate telefonen i en sikkerhetskopi.

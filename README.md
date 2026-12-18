@@ -68,7 +68,7 @@ By installing or using Wallet Watch you accept these risks. If you find a bug, p
 The Android app is designed so your financial data stays yours:
 
 - **No internet.** The app doesn't ask for internet access, so Android blocks every connection.
-- **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it.
+- **App lock.** It opens with your fingerprint or face, the phone's screen lock, or a code or pattern just for this app. It locks again when you leave it. For a code, the keypad can shuffle its digits each time it appears, so nobody watching can learn the code from where you tap.
 - **Encrypted storage.** Your data is encrypted with AES-256-GCM. The key is locked by your app lock and the phone's screen lock, using keys held in the Android Keystore, and is only in memory while the app is unlocked.
 - **No screenshots.** Screenshots and screen recording are blocked, and the app is blanked in the recent-apps view.
 - **No backups.** Cloud backup and device-to-device transfer are turned off, so your data can't leave in a backup.
@@ -82,11 +82,11 @@ Download the APK from the latest [release](../../releases) on the phone and open
 
 ## Build from source
 
-You need the Android SDK and Gradle. The dashboard is [index.html](index.html); the Android app is in [android](android).
+You need the Android SDK and Java. Gradle comes through the Gradle wrapper, which fetches the pinned version (9.9.4) and checks its SHA-256 before using it. The dashboard is [index.html](index.html); the Android app is in [android](android).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File android\sync-web.ps1
-gradle -p android assembleDebug
+.\android\gradlew.bat -p android assembleDebug
 ```
 
 `sync-web.ps1` builds the page (embedding pdf.js and the flag images from [vendor](vendor)), hardens it for offline use and copies it into the app. The APK is written to `android/app/build/outputs/apk/`.

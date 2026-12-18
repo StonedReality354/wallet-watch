@@ -184,11 +184,11 @@ Buka Tetapan dengan butang gear dalam menu (tiga titik) di bahagian atas papan p
 | **Saiz antara muka** | Teks, carta dan butang dalam saiz Kecil, Lalai, Besar atau Sangat besar. |
 | **Susun atur papan pemuka** | Alihkan bahagian ke atas atau ke bawah, sembunyikan bahagian yang tidak anda gunakan, atau **Tetapkan semula susunan**. Anda juga boleh menyusun semula bahagian terus dari papan pemuka dengan butang **Susun bahagian**. |
 | **Penanda kategori** | Tunjukkan kategori sebagai warna, ikon atau kedua-duanya pada cip, petunjuk, petua alat dan senarai transaksi. Carta sentiasa menggunakan warna. |
-| **Kunci aplikasi** | Cara anda membuka kunci aplikasi (lihat "Keselamatan" di bawah). |
 | **Kategori anda** | Tambah, edit atau padam kategori anda sendiri. |
 | **Warna kategori** | Beri mana-mana kategori warna baharu daripada sampel, roda warna atau kod warna. Perubahan terpakai di semua tempat, dalam kedua-dua skema. Anda diberi amaran jika dua kategori menjadi sukar dibezakan. **Tetapkan semula semua warna** memulihkan warna lalai. |
 | **Akaun** | Namakan semula atau alih keluar akaun. |
 | **Logo aplikasi** | Empat logo: Dompet berjaga, Dail wang, Nadi WW dan Kanta perbelanjaan. Pada telefon, logo yang anda pilih juga menjadi ikon skrin utama. Setiap satu ada versi berwarna dan monokrom. Ikon skrin utama bertukar sebaik sahaja anda keluar dari apl. |
+| **Kunci aplikasi** | Cara anda membuka kunci aplikasi (lihat "Keselamatan" di bawah). |
 | **Data anda** | **Padam semua data saya** (lihat di bawah). |
 | **Tetapkan semula apl** | Mengembalikan setiap tetapan kepada lalai dan membuang kategori yang anda tambah (kandungannya berpindah ke kategori terbina dalam). Transaksi, akaun dan matlamat anda disimpan. |
 
@@ -219,7 +219,7 @@ Pada telefon, Android bertanya di mana hendak menyimpan fail. Untuk menghantarny
 Hanya pada telefon anda, dalam storan peribadi Wallet Watch sendiri yang tidak boleh dibaca oleh aplikasi lain. Wallet Watch tidak mempunyai pelayan, dan tiada apa-apa dimuat naik.
 
 ### Bolehkah Wallet Watch menghantar data saya ke mana-mana?
-Tidak. Aplikasi ini tidak mempunyai kebenaran internet Android, jadi Android sendiri menyekat setiap sambungan yang cuba dibuat oleh aplikasi. Sebagai perlindungan kedua, dasar keselamatan halaman di dalam aplikasi juga menyekat permintaan rangkaian. Fon, pembaca PDF dan bendera bahasa juga terbina dalam aplikasi, jadi tiada apa-apa dimuat turun semasa anda menggunakannya.
+Tidak. Aplikasi ini tidak mempunyai kebenaran internet Android, jadi Android sendiri menyekat setiap sambungan yang cuba dibuat oleh aplikasi. Sebagai perlindungan kedua, dasar keselamatan halaman di dalam aplikasi juga menyekat permintaan rangkaian. Aplikasi menggunakan fon telefon anda sendiri, dan pembaca PDF serta bendera bahasa juga terbina dalam aplikasi, jadi tiada apa-apa dimuat turun semasa anda menggunakannya.
 
 ### Adakah data saya disertakan dalam sandaran telefon?
 Tidak. Sandaran awan dan pemindahan dari telefon ke telefon dimatikan untuk Wallet Watch, jadi data anda tidak boleh keluar dari telefon anda melalui sandaran.

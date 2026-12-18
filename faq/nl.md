@@ -184,11 +184,11 @@ Open Instellingen met de tandwielknop in het menu (drie puntjes) bovenaan het da
 | **Grootte van de weergave** | Tekst, grafieken en knoppen in Klein, Standaard, Groot of Extra groot. |
 | **Indeling van het dashboard** | Verplaats onderdelen omhoog of omlaag, verberg onderdelen die je niet gebruikt, of tik op **Volgorde herstellen**. Je kunt onderdelen ook direct op het dashboard verplaatsen met de knop **Onderdelen ordenen**. |
 | **Categorietekens** | Toon categorieën als kleuren, pictogrammen of allebei in de labels, legenda’s, tooltips en de transactielijst. Grafieken gebruiken altijd kleur. |
-| **App-vergrendeling** | Hoe je de app ontgrendelt (zie ‘Beveiliging’ hieronder). |
 | **Je categorieën** | Voeg eigen categorieën toe, bewerk of verwijder ze. |
 | **Categoriekleuren** | Geef elke categorie een nieuwe kleur, uit de stalen, met het kleurenwiel of met een kleurcode. De wijziging geldt overal, in beide schema’s. Als twee categorieën moeilijk te onderscheiden worden, krijg je een waarschuwing. **Alle kleuren herstellen** zet de standaardkleuren terug. |
 | **Rekeningen** | Hernoem of verwijder rekeningen. |
 | **App-logo** | Vier logo’s: Waakzame portemonnee, Geldwijzerplaat, WW-hartslag en Uitgavenloep. Op de telefoon is het gekozen logo ook je pictogram op het startscherm. Elk is er in kleur en in monochroom. Het pictogram op je startscherm verandert zodra je de app verlaat. |
+| **App-vergrendeling** | Hoe je de app ontgrendelt (zie ‘Beveiliging’ hieronder). |
 | **Je gegevens** | **Al mijn gegevens wissen** (zie hieronder). |
 | **App resetten** | Zet alle instellingen terug naar de standaard en verwijdert de categorieën die je hebt toegevoegd (de inhoud gaat naar ingebouwde categorieën). Je transacties, rekeningen en doelen blijven bewaard. |
 
@@ -219,7 +219,7 @@ Op de telefoon vraagt Android waar je het bestand wilt opslaan. Wil je het metee
 Alleen op je telefoon, in de eigen privéopslag van Wallet Watch, die andere apps niet kunnen lezen. Wallet Watch heeft geen servers en er wordt nooit iets geüpload.
 
 ### Kan Wallet Watch mijn gegevens ergens naartoe sturen?
-Nee. De app heeft geen internettoestemming van Android, dus Android blokkeert zelf elke verbinding die de app zou proberen te maken. Als tweede beveiliging heeft de pagina in de app een beveiligingsbeleid dat netwerkverzoeken ook blokkeert. Zelfs de lettertypen, de PDF-lezer en de taalvlaggen zitten in de app, dus er wordt niets gedownload terwijl je de app gebruikt.
+Nee. De app heeft geen internettoestemming van Android, dus Android blokkeert zelf elke verbinding die de app zou proberen te maken. Als tweede beveiliging heeft de pagina in de app een beveiligingsbeleid dat netwerkverzoeken ook blokkeert. De app gebruikt het eigen lettertype van je telefoon, en de PDF-lezer en de taalvlaggen zitten in de app, dus er wordt niets gedownload terwijl je de app gebruikt.
 
 ### Zitten mijn gegevens in back-ups van mijn telefoon?
 Nee. Cloudback-up en overzetten van telefoon naar telefoon staan uit voor Wallet Watch, dus je gegevens kunnen de telefoon niet in een back-up verlaten.

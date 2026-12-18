@@ -184,11 +184,11 @@ Dess transaktioner raderas tillsammans med det. Du ombeds bekräfta först.
 | **Storlek på gränssnittet** | Text, diagram och knappar i Liten, Standard, Stor eller Extra stor. |
 | **Översiktens layout** | Flytta avsnitt uppåt eller nedåt, dölj avsnitt du inte använder, eller tryck på **Återställ ordning**. Du kan också ordna om avsnitten direkt i översikten med knappen **Ordna avsnitt**. |
 | **Kategorimärken** | Visa kategorier som färger, ikoner eller båda i etiketterna, förklaringarna, informationsrutorna och transaktionslistan. Diagram använder alltid färg. |
-| **Applås** | Hur du låser upp appen (se ”Säkerhet” nedan). |
 | **Dina kategorier** | Lägg till, redigera eller ta bort dina egna kategorier. |
 | **Kategorifärger** | Ge vilken kategori som helst en ny färg, från färgrutorna, färghjulet eller en färgkod. Ändringen gäller överallt, i båda schemana. Om två kategorier blir svåra att skilja åt får du en varning. **Återställ alla färger** går tillbaka till standardfärgerna. |
 | **Konton** | Byt namn på eller ta bort konton. |
 | **Applogotyp** | Fyra logotyper: Vaksam plånbok, Pengaurtavla, WW-puls och Utgiftslupp. På telefonen är logotypen du väljer också din ikon på hemskärmen. Var och en finns i färg och i monokrom. Ikonen på hemskärmen byts när du lämnar appen. |
+| **Applås** | Hur du låser upp appen (se ”Säkerhet” nedan). |
 | **Dina data** | **Radera all min data** (se nedan). |
 | **Återställ appen** | Återställer alla inställningar till standard och tar bort kategorierna du har lagt till (innehållet flyttas till inbyggda kategorier). Dina transaktioner, konton och mål sparas. |
 
@@ -219,7 +219,7 @@ På telefonen frågar Android var filen ska sparas. Vill du skicka den direkt ti
 Bara på din telefon, i Wallet Watchs egen privata lagring som andra appar inte kan läsa. Wallet Watch har inga servrar, och inget laddas någonsin upp.
 
 ### Kan Wallet Watch skicka mina data någonstans?
-Nej. Appen har inte Androids behörighet för internet, så Android blockerar själv varje anslutning som appen skulle kunna försöka göra. Som ett andra skydd har sidan i appen en säkerhetspolicy som också blockerar nätverksanrop. Till och med typsnitten, PDF-läsaren och språkflaggorna är inbyggda i appen, så inget laddas ner medan du använder den.
+Nej. Appen har inte Androids behörighet för internet, så Android blockerar själv varje anslutning som appen skulle kunna försöka göra. Som ett andra skydd har sidan i appen en säkerhetspolicy som också blockerar nätverksanrop. Appen använder telefonens eget typsnitt, och PDF-läsaren och språkflaggorna är inbyggda i den, så inget laddas ner medan du använder den.
 
 ### Ingår mina data i telefonens säkerhetskopior?
 Nej. Säkerhetskopiering till molnet och överföring mellan telefoner är avstängt för Wallet Watch, så dina data kan inte lämna telefonen i en säkerhetskopia.

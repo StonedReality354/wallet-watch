@@ -184,11 +184,11 @@ Ayarlar'ı panonun üstündeki menüde (üç nokta) bulunan dişli düğmesinden
 | **Arayüz boyutu** | Metin, grafikler ve düğmeler için Küçük, Varsayılan, Büyük veya Çok büyük. |
 | **Pano düzeni** | Bölümleri yukarı veya aşağı taşıyın, kullanmadıklarınızı gizleyin ya da **Sırayı sıfırla**. **Bölümleri düzenle** düğmesiyle bölümleri doğrudan panodan da yeniden düzenleyebilirsiniz. |
 | **Kategori işaretleri** | Çiplerde, açıklamalarda, ipuçlarında ve işlem listesinde kategorileri renk, simge veya ikisi birden olarak gösterin. Grafikler her zaman renk kullanır. |
-| **Uygulama kilidi** | Uygulamanın kilidini nasıl açtığınız (aşağıdaki "Güvenlik" bölümüne bakın). |
 | **Kategorileriniz** | Kendi kategorilerinizi ekleyin, düzenleyin veya silin. |
 | **Kategori renkleri** | Herhangi bir kategoriye örneklerden, renk çarkından veya bir renk kodundan yeni bir renk verin. Değişiklik her yerde, her iki düzende de geçerli olur. İki kategorinin ayırt edilmesi zorlaşırsa uyarılırsınız. **Tüm renkleri sıfırla** varsayılan renkleri geri getirir. |
 | **Hesaplar** | Hesapları yeniden adlandırın veya kaldırın. |
 | **Uygulama logosu** | Dört logo: Tetikte cüzdan, Para kadranı, WW nabzı ve Harcama merceği. Telefonda seçtiğiniz logo aynı zamanda ana ekran simgesi olur. Her biri renkli ve tek renk olarak sunulur. Ana ekran simgesi uygulamadan çıktığınızda değişir. |
+| **Uygulama kilidi** | Uygulamanın kilidini nasıl açtığınız (aşağıdaki "Güvenlik" bölümüne bakın). |
 | **Verileriniz** | **Tüm verilerimi sil** (aşağıya bakın). |
 | **Uygulamayı sıfırla** | Tüm ayarları varsayılana döndürür ve eklediğiniz kategorileri kaldırır (içerikleri yerleşik kategorilere geçer). İşlemleriniz, hesaplarınız ve hedefleriniz korunur. |
 
@@ -219,7 +219,7 @@ Telefonda dosyanın nereye kaydedileceğini Android sorar. Bunun yerine doğruda
 Yalnızca telefonunuzda, Wallet Watch'ın diğer uygulamaların okuyamadığı kendi özel depolama alanında. Wallet Watch'ın sunucusu yoktur ve hiçbir şey asla yüklenmez.
 
 ### Wallet Watch verilerimi bir yere gönderebilir mi?
-Hayır. Uygulamanın Android internet izni yoktur; bu nedenle uygulamanın denediği her bağlantıyı Android'in kendisi engeller. İkinci bir önlem olarak, uygulamanın içindeki sayfanın güvenlik politikası da ağ isteklerini engeller. Yazı tipleri, PDF okuyucu ve dil bayrakları da uygulamaya dahildir, bu yüzden kullanırken hiçbir şey indirilmez.
+Hayır. Uygulamanın Android internet izni yoktur; bu nedenle uygulamanın denediği her bağlantıyı Android'in kendisi engeller. İkinci bir önlem olarak, uygulamanın içindeki sayfanın güvenlik politikası da ağ isteklerini engeller. Uygulama telefonunuzun kendi yazı tipini kullanır; PDF okuyucu ve dil bayrakları da uygulamaya dahildir, bu yüzden kullanırken hiçbir şey indirilmez.
 
 ### Verilerim telefon yedeklerine dahil ediliyor mu?
 Hayır. Wallet Watch için bulut yedeklemesi ve telefondan telefona aktarım kapalıdır; bu yüzden verileriniz bir yedekte telefonunuzdan çıkamaz.

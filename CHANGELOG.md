@@ -2,6 +2,18 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.17.0 (build 21) - 2026-12-18
+
+- Faster start: the dashboard is ready much sooner. On a test with the processor slowed to a phone's speed it is ready in about 180 ms instead of about 630 ms, and the page is 2.9 MB instead of 5.1 MB. The FAQ is no longer built in all forty languages each time the app opens: each language is kept compressed and only yours is built, when you open the FAQ, so the page holds about 4,000 elements at the start instead of about 200,000. The PDF reader is kept compressed too and unpacked only when you open a PDF statement. The translation tables are stored as data, and only the one your language needs is read. Sections lower down the dashboard are laid out and drawn as you scroll to them, or as soon as the app is idle. Dates and charts are worked out with less repeated work, and the sample-data message waits until the dashboard has appeared.
+- Android app, load screen: a slim light blue loading bar now sits under the app name, on a faint light blue track. It shows from the moment the load screen appears and fills from start to end (right to left in right-to-left languages); with animations turned off in Android's settings it appears already full. The load screen now ends as soon as the app is ready, after at least 1.6 seconds and never more than 4, instead of always 4 seconds. While it shows, the app's browser engine starts up on a blank page, so the dashboard opens sooner after you unlock. Nothing is decrypted or loaded before the unlock, as before.
+- App lock, Shuffle the keypad: a new switch in Settings → App lock, shown when you unlock with a code. When it is on, the digits on the code keypad move to new places each time the keypad appears and again after a wrong code, using the phone's secure random number source, so anyone watching can't learn your code from where you tap. It is off unless you turn it on, it uses the app's blue accent, and erasing the app's data turns it off. Its label and explanation are in all forty languages.
+- Settings: the App lock section now sits under App logo, lower down the page. The FAQ's table of settings follows the same order in every language.
+- Website: the page now uses the device's own font, as the Android app always has, instead of loading the Inter fonts from Google Fonts. Nothing is fetched when the page opens, the text no longer changes font after a moment, and Google no longer sees each visit. Exported images use the same font.
+- FAQ: the answer to Can Wallet Watch send my data anywhere? no longer says the fonts are built into the app; it says the app uses your phone's own font, in all languages.
+- Fix, app lock: the code screens for unlocking and for confirming a lock change now show six circles, matching the six-digit minimum; they showed four, the old minimum. A code from before the six-digit minimum is still accepted once, so it can be replaced.
+- Build: the Android project now includes the Gradle wrapper (gradlew), pinned to Gradle 9.9.4, with the download's SHA-256 checked before it is used, so every build, including GitHub's code scanning, uses the same Gradle version. The README's build steps use it.
+- Development: a new speed check, tests/web/perf.ps1, measures load time, script, layout and paint times with the processor slowed to a phone's speed; with -Profile it lists the slowest functions.
+
 ## 1.16.0 (build 20) - 2026-12-18
 
 - Security, app lock: the key that encrypts your data is now locked by your app code or pattern itself, not just stored on the phone. Someone with full control of a rooted phone can no longer open the data by skipping the lock or clearing the wrong-code counter; without the right code the data can't be decrypted.

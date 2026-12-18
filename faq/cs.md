@@ -184,11 +184,11 @@ Nastavení otevřete tlačítkem s ozubeným kolem v nabídce (tři tečky) v ho
 | **Velikost rozhraní** | Text, grafy a tlačítka ve velikosti Malá, Výchozí, Velká nebo Velmi velká. |
 | **Rozvržení přehledu** | Posouvejte sekce nahoru nebo dolů, skryjte ty, které nepoužíváte, nebo zvolte **Obnovit pořadí**. Tlačítkem **Uspořádat sekce** můžete sekce přeuspořádat také přímo v přehledu. |
 | **Značky kategorií** | Zobrazujte kategorie jako barvy, ikony nebo obojí na tlačítkách, v legendách, popiscích a v seznamu transakcí. Grafy vždy používají barvy. |
-| **Zámek aplikace** | Jak aplikaci odemykáte (viz „Zabezpečení“ níže). |
 | **Vaše kategorie** | Přidávejte, upravujte nebo mažte vlastní kategorie. |
 | **Barvy kategorií** | Dejte kterékoli kategorii novou barvu ze vzorků, barevného kola nebo kódu barvy. Změna platí všude, v obou schématech. Dostanete varování, pokud by dvě kategorie byly těžko rozlišitelné. **Obnovit všechny barvy** vrátí výchozí barvy. |
 | **Účty** | Přejmenujte nebo odstraňte účty. |
 | **Logo aplikace** | Čtyři loga: Bdělá peněženka, Peněžní ciferník, Puls WW a Čočka výdajů. V telefonu je zvolené logo také ikonou na domovské obrazovce. Každé je barevné i jednobarevné. Ikona na domovské obrazovce se změní, jakmile aplikaci opustíte. |
+| **Zámek aplikace** | Jak aplikaci odemykáte (viz „Zabezpečení“ níže). |
 | **Vaše data** | **Smazat všechna moje data** (viz níže). |
 | **Obnovit aplikaci** | Vrátí všechna nastavení na výchozí a odebere přidané kategorie (jejich obsah se přesune do vestavěných kategorií). Transakce, účty a cíle zůstanou. |
 
@@ -219,7 +219,7 @@ V telefonu se Android zeptá, kam soubor uložit. Chcete-li ho rovnou poslat do 
 Pouze ve vašem telefonu, v soukromém úložišti Wallet Watch, které ostatní aplikace nemohou číst. Wallet Watch nemá žádné servery a nic se nikdy nenahrává.
 
 ### Může Wallet Watch moje data někam odeslat?
-Ne. Aplikace nemá oprávnění Androidu k internetu, takže samotný Android zablokuje každé připojení, o které by se aplikace pokusila. Jako druhá ochrana blokuje síťové požadavky také bezpečnostní zásada stránky uvnitř aplikace. Písma, čtečka PDF a vlajky jazyků jsou součástí aplikace, takže se během používání nic nestahuje.
+Ne. Aplikace nemá oprávnění Androidu k internetu, takže samotný Android zablokuje každé připojení, o které by se aplikace pokusila. Jako druhá ochrana blokuje síťové požadavky také bezpečnostní zásada stránky uvnitř aplikace. Aplikace používá písmo vašeho telefonu a čtečka PDF i vlajky jazyků jsou její součástí, takže se během používání nic nestahuje.
 
 ### Jsou moje data součástí záloh telefonu?
 Ne. Zálohování do cloudu a přenos z telefonu do telefonu jsou pro Wallet Watch vypnuté, takže vaše data nemohou telefon opustit v záloze.

@@ -184,11 +184,11 @@ Open Settings with the gear button in the menu (three dots) at the top of the da
 | **Interface size** | Small, Default, Large or Extra large text, charts and buttons. |
 | **Dashboard layout** | Move sections up or down, hide sections you don't use, or **Reset order**. You can also rearrange sections straight from the dashboard with the **Arrange sections** button. |
 | **Category markers** | Show categories as colours, icons or both in the chips, keys, tooltips and transaction list. Charts always use colour. |
-| **App lock** | How you unlock the app (see "Security" below). |
 | **Your categories** | Add, edit or delete your own categories. |
 | **Category colours** | Give any category a new colour, from the swatches, the colour wheel or a colour code. The change applies everywhere, in both schemes. If two categories become hard to tell apart, you're warned. **Reset all colours** goes back to the defaults. |
 | **Accounts** | Rename or remove accounts. |
 | **App logo** | Four logos: Watchful wallet, Money dial, WW pulse and Spending lens. On the phone, the logo you choose is also your home-screen icon. Each comes in colour and in monochrome. The home-screen icon changes once you leave the app. |
+| **App lock** | How you unlock the app (see "Security" below). |
 | **Your data** | **Delete all my data** (see below). |
 | **Reset App** | Put every setting back to its default and remove the categories you added (their entries move to built-in categories). Your transactions, accounts and goals are kept. |
 
@@ -219,7 +219,7 @@ On the phone, Android asks where to save the file. To send it straight to anothe
 Only on your phone, inside Wallet Watch's own private storage, which other apps can't read. Wallet Watch has no servers, and nothing is ever uploaded.
 
 ### Can Wallet Watch send my data anywhere?
-No. The app doesn't have Android's internet permission, so Android itself blocks every connection the app might try to make. As a second safeguard, the page inside the app has a security policy that blocks network requests too. Even the fonts, the PDF reader and the language flags are built into the app, so nothing is downloaded while you use it.
+No. The app doesn't have Android's internet permission, so Android itself blocks every connection the app might try to make. As a second safeguard, the page inside the app has a security policy that blocks network requests too. The app uses your phone's own font, and the PDF reader and the language flags are built into it, so nothing is downloaded while you use it.
 
 ### Is my data included in phone backups?
 No. Cloud backup and phone-to-phone transfer are turned off for Wallet Watch, so your data can't leave the phone in a backup.

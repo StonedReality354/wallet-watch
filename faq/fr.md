@@ -184,11 +184,11 @@ Ouvrez les Réglages avec le bouton en forme d’engrenage du menu (trois points
 | **Taille de l’interface** | Textes, graphiques et boutons en taille Petite, Normale, Grande ou Très grande. |
 | **Disposition du tableau de bord** | Montez ou descendez des sections, masquez celles que vous n’utilisez pas, ou touchez **Rétablir l’ordre**. Vous pouvez aussi réorganiser les sections directement depuis le tableau de bord avec le bouton **Réorganiser les sections**. |
 | **Repères de catégorie** | Affichez les catégories par des couleurs, des icônes ou les deux dans les pastilles, les légendes, les infobulles et la liste des transactions. Les graphiques utilisent toujours la couleur. |
-| **Verrouillage de l’app** | La façon de déverrouiller l’app (voir « Sécurité » plus bas). |
 | **Vos catégories** | Ajoutez, modifiez ou supprimez vos propres catégories. |
 | **Couleurs des catégories** | Donnez une nouvelle couleur à n’importe quelle catégorie, à partir des pastilles, de la roue chromatique ou d’un code couleur. Le changement s’applique partout, dans les deux thèmes. Si deux catégories deviennent difficiles à distinguer, vous êtes prévenu. **Rétablir toutes les couleurs** revient aux couleurs par défaut. |
 | **Comptes** | Renommez ou supprimez des comptes. |
 | **Logo de l’app** | Quatre logos : Portefeuille vigilant, Cadran de l’argent, Pouls WW et Loupe des dépenses. Sur le téléphone, le logo choisi est aussi l’icône de l’écran d’accueil. Chacun existe en couleur et en monochrome. L’icône de l’écran d’accueil change une fois que vous quittez l’app. |
+| **Verrouillage de l’app** | La façon de déverrouiller l’app (voir « Sécurité » plus bas). |
 | **Vos données** | **Supprimer toutes mes données** (voir plus bas). |
 | **Réinitialiser l’app** | Remet tous les réglages par défaut et supprime les catégories ajoutées (leur contenu passe dans des catégories intégrées). Vos transactions, comptes et objectifs sont conservés. |
 
@@ -219,7 +219,7 @@ Sur le téléphone, Android vous demande où enregistrer le fichier. Pour l’en
 Uniquement sur votre téléphone, dans l’espace de stockage privé de Wallet Watch, que les autres apps ne peuvent pas lire. Wallet Watch n’a pas de serveurs et rien n’est jamais envoyé.
 
 ### Wallet Watch peut-il envoyer mes données quelque part ?
-Non. L’app n’a pas l’autorisation d’accès à internet d’Android, donc Android bloque lui-même toute connexion que l’app pourrait tenter. Par sécurité supplémentaire, la page à l’intérieur de l’app a une politique de sécurité qui bloque aussi les requêtes réseau. Même les polices, le lecteur PDF et les drapeaux des langues sont intégrés à l’app, donc rien n’est téléchargé pendant que vous l’utilisez.
+Non. L’app n’a pas l’autorisation d’accès à internet d’Android, donc Android bloque lui-même toute connexion que l’app pourrait tenter. Par sécurité supplémentaire, la page à l’intérieur de l’app a une politique de sécurité qui bloque aussi les requêtes réseau. L’app utilise la police de votre téléphone, et le lecteur PDF et les drapeaux des langues y sont intégrés, donc rien n’est téléchargé pendant que vous l’utilisez.
 
 ### Mes données sont-elles incluses dans les sauvegardes du téléphone ?
 Non. La sauvegarde dans le cloud et le transfert d’un téléphone à l’autre sont désactivés pour Wallet Watch, donc vos données ne peuvent pas quitter le téléphone dans une sauvegarde.

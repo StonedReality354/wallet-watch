@@ -184,11 +184,11 @@ Deschide Setările cu butonul cu roată dințată din meniu (trei puncte), din p
 | **Dimensiunea interfeței** | Text, grafice și butoane în dimensiunea Mică, Implicită, Mare sau Foarte mare. |
 | **Aspectul tabloului** | Mută secțiunile în sus sau în jos, ascunde-le pe cele pe care nu le folosești sau alege **Resetează ordinea**. Butonul **Aranjează secțiunile** îți permite și să reordonezi secțiunile direct pe tablou. |
 | **Marcaje de categorie** | Afișează categoriile ca culori, pictograme sau ambele pe butoane, legende, indicații și în lista de tranzacții. Graficele folosesc întotdeauna culori. |
-| **Blocarea aplicației** | Cum deblochezi aplicația (vezi „Securitate” mai jos). |
 | **Categoriile tale** | Adaugă, editează sau șterge propriile categorii. |
 | **Culorile categoriilor** | Dă oricărei categorii o culoare nouă din mostre, o roată de culori sau un cod de culoare. Schimbarea se aplică peste tot, în ambele scheme. Primești un avertisment dacă două categorii devin greu de deosebit. **Resetează toate culorile** readuce culorile implicite. |
 | **Conturi** | Redenumește sau elimină conturi. |
 | **Sigla aplicației** | Patru sigle: Portofel atent, Cadranul banilor, Puls WW și Lupa cheltuielilor. Pe telefon, sigla aleasă este și pictograma de pe ecranul principal. Fiecare există color și monocrom. Pictograma de pe ecranul de pornire se schimbă după ce ieșiți din aplicație. |
+| **Blocarea aplicației** | Cum deblochezi aplicația (vezi „Securitate” mai jos). |
 | **Datele tale** | **Șterge toate datele mele** (vezi mai jos). |
 | **Resetează aplicația** | Readuce toate setările la valorile implicite și elimină categoriile adăugate (conținutul lor trece în categorii predefinite). Tranzacțiile, conturile și obiectivele se păstrează. |
 
@@ -219,7 +219,7 @@ Pe telefon, Android te întreabă unde să salvezi fișierul. Ca să-l trimiteț
 Doar pe telefonul tău, în spațiul de stocare privat al Wallet Watch, pe care alte aplicații nu îl pot citi. Wallet Watch nu are servere și nimic nu este încărcat vreodată.
 
 ### Poate Wallet Watch să-mi trimită datele undeva?
-Nu. Aplicația nu are permisiunea de internet a Android, așa că Android însuși blochează orice conexiune pe care aplicația ar încerca s-o facă. Ca a doua protecție, politica de securitate a paginii din interiorul aplicației blochează și ea cererile de rețea. Fonturile, cititorul PDF și steagurile limbilor sunt incluse în aplicație, așa că nimic nu se descarcă în timp ce o folosești.
+Nu. Aplicația nu are permisiunea de internet a Android, așa că Android însuși blochează orice conexiune pe care aplicația ar încerca s-o facă. Ca a doua protecție, politica de securitate a paginii din interiorul aplicației blochează și ea cererile de rețea. Aplicația folosește fontul telefonului tău, iar cititorul PDF și steagurile limbilor sunt incluse în ea, așa că nimic nu se descarcă în timp ce o folosești.
 
 ### Sunt datele mele incluse în copiile de rezervă ale telefonului?
 Nu. Copia de rezervă în cloud și transferul de pe un telefon pe altul sunt dezactivate pentru Wallet Watch, așa că datele tale nu pot părăsi telefonul într-o copie de rezervă.

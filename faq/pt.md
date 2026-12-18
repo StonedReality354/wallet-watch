@@ -184,11 +184,11 @@ Abra as Definições com o botão da roda dentada no menu (três pontos), no top
 | **Tamanho da interface** | Textos, gráficos e botões em tamanho Pequeno, Normal, Grande ou Muito grande. |
 | **Disposição do painel** | Suba ou desça secções, oculte as que não usa ou toque em **Repor ordem**. Também pode reorganizar as secções diretamente no painel com o botão **Organizar secções**. |
 | **Marcadores de categoria** | Mostre as categorias com cores, ícones ou ambos nas etiquetas, legendas, dicas e lista de transações. Os gráficos usam sempre cor. |
-| **Bloqueio da app** | Como desbloqueia a app (veja «Segurança» mais abaixo). |
 | **As suas categorias** | Adicione, edite ou elimine as suas próprias categorias. |
 | **Cores das categorias** | Dê uma nova cor a qualquer categoria, a partir das amostras, da roda de cores ou de um código de cor. A alteração aplica-se em todo o lado, nos dois esquemas. Se duas categorias ficarem difíceis de distinguir, é avisado. **Repor todas as cores** volta às cores predefinidas. |
 | **Contas** | Mude o nome das contas ou remova-as. |
 | **Logótipo da app** | Quatro logótipos: Carteira vigilante, Mostrador do dinheiro, Pulso WW e Lupa dos gastos. No telemóvel, o logótipo que escolher é também o ícone do ecrã principal. Cada um existe a cores e monocromático. O ícone do ecrã inicial muda quando sai da app. |
+| **Bloqueio da app** | Como desbloqueia a app (veja «Segurança» mais abaixo). |
 | **Os seus dados** | **Apagar todos os meus dados** (ver abaixo). |
 | **Repor app** | Repõe todas as definições predefinidas e remove as categorias que adicionou (o seu conteúdo passa para categorias predefinidas). As suas transações, contas e objetivos são mantidos. |
 
@@ -219,7 +219,7 @@ No telemóvel, o Android pergunta onde guardar o ficheiro. Para o enviar diretam
 Apenas no seu telemóvel, no armazenamento privado do Wallet Watch, que as outras apps não conseguem ler. O Wallet Watch não tem servidores e nada é alguma vez enviado.
 
 ### O Wallet Watch pode enviar os meus dados para algum lado?
-Não. A app não tem a permissão de internet do Android, por isso é o próprio Android que bloqueia qualquer ligação que a app tente fazer. Como segunda proteção, a página dentro da app tem uma política de segurança que também bloqueia os pedidos de rede. Até os tipos de letra, o leitor de PDF e as bandeiras dos idiomas vêm dentro da app, por isso nada é descarregado enquanto a usa.
+Não. A app não tem a permissão de internet do Android, por isso é o próprio Android que bloqueia qualquer ligação que a app tente fazer. Como segunda proteção, a página dentro da app tem uma política de segurança que também bloqueia os pedidos de rede. A app usa o tipo de letra do seu telemóvel, e o leitor de PDF e as bandeiras dos idiomas vêm dentro dela, por isso nada é descarregado enquanto a usa.
 
 ### Os meus dados estão incluídos nas cópias de segurança do telemóvel?
 Não. A cópia de segurança na nuvem e a transferência entre telemóveis estão desativadas para o Wallet Watch, por isso os seus dados não podem sair do telemóvel numa cópia de segurança.

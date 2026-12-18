@@ -1,6 +1,6 @@
 # Puts the questions and answers into the FAQ page of index.html (the #faqbody block), one block per language:
 # FAQ.md is UK English, faq\<language code>.md holds each translation, and US English is FAQ.md with the page's US_SP spellings.
-# The app shows the block for the chosen language.
+# Each block is kept as inert text and the app builds only the chosen language when the FAQ is opened, so the page loads faster.
 # Each "## " heading becomes a collapsible section showing its question count, each "### " a collapsible question;
 # lists, tables and **bold** are kept. Run it after editing any of the files, then build as usual.
 param([string]$Page = (Join-Path $PSScriptRoot '..\index.html'))
@@ -72,7 +72,8 @@ foreach ($lang in $langs) {
   }
   Close-Sec
   $dir = if ($lang -in 'ar', 'ur', 'fa', 'he') { 'rtl' } else { 'ltr' }
-  [void]$all.Append("<div class=""faqlang"" data-lang=""$lang"" lang=""$lang"" dir=""$dir"" hidden>`n" + $sb.ToString() + "</div>`n")
+  if ($sb.ToString() -match '(?i)</script|<!--') { throw "The $lang FAQ has text that can't sit inside a script element." }
+  [void]$all.Append("<script type=""text/x-faq"" id=""faq-$lang""><div class=""faqlang"" data-lang=""$lang"" lang=""$lang"" dir=""$dir"">`n" + $sb.ToString() + "</div></script>`n")
   $counts[$lang] = "$(([regex]::Matches($sb.ToString(), '<details class="faq"')).Count)/$(([regex]::Matches($sb.ToString(), '<section')).Count)"; $report += "$lang $($counts[$lang])"
 }
 $html = [IO.File]::ReadAllText($Page, [Text.Encoding]::UTF8)

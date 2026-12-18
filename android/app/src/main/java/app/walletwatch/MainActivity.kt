@@ -10,8 +10,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.animation.ValueAnimator
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -27,6 +29,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -115,6 +118,9 @@ class MainActivity : AppCompatActivity() {
     private var countdown: Runnable? = null
     private var splash: View? = null
     private val endSplash = Runnable { finishSplash() }
+    private var splashMinDone = false
+    private var webWarm = false
+    private val splashMin = Runnable { splashMinDone = true; if (webWarm) finishSplash() }
 
     /** Back cancels a lock change in progress; otherwise the system handles it (with predictive back). */
     private val backDuringChange = object : OnBackPressedCallback(false) {
@@ -299,7 +305,7 @@ class MainActivity : AppCompatActivity() {
         root = FrameLayout(this).apply { filterTouchesWhenObscured = true }
         web = WebView(this).apply { visibility = View.INVISIBLE; setBackgroundColor(NIGHT) }
         lockHost = FrameLayout(this).apply { setBackgroundColor(NIGHT); isClickable = true }
-        ui = LockUi(this, lockHost)
+        ui = LockUi(this, lockHost).apply { shuffle = uiPrefs.getBoolean("shufflePad", false) }
         refreshLang()
         root.addView(web, FrameLayout.LayoutParams(-1, -1))
         root.addView(lockHost, FrameLayout.LayoutParams(-1, -1))
@@ -347,7 +353,8 @@ class MainActivity : AppCompatActivity() {
 
     // ---------- loading screen ----------
 
-    /** The default logo and the app name, shown for [SPLASH_MS] before the app lock starts. */
+    /** The default logo and the app name, shown before the app lock starts: for at least [SPLASH_MS], until the
+     *  browser engine has started (a blank page, while nothing is decrypted), and never longer than [SPLASH_MAX_MS]. */
     private fun showSplash() {
         val dp = resources.displayMetrics.density
         val name = getString(R.string.app_name)
@@ -369,34 +376,54 @@ class MainActivity : AppCompatActivity() {
             translationY = 120 * dp
             alpha = 0f
         }
+        val pill = { c: Int -> GradientDrawable().apply { cornerRadius = 2 * dp; setColor(c) } }
+        val fill = View(this).apply { background = pill(ROSE) }
+        val bar = FrameLayout(this).apply {
+            background = pill(Color.argb(64, Color.red(ROSE), Color.green(ROSE), Color.blue(ROSE)))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            translationY = 136 * dp
+            addView(fill, FrameLayout.LayoutParams(0, -1, Gravity.START))
+        }
         val size = (240 * dp).toInt()
         splash = FrameLayout(this).apply {
             setBackgroundColor(NIGHT)
             isClickable = true
             addView(logo, FrameLayout.LayoutParams(size, size, Gravity.CENTER))
             addView(title, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
+            addView(bar, FrameLayout.LayoutParams((160 * dp).toInt(), (4 * dp).toInt(), Gravity.CENTER))
         }.also {
             addContentView(it, ViewGroup.LayoutParams(-1, -1))
-            it.postDelayed(endSplash, SPLASH_MS)
+            it.postDelayed(splashMin, SPLASH_MS)
+            it.postDelayed(endSplash, SPLASH_MAX_MS)
+            web.loadUrl("about:blank")
         }
-        animateSplash(logo, title, dp)
+        animateSplash(logo, title, fill, dp)
     }
 
-    /** The logo fades and grows in from nothing across the loading time, and the name rises in partway through. */
-    private fun animateSplash(logo: View, title: View, dp: Float) {
+    /** The logo fades and grows in from nothing across the loading time, the name rises in partway through,
+     *  and the light blue loading bar under it fills across the loading time. */
+    private fun animateSplash(logo: View, title: View, fill: View, dp: Float) {
         logo.alpha = 0f
         logo.scaleX = 0.6f
         logo.scaleY = 0.6f
-        logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(SPLASH_MS - 400)
+        logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(SPLASH_MS - 300)
             .setInterpolator(DecelerateInterpolator(1.5f)).start()
-        title.animate().alpha(1f).translationY(96 * dp).setStartDelay(1000).setDuration(1400)
+        title.animate().alpha(1f).translationY(96 * dp).setStartDelay(300).setDuration(900)
             .setInterpolator(DecelerateInterpolator(2f)).start()
+        ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = SPLASH_MS - 250
+            interpolator = AccelerateDecelerateInterpolator()
+            addUpdateListener { a ->
+                fill.layoutParams = fill.layoutParams.apply { width = ((160 * dp) * (a.animatedValue as Float)).toInt() }
+            }
+            start()
+        }
     }
 
     private fun finishSplash() {
         val v = splash ?: return
         splash = null
-        v.removeCallbacks(endSplash)
+        v.removeCallbacks(endSplash); v.removeCallbacks(splashMin)
         v.animate().alpha(0f).setDuration(250).withEndAction { (v.parent as? ViewGroup)?.removeView(v) }
         if (onScreen && !unlocked && !authInProgress) startUnlock()
     }
@@ -501,7 +528,7 @@ class MainActivity : AppCompatActivity() {
         entry = ui.showEntry(
             m, s(if (m == PATTERN) R.string.draw_pattern else R.string.enter_code), s(R.string.unlock_title),
             listOf(s(if (m == PATTERN) R.string.forgot_pattern else R.string.forgot_code) to { forgot(m) }),
-            LockStore.LEGACY_MIN_LEN
+            LockStore.LEGACY_MIN_LEN, LockStore.MIN_LEN // six circles shown; an old shorter code is still accepted once
         ) { secret ->
             check(m, entry, secret) { key ->
                 // a code or pattern from before the 6-digit minimum works once more, then has to be replaced
@@ -626,7 +653,7 @@ class MainActivity : AppCompatActivity() {
                 clearWebData()
                 lockStore.clearAll()
                 deleteProofKey()
-                uiPrefs.edit { clear() }; refreshLang()
+                uiPrefs.edit { clear() }; ui.shuffle = false; refreshLang()
                 pageLoaded = false // the page is loaded afresh, so nothing old stays in memory
                 showChooser(firstRun = true)
             }
@@ -744,7 +771,7 @@ class MainActivity : AppCompatActivity() {
         entry = ui.showEntry(
             m, s(if (m == PATTERN) R.string.draw_current_pattern else R.string.enter_current_code),
             s(R.string.confirm_body),
-            listOf(s(R.string.cancel) to onCancel), LockStore.LEGACY_MIN_LEN
+            listOf(s(R.string.cancel) to onCancel), LockStore.LEGACY_MIN_LEN, LockStore.MIN_LEN // six circles shown; an old shorter code is still accepted once
         ) { secret -> check(m, entry, secret, onOk) }
         if (lockStore.lockoutRemainingMs() > 0) startCountdown(entry)
     }
@@ -877,6 +904,13 @@ class MainActivity : AppCompatActivity() {
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
+            // The blank page loaded during the load screen: the engine is started, so the load screen may end.
+            override fun onPageFinished(view: WebView, url: String?) {
+                if (view !== web || webWarm || url != "about:blank") return
+                webWarm = true
+                if (splashMinDone) finishSplash()
+            }
+
             // The page's process stopped (out of memory, or a crash): start the app again, locked.
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                 if (view !== web || webGone) return true
@@ -937,6 +971,16 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun biometricAvailable(): Boolean = this@MainActivity.biometricAvailable()
+
+        /** Whether the code keypad's digits are shuffled. Kept in plain preferences: the lock screen needs it before
+         *  anything is decrypted, and it says nothing about the code. */
+        @JavascriptInterface
+        fun getShufflePad(): Boolean = uiPrefs.getBoolean("shufflePad", false)
+
+        @JavascriptInterface
+        fun setShufflePad(on: Boolean) = runOnUiThread {
+            if (unlocked && !changeFlow) { uiPrefs.edit { putBoolean("shufflePad", on) }; ui.shuffle = on }
+        }
 
         /** Confirms the current method, then sets up [method]. */
         @JavascriptInterface
@@ -1096,7 +1140,8 @@ class MainActivity : AppCompatActivity() {
         val LOGOS = listOf("A", "B", "C", "D", "AM", "BM", "CM", "DM")
         val NIGHT = "#1A0F1F".toColorInt()
         val ROSE = "#7CC4FF".toColorInt()
-        const val SPLASH_MS = 4000L
+        const val SPLASH_MS = 1600L
+        const val SPLASH_MAX_MS = 4000L
         val DAY = "#F7F2F9".toColorInt()
     }
 }

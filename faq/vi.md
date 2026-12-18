@@ -184,11 +184,11 @@ Mở Cài đặt bằng nút bánh răng trong menu (ba chấm) ở đầu bản
 | **Cỡ giao diện** | Chữ, biểu đồ và nút ở cỡ Nhỏ, Mặc định, Lớn hoặc Rất lớn. |
 | **Bố cục bảng điều khiển** | Di chuyển các phần lên hoặc xuống, ẩn những phần bạn không dùng, hoặc **Đặt lại thứ tự**. Bạn cũng có thể sắp xếp lại các phần ngay trên bảng điều khiển bằng nút **Sắp xếp các phần**. |
 | **Dấu danh mục** | Hiển thị danh mục bằng màu, biểu tượng hoặc cả hai trên các nút, chú giải, chú thích và danh sách giao dịch. Biểu đồ luôn dùng màu. |
-| **Khóa ứng dụng** | Cách bạn mở khóa ứng dụng (xem "Bảo mật" bên dưới). |
 | **Danh mục của bạn** | Thêm, sửa hoặc xóa danh mục riêng của bạn. |
 | **Màu danh mục** | Đặt màu mới cho bất kỳ danh mục nào từ các mẫu màu, bánh xe màu hoặc mã màu. Thay đổi áp dụng ở mọi nơi, trong cả hai bảng màu. Bạn sẽ được cảnh báo nếu hai danh mục trở nên khó phân biệt. **Đặt lại tất cả màu** khôi phục màu mặc định. |
 | **Tài khoản** | Đổi tên hoặc xóa tài khoản. |
 | **Logo ứng dụng** | Bốn logo: Ví cảnh giác, Mặt số tiền, Nhịp WW và Kính chi tiêu. Trên điện thoại, logo bạn chọn cũng là biểu tượng trên màn hình chính. Mỗi logo có bản màu và bản đơn sắc. Biểu tượng trên màn hình chính sẽ đổi khi bạn rời ứng dụng. |
+| **Khóa ứng dụng** | Cách bạn mở khóa ứng dụng (xem "Bảo mật" bên dưới). |
 | **Dữ liệu của bạn** | **Xóa toàn bộ dữ liệu của tôi** (xem bên dưới). |
 | **Đặt lại ứng dụng** | Đưa mọi cài đặt về mặc định và xóa các danh mục bạn đã thêm (nội dung của chúng chuyển về danh mục có sẵn). Giao dịch, tài khoản và mục tiêu của bạn vẫn được giữ. |
 
@@ -219,7 +219,7 @@ Trên điện thoại, Android sẽ hỏi nơi lưu tệp. Để gửi thẳng t
 Chỉ trên điện thoại của bạn, trong vùng lưu trữ riêng của Wallet Watch mà các ứng dụng khác không đọc được. Wallet Watch không có máy chủ, và không có gì được tải lên.
 
 ### Wallet Watch có thể gửi dữ liệu của tôi đi đâu không?
-Không. Ứng dụng không có quyền truy cập internet của Android, nên chính Android chặn mọi kết nối mà ứng dụng cố tạo. Để bảo vệ thêm một lớp, chính sách bảo mật của trang bên trong ứng dụng cũng chặn các yêu cầu mạng. Phông chữ, trình đọc PDF và cờ ngôn ngữ cũng được tích hợp sẵn trong ứng dụng, nên không có gì được tải xuống khi bạn dùng.
+Không. Ứng dụng không có quyền truy cập internet của Android, nên chính Android chặn mọi kết nối mà ứng dụng cố tạo. Để bảo vệ thêm một lớp, chính sách bảo mật của trang bên trong ứng dụng cũng chặn các yêu cầu mạng. Ứng dụng dùng phông chữ có sẵn của điện thoại, còn trình đọc PDF và cờ ngôn ngữ được tích hợp sẵn trong ứng dụng, nên không có gì được tải xuống khi bạn dùng.
 
 ### Dữ liệu của tôi có được đưa vào bản sao lưu điện thoại không?
 Không. Sao lưu đám mây và chuyển dữ liệu giữa các điện thoại được tắt cho Wallet Watch, nên dữ liệu của bạn không thể rời khỏi điện thoại qua bản sao lưu.
