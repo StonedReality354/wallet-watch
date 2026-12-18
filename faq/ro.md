@@ -188,7 +188,7 @@ Deschide Setările cu butonul cu roată dințată din partea de sus a tabloului.
 | **Categoriile tale** | Adaugă, editează sau șterge propriile categorii. |
 | **Culorile categoriilor** | Dă oricărei categorii o culoare nouă din mostre, o roată de culori sau un cod de culoare. Schimbarea se aplică peste tot, în ambele scheme. Primești un avertisment dacă două categorii devin greu de deosebit. **Resetează toate culorile** readuce culorile implicite. |
 | **Conturi** | Redenumește sau elimină conturi. |
-| **Sigla aplicației** | Patru sigle: Portofel atent, Cadranul banilor, Puls WW și Lupa cheltuielilor. Pe telefon, sigla aleasă este și pictograma de pe ecranul principal. Fiecare există color și monocrom; dacă alegeți o siglă monocromă, ecranul principal arată versiunea ei color. |
+| **Sigla aplicației** | Patru sigle: Portofel atent, Cadranul banilor, Puls WW și Lupa cheltuielilor. Pe telefon, sigla aleasă este și pictograma de pe ecranul principal. Fiecare există color și monocrom. Pictograma de pe ecranul de pornire se schimbă după ce ieșiți din aplicație. |
 | **Datele tale** | **Șterge toate datele mele** (vezi mai jos). |
 | **Resetează aplicația** | Readuce toate setările la valorile implicite și elimină categoriile adăugate (conținutul lor trece în categorii predefinite). Tranzacțiile, conturile și obiectivele se păstrează. |
 
@@ -202,14 +202,14 @@ Culorile implicite au fost alese printr-o căutare pe computer astfel încât fi
 ## Export
 
 ### Pot scoate datele din Wallet Watch?
-Da. Atinge **Export** și alege:
+Da. Atinge **Distribuie sau exportă** și alege:
 - **Ce să incluzi:** tranzacții, grafice și obiective;
 - **Formatul:** raport PDF, imagine (PNG), fișier CSV, registru Excel sau foaie de calcul OpenDocument.
 
-Pe telefon, Android te întreabă unde să salvezi fișierul.
+Pe telefon, Android te întreabă unde să salvezi fișierul. Ca să-l trimiteți direct într-o altă aplicație, cum ar fi e-mailul sau o aplicație de mesaje, atingeți **Distribuie într-o aplicație**.
 
 ### Sunt protejate fișierele exportate?
-**Nu.** Un fișier exportat este un fișier obișnuit oriunde l-ai salva. Nu este criptat și nu este acoperit de blocarea aplicației. Tratează-l ca pe un extras bancar pe hârtie: păstrează-l undeva în siguranță și șterge-l când nu mai ai nevoie de el.
+**Nu.** Un fișier exportat este un fișier obișnuit oriunde l-ai salva. Nu este criptat și nu este acoperit de blocarea aplicației. Tratează-l ca pe un extras bancar pe hârtie: păstrează-l undeva în siguranță și șterge-l când nu mai ai nevoie de el. La fel și pentru un fișier distribuit: aplicația în care îl trimiteți primește o copie obișnuită.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch se deschide mereu blocat. La prima utilizare alegi cum îl debloche
 Poți schimba asta mai târziu în **Setări → Blocarea aplicației**. Mai întâi ți se va cere să confirmi că ești tu.
 
 ### Când se blochează din nou?
-Imediat ce părăsești aplicația: când treci la altă aplicație, mergi la ecranul principal sau stingi ecranul. Rămâne deblocată pentru scurt timp cât alegi fișiere de importat sau locul unde salvezi un export. Când folosești înapoi pe tablou, ești întrebat dacă vrei **Ieșire** din aplicație sau **Blochează**, care o lasă deschisă în spatele blocării.
+Imediat ce părăsești aplicația: când treci la altă aplicație, mergi la ecranul principal sau stingi ecranul. Rămâne deblocată pentru scurt timp cât alegi fișiere de importat sau locul unde salvezi un export. La fel se întâmplă cât timp lista de distribuire este deschisă. Când folosești înapoi pe tablou, ești întrebat dacă vrei **Ieșire** din aplicație sau **Blochează**, care o lasă deschisă în spatele blocării.
 
 ### Ce se întâmplă dacă cineva tot ghicește codul sau modelul meu?
 După 5 încercări greșite, fiecare încercare greșită următoare impune o așteptare. Prima așteptare este de 30 de secunde, iar fiecare următoare se dublează, până la aproximativ 32 de minute. Schimbarea ceasului telefonului nu scurtează așteptarea.

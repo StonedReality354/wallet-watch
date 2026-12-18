@@ -188,7 +188,7 @@ Otwórz Ustawienia przyciskiem z kołem zębatym u góry pulpitu.
 | **Twoje kategorie** | Dodawaj, edytuj lub usuwaj własne kategorie. |
 | **Kolory kategorii** | Nadaj dowolnej kategorii nowy kolor z próbek, koła kolorów lub kodu koloru. Zmiana obowiązuje wszędzie, w obu motywach. Otrzymasz ostrzeżenie, jeśli dwie kategorie staną się trudne do odróżnienia. **Przywróć wszystkie kolory** przywraca kolory domyślne. |
 | **Konta** | Zmieniaj nazwy kont lub je usuwaj. |
-| **Logo aplikacji** | Cztery loga: Czujny portfel, Pokrętło pieniędzy, Puls WW i Soczewka wydatków. Na telefonie wybrane logo jest też ikoną na ekranie głównym. Każde jest dostępne w kolorze i w wersji monochromatycznej; jeśli wybierzesz logo monochromatyczne, ekran główny pokaże jego wersję kolorową. |
+| **Logo aplikacji** | Cztery loga: Czujny portfel, Pokrętło pieniędzy, Puls WW i Soczewka wydatków. Na telefonie wybrane logo jest też ikoną na ekranie głównym. Każde jest dostępne w kolorze i w wersji monochromatycznej. Ikona na ekranie głównym zmienia się, gdy wyjdziesz z aplikacji. |
 | **Twoje dane** | **Usuń wszystkie moje dane** (zobacz niżej). |
 | **Zresetuj aplikację** | Przywraca domyślne ustawienia i usuwa dodane przez Ciebie kategorie (ich zawartość trafia do kategorii wbudowanych). Transakcje, konta i cele zostają. |
 
@@ -202,14 +202,14 @@ Kolory domyślne wybrano za pomocą wyszukiwania komputerowego tak, aby każda k
 ## Eksport
 
 ### Czy mogę wyeksportować dane z Wallet Watch?
-Tak. Stuknij **Eksport** i wybierz:
+Tak. Stuknij **Udostępnij lub eksportuj** i wybierz:
 - **Co uwzględnić:** transakcje, wykresy i cele;
 - **Format:** raport PDF, obraz (PNG), plik CSV, skoroszyt Excel lub arkusz OpenDocument.
 
-Na telefonie Android zapyta, gdzie zapisać plik.
+Na telefonie Android zapyta, gdzie zapisać plik. Aby od razu wysłać go do innej aplikacji, np. poczty lub komunikatora, stuknij **Udostępnij w aplikacji**.
 
 ### Czy wyeksportowane pliki są chronione?
-**Nie.** Wyeksportowany plik jest zwykłym plikiem, gdziekolwiek go zapiszesz. Nie jest zaszyfrowany i nie obejmuje go blokada aplikacji. Traktuj go jak papierowy wyciąg bankowy: przechowuj w bezpiecznym miejscu i usuń, gdy nie będzie już potrzebny.
+**Nie.** Wyeksportowany plik jest zwykłym plikiem, gdziekolwiek go zapiszesz. Nie jest zaszyfrowany i nie obejmuje go blokada aplikacji. Traktuj go jak papierowy wyciąg bankowy: przechowuj w bezpiecznym miejscu i usuń, gdy nie będzie już potrzebny. To samo dotyczy udostępnionego pliku: aplikacja, której go udostępnisz, dostaje zwykłą kopię.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch zawsze uruchamia się zablokowany. Przy pierwszym użyciu wybierasz
 Możesz to później zmienić w **Ustawienia → Blokada aplikacji**. Najpierw zostaniesz poproszony o potwierdzenie tożsamości.
 
 ### Kiedy aplikacja ponownie się blokuje?
-Gdy tylko ją opuścisz: przełączysz aplikację, przejdziesz do ekranu głównego lub wyłączysz ekran. Pozostaje odblokowana przez krótką chwilę, gdy wybierasz pliki do importu lub miejsce zapisu eksportu. Gdy użyjesz przycisku wstecz na pulpicie, zostaniesz zapytany, czy chcesz **Wyjdź** z aplikacji, czy **Zablokuj**, co pozostawia ją otwartą za blokadą.
+Gdy tylko ją opuścisz: przełączysz aplikację, przejdziesz do ekranu głównego lub wyłączysz ekran. Pozostaje odblokowana przez krótką chwilę, gdy wybierasz pliki do importu lub miejsce zapisu eksportu. To samo dotyczy czasu, gdy lista udostępniania jest otwarta. Gdy użyjesz przycisku wstecz na pulpicie, zostaniesz zapytany, czy chcesz **Wyjdź** z aplikacji, czy **Zablokuj**, co pozostawia ją otwartą za blokadą.
 
 ### Co jeśli ktoś będzie zgadywał mój kod lub wzór?
 Po 5 błędnych próbach każda kolejna błędna próba wymusza odczekanie. Pierwsze oczekiwanie trwa 30 sekund, a każde następne jest dwa razy dłuższe, do około 32 minut. Zmiana zegara telefonu nie skraca oczekiwania.

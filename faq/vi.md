@@ -188,7 +188,7 @@ Mở Cài đặt bằng nút bánh răng ở đầu bảng điều khiển.
 | **Danh mục của bạn** | Thêm, sửa hoặc xóa danh mục riêng của bạn. |
 | **Màu danh mục** | Đặt màu mới cho bất kỳ danh mục nào từ các mẫu màu, bánh xe màu hoặc mã màu. Thay đổi áp dụng ở mọi nơi, trong cả hai bảng màu. Bạn sẽ được cảnh báo nếu hai danh mục trở nên khó phân biệt. **Đặt lại tất cả màu** khôi phục màu mặc định. |
 | **Tài khoản** | Đổi tên hoặc xóa tài khoản. |
-| **Logo ứng dụng** | Bốn logo: Ví cảnh giác, Mặt số tiền, Nhịp WW và Kính chi tiêu. Trên điện thoại, logo bạn chọn cũng là biểu tượng trên màn hình chính. Mỗi logo có bản màu và bản đơn sắc; nếu bạn chọn logo đơn sắc, màn hình chính sẽ hiện bản màu của logo đó. |
+| **Logo ứng dụng** | Bốn logo: Ví cảnh giác, Mặt số tiền, Nhịp WW và Kính chi tiêu. Trên điện thoại, logo bạn chọn cũng là biểu tượng trên màn hình chính. Mỗi logo có bản màu và bản đơn sắc. Biểu tượng trên màn hình chính sẽ đổi khi bạn rời ứng dụng. |
 | **Dữ liệu của bạn** | **Xóa toàn bộ dữ liệu của tôi** (xem bên dưới). |
 | **Đặt lại ứng dụng** | Đưa mọi cài đặt về mặc định và xóa các danh mục bạn đã thêm (nội dung của chúng chuyển về danh mục có sẵn). Giao dịch, tài khoản và mục tiêu của bạn vẫn được giữ. |
 
@@ -202,14 +202,14 @@ Các màu mặc định được chọn bằng tìm kiếm trên máy tính đ�
 ## Xuất dữ liệu
 
 ### Tôi có thể lấy dữ liệu ra khỏi Wallet Watch không?
-Có. Chạm vào **Xuất** và chọn:
+Có. Chạm vào **Chia sẻ hoặc xuất** và chọn:
 - **Nội dung đưa vào:** giao dịch, biểu đồ và mục tiêu;
 - **Định dạng:** báo cáo PDF, hình ảnh (PNG), tệp CSV, sổ làm việc Excel hoặc bảng tính OpenDocument.
 
-Trên điện thoại, Android sẽ hỏi nơi lưu tệp.
+Trên điện thoại, Android sẽ hỏi nơi lưu tệp. Để gửi thẳng tới ứng dụng khác, như email hay ứng dụng nhắn tin, hãy chạm vào **Chia sẻ tới ứng dụng**.
 
 ### Tệp đã xuất có được bảo vệ không?
-**Không.** Tệp đã xuất là tệp bình thường ở bất cứ nơi nào bạn lưu. Tệp không được mã hóa và không nằm dưới khóa ứng dụng. Hãy coi nó như một bản sao kê ngân hàng giấy: cất ở nơi an toàn, và xóa khi không còn cần.
+**Không.** Tệp đã xuất là tệp bình thường ở bất cứ nơi nào bạn lưu. Tệp không được mã hóa và không nằm dưới khóa ứng dụng. Hãy coi nó như một bản sao kê ngân hàng giấy: cất ở nơi an toàn, và xóa khi không còn cần. Tệp bạn chia sẻ cũng vậy: ứng dụng nhận sẽ có một bản sao thông thường.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch luôn mở ở trạng thái khóa. Lần đầu sử dụng, bạn
 Bạn có thể đổi lựa chọn này sau trong **Cài đặt → Khóa ứng dụng**. Bạn sẽ được yêu cầu xác nhận danh tính trước.
 
 ### Khi nào ứng dụng khóa lại?
-Ngay khi bạn rời ứng dụng: chuyển sang ứng dụng khác, về màn hình chính hoặc tắt màn hình. Ứng dụng giữ trạng thái mở khóa trong chốc lát khi bạn đang chọn tệp để nhập hoặc chọn nơi lưu bản xuất. Khi dùng nút quay lại trên bảng điều khiển, bạn sẽ được hỏi muốn **Thoát** ứng dụng hay **Khóa** nó, tức là giữ ứng dụng mở sau lớp khóa.
+Ngay khi bạn rời ứng dụng: chuyển sang ứng dụng khác, về màn hình chính hoặc tắt màn hình. Ứng dụng giữ trạng thái mở khóa trong chốc lát khi bạn đang chọn tệp để nhập hoặc chọn nơi lưu bản xuất. Điều này cũng áp dụng khi danh sách chia sẻ đang mở. Khi dùng nút quay lại trên bảng điều khiển, bạn sẽ được hỏi muốn **Thoát** ứng dụng hay **Khóa** nó, tức là giữ ứng dụng mở sau lớp khóa.
 
 ### Nếu ai đó cứ đoán mã hoặc hình mở khóa của tôi thì sao?
 Sau 5 lần thử sai, mỗi lần thử sai tiếp theo sẽ phải chờ. Lần chờ đầu là 30 giây, và mỗi lần sau đó tăng gấp đôi, lên tới khoảng 32 phút. Thay đổi đồng hồ điện thoại không rút ngắn thời gian chờ.

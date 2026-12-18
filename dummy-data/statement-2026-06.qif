@@ -5,35 +5,35 @@ PCITY METRO TOP-UP 6827
 ^
 D06/01/2026
 T-1,150.00
-PRent - Fernside Lettings
+PRent - letting agent
 ^
 D06/02/2026
 T-32.00
-PPulse Fitness gym membership
+PGym membership
 ^
 D06/03/2026
 T-12.03
-PCARD 4471 CORNER MARKET SUPERMARKET
+PCARD 4471 SUPERMARKET
 ^
 D06/03/2026
 T-71.74
-PRiverside Energy electricity bill
+PElectricity bill
 ^
 D06/04/2026
 T-12.99
-PStreamly subscription
+PVideo streaming subscription
 ^
 D06/05/2026
 T-3.26
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D06/06/2026
 T-24.00
-PBrightwave Mobile phone plan
+PMobile phone plan
 ^
 D06/06/2026
 T-78.82
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
 ^
 D06/08/2026
 T-20.00
@@ -41,27 +41,27 @@ PCITY METRO TOP-UP 9794
 ^
 D06/09/2026
 T-35.00
-PLumen Broadband internet
+PBroadband internet
 ^
 D06/12/2026
 T-41.50
-PHarbor Home insurance
-^
-D06/13/2026
-T-17.76
-PBasil & Fork restaurant
+PHome insurance
 ^
 D06/13/2026
 T-46.07
-PNorthside Fuel station
+PFuel station
+^
+D06/13/2026
+T-17.76
+PItalian restaurant
 ^
 D06/13/2026
 T-76.29
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
 ^
 D06/14/2026
 T-9.99
-PTuneworks streaming
+PMusic streaming
 ^
 D06/15/2026
 T-185.00
@@ -69,7 +69,7 @@ PCar loan repayment
 ^
 D06/15/2026
 T-3.44
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D06/15/2026
 T-20.00
@@ -77,43 +77,43 @@ PCITY METRO TOP-UP 2126
 ^
 D06/15/2026
 T-23.14
-PQuickride taxi
+PTaxi ride
 ^
 D06/16/2026
 T640.00
-PFreelance invoice - Bluefin Studio
-^
-D06/17/2026
-T-9.95
-PCARD 4471 CORNER MARKET SUPERMARKET
+PFreelance invoice - design client
 ^
 D06/17/2026
 T-6.00
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
+^
+D06/17/2026
+T-9.95
+PCARD 4471 SUPERMARKET
 ^
 D06/18/2026
 T-38.73
-PPaperleaf book shop
-^
-D06/20/2026
-T-36.15
-PBasil & Fork restaurant
-^
-D06/20/2026
-T-44.17
-PCopper Kettle pub quiz
+PBook shop
 ^
 D06/20/2026
 T-303.24
 PCredit card payment
 ^
 D06/20/2026
+T-36.15
+PItalian restaurant
+^
+D06/20/2026
 T-87.55
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
+^
+D06/20/2026
+T-44.17
+PPub quiz night
 ^
 D06/22/2026
 T-5.51
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D06/22/2026
 T-20.00
@@ -121,35 +121,31 @@ PCITY METRO TOP-UP 7951
 ^
 D06/22/2026
 T-17.12
-PWellway Pharmacy
+PPharmacy
 ^
 D06/23/2026
 T-9.19
-PWellway Pharmacy
+PPharmacy
 ^
 D06/24/2026
 T-13.33
-PCARD 4471 CORNER MARKET SUPERMARKET
-^
-D06/25/2026
-T3,400.00
-PPAYROLL ORCHARD LABS SALARY
+PCARD 4471 SUPERMARKET
 ^
 D06/25/2026
 T-61.49
-PThreadline clothing
+PClothing store
+^
+D06/25/2026
+T3,400.00
+PPAYROLL EMPLOYER SALARY
 ^
 D06/26/2026
 T-3.59
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D06/26/2026
 T-200.00
 PTransfer to savings
-^
-D06/27/2026
-T-28.54
-PCopper Kettle pub quiz
 ^
 D06/27/2026
 T-150.00
@@ -157,7 +153,11 @@ PIndex fund investment
 ^
 D06/27/2026
 T-56.34
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
+^
+D06/27/2026
+T-28.54
+PPub quiz night
 ^
 D06/28/2026
 T4.95
@@ -169,5 +169,5 @@ PCITY METRO TOP-UP 9823
 ^
 D06/30/2026
 T-6.60
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^

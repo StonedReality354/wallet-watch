@@ -1,51 +1,51 @@
 !Type:Bank
 D09/01/2026
 T-1,150.00
-PRent - Fernside Lettings
+PRent - letting agent
 ^
 D09/02/2026
 T-6.13
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D09/02/2026
 T-32.00
-PPulse Fitness gym membership
+PGym membership
 ^
 D09/03/2026
 T-76.51
-PRiverside Energy electricity bill
+PElectricity bill
 ^
 D09/04/2026
 T-3.24
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D09/04/2026
 T-54.50
-PNight Owl Pizza
+PPizza takeaway
 ^
 D09/04/2026
 T-12.99
-PStreamly subscription
+PVideo streaming subscription
 ^
 D09/05/2026
 T-71.85
-PPOS 4471 GREENLEAF GROCERS
-^
-D09/06/2026
-T-24.00
-PBrightwave Mobile phone plan
-^
-D09/06/2026
-T-49.16
-PNorthside Fuel station
+PPOS 4471 LOCAL GROCER
 ^
 D09/06/2026
 T-64.34
-PPaperleaf book shop
+PBook shop
+^
+D09/06/2026
+T-49.16
+PFuel station
+^
+D09/06/2026
+T-24.00
+PMobile phone plan
 ^
 D09/06/2026
 T-16.60
-PQuickride taxi
+PTaxi ride
 ^
 D09/07/2026
 T-20.00
@@ -53,51 +53,51 @@ PCITY METRO TOP-UP 9507
 ^
 D09/07/2026
 T-62.08
-PNorthside Fuel station
+PFuel station
 ^
 D09/08/2026
 T-36.01
-PMaple Home Store
-^
-D09/09/2026
-T-30.55
-PCARD 4471 CORNER MARKET SUPERMARKET
-^
-D09/09/2026
-T-4.14
-PCARD 4471 SUNNY BEAN CAFE
+PHome goods store
 ^
 D09/09/2026
 T-35.00
-PLumen Broadband internet
+PBroadband internet
 ^
-D09/10/2026
-T-65.00
-PBrightsmile Dental check-up
+D09/09/2026
+T-4.14
+PCARD 4471 COFFEE SHOP
+^
+D09/09/2026
+T-30.55
+PCARD 4471 SUPERMARKET
 ^
 D09/10/2026
 T-5.38
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
+^
+D09/10/2026
+T-65.00
+PDental check-up
 ^
 D09/11/2026
 T-48.51
-PLittle Lantern noodle bar
-^
-D09/12/2026
-T-41.50
-PHarbor Home insurance
+PNoodle bar
 ^
 D09/12/2026
 T-47.59
-PNorthside Fuel station
+PFuel station
+^
+D09/12/2026
+T-41.50
+PHome insurance
 ^
 D09/12/2026
 T-58.22
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
 ^
 D09/14/2026
 T-4.35
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D09/14/2026
 T-20.00
@@ -105,7 +105,7 @@ PCITY METRO TOP-UP 3762
 ^
 D09/14/2026
 T-9.99
-PTuneworks streaming
+PMusic streaming
 ^
 D09/15/2026
 T-185.00
@@ -113,27 +113,27 @@ PCar loan repayment
 ^
 D09/16/2026
 T-18.31
-PWellway Pharmacy
-^
-D09/18/2026
-T-26.66
-PNight Owl Pizza
+PPharmacy
 ^
 D09/18/2026
 T-61.90
-PNorthside Fuel station
+PFuel station
+^
+D09/18/2026
+T-26.66
+PPizza takeaway
 ^
 D09/19/2026
 T-18.17
-PBasil & Fork restaurant
-^
-D09/19/2026
-T-44.68
-PCopper Kettle pub quiz
+PItalian restaurant
 ^
 D09/19/2026
 T-65.59
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
+^
+D09/19/2026
+T-44.68
+PPub quiz night
 ^
 D09/20/2026
 T-208.43
@@ -141,7 +141,7 @@ PCredit card payment
 ^
 D09/20/2026
 T-67.49
-PNorthside Fuel station
+PFuel station
 ^
 D09/21/2026
 T-20.00
@@ -149,7 +149,7 @@ PCITY METRO TOP-UP 9637
 ^
 D09/21/2026
 T-13.02
-PWellway Pharmacy
+PPharmacy
 ^
 D09/23/2026
 T-60.00
@@ -157,47 +157,47 @@ PATM cash withdrawal
 ^
 D09/23/2026
 T-9.60
-PCARD 4471 CORNER MARKET SUPERMARKET
+PCARD 4471 SUPERMARKET
 ^
 D09/24/2026
 T-3.22
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D09/25/2026
 T-51.90
-PBasil & Fork restaurant
+PItalian restaurant
 ^
 D09/25/2026
 T3,400.00
-PPAYROLL ORCHARD LABS SALARY
-^
-D09/26/2026
-T-13.82
-PCopper Kettle pub quiz
-^
-D09/26/2026
-T-55.43
-PNight Owl Pizza
+PPAYROLL EMPLOYER SALARY
 ^
 D09/26/2026
 T-62.61
-PNorthside Fuel station
+PFuel station
+^
+D09/26/2026
+T-55.43
+PPizza takeaway
 ^
 D09/26/2026
 T-73.68
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
+^
+D09/26/2026
+T-13.82
+PPub quiz night
 ^
 D09/26/2026
 T-200.00
 PTransfer to savings
 ^
 D09/27/2026
-T-150.00
-PIndex fund investment
+T-56.60
+PFuel station
 ^
 D09/27/2026
-T-56.60
-PNorthside Fuel station
+T-150.00
+PIndex fund investment
 ^
 D09/28/2026
 T-20.00
@@ -209,5 +209,5 @@ PSavings account interest
 ^
 D09/30/2026
 T-4.33
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^

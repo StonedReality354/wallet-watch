@@ -188,7 +188,7 @@ Buka Tetapan dengan butang gear di bahagian atas papan pemuka.
 | **Kategori anda** | Tambah, edit atau padam kategori anda sendiri. |
 | **Warna kategori** | Beri mana-mana kategori warna baharu daripada sampel, roda warna atau kod warna. Perubahan terpakai di semua tempat, dalam kedua-dua skema. Anda diberi amaran jika dua kategori menjadi sukar dibezakan. **Tetapkan semula semua warna** memulihkan warna lalai. |
 | **Akaun** | Namakan semula atau alih keluar akaun. |
-| **Logo aplikasi** | Empat logo: Dompet berjaga, Dail wang, Nadi WW dan Kanta perbelanjaan. Pada telefon, logo yang anda pilih juga menjadi ikon skrin utama. Setiap satu ada versi berwarna dan monokrom; jika anda memilih logo monokrom, skrin utama memaparkan versi berwarnanya. |
+| **Logo aplikasi** | Empat logo: Dompet berjaga, Dail wang, Nadi WW dan Kanta perbelanjaan. Pada telefon, logo yang anda pilih juga menjadi ikon skrin utama. Setiap satu ada versi berwarna dan monokrom. Ikon skrin utama bertukar sebaik sahaja anda keluar dari apl. |
 | **Data anda** | **Padam semua data saya** (lihat di bawah). |
 | **Tetapkan semula apl** | Mengembalikan setiap tetapan kepada lalai dan membuang kategori yang anda tambah (kandungannya berpindah ke kategori terbina dalam). Transaksi, akaun dan matlamat anda disimpan. |
 
@@ -202,14 +202,14 @@ Warna lalai dipilih melalui carian komputer supaya setiap kategori kelihatan seb
 ## Mengeksport
 
 ### Bolehkah saya mengeluarkan data saya daripada Wallet Watch?
-Ya. Ketik **Eksport** dan pilih:
+Ya. Ketik **Kongsi atau eksport** dan pilih:
 - **Apa yang hendak disertakan:** transaksi, carta dan matlamat;
 - **Format:** laporan PDF, imej (PNG), fail CSV, buku kerja Excel atau hamparan OpenDocument.
 
-Pada telefon, Android bertanya di mana hendak menyimpan fail.
+Pada telefon, Android bertanya di mana hendak menyimpan fail. Untuk menghantarnya terus ke apl lain, seperti e-mel atau apl pemesejan, ketik **Kongsi ke apl**.
 
 ### Adakah fail yang dieksport dilindungi?
-**Tidak.** Fail yang dieksport ialah fail biasa di mana-mana sahaja anda menyimpannya. Ia tidak disulitkan dan tidak berada di bawah kunci aplikasi. Layan ia seperti penyata bank kertas: simpan di tempat yang selamat, dan padamkan apabila tidak diperlukan lagi.
+**Tidak.** Fail yang dieksport ialah fail biasa di mana-mana sahaja anda menyimpannya. Ia tidak disulitkan dan tidak berada di bawah kunci aplikasi. Layan ia seperti penyata bank kertas: simpan di tempat yang selamat, dan padamkan apabila tidak diperlukan lagi. Begitu juga dengan fail yang anda kongsi: apl yang menerimanya mendapat salinan biasa.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch sentiasa dibuka dalam keadaan berkunci. Pada penggunaan pertama, an
 Anda boleh mengubahnya kemudian dalam **Tetapan → Kunci aplikasi**. Anda akan diminta mengesahkan bahawa itu anda terlebih dahulu.
 
 ### Bilakah ia berkunci semula?
-Sebaik sahaja anda meninggalkan aplikasi: bertukar aplikasi, pergi ke skrin utama atau mematikan skrin. Ia kekal tidak berkunci seketika semasa anda memilih fail untuk diimport atau tempat menyimpan eksport. Apabila anda menggunakan kembali pada papan pemuka, anda ditanya sama ada mahu **Keluar** daripada aplikasi atau **Kunci**, yang mengekalkannya terbuka di sebalik kunci.
+Sebaik sahaja anda meninggalkan aplikasi: bertukar aplikasi, pergi ke skrin utama atau mematikan skrin. Ia kekal tidak berkunci seketika semasa anda memilih fail untuk diimport atau tempat menyimpan eksport. Begitu juga semasa senarai perkongsian dibuka. Apabila anda menggunakan kembali pada papan pemuka, anda ditanya sama ada mahu **Keluar** daripada aplikasi atau **Kunci**, yang mengekalkannya terbuka di sebalik kunci.
 
 ### Bagaimana jika seseorang terus meneka kod atau corak saya?
 Selepas 5 cubaan salah, setiap cubaan salah seterusnya memerlukan penantian. Penantian pertama ialah 30 saat, dan setiap yang berikutnya berganda, sehingga kira-kira 32 minit. Menukar jam telefon tidak memendekkan penantian.

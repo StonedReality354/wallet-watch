@@ -188,7 +188,7 @@ Buksan ang Mga setting gamit ang gear button sa itaas ng dashboard.
 | **Iyong mga kategorya** | Magdagdag, mag-edit o magbura ng sarili mong mga kategorya. |
 | **Mga kulay ng kategorya** | Bigyan ng bagong kulay ang anumang kategorya mula sa mga swatch, color wheel o color code. Nalalapat ang pagbabago saanman, sa parehong tema. Babalaan ka kung mahihirapang makilala ang dalawang kategorya. Ibinabalik ng **I-reset ang lahat ng kulay** ang mga default na kulay. |
 | **Mga account** | Palitan ang pangalan ng mga account o alisin ang mga ito. |
-| **Logo ng app** | Apat na logo: Mapagbantay na pitaka, Dial ng pera, WW pulso at Lente ng gastos. Sa telepono, ang logong pinili mo ay siya ring icon sa home screen. May kulay at monochrome na bersiyon ang bawat isa; kapag monochrome ang pinili mo, ang may kulay na bersiyon ang nasa home screen. |
+| **Logo ng app** | Apat na logo: Mapagbantay na pitaka, Dial ng pera, WW pulso at Lente ng gastos. Sa telepono, ang logong pinili mo ay siya ring icon sa home screen. May kulay at monochrome na bersiyon ang bawat isa. Nagbabago ang icon sa home screen kapag umalis ka sa app. |
 | **Ang iyong data** | **Burahin lahat ng data ko** (tingnan sa ibaba). |
 | **I-reset ang app** | Ibinabalik ang bawat setting sa default at inaalis ang mga kategoryang idinagdag mo (lilipat ang laman nila sa mga built-in na kategorya). Mananatili ang iyong mga transaksyon, account at layunin. |
 
@@ -202,14 +202,14 @@ Pinili ang mga default na kulay sa pamamagitan ng paghahanap sa computer para ma
 ## Pag-export
 
 ### Mailalabas ko ba ang data ko mula sa Wallet Watch?
-Oo. I-tap ang **I-export** at piliin:
+Oo. I-tap ang **Ibahagi o i-export** at piliin:
 - **Ang isasama:** mga transaksyon, mga chart at mga layunin;
 - **Ang format:** PDF report, larawan (PNG), CSV file, Excel workbook o OpenDocument spreadsheet.
 
-Sa telepono, itatanong ng Android kung saan ise-save ang file.
+Sa telepono, itatanong ng Android kung saan ise-save ang file. Para ipadala ito nang direkta sa ibang app, gaya ng email o messaging app, i-tap ang **Ibahagi sa isang app**.
 
 ### Protektado ba ang mga na-export na file?
-**Hindi.** Ang na-export na file ay karaniwang file saanman mo ito i-save. Hindi ito naka-encrypt at hindi sakop ng lock ng app. Ituring itong parang papel na bank statement: itago sa ligtas na lugar, at burahin kapag hindi mo na kailangan.
+**Hindi.** Ang na-export na file ay karaniwang file saanman mo ito i-save. Hindi ito naka-encrypt at hindi sakop ng lock ng app. Ituring itong parang papel na bank statement: itago sa ligtas na lugar, at burahin kapag hindi mo na kailangan. Ganoon din sa file na ibinabahagi mo: karaniwang kopya ang matatanggap ng app na pinagbahagian mo.
 
 ---
 
@@ -285,7 +285,7 @@ Laging naka-lock ang Wallet Watch kapag binubuksan. Sa unang paggamit, pipiliin 
 Mapapalitan mo ito sa ibang pagkakataon sa **Mga setting → Lock ng app**. Hihilingin muna sa iyong kumpirmahin na ikaw ito.
 
 ### Kailan ito muling nagla-lock?
-Sa sandaling umalis ka sa app: paglipat ng app, pagpunta sa home screen o pag-off ng screen. Nananatili itong naka-unlock nang sandali habang pumipili ka ng mga file na ii-import o kung saan ise-save ang export. Kapag gumamit ka ng back sa dashboard, tatanungin ka kung gusto mong **Lumabas** sa app o **I-lock** ito, na nagpapanatiling bukas dito sa likod ng lock.
+Sa sandaling umalis ka sa app: paglipat ng app, pagpunta sa home screen o pag-off ng screen. Nananatili itong naka-unlock nang sandali habang pumipili ka ng mga file na ii-import o kung saan ise-save ang export. Ganoon din habang bukas ang listahan ng pagbabahagi. Kapag gumamit ka ng back sa dashboard, tatanungin ka kung gusto mong **Lumabas** sa app o **I-lock** ito, na nagpapanatiling bukas dito sa likod ng lock.
 
 ### Paano kung may paulit-ulit na nanghuhula ng code o pattern ko?
 Pagkatapos ng 5 maling subok, bawat susunod na maling subok ay may kasunod na paghihintay. Ang unang paghihintay ay 30 segundo, at dumodoble ang bawat isa pagkatapos nito, hanggang mga 32 minuto. Hindi napapaikli ng pagpapalit ng orasan ng telepono ang paghihintay.

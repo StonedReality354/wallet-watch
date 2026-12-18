@@ -188,7 +188,7 @@ A Beállításokat az irányítópult tetején lévő fogaskerék gombbal nyitha
 | **Saját kategóriáid** | Saját kategóriák hozzáadása, szerkesztése vagy törlése. |
 | **Kategóriaszínek** | Adj bármely kategóriának új színt mintákból, színkörből vagy színkódból. A változás mindenhol érvényes, mindkét sémában. Figyelmeztetést kapsz, ha két kategória nehezen megkülönböztethetővé válik. A **Minden szín visszaállítása** visszahozza az alapértelmezett színeket. |
 | **Számlák** | Számlák átnevezése vagy eltávolítása. |
-| **Alkalmazáslogó** | Négy logó: Éber pénztárca, Pénztárcsa, WW-pulzus és Kiadáslencse. Telefonon a választott logó a kezdőképernyő ikonja is. Mindegyik színes és egyszínű változatban is elérhető; ha egyszínű logót választasz, a kezdőképernyőn a színes változata látszik. |
+| **Alkalmazáslogó** | Négy logó: Éber pénztárca, Pénztárcsa, WW-pulzus és Kiadáslencse. Telefonon a választott logó a kezdőképernyő ikonja is. Mindegyik színes és egyszínű változatban is elérhető. A kezdőképernyő ikonja akkor változik meg, amikor kilépsz az alkalmazásból. |
 | **Az adataid** | **Minden adatom törlése** (lásd lent). |
 | **Alkalmazás visszaállítása** | Minden beállítást alapértelmezettre állít, és törli a hozzáadott kategóriákat (tartalmuk beépített kategóriákba kerül). A tranzakciók, számlák és célok megmaradnak. |
 
@@ -202,14 +202,14 @@ Az alapértelmezett színeket számítógépes kereséssel választottuk ki úgy
 ## Exportálás
 
 ### Kivihetem az adataimat a Wallet Watchból?
-Igen. Koppints az **Exportálás** gombra, és válaszd ki:
+Igen. Koppints az **Megosztás vagy exportálás** gombra, és válaszd ki:
 - **Mit tartalmazzon:** tranzakciókat, grafikonokat és célokat;
 - **Formátumot:** PDF-jelentés, kép (PNG), CSV-fájl, Excel-munkafüzet vagy OpenDocument-táblázat.
 
-Telefonon az Android megkérdezi, hová mentse a fájlt.
+Telefonon az Android megkérdezi, hová mentse a fájlt. Ha inkább közvetlenül egy másik alkalmazásba, például e-mailbe vagy üzenetküldőbe küldenéd, koppints a **Megosztás alkalmazással** gombra.
 
 ### Védettek az exportált fájlok?
-**Nem.** Az exportált fájl közönséges fájl, bárhová mented is. Nincs titkosítva, és az alkalmazászár sem védi. Kezeld úgy, mint egy papíralapú bankszámlakivonatot: tartsd biztonságos helyen, és töröld, ha már nincs rá szükséged.
+**Nem.** Az exportált fájl közönséges fájl, bárhová mented is. Nincs titkosítva, és az alkalmazászár sem védi. Kezeld úgy, mint egy papíralapú bankszámlakivonatot: tartsd biztonságos helyen, és töröld, ha már nincs rá szükséged. Ugyanez érvényes a megosztott fájlra: az alkalmazás, amellyel megosztod, egy közönséges másolatot kap.
 
 ---
 
@@ -285,7 +285,7 @@ A Wallet Watch mindig zárolva nyílik meg. Első használatkor kiválasztod, ho
 Ezt később a **Beállítások → Alkalmazászár** menüben módosíthatod. Előbb meg kell erősítened, hogy te vagy az.
 
 ### Mikor zárolódik újra?
-Amint elhagyod az alkalmazást: másik alkalmazásra váltasz, a kezdőképernyőre lépsz, vagy kikapcsolod a képernyőt. Rövid ideig feloldva marad, amíg az importálandó fájlokat vagy egy export mentési helyét választod ki. Ha az irányítópulton a vissza gombot használod, megkérdezi, hogy **Kilépés** az alkalmazásból vagy **Zárolás**, amely a zár mögött nyitva hagyja.
+Amint elhagyod az alkalmazást: másik alkalmazásra váltasz, a kezdőképernyőre lépsz, vagy kikapcsolod a képernyőt. Rövid ideig feloldva marad, amíg az importálandó fájlokat vagy egy export mentési helyét választod ki. Ugyanez érvényes, amíg a megosztási lista nyitva van. Ha az irányítópulton a vissza gombot használod, megkérdezi, hogy **Kilépés** az alkalmazásból vagy **Zárolás**, amely a zár mögött nyitva hagyja.
 
 ### Mi van, ha valaki folyamatosan próbálja kitalálni a kódomat vagy mintámat?
 5 hibás próbálkozás után minden további hibás próbálkozás után várni kell. Az első várakozás 30 másodperc, és mindegyik további megduplázódik, nagyjából 32 percig. A telefon órájának átállítása nem rövidíti le a várakozást.

@@ -15,7 +15,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 10252 >>
+<< /Length 10025 >>
 stream
 BT /F2 16 Tf 1 0 0 1 40 790 Tm (Sample Bank) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 774 Tm (Everyday Account statement - fictional data for testing, not a real account) Tj ET
@@ -33,7 +33,7 @@ BT /F2 9 Tf 1 0 0 1 520.49 688 Tm (Balance) Tj ET
 BT /F2 9 Tf 1 0 0 1 108 668 Tm (Opening balance) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 668 Tm (3,091.48) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 655 Tm (01 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 655 Tm (CARD 4471 SUNNY BEAN CAFE) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 655 Tm (CARD 4471 COFFEE SHOP) Tj ET
 BT /F1 9 Tf 1 0 0 1 392.49 655 Tm (4.25) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 655 Tm (3,087.23) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 642 Tm (01 Dec 2025) Tj ET
@@ -41,27 +41,27 @@ BT /F1 9 Tf 1 0 0 1 108 642 Tm (CITY METRO TOP-UP 3805) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 642 Tm (20.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 642 Tm (3,067.23) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 629 Tm (01 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 629 Tm (Rent - Fernside Lettings) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 629 Tm (Rent - letting agent) Tj ET
 BT /F1 9 Tf 1 0 0 1 374.97 629 Tm (1,150.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 629 Tm (1,917.23) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 616 Tm (02 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 616 Tm (CARD 4471 SUNNY BEAN CAFE) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 616 Tm (CARD 4471 COFFEE SHOP) Tj ET
 BT /F1 9 Tf 1 0 0 1 392.49 616 Tm (5.33) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 616 Tm (1,911.90) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 603 Tm (02 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 603 Tm (Pulse Fitness gym membership) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 603 Tm (Gym membership) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 603 Tm (32.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 603 Tm (1,879.90) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 590 Tm (03 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 590 Tm (Riverside Energy electricity bill) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 590 Tm (Electricity bill) Tj ET
 BT /F1 9 Tf 1 0 0 1 382.48 590 Tm (132.76) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 590 Tm (1,747.14) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 577 Tm (04 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 577 Tm (CARD 4471 SUNNY BEAN CAFE) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 577 Tm (CARD 4471 COFFEE SHOP) Tj ET
 BT /F1 9 Tf 1 0 0 1 392.49 577 Tm (5.34) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 577 Tm (1,741.80) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 564 Tm (04 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 564 Tm (Streamly subscription) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 564 Tm (Video streaming subscription) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 564 Tm (10.99) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 564 Tm (1,730.81) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 551 Tm (05 Dec 2025) Tj ET
@@ -69,15 +69,15 @@ BT /F1 9 Tf 1 0 0 1 108 551 Tm (ATM cash withdrawal) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 551 Tm (60.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 551 Tm (1,670.81) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 538 Tm (06 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 538 Tm (Brightwave Mobile phone plan) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 538 Tm (Mobile phone plan) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 538 Tm (24.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 538 Tm (1,646.81) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 525 Tm (06 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 525 Tm (Little Lantern noodle bar) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 525 Tm (Noodle bar) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 525 Tm (43.35) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 525 Tm (1,603.46) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 512 Tm (06 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 512 Tm (POS 4471 GREENLEAF GROCERS) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 512 Tm (POS 4471 LOCAL GROCER) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 512 Tm (98.66) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 512 Tm (1,504.80) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 499 Tm (08 Dec 2025) Tj ET
@@ -85,47 +85,47 @@ BT /F1 9 Tf 1 0 0 1 108 499 Tm (CITY METRO TOP-UP 5529) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 499 Tm (20.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 499 Tm (1,484.80) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 486 Tm (09 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 486 Tm (Lumen Broadband internet) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 486 Tm (Broadband internet) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 486 Tm (35.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 486 Tm (1,449.80) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 473 Tm (09 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 473 Tm (Wellway Pharmacy) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 473 Tm (Pharmacy) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 473 Tm (13.49) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 473 Tm (1,436.31) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 460 Tm (10 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 460 Tm (CARD 4471 CORNER MARKET SUPERMARKET) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 460 Tm (10.83) Tj ET
-BT /F1 9 Tf 1 0 0 1 519.97 460 Tm (1,425.48) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 460 Tm (Book shop) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 460 Tm (79.67) Tj ET
+BT /F1 9 Tf 1 0 0 1 519.97 460 Tm (1,356.64) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 447 Tm (10 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 447 Tm (Paperleaf book shop) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 447 Tm (79.67) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 447 Tm (CARD 4471 SUPERMARKET) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 447 Tm (10.83) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 447 Tm (1,345.81) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 434 Tm (12 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 434 Tm (Basil & Fork restaurant) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 434 Tm (25.68) Tj ET
-BT /F1 9 Tf 1 0 0 1 519.97 434 Tm (1,320.13) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 434 Tm (Home insurance) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 434 Tm (41.50) Tj ET
+BT /F1 9 Tf 1 0 0 1 519.97 434 Tm (1,304.31) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 421 Tm (12 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 421 Tm (Harbor Home insurance) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 421 Tm (41.50) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 421 Tm (Italian restaurant) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 421 Tm (25.68) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 421 Tm (1,278.63) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 408 Tm (13 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 408 Tm (Freelance invoice - Bluefin Studio) Tj ET
-BT /F1 9 Tf 1 0 0 1 452.48 408 Tm (560.00) Tj ET
-BT /F1 9 Tf 1 0 0 1 519.97 408 Tm (1,838.63) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 408 Tm (Arcade game night) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 408 Tm (26.54) Tj ET
+BT /F1 9 Tf 1 0 0 1 519.97 408 Tm (1,252.09) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 395 Tm (13 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 395 Tm (Northside Fuel station) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 395 Tm (57.85) Tj ET
-BT /F1 9 Tf 1 0 0 1 519.97 395 Tm (1,780.78) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 395 Tm (Freelance invoice - design client) Tj ET
+BT /F1 9 Tf 1 0 0 1 452.48 395 Tm (560.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 519.97 395 Tm (1,812.09) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 382 Tm (13 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 382 Tm (Pixel Arcade game night) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 382 Tm (26.54) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 382 Tm (Fuel station) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 382 Tm (57.85) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 382 Tm (1,754.24) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 369 Tm (13 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 369 Tm (POS 4471 GREENLEAF GROCERS) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 369 Tm (POS 4471 LOCAL GROCER) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 369 Tm (99.70) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 369 Tm (1,654.54) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 356 Tm (14 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 356 Tm (Tuneworks streaming) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 356 Tm (Music streaming) Tj ET
 BT /F1 9 Tf 1 0 0 1 392.49 356 Tm (9.99) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 356 Tm (1,644.55) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 343 Tm (15 Dec 2025) Tj ET
@@ -137,39 +137,39 @@ BT /F1 9 Tf 1 0 0 1 108 330 Tm (CITY METRO TOP-UP 4281) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 330 Tm (20.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 330 Tm (1,439.55) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 317 Tm (17 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 317 Tm (CARD 4471 CORNER MARKET SUPERMARKET) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 317 Tm (19.81) Tj ET
-BT /F1 9 Tf 1 0 0 1 519.97 317 Tm (1,419.74) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 317 Tm (CARD 4471 COFFEE SHOP) Tj ET
+BT /F1 9 Tf 1 0 0 1 392.49 317 Tm (4.03) Tj ET
+BT /F1 9 Tf 1 0 0 1 519.97 317 Tm (1,435.52) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 304 Tm (17 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 304 Tm (CARD 4471 SUNNY BEAN CAFE) Tj ET
-BT /F1 9 Tf 1 0 0 1 392.49 304 Tm (4.03) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 304 Tm (CARD 4471 SUPERMARKET) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 304 Tm (19.81) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 304 Tm (1,415.71) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 291 Tm (18 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 291 Tm (CARD 4471 SUNNY BEAN CAFE) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 291 Tm (CARD 4471 COFFEE SHOP) Tj ET
 BT /F1 9 Tf 1 0 0 1 392.49 291 Tm (6.68) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 291 Tm (1,409.03) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 278 Tm (19 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 278 Tm (Night Owl Pizza) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 278 Tm (35.53) Tj ET
-BT /F1 9 Tf 1 0 0 1 519.97 278 Tm (1,373.50) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 278 Tm (Fuel station) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 278 Tm (49.79) Tj ET
+BT /F1 9 Tf 1 0 0 1 519.97 278 Tm (1,359.24) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 265 Tm (19 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 265 Tm (Northside Fuel station) Tj ET
-BT /F1 9 Tf 1 0 0 1 387.48 265 Tm (49.79) Tj ET
-BT /F1 9 Tf 1 0 0 1 519.97 265 Tm (1,323.71) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 265 Tm (PAYROLL EMPLOYER BONUS) Tj ET
+BT /F1 9 Tf 1 0 0 1 452.48 265 Tm (750.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 519.97 265 Tm (2,109.24) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 252 Tm (19 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 252 Tm (PAYROLL ORCHARD LABS BONUS) Tj ET
-BT /F1 9 Tf 1 0 0 1 452.48 252 Tm (750.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 252 Tm (Pizza takeaway) Tj ET
+BT /F1 9 Tf 1 0 0 1 387.48 252 Tm (35.53) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 252 Tm (2,073.71) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 239 Tm (20 Dec 2025) Tj ET
 BT /F1 9 Tf 1 0 0 1 108 239 Tm (Credit card payment) Tj ET
 BT /F1 9 Tf 1 0 0 1 382.48 239 Tm (213.49) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 239 Tm (1,860.22) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 226 Tm (20 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 226 Tm (POS 4471 GREENLEAF GROCERS) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 226 Tm (POS 4471 LOCAL GROCER) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 226 Tm (56.33) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 226 Tm (1,803.89) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 213 Tm (21 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 213 Tm (Evergreen Toys holiday gifts) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 213 Tm (Toy shop holiday gifts) Tj ET
 BT /F1 9 Tf 1 0 0 1 382.48 213 Tm (186.40) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 213 Tm (1,617.49) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 200 Tm (22 Dec 2025) Tj ET
@@ -177,19 +177,19 @@ BT /F1 9 Tf 1 0 0 1 108 200 Tm (CITY METRO TOP-UP 9720) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 200 Tm (20.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 200 Tm (1,597.49) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 187 Tm (22 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 187 Tm (Threadline clothing) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 187 Tm (Clothing store) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 187 Tm (23.16) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 187 Tm (1,574.33) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 174 Tm (23 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 174 Tm (CARD 4471 SUNNY BEAN CAFE) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 174 Tm (CARD 4471 COFFEE SHOP) Tj ET
 BT /F1 9 Tf 1 0 0 1 392.49 174 Tm (4.37) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 174 Tm (1,569.96) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 161 Tm (24 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 161 Tm (Ironbark hardware shop) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 161 Tm (Hardware shop) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 161 Tm (22.05) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 161 Tm (1,547.91) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 148 Tm (25 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 148 Tm (PAYROLL ORCHARD LABS SALARY) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 148 Tm (PAYROLL EMPLOYER SALARY) Tj ET
 BT /F1 9 Tf 1 0 0 1 444.97 148 Tm (3,250.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 148 Tm (4,797.91) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 135 Tm (26 Dec 2025) Tj ET
@@ -201,11 +201,11 @@ BT /F1 9 Tf 1 0 0 1 108 122 Tm (Index fund investment) Tj ET
 BT /F1 9 Tf 1 0 0 1 382.48 122 Tm (150.00) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 122 Tm (4,447.91) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 109 Tm (27 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 109 Tm (POS 4471 GREENLEAF GROCERS) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 109 Tm (POS 4471 LOCAL GROCER) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 109 Tm (75.13) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 109 Tm (4,372.78) Tj ET
 BT /F1 9 Tf 1 0 0 1 40 96 Tm (27 Dec 2025) Tj ET
-BT /F1 9 Tf 1 0 0 1 108 96 Tm (Quickride taxi) Tj ET
+BT /F1 9 Tf 1 0 0 1 108 96 Tm (Taxi ride) Tj ET
 BT /F1 9 Tf 1 0 0 1 387.48 96 Tm (14.55) Tj ET
 BT /F1 9 Tf 1 0 0 1 519.97 96 Tm (4,358.23) Tj ET
 BT /F1 8 Tf 1 0 0 1 40 40 Tm (Page 1 of 2) Tj ET
@@ -250,10 +250,10 @@ xref
 0000000218 00000 n 
 0000000320 00000 n 
 0000000456 00000 n 
-0000010760 00000 n 
-0000010896 00000 n 
+0000010533 00000 n 
+0000010669 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-12145
+11918
 %%EOF

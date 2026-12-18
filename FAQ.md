@@ -188,7 +188,7 @@ Open Settings with the gear button at the top of the dashboard.
 | **Your categories** | Add, edit or delete your own categories. |
 | **Category colours** | Give any category a new colour, from the swatches, the colour wheel or a colour code. The change applies everywhere, in both schemes. If two categories become hard to tell apart, you're warned. **Reset all colours** goes back to the defaults. |
 | **Accounts** | Rename or remove accounts. |
-| **App logo** | Four logos: Watchful wallet, Money dial, WW pulse and Spending lens. On the phone, the logo you choose is also your home-screen icon. Each comes in colour and in monochrome; if you choose a monochrome logo, the home screen shows its colour version. |
+| **App logo** | Four logos: Watchful wallet, Money dial, WW pulse and Spending lens. On the phone, the logo you choose is also your home-screen icon. Each comes in colour and in monochrome. The home-screen icon changes once you leave the app. |
 | **Your data** | **Delete all my data** (see below). |
 | **Reset App** | Put every setting back to its default and remove the categories you added (their entries move to built-in categories). Your transactions, accounts and goals are kept. |
 
@@ -202,14 +202,14 @@ The default colours were chosen by a computer search so that every category look
 ## Exporting
 
 ### Can I get my data out of Wallet Watch?
-Yes. Tap **Export** and choose:
+Yes. Tap **Share or export** and choose:
 - **What to include:** transactions, charts and goals;
 - **The format:** a PDF report, an image (PNG), a CSV file, an Excel workbook or an OpenDocument spreadsheet.
 
-On the phone, Android asks where to save the file.
+On the phone, Android asks where to save the file. To send it straight to another app instead, such as email or a messaging app, tap **Share to an app**.
 
 ### Are exported files protected?
-**No.** An exported file is an ordinary file wherever you save it. It isn't encrypted and it isn't covered by the app lock. Treat it like a paper bank statement: keep it somewhere safe, and delete it when you no longer need it.
+**No.** An exported file is an ordinary file wherever you save it. It isn't encrypted and it isn't covered by the app lock. Treat it like a paper bank statement: keep it somewhere safe, and delete it when you no longer need it. The same goes for a file you share: the app you share it with gets an ordinary copy.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch always opens locked. The first time you use it, you choose how to u
 You can change this later in **Settings → App lock**. You'll be asked to confirm it's you first.
 
 ### When does it lock again?
-As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock.
+As soon as you leave the app: switching apps, going to the home screen or turning off the screen. It stays unlocked for a short moment while you pick files to import or choose where to save an export. The same applies while the share list is open. When you use Back on the dashboard, you're asked whether to **Exit** the app or **Lock** it, which keeps it open behind the lock.
 
 ### What if someone keeps guessing my code or pattern?
 After 5 wrong tries, each further wrong try brings a wait. The first wait is 30 seconds, and each one after that doubles, up to about 32 minutes. Changing the phone's clock doesn't shorten the wait.

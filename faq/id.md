@@ -188,7 +188,7 @@ Buka Pengaturan dengan tombol roda gigi di bagian atas dasbor.
 | **Kategori Anda** | Tambah, ubah, atau hapus kategori Anda sendiri. |
 | **Warna kategori** | Beri kategori mana pun warna baru, dari contoh warna, roda warna, atau kode warna. Perubahan berlaku di mana-mana, di kedua skema. Jika dua kategori menjadi sulit dibedakan, Anda diberi peringatan. **Atur ulang semua warna** mengembalikan warna bawaan. |
 | **Rekening** | Ganti nama atau hapus rekening. |
-| **Logo aplikasi** | Empat logo: Dompet waspada, Dial uang, Denyut WW, dan Lensa pengeluaran. Di ponsel, logo yang Anda pilih juga menjadi ikon layar beranda. Masing-masing tersedia berwarna dan monokrom; jika Anda memilih logo monokrom, layar beranda menampilkan versi berwarnanya. |
+| **Logo aplikasi** | Empat logo: Dompet waspada, Dial uang, Denyut WW, dan Lensa pengeluaran. Di ponsel, logo yang Anda pilih juga menjadi ikon layar beranda. Masing-masing tersedia berwarna dan monokrom. Ikon layar utama berubah setelah Anda keluar dari aplikasi. |
 | **Data Anda** | **Hapus semua data saya** (lihat di bawah). |
 | **Atur ulang aplikasi** | Mengembalikan semua pengaturan ke default dan menghapus kategori yang Anda tambahkan (isinya pindah ke kategori bawaan). Transaksi, rekening, dan target Anda tetap disimpan. |
 
@@ -202,14 +202,14 @@ Warna bawaan dipilih melalui pencarian komputer agar setiap kategori terlihat se
 ## Mengekspor
 
 ### Bisakah saya mengeluarkan data saya dari Wallet Watch?
-Bisa. Ketuk **Ekspor** lalu pilih:
+Bisa. Ketuk **Bagikan atau ekspor** lalu pilih:
 - **Yang disertakan:** transaksi, grafik, dan target;
 - **Formatnya:** laporan PDF, gambar (PNG), file CSV, buku kerja Excel, atau lembar kerja OpenDocument.
 
-Di ponsel, Android menanyakan tempat menyimpan file.
+Di ponsel, Android menanyakan tempat menyimpan file. Untuk langsung mengirimnya ke aplikasi lain, seperti email atau aplikasi pesan, ketuk **Bagikan ke aplikasi**.
 
 ### Apakah file yang diekspor terlindungi?
-**Tidak.** File yang diekspor adalah file biasa di mana pun Anda menyimpannya. File itu tidak dienkripsi dan tidak dilindungi kunci aplikasi. Perlakukan seperti rekening koran kertas: simpan di tempat aman, dan hapus jika sudah tidak diperlukan.
+**Tidak.** File yang diekspor adalah file biasa di mana pun Anda menyimpannya. File itu tidak dienkripsi dan tidak dilindungi kunci aplikasi. Perlakukan seperti rekening koran kertas: simpan di tempat aman, dan hapus jika sudah tidak diperlukan. Hal yang sama berlaku untuk file yang Anda bagikan: aplikasi penerimanya mendapat salinan biasa.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch selalu terbuka dalam keadaan terkunci. Saat pertama kali memakainya
 Anda bisa mengubahnya nanti di **Pengaturan → Kunci aplikasi**. Anda akan diminta mengonfirmasi bahwa itu Anda lebih dulu.
 
 ### Kapan aplikasi terkunci lagi?
-Segera setelah Anda meninggalkan aplikasi: berpindah aplikasi, ke layar beranda, atau mematikan layar. Aplikasi tetap tidak terkunci sebentar saat Anda memilih file untuk diimpor atau memilih tempat menyimpan ekspor. Saat Anda menekan Kembali di dasbor, Anda ditanya apakah ingin **Keluar** dari aplikasi atau **Kunci**, yang membiarkannya tetap terbuka di balik kunci.
+Segera setelah Anda meninggalkan aplikasi: berpindah aplikasi, ke layar beranda, atau mematikan layar. Aplikasi tetap tidak terkunci sebentar saat Anda memilih file untuk diimpor atau memilih tempat menyimpan ekspor. Hal yang sama berlaku selama daftar berbagi terbuka. Saat Anda menekan Kembali di dasbor, Anda ditanya apakah ingin **Keluar** dari aplikasi atau **Kunci**, yang membiarkannya tetap terbuka di balik kunci.
 
 ### Bagaimana jika seseorang terus menebak kode atau pola saya?
 Setelah 5 kali salah, setiap percobaan salah berikutnya disertai waktu tunggu. Tunggu pertama 30 detik, dan setiap tunggu berikutnya berlipat dua, hingga sekitar 32 menit. Mengubah jam ponsel tidak memperpendek waktu tunggu.

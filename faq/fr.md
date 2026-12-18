@@ -188,7 +188,7 @@ Ouvrez les Réglages avec le bouton en forme d’engrenage en haut du tableau de
 | **Vos catégories** | Ajoutez, modifiez ou supprimez vos propres catégories. |
 | **Couleurs des catégories** | Donnez une nouvelle couleur à n’importe quelle catégorie, à partir des pastilles, de la roue chromatique ou d’un code couleur. Le changement s’applique partout, dans les deux thèmes. Si deux catégories deviennent difficiles à distinguer, vous êtes prévenu. **Rétablir toutes les couleurs** revient aux couleurs par défaut. |
 | **Comptes** | Renommez ou supprimez des comptes. |
-| **Logo de l’app** | Quatre logos : Portefeuille vigilant, Cadran de l’argent, Pouls WW et Loupe des dépenses. Sur le téléphone, le logo choisi est aussi l’icône de l’écran d’accueil. Chacun existe en couleur et en monochrome ; si vous choisissez un logo monochrome, l’écran d’accueil affiche sa version en couleur. |
+| **Logo de l’app** | Quatre logos : Portefeuille vigilant, Cadran de l’argent, Pouls WW et Loupe des dépenses. Sur le téléphone, le logo choisi est aussi l’icône de l’écran d’accueil. Chacun existe en couleur et en monochrome. L’icône de l’écran d’accueil change une fois que vous quittez l’app. |
 | **Vos données** | **Supprimer toutes mes données** (voir plus bas). |
 | **Réinitialiser l’app** | Remet tous les réglages par défaut et supprime les catégories ajoutées (leur contenu passe dans des catégories intégrées). Vos transactions, comptes et objectifs sont conservés. |
 
@@ -202,14 +202,14 @@ Les couleurs par défaut ont été choisies par une recherche informatique pour 
 ## Exporter
 
 ### Puis-je récupérer mes données hors de Wallet Watch ?
-Oui. Touchez **Exporter** et choisissez :
+Oui. Touchez **Partager ou exporter** et choisissez :
 - **Quoi inclure :** transactions, graphiques et objectifs ;
 - **Le format :** un rapport PDF, une image (PNG), un fichier CSV, un classeur Excel ou une feuille de calcul OpenDocument.
 
-Sur le téléphone, Android vous demande où enregistrer le fichier.
+Sur le téléphone, Android vous demande où enregistrer le fichier. Pour l’envoyer directement à une autre app, comme la messagerie, touchez **Partager vers une app**.
 
 ### Les fichiers exportés sont-ils protégés ?
-**Non.** Un fichier exporté est un fichier ordinaire, où que vous l’enregistriez. Il n’est pas chiffré et n’est pas couvert par le verrouillage de l’app. Traitez-le comme un relevé bancaire papier : gardez-le en lieu sûr et supprimez-le quand vous n’en avez plus besoin.
+**Non.** Un fichier exporté est un fichier ordinaire, où que vous l’enregistriez. Il n’est pas chiffré et n’est pas couvert par le verrouillage de l’app. Traitez-le comme un relevé bancaire papier : gardez-le en lieu sûr et supprimez-le quand vous n’en avez plus besoin. Il en va de même pour un fichier partagé : l’app qui le reçoit en obtient une copie ordinaire.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch s’ouvre toujours verrouillé. La première fois, vous choisissez 
 Vous pourrez le changer plus tard dans **Réglages → Verrouillage de l’app**. On vous demandera d’abord de confirmer que c’est bien vous.
 
 ### Quand se verrouille-t-il à nouveau ?
-Dès que vous quittez l’app : en changeant d’app, en revenant à l’écran d’accueil ou en éteignant l’écran. Il reste déverrouillé un court instant pendant que vous choisissez des fichiers à importer ou l’emplacement d’un export. Quand vous faites Retour sur le tableau de bord, on vous demande si vous voulez **Quitter** l’app ou la **Verrouiller**, ce qui la garde ouverte derrière le verrou.
+Dès que vous quittez l’app : en changeant d’app, en revenant à l’écran d’accueil ou en éteignant l’écran. Il reste déverrouillé un court instant pendant que vous choisissez des fichiers à importer ou l’emplacement d’un export. C’est pareil tant que la liste de partage est ouverte. Quand vous faites Retour sur le tableau de bord, on vous demande si vous voulez **Quitter** l’app ou la **Verrouiller**, ce qui la garde ouverte derrière le verrou.
 
 ### Et si quelqu’un essaie de deviner mon code ou mon schéma ?
 Après 5 essais erronés, chaque nouvelle erreur impose une attente. La première attente est de 30 secondes, et chaque attente suivante double, jusqu’à environ 32 minutes. Changer l’heure du téléphone ne raccourcit pas l’attente.

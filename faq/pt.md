@@ -188,7 +188,7 @@ Abra as Definições com o botão da roda dentada no topo do painel.
 | **As suas categorias** | Adicione, edite ou elimine as suas próprias categorias. |
 | **Cores das categorias** | Dê uma nova cor a qualquer categoria, a partir das amostras, da roda de cores ou de um código de cor. A alteração aplica-se em todo o lado, nos dois esquemas. Se duas categorias ficarem difíceis de distinguir, é avisado. **Repor todas as cores** volta às cores predefinidas. |
 | **Contas** | Mude o nome das contas ou remova-as. |
-| **Logótipo da app** | Quatro logótipos: Carteira vigilante, Mostrador do dinheiro, Pulso WW e Lupa dos gastos. No telemóvel, o logótipo que escolher é também o ícone do ecrã principal. Cada um existe a cores e monocromático; se escolher um logótipo monocromático, o ecrã principal mostra a versão a cores. |
+| **Logótipo da app** | Quatro logótipos: Carteira vigilante, Mostrador do dinheiro, Pulso WW e Lupa dos gastos. No telemóvel, o logótipo que escolher é também o ícone do ecrã principal. Cada um existe a cores e monocromático. O ícone do ecrã inicial muda quando sai da app. |
 | **Os seus dados** | **Apagar todos os meus dados** (ver abaixo). |
 | **Repor app** | Repõe todas as definições predefinidas e remove as categorias que adicionou (o seu conteúdo passa para categorias predefinidas). As suas transações, contas e objetivos são mantidos. |
 
@@ -202,14 +202,14 @@ As cores predefinidas foram escolhidas por uma pesquisa feita por computador, pa
 ## Exportar
 
 ### Posso tirar os meus dados do Wallet Watch?
-Sim. Toque em **Exportar** e escolha:
+Sim. Toque em **Partilhar ou exportar** e escolha:
 - **O que incluir:** transações, gráficos e objetivos;
 - **O formato:** um relatório PDF, uma imagem (PNG), um ficheiro CSV, um livro do Excel ou uma folha de cálculo OpenDocument.
 
-No telemóvel, o Android pergunta onde guardar o ficheiro.
+No telemóvel, o Android pergunta onde guardar o ficheiro. Para o enviar diretamente para outra app, como o email ou uma app de mensagens, toque em **Partilhar com uma app**.
 
 ### Os ficheiros exportados estão protegidos?
-**Não.** Um ficheiro exportado é um ficheiro comum, onde quer que o guarde. Não está encriptado nem está protegido pelo bloqueio da app. Trate-o como um extrato bancário em papel: guarde-o num local seguro e apague-o quando já não precisar dele.
+**Não.** Um ficheiro exportado é um ficheiro comum, onde quer que o guarde. Não está encriptado nem está protegido pelo bloqueio da app. Trate-o como um extrato bancário em papel: guarde-o num local seguro e apague-o quando já não precisar dele. O mesmo vale para um ficheiro que partilha: a app com que o partilha recebe uma cópia normal.
 
 ---
 
@@ -285,7 +285,7 @@ O Wallet Watch abre sempre bloqueado. Na primeira utilização, escolhe como o d
 Pode mudar isto mais tarde em **Definições → Bloqueio da app**. Antes, ser-lhe-á pedido que confirme que é você.
 
 ### Quando volta a bloquear?
-Assim que sai da app: ao mudar de app, ao ir para o ecrã principal ou ao desligar o ecrã. Fica desbloqueado por um breve momento enquanto escolhe ficheiros para importar ou onde guardar uma exportação. Quando usa Voltar no painel, é-lhe perguntado se quer **Sair** da app ou **Bloquear**, o que a mantém aberta atrás do bloqueio.
+Assim que sai da app: ao mudar de app, ao ir para o ecrã principal ou ao desligar o ecrã. Fica desbloqueado por um breve momento enquanto escolhe ficheiros para importar ou onde guardar uma exportação. O mesmo acontece enquanto a lista de partilha está aberta. Quando usa Voltar no painel, é-lhe perguntado se quer **Sair** da app ou **Bloquear**, o que a mantém aberta atrás do bloqueio.
 
 ### E se alguém continuar a tentar adivinhar o meu código ou padrão?
 Após 5 tentativas erradas, cada novo erro obriga a esperar. A primeira espera é de 30 segundos e cada uma das seguintes duplica, até cerca de 32 minutos. Mudar a hora do telemóvel não encurta a espera.

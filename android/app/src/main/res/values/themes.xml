@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="night">#1A0F1F</color>
+    <color name="mono_tile">#E9E9E9</color>
     <color name="rose">#7CC4FF</color>
     <style name="Theme.WalletWatch" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/night</item>

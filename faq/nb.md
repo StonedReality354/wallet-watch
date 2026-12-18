@@ -188,7 +188,7 @@ Transaksjonene på den slettes sammen med den. Du blir bedt om å bekrefte førs
 | **Kategoriene dine** | Legg til, rediger eller slett dine egne kategorier. |
 | **Kategorifarger** | Gi en hvilken som helst kategori en ny farge fra fargeprøver, et fargehjul eller en fargekode. Endringen gjelder overalt, i begge temaene. Du får en advarsel hvis to kategorier blir vanskelige å skille fra hverandre. **Tilbakestill alle farger** henter tilbake standardfargene. |
 | **Kontoer** | Gi kontoer nytt navn eller fjern dem. |
-| **Applogo** | Fire logoer: Årvåken lommebok, Pengeskive, WW-puls og Forbrukslinse. På en telefon er logoen du velger, også ikonet på startskjermen. Hver finnes i farger og ensfarget; velger du en ensfarget logo, viser startskjermen fargeversjonen. |
+| **Applogo** | Fire logoer: Årvåken lommebok, Pengeskive, WW-puls og Forbrukslinse. På en telefon er logoen du velger, også ikonet på startskjermen. Hver finnes i farger og ensfarget. Ikonet på startskjermen endres når du går ut av appen. |
 | **Dataene dine** | **Slett alle dataene mine** (se nedenfor). |
 | **Tilbakestill appen** | Setter alle innstillinger tilbake til standard og fjerner kategoriene du har lagt til (innholdet flyttes til innebygde kategorier). Transaksjonene, kontoene og målene dine beholdes. |
 
@@ -202,14 +202,14 @@ Standardfargene ble valgt ved et datasøk slik at hver kategori ser så forskjel
 ## Eksport
 
 ### Kan jeg få dataene mine ut av Wallet Watch?
-Ja. Trykk på **Eksport**, og velg:
+Ja. Trykk på **Del eller eksporter**, og velg:
 - **Hva som skal tas med:** transaksjoner, diagrammer og mål;
 - **Format:** PDF-rapport, bilde (PNG), CSV-fil, Excel-arbeidsbok eller OpenDocument-regneark.
 
-På en telefon spør Android hvor filen skal lagres.
+På en telefon spør Android hvor filen skal lagres. Vil du heller sende den rett til en annen app, for eksempel e-post eller en meldingsapp, trykker du på **Del til en app**.
 
 ### Er eksporterte filer beskyttet?
-**Nei.** En eksportert fil er en vanlig fil, uansett hvor du lagrer den. Den er ikke kryptert og er ikke dekket av applåsen. Behandle den som en kontoutskrift på papir: oppbevar den et trygt sted, og slett den når du ikke trenger den lenger.
+**Nei.** En eksportert fil er en vanlig fil, uansett hvor du lagrer den. Den er ikke kryptert og er ikke dekket av applåsen. Behandle den som en kontoutskrift på papir: oppbevar den et trygt sted, og slett den når du ikke trenger den lenger. Det samme gjelder en fil du deler: appen du deler den med, får en vanlig kopi.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch åpnes alltid låst. Første gang velger du hvordan den skal låses
 Du kan endre dette senere under **Innstillinger → Applås**. Du blir først bedt om å bekrefte at det er deg.
 
 ### Når låses den igjen?
-Så snart du forlater appen: bytter app, går til startskjermen eller slår av skjermen. Den forblir låst opp en kort stund mens du velger filer å importere eller hvor en eksport skal lagres. Hvis du bruker tilbake i oversikten, blir du spurt om du vil **Avslutt** appen eller **Lås** den, slik at den forblir åpen bak låsen.
+Så snart du forlater appen: bytter app, går til startskjermen eller slår av skjermen. Den forblir låst opp en kort stund mens du velger filer å importere eller hvor en eksport skal lagres. Det samme gjelder mens delingslisten er åpen. Hvis du bruker tilbake i oversikten, blir du spurt om du vil **Avslutt** appen eller **Lås** den, slik at den forblir åpen bak låsen.
 
 ### Hva om noen fortsetter å gjette koden eller mønsteret mitt?
 Etter 5 feil forsøk må du vente etter hvert nye feil forsøk. Den første ventetiden er 30 sekunder, og hver påfølgende dobles, opptil omtrent 32 minutter. Å endre klokken på telefonen gjør ikke ventetiden kortere.

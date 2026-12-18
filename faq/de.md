@@ -188,7 +188,7 @@ Seine Buchungen werden mit ihm gelöscht. Vorher wirst du um eine Bestätigung g
 | **Deine Kategorien** | Füge eigene Kategorien hinzu, bearbeite oder lösche sie. |
 | **Kategoriefarben** | Gib jeder Kategorie eine neue Farbe, aus den Farbfeldern, dem Farbkreis oder per Farbcode. Die Änderung gilt überall, in beiden Schemata. Werden zwei Kategorien schwer unterscheidbar, wirst du gewarnt. **Alle Farben zurücksetzen** stellt die Standardfarben wieder her. |
 | **Konten** | Benenne Konten um oder entferne sie. |
-| **App-Logo** | Vier Logos: Wachsames Portemonnaie, Geld-Zifferblatt, WW-Puls und Ausgabenlupe. Auf dem Handy ist das gewählte Logo auch dein Startbildschirm-Symbol. Jedes gibt es farbig und einfarbig; wählst du ein einfarbiges Logo, zeigt der Startbildschirm seine farbige Version. |
+| **App-Logo** | Vier Logos: Wachsames Portemonnaie, Geld-Zifferblatt, WW-Puls und Ausgabenlupe. Auf dem Handy ist das gewählte Logo auch dein Startbildschirm-Symbol. Jedes gibt es farbig und einfarbig. Das Symbol auf dem Startbildschirm ändert sich, sobald du die App verlässt. |
 | **Deine Daten** | **Alle meine Daten löschen** (siehe unten). |
 | **App zurücksetzen** | Setzt alle Einstellungen auf den Standard zurück und entfernt die Kategorien, die du hinzugefügt hast (ihr Inhalt kommt in vorgegebene Kategorien). Deine Buchungen, Konten und Ziele bleiben erhalten. |
 
@@ -202,14 +202,14 @@ Die Standardfarben wurden per Computersuche so gewählt, dass jede Kategorie sic
 ## Exportieren
 
 ### Kann ich meine Daten aus Wallet Watch herausholen?
-Ja. Tippe auf **Exportieren** und wähle:
+Ja. Tippe auf **Teilen oder exportieren** und wähle:
 - **Was enthalten sein soll:** Buchungen, Diagramme und Ziele;
 - **Das Format:** einen PDF-Bericht, ein Bild (PNG), eine CSV-Datei, eine Excel-Arbeitsmappe oder eine OpenDocument-Tabelle.
 
-Auf dem Handy fragt Android, wo die Datei gespeichert werden soll.
+Auf dem Handy fragt Android, wo die Datei gespeichert werden soll. Um sie stattdessen direkt an eine andere App zu senden, etwa an E-Mail oder einen Messenger, tippe auf **Mit einer App teilen**.
 
 ### Sind exportierte Dateien geschützt?
-**Nein.** Eine exportierte Datei ist eine gewöhnliche Datei, egal wo du sie speicherst. Sie ist nicht verschlüsselt und nicht durch die App-Sperre geschützt. Behandle sie wie einen Kontoauszug auf Papier: Bewahre sie sicher auf und lösche sie, wenn du sie nicht mehr brauchst.
+**Nein.** Eine exportierte Datei ist eine gewöhnliche Datei, egal wo du sie speicherst. Sie ist nicht verschlüsselt und nicht durch die App-Sperre geschützt. Behandle sie wie einen Kontoauszug auf Papier: Bewahre sie sicher auf und lösche sie, wenn du sie nicht mehr brauchst. Das gilt auch für eine geteilte Datei: Die App, mit der du sie teilst, erhält eine gewöhnliche Kopie.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch öffnet sich immer gesperrt. Beim ersten Mal wählst du, wie du ent
 Du kannst das später unter **Einstellungen → App-Sperre** ändern. Vorher musst du bestätigen, dass du es bist.
 
 ### Wann sperrt sie sich wieder?
-Sobald du die App verlässt: beim Wechsel zu einer anderen App, beim Gang zum Startbildschirm oder beim Ausschalten des Bildschirms. Kurz entsperrt bleibt sie, während du Dateien zum Import oder einen Speicherort für einen Export auswählst. Wenn du in der Übersicht Zurück nutzt, wirst du gefragt, ob du die App **Beenden** oder **Sperren** möchtest; beim Sperren bleibt sie hinter der Sperre geöffnet.
+Sobald du die App verlässt: beim Wechsel zu einer anderen App, beim Gang zum Startbildschirm oder beim Ausschalten des Bildschirms. Kurz entsperrt bleibt sie, während du Dateien zum Import oder einen Speicherort für einen Export auswählst. Das gilt auch, solange die Teilen-Liste offen ist. Wenn du in der Übersicht Zurück nutzt, wirst du gefragt, ob du die App **Beenden** oder **Sperren** möchtest; beim Sperren bleibt sie hinter der Sperre geöffnet.
 
 ### Was, wenn jemand immer wieder meinen Code oder mein Muster rät?
 Nach 5 falschen Versuchen folgt auf jeden weiteren Fehlversuch eine Wartezeit. Die erste dauert 30 Sekunden, jede weitere doppelt so lange, bis zu etwa 32 Minuten. Das Verstellen der Handyuhr verkürzt die Wartezeit nicht.

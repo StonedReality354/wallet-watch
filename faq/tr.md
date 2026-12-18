@@ -188,7 +188,7 @@ Ayarlar'ı panonun üstündeki dişli düğmesinden açın.
 | **Kategorileriniz** | Kendi kategorilerinizi ekleyin, düzenleyin veya silin. |
 | **Kategori renkleri** | Herhangi bir kategoriye örneklerden, renk çarkından veya bir renk kodundan yeni bir renk verin. Değişiklik her yerde, her iki düzende de geçerli olur. İki kategorinin ayırt edilmesi zorlaşırsa uyarılırsınız. **Tüm renkleri sıfırla** varsayılan renkleri geri getirir. |
 | **Hesaplar** | Hesapları yeniden adlandırın veya kaldırın. |
-| **Uygulama logosu** | Dört logo: Tetikte cüzdan, Para kadranı, WW nabzı ve Harcama merceği. Telefonda seçtiğiniz logo aynı zamanda ana ekran simgesi olur. Her biri renkli ve tek renk olarak sunulur; tek renk bir logo seçerseniz ana ekran onun renkli sürümünü gösterir. |
+| **Uygulama logosu** | Dört logo: Tetikte cüzdan, Para kadranı, WW nabzı ve Harcama merceği. Telefonda seçtiğiniz logo aynı zamanda ana ekran simgesi olur. Her biri renkli ve tek renk olarak sunulur. Ana ekran simgesi uygulamadan çıktığınızda değişir. |
 | **Verileriniz** | **Tüm verilerimi sil** (aşağıya bakın). |
 | **Uygulamayı sıfırla** | Tüm ayarları varsayılana döndürür ve eklediğiniz kategorileri kaldırır (içerikleri yerleşik kategorilere geçer). İşlemleriniz, hesaplarınız ve hedefleriniz korunur. |
 
@@ -202,14 +202,14 @@ Varsayılan renkler, her kategori her iki düzende de diğerlerinden olabildiği
 ## Dışa aktarma
 
 ### Verilerimi Wallet Watch'tan çıkarabilir miyim?
-Evet. **Dışa aktar**'a dokunun ve seçin:
+Evet. **Paylaş veya dışa aktar**'a dokunun ve seçin:
 - **Neler dahil edilecek:** işlemler, grafikler ve hedefler;
 - **Biçim:** PDF rapor, görüntü (PNG), CSV dosyası, Excel çalışma kitabı veya OpenDocument elektronik tablosu.
 
-Telefonda dosyanın nereye kaydedileceğini Android sorar.
+Telefonda dosyanın nereye kaydedileceğini Android sorar. Bunun yerine doğrudan e-posta ya da mesajlaşma uygulaması gibi başka bir uygulamaya göndermek için **Bir uygulamayla paylaş**'a dokunun.
 
 ### Dışa aktarılan dosyalar korunuyor mu?
-**Hayır.** Dışa aktarılan bir dosya, nereye kaydederseniz kaydedin sıradan bir dosyadır. Şifrelenmez ve uygulama kilidinin kapsamına girmez. Onu kâğıt bir banka ekstresi gibi düşünün: güvenli bir yerde saklayın ve artık gerek kalmadığında silin.
+**Hayır.** Dışa aktarılan bir dosya, nereye kaydederseniz kaydedin sıradan bir dosyadır. Şifrelenmez ve uygulama kilidinin kapsamına girmez. Onu kâğıt bir banka ekstresi gibi düşünün: güvenli bir yerde saklayın ve artık gerek kalmadığında silin. Paylaştığınız dosya için de aynısı geçerlidir: paylaştığınız uygulama sıradan bir kopya alır.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch her zaman kilitli açılır. İlk kullanımda kilidini nasıl açac
 Bunu daha sonra **Ayarlar → Uygulama kilidi** bölümünden değiştirebilirsiniz. Önce sizin olduğunuzu doğrulamanız istenir.
 
 ### Ne zaman yeniden kilitlenir?
-Uygulamadan çıkar çıkmaz: başka bir uygulamaya geçmek, ana ekrana gitmek veya ekranı kapatmak. İçe aktarmak için dosya seçerken veya bir dışa aktarmanın nereye kaydedileceğini seçerken kısa bir süre kilitsiz kalır. Panoda geri tuşunu kullandığınızda uygulamadan **Çık** mı yoksa uygulamayı kilidin arkasında açık tutan **Kilitle** mi seçeceğiniz sorulur.
+Uygulamadan çıkar çıkmaz: başka bir uygulamaya geçmek, ana ekrana gitmek veya ekranı kapatmak. İçe aktarmak için dosya seçerken veya bir dışa aktarmanın nereye kaydedileceğini seçerken kısa bir süre kilitsiz kalır. Paylaşım listesi açıkken de aynısı geçerlidir. Panoda geri tuşunu kullandığınızda uygulamadan **Çık** mı yoksa uygulamayı kilidin arkasında açık tutan **Kilitle** mi seçeceğiniz sorulur.
 
 ### Biri kodumu veya desenimi tahmin etmeye devam ederse ne olur?
 5 yanlış denemeden sonra, sonraki her yanlış deneme bir bekleme süresi başlatır. İlk bekleme 30 saniyedir ve sonrakilerin her biri iki katına çıkar, yaklaşık 32 dakikaya kadar. Telefonun saatini değiştirmek beklemeyi kısaltmaz.

@@ -3,6 +3,7 @@ package app.walletwatch
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -56,6 +57,7 @@ import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.content.edit
 import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
@@ -70,6 +72,7 @@ import app.walletwatch.LockStore.Companion.PIN
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
@@ -99,6 +102,7 @@ class MainActivity : AppCompatActivity() {
     private var webGone = false
     private var authInProgress = false
     private var pickingFile = false
+    @Volatile private var pendingLogo: String? = null
     private var stoppedAt = 0L
     private var lightScheme = false
     private var countdown: Runnable? = null
@@ -228,6 +232,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** The share sheet counts as a picker, so the app doesn't lock while it is open. */
+    private val shareSheet = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { pickingFile = false }
+
     private class SaveDocument : ActivityResultContract<Array<String>, Uri?>() {
         override fun createIntent(context: Context, input: Array<String>) =
             Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
@@ -302,6 +309,7 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, pageBack)
         onBackPressedDispatcher.addCallback(this, backDuringChange)
         showSplash()
+        worker.execute { File(cacheDir, SHARE_DIR).deleteRecursively() } // left from an earlier share
     }
 
     override fun onStart() {
@@ -315,7 +323,11 @@ class MainActivity : AppCompatActivity() {
         super.onStop()
         if (isChangingConfigurations) return
         // Lock as soon as the app leaves the screen, except for the file picker and the system unlock prompt.
-        if (pickingFile || authInProgress) stoppedAt = SystemClock.elapsedRealtime() else lock()
+        if (pickingFile || authInProgress) stoppedAt = SystemClock.elapsedRealtime() else {
+            lock()
+            // Switching the home-screen entry closes the window it was opened from, so wait until the app is left.
+            pendingLogo?.let { pendingLogo = null; applyLauncherLogo(it) }
+        }
     }
 
     override fun onDestroy() {
@@ -809,10 +821,10 @@ class MainActivity : AppCompatActivity() {
             if (uiPrefs.getString("lang", "") != c) { uiPrefs.edit { putString("lang", c) }; refreshLang() }
         }
 
-        /** Shows the chosen logo on the home screen. */
+        /** Shows the chosen logo on the home screen once the app is left. */
         @JavascriptInterface
         fun setLogo(key: String) {
-            if (unlocked && key in LOGOS) applyLauncherLogo(key)
+            if (unlocked && key in LOGOS) pendingLogo = key
         }
 
         /** The phone's languages, most preferred first. */
@@ -839,6 +851,43 @@ class MainActivity : AppCompatActivity() {
                     pickingFile = false
                     pendingExport = null
                     toast(s(R.string.export_failed))
+                }
+            }
+        }
+
+        /**
+         * Hands a file the page made to another app through the system share sheet; only the listed types are accepted.
+         * The file is written to a private cache folder and offered through this app's own FileProvider with read access
+         * for the chosen app only; the folder is emptied before each share and when the app starts.
+         */
+        @JavascriptInterface
+        fun shareFile(name: String, mime: String, b64: String) {
+            val bytes = if (mime in EXPORT_TYPES && b64.length <= MAX_EXPORT_B64) {
+                try { Base64.decode(b64, Base64.DEFAULT) } catch (e: IllegalArgumentException) { null }
+            } else null
+            runOnUiThread {
+                if (!unlocked || changeFlow) return@runOnUiThread
+                if (bytes == null || bytes.isEmpty()) { toast(s(R.string.export_failed)); return@runOnUiThread }
+                worker.execute {
+                    val file = try {
+                        val dir = File(cacheDir, SHARE_DIR).apply { deleteRecursively(); mkdirs() }
+                        File(dir, exportName(name)).apply { writeBytes(bytes) }
+                    } catch (e: Exception) { null }
+                    runOnUiThread {
+                        if (isDestroyed || !unlocked) return@runOnUiThread
+                        if (file == null) { toast(s(R.string.export_failed)); return@runOnUiThread }
+                        val uri = FileProvider.getUriForFile(this@MainActivity, "$packageName.share", file)
+                        val send = Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        send.clipData = ClipData.newRawUri(null, uri)
+                        pickingFile = true
+                        try {
+                            shareSheet.launch(Intent.createChooser(send, null))
+                        } catch (e: ActivityNotFoundException) {
+                            pickingFile = false
+                            toast(s(R.string.export_failed))
+                        }
+                    }
                 }
             }
         }
@@ -903,6 +952,7 @@ class MainActivity : AppCompatActivity() {
         const val MAX_TOTAL_BYTES = 40L * 1024 * 1024
         const val MAX_FILES = 12
         const val MAX_EXPORT_B64 = 64 * 1024 * 1024
+        const val SHARE_DIR = "shared"
         val EXPORT_TYPES = setOf(
             "image/png", "application/pdf", "text/csv",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -911,7 +961,7 @@ class MainActivity : AppCompatActivity() {
         const val PICKER_GRACE_MS = 2 * 60 * 1000L
         val LANGS = setOf("en", "es", "fr", "de", "it", "pt", "nl", "sv", "ar", "hi", "zh", "bn", "ru", "ur", "id", "ja", "mr", "te", "tr", "ta", "vi", "ko", "fa", "sw", "fil", "ms", "th", "gu", "pa", "pl", "uk", "ro", "el", "hu", "cs", "he", "da", "fi", "nb")
         val RTL_LANGS = setOf("ar", "ur", "fa", "he")
-        val LOGOS = listOf("A", "B", "C", "D")
+        val LOGOS = listOf("A", "B", "C", "D", "AM", "BM", "CM", "DM")
         val NIGHT = "#1A0F1F".toColorInt()
         val ROSE = "#7CC4FF".toColorInt()
         const val SPLASH_MS = 4000L

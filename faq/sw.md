@@ -188,7 +188,7 @@ Fungua Mipangilio kwa kitufe cha gia juu ya dashibodi.
 | **Aina zako** | Ongeza, hariri au futa aina zako mwenyewe. |
 | **Rangi za aina** | Ipe aina yoyote rangi mpya kutoka sampuli, gurudumu la rangi au msimbo wa rangi. Mabadiliko yanatumika kila mahali, katika mipangilio yote miwili. Unaonywa ikiwa aina mbili zitakuwa vigumu kutofautisha. **Rejesha rangi zote** inarudisha rangi chaguomsingi. |
 | **Akaunti** | Badilisha majina ya akaunti au uziondoe. |
-| **Nembo ya programu** | Nembo nne: Pochi makini, Saa ya pesa, Mapigo ya WW na Lenzi ya matumizi. Kwenye simu, nembo unayochagua pia ndiyo aikoni ya skrini ya kwanza. Kila moja ipo kwa rangi na kwa rangi moja; ukichagua nembo ya rangi moja, skrini ya kwanza huonyesha toleo lake la rangi. |
+| **Nembo ya programu** | Nembo nne: Pochi makini, Saa ya pesa, Mapigo ya WW na Lenzi ya matumizi. Kwenye simu, nembo unayochagua pia ndiyo aikoni ya skrini ya kwanza. Kila moja ipo kwa rangi na kwa rangi moja. Aikoni ya skrini ya kwanza hubadilika ukishatoka kwenye programu. |
 | **Data yako** | **Futa data yangu yote** (tazama hapa chini). |
 | **Weka upya programu** | Hurudisha kila mpangilio kwenye chaguo-msingi na kuondoa aina ulizoongeza (vilivyomo huhamia aina zilizojengewa ndani). Miamala, akaunti na malengo yako yanahifadhiwa. |
 
@@ -202,14 +202,14 @@ Rangi chaguomsingi zilichaguliwa kwa utafutaji wa kompyuta ili kila aina ionekan
 ## Kuhamisha data
 
 ### Je, ninaweza kutoa data yangu nje ya Wallet Watch?
-Ndiyo. Gusa **Hamisha** na uchague:
+Ndiyo. Gusa **Shiriki au hamisha** na uchague:
 - **Cha kujumuisha:** miamala, chati na malengo;
 - **Muundo:** ripoti ya PDF, picha (PNG), faili ya CSV, kitabu cha kazi cha Excel au lahajedwali ya OpenDocument.
 
-Kwenye simu, Android inauliza mahali pa kuhifadhi faili.
+Kwenye simu, Android inauliza mahali pa kuhifadhi faili. Ili kuituma moja kwa moja kwenye programu nyingine, kama barua pepe au programu ya ujumbe, gusa **Shiriki kwenye programu**.
 
 ### Je, faili zilizohamishwa zinalindwa?
-**Hapana.** Faili iliyohamishwa ni faili ya kawaida popote unapoihifadhi. Haijasimbwa na haiko chini ya kufuli ya programu. Ichukulie kama taarifa ya benki ya karatasi: iweke mahali salama, na uifute usipoihitaji tena.
+**Hapana.** Faili iliyohamishwa ni faili ya kawaida popote unapoihifadhi. Haijasimbwa na haiko chini ya kufuli ya programu. Ichukulie kama taarifa ya benki ya karatasi: iweke mahali salama, na uifute usipoihitaji tena. Vivyo hivyo kwa faili unayoshiriki: programu unayoishiriki nayo hupata nakala ya kawaida.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch hufunguka ikiwa imefungwa kila wakati. Unapoitumia mara ya kwanza, 
 Unaweza kubadilisha hili baadaye katika **Mipangilio → Kufuli ya programu**. Utaombwa kuthibitisha kuwa ni wewe kwanza.
 
 ### Inajifunga tena lini?
-Mara tu unapoiacha programu: kuhamia programu nyingine, kwenda skrini ya kwanza au kuzima skrini. Inabaki wazi kwa muda mfupi unapochagua faili za kuleta au mahali pa kuhifadhi uhamishaji. Ukitumia kurudi nyuma kwenye dashibodi, unaulizwa kama unataka **Ondoka** kwenye programu au **Funga**, jambo linaloiacha wazi nyuma ya kufuli.
+Mara tu unapoiacha programu: kuhamia programu nyingine, kwenda skrini ya kwanza au kuzima skrini. Inabaki wazi kwa muda mfupi unapochagua faili za kuleta au mahali pa kuhifadhi uhamishaji. Vivyo hivyo wakati orodha ya kushiriki iko wazi. Ukitumia kurudi nyuma kwenye dashibodi, unaulizwa kama unataka **Ondoka** kwenye programu au **Funga**, jambo linaloiacha wazi nyuma ya kufuli.
 
 ### Itakuwaje mtu akiendelea kukisia msimbo au mchoro wangu?
 Baada ya majaribio 5 yasiyo sahihi, kila jaribio lisilo sahihi linalofuata linaleta muda wa kusubiri. Kusubiri kwa kwanza ni sekunde 30, na kila kunakofuata huongezeka mara mbili, hadi takriban dakika 32. Kubadilisha saa ya simu hakupunguzi muda wa kusubiri.

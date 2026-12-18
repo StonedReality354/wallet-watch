@@ -188,7 +188,7 @@ Apri le Impostazioni con il pulsante a forma di ingranaggio in alto nella dashbo
 | **Le tue categorie** | Aggiungi, modifica o elimina le tue categorie. |
 | **Colori delle categorie** | Dai un nuovo colore a qualsiasi categoria, scegliendolo tra i campioni, dalla ruota dei colori o con un codice colore. La modifica vale ovunque, in entrambi gli schemi. Se due categorie diventano difficili da distinguere, ricevi un avviso. **Ripristina tutti i colori** torna ai colori predefiniti. |
 | **Conti** | Rinomina o rimuovi i conti. |
-| **Logo dell’app** | Quattro loghi: Portafoglio vigile, Quadrante del denaro, Impulso WW e Lente sulle spese. Sul telefono, il logo scelto è anche l’icona della schermata Home. Ognuno è disponibile a colori e monocromatico; se scegli un logo monocromatico, la schermata Home mostra la sua versione a colori. |
+| **Logo dell’app** | Quattro loghi: Portafoglio vigile, Quadrante del denaro, Impulso WW e Lente sulle spese. Sul telefono, il logo scelto è anche l’icona della schermata Home. Ognuno è disponibile a colori e monocromatico. L’icona nella schermata Home cambia quando esci dall’app. |
 | **I tuoi dati** | **Elimina tutti i miei dati** (vedi sotto). |
 | **Ripristina app** | Riporta tutte le impostazioni ai valori predefiniti e rimuove le categorie che hai aggiunto (il loro contenuto passa in categorie predefinite). Transazioni, conti e obiettivi vengono conservati. |
 
@@ -202,14 +202,14 @@ I colori predefiniti sono stati scelti con una ricerca al computer perché ogni 
 ## Esportare
 
 ### Posso portare i miei dati fuori da Wallet Watch?
-Sì. Tocca **Esporta** e scegli:
+Sì. Tocca **Condividi o esporta** e scegli:
 - **Cosa includere:** transazioni, grafici e obiettivi;
 - **Il formato:** un report PDF, un’immagine (PNG), un file CSV, una cartella di lavoro Excel o un foglio di calcolo OpenDocument.
 
-Sul telefono, Android ti chiede dove salvare il file.
+Sul telefono, Android ti chiede dove salvare il file. Per inviarlo direttamente a un’altra app, come l’email o un’app di messaggi, tocca **Condividi con un’app**.
 
 ### I file esportati sono protetti?
-**No.** Un file esportato è un file normale, ovunque tu lo salvi. Non è cifrato e non è protetto dal blocco dell’app. Trattalo come un estratto conto cartaceo: tienilo in un posto sicuro ed eliminalo quando non ti serve più.
+**No.** Un file esportato è un file normale, ovunque tu lo salvi. Non è cifrato e non è protetto dal blocco dell’app. Trattalo come un estratto conto cartaceo: tienilo in un posto sicuro ed eliminalo quando non ti serve più. Lo stesso vale per un file condiviso: l’app con cui lo condividi ne riceve una copia normale.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch si apre sempre bloccata. La prima volta che la usi scegli come sblo
 Puoi cambiarlo più tardi in **Impostazioni → Blocco dell’app**. Prima ti verrà chiesto di confermare che sei tu.
 
 ### Quando si blocca di nuovo?
-Appena esci dall’app: passando a un’altra app, andando alla schermata Home o spegnendo lo schermo. Resta sbloccata per un breve momento mentre scegli i file da importare o dove salvare un’esportazione. Quando usi Indietro nella dashboard, ti viene chiesto se vuoi **Uscire** dall’app o **Bloccarla**, che la lascia aperta dietro il blocco.
+Appena esci dall’app: passando a un’altra app, andando alla schermata Home o spegnendo lo schermo. Resta sbloccata per un breve momento mentre scegli i file da importare o dove salvare un’esportazione. Lo stesso vale mentre l’elenco di condivisione è aperto. Quando usi Indietro nella dashboard, ti viene chiesto se vuoi **Uscire** dall’app o **Bloccarla**, che la lascia aperta dietro il blocco.
 
 ### E se qualcuno continua a provare a indovinare il mio codice o la mia sequenza?
 Dopo 5 tentativi sbagliati, ogni nuovo errore comporta un’attesa. La prima attesa è di 30 secondi e ognuna delle successive raddoppia, fino a circa 32 minuti. Cambiare l’ora del telefono non accorcia l’attesa.

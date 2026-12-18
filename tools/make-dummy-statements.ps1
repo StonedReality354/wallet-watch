@@ -24,16 +24,16 @@ function New-MonthRows([datetime]$ms) {
     $winter = $mo -in 11, 12, 1, 2
 
     $pay = if ($ms -ge [datetime]'2026-04-01') { 3400.00 } else { 3250.00 }
-    & $add (& $day 25) 'PAYROLL ORCHARD LABS SALARY' $pay
-    if ($mo -eq 12) { & $add (& $day 19) 'PAYROLL ORCHARD LABS BONUS' 750.00 }
-    & $add (& $day 1) 'Rent - Fernside Lettings' -1150.00
-    & $add (& $day 3) 'Riverside Energy electricity bill' (-$(if ($winter) { Get-Amount 112 148 } else { Get-Amount 62 90 }))
-    & $add (& $day 6) 'Brightwave Mobile phone plan' -24.00
-    & $add (& $day 9) 'Lumen Broadband internet' -35.00
-    & $add (& $day 12) 'Harbor Home insurance' -41.50
-    & $add (& $day 4) 'Streamly subscription' (-$(if ($ms -ge [datetime]'2026-02-01') { 12.99 } else { 10.99 }))
-    & $add (& $day 14) 'Tuneworks streaming' -9.99
-    & $add (& $day 2) 'Pulse Fitness gym membership' -32.00
+    & $add (& $day 25) 'PAYROLL EMPLOYER SALARY' $pay
+    if ($mo -eq 12) { & $add (& $day 19) 'PAYROLL EMPLOYER BONUS' 750.00 }
+    & $add (& $day 1) 'Rent - letting agent' -1150.00
+    & $add (& $day 3) 'Electricity bill' (-$(if ($winter) { Get-Amount 112 148 } else { Get-Amount 62 90 }))
+    & $add (& $day 6) 'Mobile phone plan' -24.00
+    & $add (& $day 9) 'Broadband internet' -35.00
+    & $add (& $day 12) 'Home insurance' -41.50
+    & $add (& $day 4) 'Video streaming subscription' (-$(if ($ms -ge [datetime]'2026-02-01') { 12.99 } else { 10.99 }))
+    & $add (& $day 14) 'Music streaming' -9.99
+    & $add (& $day 2) 'Gym membership' -32.00
     & $add (& $day 26) 'Transfer to savings' -200.00
     & $add (& $day 27) 'Index fund investment' -150.00
     & $add (& $day 15) 'Car loan repayment' -185.00
@@ -43,25 +43,25 @@ function New-MonthRows([datetime]$ms) {
     for ($d = 1; $d -le $dim; $d++) {
         $date = $ms.AddDays($d - 1)
         $dow = [int]$date.DayOfWeek
-        if ($dow -eq 6) { & $add $date 'POS 4471 GREENLEAF GROCERS' (-(Get-Amount 48 115)) }
-        if ($dow -eq 3 -and $rng.NextDouble() -lt 0.5) { & $add $date 'CARD 4471 CORNER MARKET SUPERMARKET' (-(Get-Amount 9 32)) }
-        if ($dow -ge 1 -and $dow -le 5 -and $rng.NextDouble() -lt 0.45) { & $add $date 'CARD 4471 SUNNY BEAN CAFE' (-(Get-Amount 3.2 6.8)) }
+        if ($dow -eq 6) { & $add $date 'POS 4471 LOCAL GROCER' (-(Get-Amount 48 115)) }
+        if ($dow -eq 3 -and $rng.NextDouble() -lt 0.5) { & $add $date 'CARD 4471 SUPERMARKET' (-(Get-Amount 9 32)) }
+        if ($dow -ge 1 -and $dow -le 5 -and $rng.NextDouble() -lt 0.45) { & $add $date 'CARD 4471 COFFEE SHOP' (-(Get-Amount 3.2 6.8)) }
         if ($dow -eq 1) { & $add $date ('CITY METRO TOP-UP ' + $rng.Next(1000, 9999)) -20.00 }
-        if ($rng.NextDouble() -lt 0.06) { & $add $date 'Northside Fuel station' (-(Get-Amount 45 72)) }
-        if ($dow -ge 5 -and $rng.NextDouble() -lt 0.3) { & $add $date (Get-Pick @('Basil & Fork restaurant', 'Night Owl Pizza', 'Little Lantern noodle bar')) (-(Get-Amount 14 58)) }
-        if ($rng.NextDouble() -lt 0.04) { & $add $date 'Quickride taxi' (-(Get-Amount 9 26)) }
-        if ($dow -eq 6 -and $rng.NextDouble() -lt 0.35) { & $add $date (Get-Pick @('Starlight Cinema tickets', 'Copper Kettle pub quiz', 'Pixel Arcade game night')) (-(Get-Amount 12 45)) }
-        if ($rng.NextDouble() -lt ($(if ($mo -eq 12) { 0.2 } else { 0.07 }))) { & $add $date (Get-Pick @('Maple Home Store', 'Threadline clothing', 'Ironbark hardware shop', 'Paperleaf book shop')) (-(Get-Amount 11 95)) }
-        if ($rng.NextDouble() -lt 0.03) { & $add $date 'Wellway Pharmacy' (-(Get-Amount 6 24)) }
+        if ($rng.NextDouble() -lt 0.06) { & $add $date 'Fuel station' (-(Get-Amount 45 72)) }
+        if ($dow -ge 5 -and $rng.NextDouble() -lt 0.3) { & $add $date (Get-Pick @('Italian restaurant', 'Pizza takeaway', 'Noodle bar')) (-(Get-Amount 14 58)) }
+        if ($rng.NextDouble() -lt 0.04) { & $add $date 'Taxi ride' (-(Get-Amount 9 26)) }
+        if ($dow -eq 6 -and $rng.NextDouble() -lt 0.35) { & $add $date (Get-Pick @('Cinema tickets', 'Pub quiz night', 'Arcade game night')) (-(Get-Amount 12 45)) }
+        if ($rng.NextDouble() -lt ($(if ($mo -eq 12) { 0.2 } else { 0.07 }))) { & $add $date (Get-Pick @('Home goods store', 'Clothing store', 'Hardware shop', 'Book shop')) (-(Get-Amount 11 95)) }
+        if ($rng.NextDouble() -lt 0.03) { & $add $date 'Pharmacy' (-(Get-Amount 6 24)) }
         if ($rng.NextDouble() -lt 0.02) { & $add $date 'ATM cash withdrawal' -60.00 }
     }
 
-    if ($mo % 2 -eq 0) { & $add (& $day (8 + $rng.Next(12))) 'Freelance invoice - Bluefin Studio' (Get-Pick @('420.00', '480.00', '560.00', '640.00')) }
-    if ($mo -in 1, 5, 9) { & $add (& $day (10 + $rng.Next(10))) 'Brightsmile Dental check-up' -65.00 }
-    if ($mo -in 1, 4, 8) { & $add (& $day (16 + $rng.Next(8))) 'Refund - Threadline clothing' (Get-Pick @('19.99', '24.99', '34.50')) }
-    if ($mo -eq 12) { & $add (& $day 21) 'Evergreen Toys holiday gifts' -186.40 }
-    if ($mo -eq 7) { & $add (& $day 5) 'Sunfield Travel holiday booking' -1240.00 }
-    if ($mo -eq 3) { & $add (& $day 18) 'Annual car service - Northside Garage' -289.00 }
+    if ($mo % 2 -eq 0) { & $add (& $day (8 + $rng.Next(12))) 'Freelance invoice - design client' (Get-Pick @('420.00', '480.00', '560.00', '640.00')) }
+    if ($mo -in 1, 5, 9) { & $add (& $day (10 + $rng.Next(10))) 'Dental check-up' -65.00 }
+    if ($mo -in 1, 4, 8) { & $add (& $day (16 + $rng.Next(8))) 'Refund - clothing store' (Get-Pick @('19.99', '24.99', '34.50')) }
+    if ($mo -eq 12) { & $add (& $day 21) 'Toy shop holiday gifts' -186.40 }
+    if ($mo -eq 7) { & $add (& $day 5) 'Travel agent holiday booking' -1240.00 }
+    if ($mo -eq 3) { & $add (& $day 18) 'Annual car service - local garage' -289.00 }
     $rows | Sort-Object D, Desc
 }
 

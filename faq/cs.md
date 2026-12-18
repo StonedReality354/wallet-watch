@@ -188,7 +188,7 @@ Nastavení otevřete tlačítkem s ozubeným kolem v horní části přehledu.
 | **Vaše kategorie** | Přidávejte, upravujte nebo mažte vlastní kategorie. |
 | **Barvy kategorií** | Dejte kterékoli kategorii novou barvu ze vzorků, barevného kola nebo kódu barvy. Změna platí všude, v obou schématech. Dostanete varování, pokud by dvě kategorie byly těžko rozlišitelné. **Obnovit všechny barvy** vrátí výchozí barvy. |
 | **Účty** | Přejmenujte nebo odstraňte účty. |
-| **Logo aplikace** | Čtyři loga: Bdělá peněženka, Peněžní ciferník, Puls WW a Čočka výdajů. V telefonu je zvolené logo také ikonou na domovské obrazovce. Každé je barevné i jednobarevné; když zvolíte jednobarevné logo, domovská obrazovka ukazuje jeho barevnou verzi. |
+| **Logo aplikace** | Čtyři loga: Bdělá peněženka, Peněžní ciferník, Puls WW a Čočka výdajů. V telefonu je zvolené logo také ikonou na domovské obrazovce. Každé je barevné i jednobarevné. Ikona na domovské obrazovce se změní, jakmile aplikaci opustíte. |
 | **Vaše data** | **Smazat všechna moje data** (viz níže). |
 | **Obnovit aplikaci** | Vrátí všechna nastavení na výchozí a odebere přidané kategorie (jejich obsah se přesune do vestavěných kategorií). Transakce, účty a cíle zůstanou. |
 
@@ -202,14 +202,14 @@ Výchozí barvy byly vybrány počítačovým vyhledáváním tak, aby každá k
 ## Export
 
 ### Mohu svá data z Wallet Watch dostat ven?
-Ano. Klepněte na **Export** a zvolte:
+Ano. Klepněte na **Sdílet nebo exportovat** a zvolte:
 - **Co zahrnout:** transakce, grafy a cíle;
 - **Formát:** zprávu PDF, obrázek (PNG), soubor CSV, sešit Excel nebo tabulku OpenDocument.
 
-V telefonu se Android zeptá, kam soubor uložit.
+V telefonu se Android zeptá, kam soubor uložit. Chcete-li ho rovnou poslat do jiné aplikace, třeba do e-mailu nebo komunikátoru, klepněte na **Sdílet do aplikace**.
 
 ### Jsou exportované soubory chráněné?
-**Ne.** Exportovaný soubor je obyčejný soubor, ať ho uložíte kamkoli. Není zašifrovaný a nevztahuje se na něj zámek aplikace. Zacházejte s ním jako s papírovým bankovním výpisem: uchovávejte ho na bezpečném místě a smažte ho, až ho nebudete potřebovat.
+**Ne.** Exportovaný soubor je obyčejný soubor, ať ho uložíte kamkoli. Není zašifrovaný a nevztahuje se na něj zámek aplikace. Zacházejte s ním jako s papírovým bankovním výpisem: uchovávejte ho na bezpečném místě a smažte ho, až ho nebudete potřebovat. Totéž platí pro sdílený soubor: aplikace, do které ho sdílíte, dostane obyčejnou kopii.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch se vždy otevírá zamčený. Při prvním použití zvolíte, jak 
 Později to můžete změnit v **Nastavení → Zámek aplikace**. Nejprve budete požádáni o potvrzení, že jste to vy.
 
 ### Kdy se znovu zamkne?
-Jakmile aplikaci opustíte: přepnete do jiné aplikace, přejdete na domovskou obrazovku nebo vypnete obrazovku. Krátce zůstane odemčená, zatímco vybíráte soubory k importu nebo místo pro uložení exportu. Když v přehledu použijete zpět, zobrazí se dotaz, zda chcete aplikaci **Ukončit**, nebo **Zamknout**, což ji ponechá otevřenou za zámkem.
+Jakmile aplikaci opustíte: přepnete do jiné aplikace, přejdete na domovskou obrazovku nebo vypnete obrazovku. Krátce zůstane odemčená, zatímco vybíráte soubory k importu nebo místo pro uložení exportu. Totéž platí, dokud je otevřený seznam pro sdílení. Když v přehledu použijete zpět, zobrazí se dotaz, zda chcete aplikaci **Ukončit**, nebo **Zamknout**, což ji ponechá otevřenou za zámkem.
 
 ### Co když někdo opakovaně hádá můj kód nebo gesto?
 Po 5 chybných pokusech následuje po každém dalším chybném pokusu čekání. První čekání trvá 30 sekund a každé další se zdvojnásobí, až na přibližně 32 minut. Změna hodin v telefonu čekání nezkrátí.

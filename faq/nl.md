@@ -188,7 +188,7 @@ Open Instellingen met de tandwielknop bovenaan het dashboard.
 | **Je categorieën** | Voeg eigen categorieën toe, bewerk of verwijder ze. |
 | **Categoriekleuren** | Geef elke categorie een nieuwe kleur, uit de stalen, met het kleurenwiel of met een kleurcode. De wijziging geldt overal, in beide schema’s. Als twee categorieën moeilijk te onderscheiden worden, krijg je een waarschuwing. **Alle kleuren herstellen** zet de standaardkleuren terug. |
 | **Rekeningen** | Hernoem of verwijder rekeningen. |
-| **App-logo** | Vier logo’s: Waakzame portemonnee, Geldwijzerplaat, WW-hartslag en Uitgavenloep. Op de telefoon is het gekozen logo ook je pictogram op het startscherm. Elk is er in kleur en in monochroom; kies je een monochroom logo, dan toont het startscherm de kleurversie ervan. |
+| **App-logo** | Vier logo’s: Waakzame portemonnee, Geldwijzerplaat, WW-hartslag en Uitgavenloep. Op de telefoon is het gekozen logo ook je pictogram op het startscherm. Elk is er in kleur en in monochroom. Het pictogram op je startscherm verandert zodra je de app verlaat. |
 | **Je gegevens** | **Al mijn gegevens wissen** (zie hieronder). |
 | **App resetten** | Zet alle instellingen terug naar de standaard en verwijdert de categorieën die je hebt toegevoegd (de inhoud gaat naar ingebouwde categorieën). Je transacties, rekeningen en doelen blijven bewaard. |
 
@@ -202,14 +202,14 @@ De standaardkleuren zijn met een computerzoektocht gekozen, zodat elke categorie
 ## Exporteren
 
 ### Kan ik mijn gegevens uit Wallet Watch halen?
-Ja. Tik op **Exporteren** en kies:
+Ja. Tik op **Delen of exporteren** en kies:
 - **Wat je opneemt:** transacties, grafieken en doelen;
 - **Het formaat:** een PDF-rapport, een afbeelding (PNG), een CSV-bestand, een Excel-werkmap of een OpenDocument-spreadsheet.
 
-Op de telefoon vraagt Android waar je het bestand wilt opslaan.
+Op de telefoon vraagt Android waar je het bestand wilt opslaan. Wil je het meteen naar een andere app sturen, zoals e-mail of een chatapp, tik dan op **Delen met een app**.
 
 ### Zijn geëxporteerde bestanden beveiligd?
-**Nee.** Een geëxporteerd bestand is een gewoon bestand, waar je het ook opslaat. Het is niet versleuteld en valt niet onder de app-vergrendeling. Behandel het als een papieren bankafschrift: bewaar het op een veilige plek en verwijder het als je het niet meer nodig hebt.
+**Nee.** Een geëxporteerd bestand is een gewoon bestand, waar je het ook opslaat. Het is niet versleuteld en valt niet onder de app-vergrendeling. Behandel het als een papieren bankafschrift: bewaar het op een veilige plek en verwijder het als je het niet meer nodig hebt. Hetzelfde geldt voor een bestand dat je deelt: de app waarmee je het deelt krijgt een gewone kopie.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch opent altijd vergrendeld. De eerste keer kies je hoe je ontgrendelt
 Je kunt dit later wijzigen in **Instellingen → App-vergrendeling**. Eerst wordt gevraagd te bevestigen dat jij het bent.
 
 ### Wanneer vergrendelt hij weer?
-Zodra je de app verlaat: als je naar een andere app gaat, naar het startscherm gaat of het scherm uitzet. Hij blijft heel even ontgrendeld terwijl je bestanden kiest om te importeren of een plek kiest om een export op te slaan. Als je op het dashboard teruggaat, wordt gevraagd of je de app wilt **Afsluiten** of **Vergrendelen**; bij vergrendelen blijft hij open achter het slot.
+Zodra je de app verlaat: als je naar een andere app gaat, naar het startscherm gaat of het scherm uitzet. Hij blijft heel even ontgrendeld terwijl je bestanden kiest om te importeren of een plek kiest om een export op te slaan. Hetzelfde geldt zolang de deellijst open is. Als je op het dashboard teruggaat, wordt gevraagd of je de app wilt **Afsluiten** of **Vergrendelen**; bij vergrendelen blijft hij open achter het slot.
 
 ### Wat als iemand mijn code of patroon blijft raden?
 Na 5 verkeerde pogingen volgt na elke volgende fout een wachttijd. De eerste wachttijd is 30 seconden en elke volgende verdubbelt, tot ongeveer 32 minuten. De klok van de telefoon verzetten maakt de wachttijd niet korter.

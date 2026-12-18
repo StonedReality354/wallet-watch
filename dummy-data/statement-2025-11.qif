@@ -1,23 +1,23 @@
 !Type:Bank
 D11/01/2025
+T-40.75
+PCinema tickets
+^
+D11/01/2025
 T-99.36
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
 ^
 D11/01/2025
 T-1,150.00
-PRent - Fernside Lettings
-^
-D11/01/2025
-T-40.75
-PStarlight Cinema tickets
+PRent - letting agent
 ^
 D11/02/2025
 T-71.89
-PNorthside Fuel station
+PFuel station
 ^
 D11/02/2025
 T-32.00
-PPulse Fitness gym membership
+PGym membership
 ^
 D11/03/2025
 T-20.00
@@ -25,39 +25,39 @@ PCITY METRO TOP-UP 9144
 ^
 D11/03/2025
 T-131.12
-PRiverside Energy electricity bill
-^
-D11/04/2025
-T-10.99
-PStreamly subscription
+PElectricity bill
 ^
 D11/04/2025
 T-11.46
-PWellway Pharmacy
+PPharmacy
 ^
-D11/06/2025
-T-24.00
-PBrightwave Mobile phone plan
+D11/04/2025
+T-10.99
+PVideo streaming subscription
 ^
 D11/06/2025
 T-5.04
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
+^
+D11/06/2025
+T-24.00
+PMobile phone plan
 ^
 D11/08/2025
 T-13.46
-PPaperleaf book shop
+PBook shop
 ^
 D11/08/2025
 T-76.94
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
 ^
 D11/09/2025
 T-35.00
-PLumen Broadband internet
+PBroadband internet
 ^
 D11/09/2025
 T-11.28
-PQuickride taxi
+PTaxi ride
 ^
 D11/10/2025
 T-20.00
@@ -65,51 +65,51 @@ PCITY METRO TOP-UP 3764
 ^
 D11/11/2025
 T-3.63
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D11/11/2025
 T-22.74
-PQuickride taxi
+PTaxi ride
 ^
 D11/12/2025
 T-41.50
-PHarbor Home insurance
+PHome insurance
 ^
 D11/13/2025
 T-3.94
-PCARD 4471 SUNNY BEAN CAFE
-^
-D11/14/2025
-T-32.93
-PLittle Lantern noodle bar
-^
-D11/14/2025
-T-9.98
-PQuickride taxi
+PCARD 4471 COFFEE SHOP
 ^
 D11/14/2025
 T-9.99
-PTuneworks streaming
+PMusic streaming
+^
+D11/14/2025
+T-32.93
+PNoodle bar
+^
+D11/14/2025
+T-9.98
+PTaxi ride
 ^
 D11/15/2025
 T-185.00
 PCar loan repayment
 ^
 D11/15/2025
-T-55.96
-PNorthside Fuel station
-^
-D11/15/2025
-T-50.57
-PPOS 4471 GREENLEAF GROCERS
-^
-D11/15/2025
 T-29.67
-PStarlight Cinema tickets
+PCinema tickets
 ^
 D11/15/2025
 T-31.03
-PThreadline clothing
+PClothing store
+^
+D11/15/2025
+T-55.96
+PFuel station
+^
+D11/15/2025
+T-50.57
+PPOS 4471 LOCAL GROCER
 ^
 D11/17/2025
 T-20.00
@@ -117,19 +117,19 @@ PCITY METRO TOP-UP 1956
 ^
 D11/17/2025
 T-42.29
-PIronbark hardware shop
+PHardware shop
 ^
 D11/18/2025
 T-3.43
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D11/18/2025
 T-57.38
-PThreadline clothing
+PClothing store
 ^
 D11/20/2025
 T-4.24
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D11/20/2025
 T-216.15
@@ -137,27 +137,27 @@ PCredit card payment
 ^
 D11/21/2025
 T-71.02
-PNorthside Fuel station
+PFuel station
 ^
 D11/21/2025
 T-18.72
-PWellway Pharmacy
-^
-D11/22/2025
-T-24.89
-PNight Owl Pizza
+PPharmacy
 ^
 D11/22/2025
 T-40.37
-PPixel Arcade game night
+PArcade game night
+^
+D11/22/2025
+T-24.89
+PPizza takeaway
 ^
 D11/22/2025
 T-71.35
-PPOS 4471 GREENLEAF GROCERS
+PPOS 4471 LOCAL GROCER
 ^
 D11/24/2025
 T-5.71
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D11/24/2025
 T-20.00
@@ -165,11 +165,11 @@ PCITY METRO TOP-UP 4694
 ^
 D11/25/2025
 T-5.57
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D11/25/2025
 T3,250.00
-PPAYROLL ORCHARD LABS SALARY
+PPAYROLL EMPLOYER SALARY
 ^
 D11/26/2025
 T-200.00
@@ -181,21 +181,21 @@ PIndex fund investment
 ^
 D11/28/2025
 T-6.69
-PCARD 4471 SUNNY BEAN CAFE
+PCARD 4471 COFFEE SHOP
 ^
 D11/28/2025
 T4.01
 PSavings account interest
 ^
 D11/29/2025
+T-14.08
+PCinema tickets
+^
+D11/29/2025
 T-42.93
-PLittle Lantern noodle bar
+PNoodle bar
 ^
 D11/29/2025
 T-67.82
-PPOS 4471 GREENLEAF GROCERS
-^
-D11/29/2025
-T-14.08
-PStarlight Cinema tickets
+PPOS 4471 LOCAL GROCER
 ^

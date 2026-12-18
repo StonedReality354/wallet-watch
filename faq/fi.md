@@ -188,7 +188,7 @@ Avaa asetukset kojelaudan yläreunan hammasrataspainikkeella.
 | **Omat luokkasi** | Lisää, muokkaa tai poista omia luokkiasi. |
 | **Luokkien värit** | Anna mille tahansa luokalle uusi väri värimalleista, väriympyrästä tai värikoodista. Muutos koskee kaikkia näkymiä molemmissa teemoissa. Saat varoituksen, jos kahta luokkaa on vaikea erottaa toisistaan. **Palauta kaikki värit** palauttaa oletusvärit. |
 | **Tilit** | Nimeä tilejä uudelleen tai poista niitä. |
-| **Sovelluksen logo** | Neljä logoa: Valpas lompakko, Rahavalitsin, WW-pulssi ja Kulutuslinssi. Puhelimessa valitsemasi logo on myös aloitusnäytön kuvake. Jokainen on saatavilla värillisenä ja yksivärisenä; jos valitset yksivärisen logon, aloitusnäyttö näyttää sen värillisen version. |
+| **Sovelluksen logo** | Neljä logoa: Valpas lompakko, Rahavalitsin, WW-pulssi ja Kulutuslinssi. Puhelimessa valitsemasi logo on myös aloitusnäytön kuvake. Jokainen on saatavilla värillisenä ja yksivärisenä. Aloitusnäytön kuvake vaihtuu, kun poistut sovelluksesta. |
 | **Tietosi** | **Poista kaikki tietoni** (katso alempana). |
 | **Palauta sovellus** | Palauttaa kaikki asetukset oletuksiin ja poistaa lisäämäsi luokat (niiden sisältö siirtyy valmiisiin luokkiin). Tapahtumat, tilit ja tavoitteet säilyvät. |
 
@@ -202,14 +202,14 @@ Oletusvärit valittiin tietokonehaulla niin, että jokainen luokka näyttää ma
 ## Vienti
 
 ### Voinko saada tietoni ulos Wallet Watchista?
-Kyllä. Napauta **Vienti** ja valitse:
+Kyllä. Napauta **Jaa tai vie** ja valitse:
 - **Mitä otetaan mukaan:** tapahtumat, kaaviot ja tavoitteet;
 - **Muoto:** PDF-raportti, kuva (PNG), CSV-tiedosto, Excel-työkirja tai OpenDocument-laskentataulukko.
 
-Puhelimessa Android kysyy, minne tiedosto tallennetaan.
+Puhelimessa Android kysyy, minne tiedosto tallennetaan. Jos haluat lähettää sen suoraan toiseen sovellukseen, kuten sähköpostiin tai viestisovellukseen, napauta **Jaa sovellukseen**.
 
 ### Ovatko viedyt tiedostot suojattuja?
-**Eivät.** Viety tiedosto on tavallinen tiedosto, minne tahansa sen tallennatkin. Sitä ei ole salattu, eikä sovelluslukitus koske sitä. Käsittele sitä kuin paperista tiliotetta: säilytä se turvallisessa paikassa ja poista se, kun et enää tarvitse sitä.
+**Eivät.** Viety tiedosto on tavallinen tiedosto, minne tahansa sen tallennatkin. Sitä ei ole salattu, eikä sovelluslukitus koske sitä. Käsittele sitä kuin paperista tiliotetta: säilytä se turvallisessa paikassa ja poista se, kun et enää tarvitse sitä. Sama koskee jakamaasi tiedostoa: sovellus, johon jaat sen, saa tavallisen kopion.
 
 ---
 
@@ -285,7 +285,7 @@ Wallet Watch avautuu aina lukittuna. Ensimmäisellä käyttökerralla valitset, 
 Voit muuttaa tätä myöhemmin kohdassa **Asetukset → Sovelluslukitus**. Sinua pyydetään ensin vahvistamaan, että olet sinä.
 
 ### Milloin sovellus lukittuu uudelleen?
-Heti kun poistut siitä: vaihdat sovellusta, siirryt aloitusnäyttöön tai sammutat näytön. Se pysyy hetken auki, kun valitset tuotavia tiedostoja tai viennin tallennuspaikkaa. Kun käytät kojelaudalla takaisin-toimintoa, sinulta kysytään, haluatko **Poistu** sovelluksesta vai **Lukitse**, joka jättää sen auki lukituksen taakse.
+Heti kun poistut siitä: vaihdat sovellusta, siirryt aloitusnäyttöön tai sammutat näytön. Se pysyy hetken auki, kun valitset tuotavia tiedostoja tai viennin tallennuspaikkaa. Sama pätee, kun jakoluettelo on auki. Kun käytät kojelaudalla takaisin-toimintoa, sinulta kysytään, haluatko **Poistu** sovelluksesta vai **Lukitse**, joka jättää sen auki lukituksen taakse.
 
 ### Entä jos joku yrittää arvata koodiani tai kuviotani yhä uudelleen?
 Viiden väärän yrityksen jälkeen jokaista seuraavaa väärää yritystä seuraa odotus. Ensimmäinen odotus on 30 sekuntia, ja jokainen seuraava kaksinkertaistuu, noin 32 minuuttiin asti. Puhelimen kellon muuttaminen ei lyhennä odotusta.
