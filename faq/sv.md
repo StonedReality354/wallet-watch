@@ -81,7 +81,7 @@ Tryck på kategorietiketterna högst upp i översikten. En dold kategori uteslut
 ### Vad visar varje avsnitt?
 
 **Största utgifter**
-Dina fyra största utgiftskategorier under de valda datumen, var och en med sin andel av utgifterna och sitt belopp per vecka. Bredvid finns dina totala utgifter, dina snitt per månad och per vecka och din största kategori.
+Dina fyra största utgiftskategorier under de valda datumen, var och en med sin andel av utgifterna och sitt belopp per vecka. Dina totala utgifter, dina snitt per månad och per vecka och din största kategori visas vid **Utgifter per månad och kategori**.
 
 **Mål**
 Dina utgiftsbudgetar och sparmål, var och en med sina framsteg. Se ”Mål och budgetar” längre ner.

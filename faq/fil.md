@@ -81,7 +81,7 @@ I-tap ang mga chip ng kategorya malapit sa itaas ng dashboard. Ang nakatagong ka
 ### Ano ang ipinapakita ng bawat seksyon?
 
 **Pinakamalalaking gastos**
-Ang nangungunang apat na kategorya ng gastos mo sa mga napiling petsa, bawat isa may bahagi nito sa gastos at lingguhang halaga. Katabi nito ang kabuuang gastos mo, ang buwanan at lingguhang average, at ang pinakamalaki mong kategorya.
+Ang nangungunang apat na kategorya ng gastos mo sa mga napiling petsa, bawat isa may bahagi nito sa gastos at lingguhang halaga. Ang kabuuang gastos mo, ang buwanan at lingguhang average, at ang pinakamalaki mong kategorya ay nasa tabi ng **Buwanang gastos ayon sa kategorya**.
 
 **Mga layunin**
 Ang mga budget sa gastos at layunin sa ipon mo, bawat isa may progreso nito. Tingnan ang "Mga layunin at budget" sa ibaba.

@@ -81,7 +81,7 @@ Stuknij przyciski kategorii u góry pulpitu. Ukryta kategoria jest pomijana na k
 ### Co pokazuje każda sekcja?
 
 **Największe wydatki**
-Cztery kategorie, na które wydajesz najwięcej w wybranym okresie, każda z udziałem w wydatkach i kwotą tygodniową. Obok znajdują się łączne wydatki, średnia miesięczna i tygodniowa oraz Twoja największa kategoria.
+Cztery kategorie, na które wydajesz najwięcej w wybranym okresie, każda z udziałem w wydatkach i kwotą tygodniową. Łączne wydatki, średnia miesięczna i tygodniowa oraz Twoja największa kategoria są przy sekcji **Miesięczne wydatki według kategorii**.
 
 **Cele**
 Twoje budżety wydatków i cele oszczędnościowe, każdy z postępem. Zobacz „Cele i budżety” poniżej.

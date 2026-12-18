@@ -81,7 +81,7 @@ Toque nas etiquetas de categoria perto do topo do painel. Uma categoria oculta f
 ### O que mostra cada secção?
 
 **Maiores despesas**
-As suas quatro maiores categorias de despesa nas datas escolhidas, cada uma com a sua parte da despesa e o seu valor semanal. Ao lado estão a despesa total, as médias mensal e semanal, e a sua maior categoria.
+As suas quatro maiores categorias de despesa nas datas escolhidas, cada uma com a sua parte da despesa e o seu valor semanal. A despesa total, as médias mensal e semanal e a sua maior categoria aparecem junto de **Despesa mensal por categoria**.
 
 **Objetivos**
 Os seus orçamentos de despesas e metas de poupança, cada um com o seu progresso. Veja «Objetivos e orçamentos» mais abaixo.

@@ -81,7 +81,7 @@ Klepněte na tlačítka kategorií v horní části přehledu. Skrytá kategorie
 ### Co ukazuje každá sekce?
 
 **Největší výdaje**
-Čtyři kategorie, za které ve zvoleném období utrácíte nejvíce, každá se svým podílem na výdajích a týdenní částkou. Vedle nich jsou celkové výdaje, měsíční a týdenní průměr a vaše největší kategorie.
+Čtyři kategorie, za které ve zvoleném období utrácíte nejvíce, každá se svým podílem na výdajích a týdenní částkou. Celkové výdaje, měsíční a týdenní průměr a vaše největší kategorie jsou u sekce **Měsíční výdaje podle kategorií**.
 
 **Cíle**
 Vaše rozpočty výdajů a cíle spoření, každý s vlastním pokrokem. Viz „Cíle a rozpočty“ níže.

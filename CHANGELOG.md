@@ -2,6 +2,14 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.13.0 (build 17) - 2026-12-18
+
+- Sample data splash: while the app still shows its made-up sample figures, a message appears each time you unlock it, explaining that the figures are made up and that importing your bank statements shows your own. Two ticked points follow: the sample data is removed automatically when you import your own, and, in the Android app, your data is encrypted and never leaves this app (in a browser, where data isn't encrypted, it says your data stays in the browser and is never sent anywhere). It shows your chosen app logo, uses slightly larger text than other dialogs, and closes with Got it or Back. On a phone turned sideways it gets a wider, compact layout so it fits without scrolling. It no longer appears once you have imported your own data, and never opens over another dialog. Translated into all 39 languages.
+- Sample data splash, Android: the app now tells the page each time it is unlocked again, so the message shows on every unlock and not only the first.
+- Dashboard, sample data banner removed: the coloured "Sample data. These figures are made up…" box and its own Import statements button are gone, replaced by the splash. The SAMPLE DATA badge beside the account name still shows while the made-up figures are in use.
+- Dashboard, Import statements: the blue Import statements button has moved from beside the date boxes to the right-hand end of the accounts row. On phones, where the row is too narrow for both, it sits on its own line just below, still on the right. Without it, the date boxes sit straight after the period buttons on desktop and span the full width on tablets.
+- FAQ, What does each section show? → Top expenses: corrected in all 39 languages. It said your total spending, monthly and weekly averages and biggest category sit beside the top four categories; they are shown with Monthly spending by category, and the answer now says so.
+
 ## 1.12.0 (build 16) - 2026-12-18
 
 - Dashboard, top-right menu: Arrange sections, Share or export, Settings and Frequently asked questions are now tucked behind one menu button (three dots) at the top right. Tapping it slides the four buttons out to its left, over the title, and the dots turn into a close (X) button. Using any of the buttons, tapping X, pressing Escape or the phone's Back button closes the menu again, and focus returns to the menu button. In right-to-left languages the menu opens to the right. The new "Menu" label is translated into all 39 languages.

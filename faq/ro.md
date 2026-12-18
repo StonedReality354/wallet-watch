@@ -81,7 +81,7 @@ Atinge butoanele de categorie de lângă partea de sus a tabloului. O categorie 
 ### Ce arată fiecare secțiune?
 
 **Cele mai mari cheltuieli**
-Cele mai mari patru categorii de cheltuieli din perioada aleasă, fiecare cu partea sa din cheltuieli și o sumă săptămânală. Alături sunt cheltuielile totale, mediile lunare și săptămânale și cea mai mare categorie a ta.
+Cele mai mari patru categorii de cheltuieli din perioada aleasă, fiecare cu partea sa din cheltuieli și o sumă săptămânală. Cheltuielile totale, mediile lunare și săptămânale și cea mai mare categorie a ta apar la **Cheltuieli lunare pe categorii**.
 
 **Obiective**
 Bugetele tale de cheltuieli și obiectivele de economisire, fiecare cu progresul său. Vezi „Obiective și bugete” mai jos.

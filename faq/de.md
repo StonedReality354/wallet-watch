@@ -81,7 +81,7 @@ Tippe auf die Kategorie-Chips oben in der Übersicht. Eine ausgeblendete Kategor
 ### Was zeigt jeder Bereich?
 
 **Größte Ausgaben**
-Deine vier größten Ausgabenkategorien im gewählten Zeitraum, jeweils mit ihrem Anteil an den Ausgaben und ihrem Wochenbetrag. Daneben stehen deine Gesamtausgaben, deine Durchschnitte pro Monat und pro Woche und deine größte Kategorie.
+Deine vier größten Ausgabenkategorien im gewählten Zeitraum, jeweils mit ihrem Anteil an den Ausgaben und ihrem Wochenbetrag. Deine Gesamtausgaben, deine Durchschnitte pro Monat und pro Woche und deine größte Kategorie stehen bei **Monatliche Ausgaben nach Kategorie**.
 
 **Ziele**
 Deine Ausgabenbudgets und Sparziele, jeweils mit ihrem Fortschritt. Siehe „Ziele und Budgets“ weiter unten.

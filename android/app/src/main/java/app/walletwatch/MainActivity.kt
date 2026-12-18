@@ -417,7 +417,7 @@ class MainActivity : AppCompatActivity() {
         if (!pageLoaded) {
             pageLoaded = true
             web.loadUrl(PAGE_URL) // data is only decrypted after the first unlock
-        }
+        } else web.evaluateJavascript("window.appUnlocked&&window.appUnlocked()", null)
     }
 
     private fun showLockedMessage() = ui.showMessage(

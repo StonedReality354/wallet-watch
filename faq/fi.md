@@ -81,7 +81,7 @@ Napauta kojelaudan yläreunan luokkapainikkeita. Piilotettu luokka jätetään p
 ### Mitä kukin osio näyttää?
 
 **Suurimmat menot**
-Valitun ajanjakson neljä suurinta kulutusluokkaasi, kukin osuutensa ja viikkosummansa kanssa. Niiden vieressä ovat kokonaiskulutuksesi, kuukausi- ja viikkokeskiarvot sekä suurin luokkasi.
+Valitun ajanjakson neljä suurinta kulutusluokkaasi, kukin osuutensa ja viikkosummansa kanssa. Kokonaiskulutuksesi, kuukausi- ja viikkokeskiarvot sekä suurin luokkasi näkyvät kohdan **Kuukausikulutus luokittain** yhteydessä.
 
 **Tavoitteet**
 Kulutusbudjettisi ja säästötavoitteesi, kukin edistymisensä kanssa. Katso ”Tavoitteet ja budjetit” alempana.

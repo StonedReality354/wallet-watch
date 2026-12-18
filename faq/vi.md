@@ -81,7 +81,7 @@ Chạm vào các nút danh mục gần đầu bảng điều khiển. Danh mục
 ### Mỗi phần hiển thị gì?
 
 **Khoản chi lớn nhất**
-Bốn danh mục chi tiêu lớn nhất trong khoảng ngày đã chọn, mỗi danh mục kèm tỷ lệ trong tổng chi tiêu và con số theo tuần. Bên cạnh là tổng chi tiêu, mức trung bình theo tháng và theo tuần, và danh mục lớn nhất của bạn.
+Bốn danh mục chi tiêu lớn nhất trong khoảng ngày đã chọn, mỗi danh mục kèm tỷ lệ trong tổng chi tiêu và con số theo tuần. Tổng chi tiêu, mức trung bình theo tháng và theo tuần, và danh mục lớn nhất của bạn hiển thị cùng **Chi tiêu hằng tháng theo danh mục**.
 
 **Mục tiêu**
 Ngân sách chi tiêu và mục tiêu tiết kiệm của bạn, mỗi mục kèm tiến độ. Xem "Mục tiêu và ngân sách" bên dưới.

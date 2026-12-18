@@ -81,7 +81,7 @@ Toca las etiquetas de categoría cerca de la parte superior del panel. Una categ
 ### ¿Qué muestra cada sección?
 
 **Mayores gastos**
-Tus cuatro categorías de mayor gasto en las fechas elegidas, con la parte del gasto de cada una y su cifra semanal. A su lado están tu gasto total, tus medias mensual y semanal, y tu mayor categoría.
+Tus cuatro categorías de mayor gasto en las fechas elegidas, con la parte del gasto de cada una y su cifra semanal. Tu gasto total, tus medias mensual y semanal y tu mayor categoría aparecen junto a **Gasto mensual por categoría**.
 
 **Objetivos**
 Tus presupuestos de gasto y metas de ahorro, cada uno con su progreso. Consulta «Objetivos y presupuestos» más abajo.

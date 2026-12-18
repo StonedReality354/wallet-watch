@@ -81,7 +81,7 @@ Koppints az irányítópult tetején lévő kategóriagombokra. Egy elrejtett ka
 ### Mit mutatnak az egyes szakaszok?
 
 **Legnagyobb kiadások**
-A kiválasztott időszak négy legnagyobb kiadási kategóriája, mindegyik a kiadásokból való részesedésével és heti összegével. Mellettük láthatod a teljes kiadásodat, a havi és heti átlagot, valamint a legnagyobb kategóriádat.
+A kiválasztott időszak négy legnagyobb kiadási kategóriája, mindegyik a kiadásokból való részesedésével és heti összegével. A teljes kiadásod, a havi és heti átlag és a legnagyobb kategóriád a **Havi kiadások kategóriánként** rész mellett látható.
 
 **Célok**
 A költségkereteid és megtakarítási céljaid, mindegyik a saját haladásával. Lásd lent a „Célok és költségkeretek” részt.

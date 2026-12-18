@@ -81,7 +81,7 @@ Trykk på kategoriknappene øverst i oversikten. En skjult kategori holdes utenf
 ### Hva viser hver seksjon?
 
 **Største utgifter**
-De fire største forbrukskategoriene dine for de valgte datoene, hver med sin andel av forbruket og et ukentlig beløp. Ved siden av dem står det samlede forbruket ditt, månedlige og ukentlige gjennomsnitt og den største kategorien din.
+De fire største forbrukskategoriene dine for de valgte datoene, hver med sin andel av forbruket og et ukentlig beløp. Det samlede forbruket ditt, månedlige og ukentlige gjennomsnitt og den største kategorien din vises ved **Månedlig forbruk per kategori**.
 
 **Mål**
 Forbruksbudsjettene og sparemålene dine, hver med sin fremgang. Se «Mål og budsjetter» nedenfor.

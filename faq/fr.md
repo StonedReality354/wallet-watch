@@ -81,7 +81,7 @@ Touchez les pastilles de catégorie près du haut du tableau de bord. Une catég
 ### Que montre chaque section ?
 
 **Principales dépenses**
-Vos quatre plus grosses catégories de dépenses sur les dates choisies, avec la part des dépenses de chacune et son montant par semaine. À côté figurent vos dépenses totales, vos moyennes par mois et par semaine, et votre plus grosse catégorie.
+Vos quatre plus grosses catégories de dépenses sur les dates choisies, avec la part des dépenses de chacune et son montant par semaine. Vos dépenses totales, vos moyennes par mois et par semaine et votre plus grosse catégorie figurent avec **Dépenses mensuelles par catégorie**.
 
 **Objectifs**
 Vos budgets de dépenses et objectifs d’épargne, chacun avec sa progression. Voir « Objectifs et budgets » plus bas.

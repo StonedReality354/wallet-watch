@@ -81,7 +81,7 @@ Tik op de categorielabels bovenaan het dashboard. Een verborgen categorie wordt 
 ### Wat laat elk onderdeel zien?
 
 **Grootste uitgaven**
-Je vier grootste uitgavencategorieën in de gekozen periode, elk met hun aandeel in je uitgaven en hun bedrag per week. Daarnaast staan je totale uitgaven, je gemiddelden per maand en per week, en je grootste categorie.
+Je vier grootste uitgavencategorieën in de gekozen periode, elk met hun aandeel in je uitgaven en hun bedrag per week. Je totale uitgaven, je gemiddelden per maand en per week en je grootste categorie staan bij **Maandelijkse uitgaven per categorie**.
 
 **Doelen**
 Je uitgavenbudgetten en spaardoelen, elk met hun voortgang. Zie ‘Doelen en budgetten’ hieronder.

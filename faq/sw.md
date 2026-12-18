@@ -81,7 +81,7 @@ Gusa vibonye vya aina karibu na juu ya dashibodi. Aina iliyofichwa huachwa nje y
 ### Kila sehemu inaonyesha nini?
 
 **Matumizi makubwa**
-Aina zako nne za juu za matumizi kwa tarehe ulizochagua, kila moja ikiwa na sehemu yake ya matumizi na kiasi chake cha kila wiki. Kando yake kuna jumla ya matumizi yako, wastani wa kila mwezi na kila wiki, na aina yako kubwa zaidi.
+Aina zako nne za juu za matumizi kwa tarehe ulizochagua, kila moja ikiwa na sehemu yake ya matumizi na kiasi chake cha kila wiki. Jumla ya matumizi yako, wastani wa kila mwezi na kila wiki, na aina yako kubwa zaidi huonyeshwa pamoja na **Matumizi ya kila mwezi kwa aina**.
 
 **Malengo**
 Bajeti zako za matumizi na malengo ya akiba, kila moja ikiwa na maendeleo yake. Tazama "Malengo na bajeti" hapa chini.

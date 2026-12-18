@@ -81,7 +81,7 @@ Ketik cip kategori berhampiran bahagian atas papan pemuka. Kategori yang disembu
 ### Apakah yang ditunjukkan oleh setiap bahagian?
 
 **Perbelanjaan teratas**
-Empat kategori perbelanjaan teratas anda bagi tarikh yang dipilih, setiap satu dengan bahagiannya dalam perbelanjaan dan angka mingguannya. Di sebelahnya ialah jumlah perbelanjaan anda, purata bulanan dan mingguan, dan kategori terbesar anda.
+Empat kategori perbelanjaan teratas anda bagi tarikh yang dipilih, setiap satu dengan bahagiannya dalam perbelanjaan dan angka mingguannya. Jumlah perbelanjaan anda, purata bulanan dan mingguan, dan kategori terbesar anda ditunjukkan bersama **Perbelanjaan bulanan mengikut kategori**.
 
 **Matlamat**
 Belanjawan perbelanjaan dan matlamat simpanan anda, setiap satu dengan kemajuannya. Lihat "Matlamat dan belanjawan" di bawah.

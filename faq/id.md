@@ -81,7 +81,7 @@ Ketuk chip kategori di dekat bagian atas dasbor. Kategori yang disembunyikan tid
 ### Apa yang ditunjukkan setiap bagian?
 
 **Pengeluaran teratas**
-Empat kategori pengeluaran teratas Anda untuk tanggal yang dipilih, dengan porsi masing-masing dan angka mingguannya. Di sampingnya ada total pengeluaran, rata-rata bulanan dan mingguan, serta kategori terbesar Anda.
+Empat kategori pengeluaran teratas Anda untuk tanggal yang dipilih, dengan porsi masing-masing dan angka mingguannya. Total pengeluaran, rata-rata bulanan dan mingguan, serta kategori terbesar Anda ditampilkan bersama **Pengeluaran bulanan per kategori**.
 
 **Target**
 Anggaran pengeluaran dan target tabungan Anda, masing-masing dengan kemajuannya. Lihat "Target dan anggaran" di bawah.

@@ -81,7 +81,7 @@ Tocca le etichette delle categorie vicino alla parte alta della dashboard. Una c
 ### Cosa mostra ogni sezione?
 
 **Spese principali**
-Le tue quattro categorie di spesa principali nelle date scelte, ognuna con la sua quota della spesa e il suo importo settimanale. Accanto trovi la spesa totale, le medie mensile e settimanale e la categoria principale.
+Le tue quattro categorie di spesa principali nelle date scelte, ognuna con la sua quota della spesa e il suo importo settimanale. La spesa totale, le medie mensile e settimanale e la categoria principale si trovano con **Spesa mensile per categoria**.
 
 **Obiettivi**
 I tuoi budget di spesa e obiettivi di risparmio, ognuno con il suo avanzamento. Vedi «Obiettivi e budget» più sotto.

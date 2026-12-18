@@ -81,7 +81,7 @@ Tap the category chips near the top of the dashboard. A hidden category is left 
 ### What does each section show?
 
 **Top expenses**
-Your top four spending categories for the chosen dates, with each one's share of spending and its weekly figure. Beside them are your total spending, your monthly and weekly averages, and your biggest category.
+Your top four spending categories for the chosen dates, with each one's share of spending and its weekly figure. Your total spending, your monthly and weekly averages, and your biggest category are shown with **Monthly spending by category**.
 
 **Goals**
 Your spending budgets and savings goals, each with its progress. See "Goals and budgets" below.

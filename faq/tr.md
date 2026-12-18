@@ -81,7 +81,7 @@ Panonun üst kısmına yakın kategori çiplerine dokunun. Gizlenen bir kategori
 ### Her bölüm neyi gösterir?
 
 **En büyük harcamalar**
-Seçilen tarihler için en çok harcama yapılan dört kategori; her birinin harcamadaki payı ve haftalık tutarıyla. Yanlarında toplam harcamanız, aylık ve haftalık ortalamalarınız ve en büyük kategoriniz yer alır.
+Seçilen tarihler için en çok harcama yapılan dört kategori; her birinin harcamadaki payı ve haftalık tutarıyla. Toplam harcamanız, aylık ve haftalık ortalamalarınız ve en büyük kategoriniz **Kategoriye göre aylık harcama** bölümünde yer alır.
 
 **Hedefler**
 Harcama bütçeleriniz ve birikim hedefleriniz, her biri ilerlemesiyle birlikte. Aşağıdaki "Hedefler ve bütçeler" bölümüne bakın.
