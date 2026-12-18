@@ -42,7 +42,7 @@ try {
   git fetch -q origin
   $head = git rev-parse HEAD
   if ((git rev-parse origin/main) -ne $head) { throw 'push the commit for this version before publishing it' }
-  if (git status --porcelain -- index.html build-web.ps1 version.properties vendor android) { throw 'the app has uncommitted changes: commit and push them first' }
+  if (git status --porcelain -- index.html build-web.ps1 version.properties vendor android CHANGELOG.md LICENSE) { throw 'the app has uncommitted changes: commit and push them first' }
   $repo = gh repo view --json nameWithOwner --jq .nameWithOwner
   $tags = @(gh release list --limit 100 --json tagName --jq '.[].tagName')
   if ($tags -contains $tag) { throw "release $tag already exists" }

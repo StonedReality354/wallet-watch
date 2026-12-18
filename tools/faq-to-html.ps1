@@ -29,9 +29,9 @@ function Close-List {
 }
 function Close-Table {
   if ($script:table.Count) {
-    $rows = $script:table | Where-Object { $_ -notmatch '^\|[-| ]+\|$' } | ForEach-Object { ,(($_.Trim().Trim('|')) -split '\s*\|\s*' | ForEach-Object { $_.Trim() }) }
+    $rows = @($script:table | Where-Object { $_ -notmatch '^\|[-| ]+\|$' } | ForEach-Object { ,(($_.Trim().Trim('|')) -split '\s*\|\s*' | ForEach-Object { $_.Trim() }) })
     $h = '<div class="faqtbl"><table><thead><tr>' + (($rows[0] | ForEach-Object { '<th>' + (Format-Inline $_) + '</th>' }) -join '') + '</tr></thead><tbody>'
-    foreach ($r in $rows[1..($rows.Count - 1)]) { $h += '<tr>' + (($r | ForEach-Object { '<td>' + (Format-Inline $_) + '</td>' }) -join '') + '</tr>' }
+    foreach ($r in @($rows | Select-Object -Skip 1)) { $h += '<tr>' + (($r | ForEach-Object { '<td>' + (Format-Inline $_) + '</td>' }) -join '') + '</tr>' }
     [void]$script:sb.Append($h + '</tbody></table></div>'); $script:table = @()
   }
 }
@@ -45,7 +45,7 @@ function Close-Sec {
   }
 }
 $all = New-Object Text.StringBuilder
-$report = @()
+$report = @(); $counts = [ordered]@{}
 foreach ($lang in $langs) {
   $file = if ($lang -eq 'en') { Join-Path $root 'FAQ.md' } else { Join-Path $root "faq\$lang.md" }
   if (-not (Test-Path $file)) { Write-Warning "No FAQ for '$lang' ($file); that language will show the English one."; continue }
@@ -66,7 +66,7 @@ foreach ($lang in $langs) {
   Close-Sec
   $dir = if ($lang -in 'ar', 'ur', 'fa', 'he') { 'rtl' } else { 'ltr' }
   [void]$all.Append("<div class=""faqlang"" data-lang=""$lang"" lang=""$lang"" dir=""$dir"" hidden>`n" + $sb.ToString() + "</div>`n")
-  $report += "$lang $(([regex]::Matches($sb.ToString(), '<details class="faq"')).Count)/$(([regex]::Matches($sb.ToString(), '<section')).Count)"
+  $counts[$lang] = "$(([regex]::Matches($sb.ToString(), '<details class="faq"')).Count)/$(([regex]::Matches($sb.ToString(), '<section')).Count)"; $report += "$lang $($counts[$lang])"
 }
 $html = [IO.File]::ReadAllText($Page, [Text.Encoding]::UTF8)
 $open = '<div id="faqbody">' + "`n"; $close = "  </div>`n</div>`n<div id=""tip"""
@@ -75,3 +75,4 @@ if ($a -lt 0 -or $b -lt $a) { throw 'The FAQ block was not found in the page.' }
 $a += $open.Length
 [IO.File]::WriteAllText($Page, $html.Substring(0, $a) + $all.ToString() + $html.Substring($b), [Text.UTF8Encoding]::new($false))
 "FAQ questions/sections: " + ($report -join ', ')
+foreach ($k in $counts.Keys) { if ($counts[$k] -ne $counts['en']) { Write-Warning "The $k FAQ has $($counts[$k]) questions/sections but the English one has $($counts['en']): they should match." } }

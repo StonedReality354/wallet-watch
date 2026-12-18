@@ -530,6 +530,7 @@ details.faq{background:none;border-radius:0;padding:0;margin:0;border-top:1px so
 .faq summary:hover{color:var(--rosei)}.faq summary:focus-visible{outline:2px solid var(--rosei);outline-offset:2px;border-radius:6px}
 .faqa{padding:0 2px 16px;max-width:75ch;font-size:15px;line-height:1.55}
 .faqa p{color:var(--ink);font-size:15px;margin:0 0 10px}.faqa ul,.faqa ol{margin:0 0 10px;padding-inline-start:22px}.faqa li{margin:4px 0}.faqa ul ul{margin:4px 0 0}
+.faqlang[lang=bn] ol{list-style-type:bengali}.faqlang[lang=mr] ol{list-style-type:devanagari}.faqlang[lang=fa] ol{list-style-type:persian}
 .faqa .faqsub{font-size:15px;font-weight:600;margin:14px 0 4px}.faqa .faqsub:first-child{margin-top:0}
 .faqtbl{overflow-x:auto;margin:0 0 10px}.faqtbl table{border-collapse:collapse;width:100%;font-size:14px}
 .faqtbl th,.faqtbl td{text-align:start;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}.faqtbl th{color:var(--mute);font-weight:600}.faqtbl tr>:first-child{white-space:nowrap;padding-inline-start:0}
@@ -4173,6 +4174,9 @@ let LANG='en',LOC=undefined,TRD={},TRKEYS=null;
 function t(s,v){let r=(LANG!=='en'&&TRD[s])||s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>k in v?(typeof v[k]==='number'?v[k].toLocaleString(LOC):v[k]):m);return r}
 /* digits for languages that write numbers in their own script; null where Western digits are used */
 let NDIG=null;const nd=x=>NDIG?String(x).replace(/[0-9]/g,d=>NDIG[d]):String(x);
+/* digits typed or imported in another script (Arabic, Persian, Devanagari, Bengali, Thai, full-width…) read as 0-9 */
+const ZEROS=[0x660,0x6F0,0x966,0x9E6,0xA66,0xAE6,0xB66,0xBE6,0xC66,0xCE6,0xD66,0xE50,0xED0,0xF20,0x1040,0x17E0,0x1810,0xFF10];
+const latn=s=>String(s).replace(/\p{Nd}/gu,d=>{const c=d.codePointAt(0),z=ZEROS.find(b=>c>=b&&c<b+10);return z===undefined?d:String(c-z)});
 const tn=(n,one,other,v)=>t(n===1?one:other,{n,...v}),t_=t; // t_ for places where a local variable is called t
 const cn=k=>UC[k]?UC[k].name:t(k); // a category's name: the user's own, or the built-in one in the chosen language (data keeps the English key)
 const ORIG=new WeakMap(),TATTRS=['aria-label','title','placeholder'];
@@ -4326,7 +4330,7 @@ function periodOf(p,d){if(p==='w'){const s=monday(d);return [s,addD(s,7)]}
   if(p==='m')return [new Date(d.getFullYear(),d.getMonth(),1),new Date(d.getFullYear(),d.getMonth()+1,1)];
   return [new Date(d.getFullYear(),0,1),new Date(d.getFullYear()+1,0,1)]}
 const prevPeriod=(p,s)=>periodOf(p,p==='w'?addD(s,-7):p==='m'?new Date(s.getFullYear(),s.getMonth()-1,1):new Date(s.getFullYear()-1,0,1));
-const perLabel=(p,s)=>p==='w'?t('Week of {d}',{d:dlabel(s,{day:'numeric',month:'short'})}):p==='m'?dlabel(s,{month:'long',year:'numeric'}):String(s.getFullYear());
+const perLabel=(p,s)=>p==='w'?t('Week of {d}',{d:dlabel(s,{day:'numeric',month:'short'})}):p==='m'?dlabel(s,{month:'long',year:'numeric'}):nd(s.getFullYear());
 const longDate=s=>dlabel(pds(s),{day:'numeric',month:'short',year:'numeric'});
 /* spending per category with refunds taken off; a category can't go below nothing, so charts and totals agree */
 const netBy=l=>{const by={};for(const t of l)by[t.cat]=(by[t.cat]||0)+t.amt;for(const k in by)if(by[k]<0)by[k]=0;return by},
@@ -4373,7 +4377,7 @@ function drawBudgets(){const box=$('#buds'),keys=budgetable().map(c=>c.k).filter
 /* the editor: one dialog for both; choosing Savings switches it to a savings goal */
 let bedit={k:'',g:'',p:'m',i:'Savings'};
 /* accepts 1234.5, 1234,5, 1,234.50 and 1.234,50; the last . or , followed by one or two digits is the decimal point */
-function parseAmt(s){s=String(s).replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)&15)).replace(/٫/g,'.').replace(/[\s  '٬]/g,'');if(!/^\d[\d.,]*$/.test(s))return NaN;
+function parseAmt(s){s=latn(s).replace(/٫/g,'.').replace(/[\s  '٬]/g,'');if(!/^\d[\d.,]*$/.test(s))return NaN;
   const m=s.match(/[.,](\d{1,2})$/),int=(m?s.slice(0,-m[0].length):s).replace(/[.,]/g,'');return Math.round(parseFloat(int+(m?'.'+m[1]:''))*100)/100}
 const amtText=a=>new Intl.NumberFormat(LOC,{maximumFractionDigits:2,useGrouping:false,numberingSystem:'latn'}).format(a);
 function budPer(){$('#budper').innerHTML=Object.keys(PER).map(p=>`<button type="button" role="radio" data-p="${p}" aria-checked="${p===bedit.p}" aria-pressed="${p===bedit.p}">${t(PER[p][0])}</button>`).join('')}
@@ -4694,14 +4698,14 @@ function parseCSV(text){
 /* an amount: (12.50), -12.50, 12.50- and the typographic minus are negative, as is a DR marker;
    1.234,56 and 1,234.56 both work, and 1.234 (dots between groups of three) is a thousand, not one */
 /* d3: the currency has three decimal places (dinars, rials), so 12.500 is twelve and a half, not twelve thousand five hundred */
-function num(s,d3){s=String(s||'').trim().replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)&15)).replace(/٫/g,'.').replace(/٬/g,',');if(!s)return NaN;let neg=/^\(.*\)$/.test(s)||/^[^\d]*[-−]|[-−]\s*$/.test(s)||/\bDR\b/i.test(s);s=s.replace(/[^\d.,]/g,'');
+function num(s,d3){s=latn(s||'').trim().replace(/٫/g,'.').replace(/٬/g,',');if(!s)return NaN;let neg=/^\(.*\)$/.test(s)||/^[^\d]*[-−]|[-−]\s*$/.test(s)||/\bDR\b/i.test(s);s=s.replace(/[^\d.,]/g,'');
   if(d3&&/[.,]\d{3}$/.test(s))s=s.slice(0,-4).replace(/[.,]/g,'')+'.'+s.slice(-3);
   else if(/,\d{1,2}$/.test(s)&&!/\.\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');
   else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');else s=s.replace(/,/g,'');
   const v=parseFloat(s);return isNaN(v)?NaN:(neg?-v:v)}
 /* a real calendar date from 1900 to 2100, or null (31/02 is refused rather than rolled into March) */
 function mkDate(y,mo,d){const x=new Date(y,mo-1,d);return y>=1900&&y<=2100&&x.getFullYear()===y&&x.getMonth()===mo-1&&x.getDate()===d?x:null}
-function pdate(s,dayFirst){s=String(s).trim();let m;
+function pdate(s,dayFirst){s=latn(s).trim();let m;
   if(m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return mkDate(+m[1],+m[2],+m[3]);
   if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;return dayFirst?mkDate(y,b,a):mkDate(y,a,b)}
   const t=Date.parse(s);if(!isNaN(t)){const d=new Date(t);return mkDate(d.getFullYear(),d.getMonth()+1,d.getDate())}return null}
@@ -4717,7 +4721,7 @@ function importRows(all){
   const dbi=find(/debit|withdraw|spent|paid out|money out/),ai=find(/amount|value|sum|total/);
   if(di<0||(ai<0&&dbi<0))throw new Error(t('Couldn’t find a date column and an amount column in the header row.'));
   const body=rows.slice(1);
-  const dayFirst=body.some(r=>{const m=String(r[di]||'').trim().match(/^(\d{1,2})[-\/.]\d{1,2}[-\/.]\d{2,4}/);return m&&+m[1]>12});
+  const dayFirst=body.some(r=>{const m=latn(r[di]||'').trim().match(/^(\d{1,2})[-\/.]\d{1,2}[-\/.]\d{2,4}/);return m&&+m[1]>12});
   // money in comes from a credit column next to a debit column, or from the other sign when spending is negative
   const cri=dbi>=0?h.findIndex((x,i)=>i!==dbi&&/credit|deposit|paid in|money in|received/.test(x)&&!/credit ?card/.test(x)):-1;
   /* the currency: from a currency column, the amount columns' names (Amount (EUR)) or the amounts themselves (€12.50) */
@@ -4729,7 +4733,7 @@ function importRows(all){
   const dayless=s=>/^\s*[a-z]{3,}\.?,?\s+\d{4}\s*$|^\s*\d{4}[-\/.]\d{1,2}\s*$/i.test(s);
   /* a currency column can give each row its own currency (a multi-currency account) */
   const rowCur=v=>{const c=String(v||'').trim().toUpperCase();return okCur(c)?c:null};
-  const row=(r,v)=>({d:dayless(String(r[di]||''))?null:pdate(r[di]||'',dayFirst),desc:String((de>=0&&r[de])||'').trim()||t('(no description)'),v,cat:String((ci>=0&&r[ci])||'').trim(),cur:cc>=0?rowCur(r[cc]):null});
+  const row=(r,v)=>({d:dayless(latn(r[di]||''))?null:pdate(r[di]||'',dayFirst),desc:String((de>=0&&r[de])||'').trim()||t('(no description)'),v,cat:String((ci>=0&&r[ci])||'').trim(),cur:cc>=0?rowCur(r[cc]):null});
   const ok=x=>x.d&&!isNaN(x.v)&&x.v!==0;
   let recs,ins=[];
   if(dbi>=0){recs=body.map(r=>row(r,amt(r[dbi]))).filter(ok);if(cri>=0)ins=body.map(r=>row(r,amt(r[cri]))).filter(ok)}
@@ -5121,7 +5125,7 @@ const pdfMajor=()=>{const n={};for(const x of pdfFound)if(x.cur)n[x.cur]=(n[x.cu
 /* an account takes the currency of what was imported into it; when no other account has anything, they all do */
 function settle(a,c,only){a.cur=c;if(only)for(const x of accounts)if(!x.tx.length&&!x.inc.length)x.cur=c;if(only||!mixed())MAIN=c}
 const roundCur=(v,c)=>{let d=2;try{d=new Intl.NumberFormat('en',{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits}catch(e){}const p=10**d;return Math.round(v*p)/p};
-function parseRate(s){s=String(s||'').replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)&15)).replace(/٫/g,'.').replace(/\s/g,'');if(!/^\d*[.,]?\d+$/.test(s))return NaN;const v=+s.replace(',','.');return v>0&&v<1e9?v:NaN}
+function parseRate(s){s=latn(s||'').replace(/٫/g,'.').replace(/\s/g,'');if(!/^\d*[.,]?\d+$/.test(s))return NaN;const v=+s.replace(',','.');return v>0&&v<1e9?v:NaN}
 const fmtRate=v=>new Intl.NumberFormat(LOC,{maximumSignificantDigits:6}).format(v);
 const listOf=a=>{try{return new Intl.ListFormat(LOC,{type:'conjunction'}).format(a)}catch(e){return a.join(', ')}};
 const curLabel=c=>{let n='';try{n=new Intl.DisplayNames(LOC?[LOC]:['en'],{type:'currency'}).of(c)}catch(e){}return n&&n!==c?c+' · '+n:c};
@@ -5136,14 +5140,14 @@ function pdfCurPanel(){const p=$('#pdfcur'),cs=importCurs(),a=pdfAcct(),base=acc
   pdfRates()}
 function pdfRates(){const to=$('#pdfcurto').value,a=pdfAcct(),base=acctHas(a)?a.cur:null,box=$('#pdfrates');
   box.innerHTML=to?importCurs().filter(c=>c!==to).map(c=>{const k=c+'>'+to,v=k in pdfTyped?pdfTyped[k]:RATES[k]?String(RATES[k]):'';
-    return `<div class="prate"><label><span>1 ${c} =</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="16" data-c="${c}" value="${esc(v)}" aria-label="${esc(t('Rate from {a} to {b}',{a:c,b:to}))}"><span>${to}</span></label><small class="pinv" data-c="${c}"></small></div>`}).join(''):'';
+    return `<div class="prate"><label><span>${nd(1)} ${c} =</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="16" data-c="${c}" value="${esc(v)}" aria-label="${esc(t('Rate from {a} to {b}',{a:c,b:to}))}"><span>${to}</span></label><small class="pinv" data-c="${c}"></small></div>`}).join(''):'';
   box.hidden=!to;$('#pdfratehint').hidden=!to;
   const all=$('#pdfcurall'),own=base||pdfMajor();let note='';
   if(to&&base&&base!==to)note=mixed()?t('{a} will also be converted to {c}.',{a:acctName(a),c:to}):t('Everything already in Wallet Watch will also be converted to {c}, including budgets and goals.',{c:to});
   else if(!to)note=t('Amounts in {a} will go into their own accounts, in their own currency, and {b} into {n}.',{a:listOf(importCurs().filter(c=>c!==own)),b:own,n:acctName(a)});
   all.hidden=!note;all.textContent=note;
   box.querySelectorAll('.pinv').forEach(s=>pdfInv(s.dataset.c));pdfTotal()}
-function pdfInv(c){const to=$('#pdfcurto').value,s=$('#pdfrates').querySelector(`.pinv[data-c="${c}"]`),v=pdfRate(c);if(s)s.textContent=v>0?`1 ${to} = ${fmtRate(1/v)} ${c}`:''}
+function pdfInv(c){const to=$('#pdfcurto').value,s=$('#pdfrates').querySelector(`.pinv[data-c="${c}"]`),v=pdfRate(c);if(s)s.textContent=v>0?`${nd(1)} ${to} = ${fmtRate(1/v)} ${c}`:''}
 $('#pdfcurto').onchange=()=>{$('#pdfraterr').textContent='';pdfRates()};
 $('#pdfrates').oninput=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;pdfTyped[c+'>'+$('#pdfcurto').value]=e.target.value;$('#pdfraterr').textContent='';pdfInv(c);pdfTotal()};
 /* the picked rows in the currency chosen, and, when that isn't the data's currency, everything already saved too
@@ -5377,7 +5381,7 @@ function dayShorts(ds){if(DSHORT[LANG])return ds.map(d=>DSHORT[LANG][d.getDay()]
 const dlabel=(d,o={month:'short',day:'numeric'})=>DN?dfmt(d,o):ptShort(o)?(o.weekday?d.toLocaleDateString(LOC,{weekday:o.weekday})+', ':'')+[o.day&&d.getDate(),d.toLocaleDateString(LOC,{month:'short'}),o.year&&d.getFullYear()].filter(Boolean).join(' '):d.toLocaleDateString(LOC,o);
 const PWI='<svg class="pwi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>',capFirst=s=>s.charAt(0).toLocaleUpperCase(LOC)+s.slice(1);
 /* a date whose year can be hidden on narrow screens; the year goes where the language puts it */
-function dlabelY(d){if(ptShort({month:'short'}))return esc(dlabel(d))+`<span class="y"> ${d.getFullYear()}</span>`;
+function dlabelY(d){if(ptShort({month:'short'}))return esc(dlabel(d))+`<span class="y"> ${nd(d.getFullYear())}</span>`;
   const p=new Intl.DateTimeFormat(LOC,{month:'short',day:'numeric',year:'numeric'}).formatToParts(d),yi=p.findIndex(x=>x.type==='year');
   const a=yi===0?0:yi-1,b=yi===0?1:yi===p.length-2&&p[yi+1].type==='literal'?yi+1:yi;
   return p.map((x,i)=>(i===a?'<span class="y">':'')+esc(x.value)+(i===b?'</span>':'')).join('')}
@@ -5451,7 +5455,7 @@ function drawMonthly(){
     cs.forEach((c,j)=>{const v=r.by[c.k],y0=y(acc),y1=y(acc+v);acc+=v;const h=Math.max(0,y0-y1-(j?2:0));if(h<=0)return;
       s+=j===cs.length-1?`<path d="${topRound(x,y1,w,h,4)}" fill="${c.c}"/>`:`<rect x="${x}" y="${y1}" width="${w}" height="${h}" fill="${c.c}"/>`});
     g+=`<g class="col" data-i="${i}"${r.partial?' opacity=".75"':''}>${s}</g>`;
-    if(i%step===0)g+=`<text x="${L+bw*i+bw/2}" y="${H-6}" class="tick" text-anchor="middle">${mlabel(r.key)}${yrs&&(i===0||r.key.endsWith('-01'))?' '+r.key.slice(2,4):''}</text>`;
+    if(i%step===0)g+=`<text x="${L+bw*i+bw/2}" y="${H-6}" class="tick" text-anchor="middle">${mlabel(r.key)}${yrs&&(i===0||r.key.endsWith('-01'))?' '+nd(r.key.slice(2,4)):''}</text>`;
     if(i===topI&&r.total)topL=`<text x="${L+bw*i+bw/2}" y="${y(r.total)-7}" class="lbl tlbl" text-anchor="middle">${mc(r.total)}</text>`;
   });
   if(showInc){const pts=mrows.map((r,i)=>[(L+bw*i+bw/2).toFixed(1),y(r.inc||0).toFixed(1)]),d='M'+pts.map(p=>p.join(' ')).join('L');
@@ -5507,7 +5511,7 @@ function drawIncomeChart(){const svg=$('#ichart'),{months}=icache,W=svg.clientWi
       s+=j===parts.length-1?`<path d="${topRound(x1,y1,w,h,rad)}" fill="${CC[k]}"/>`:`<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="${CC[k]}"/>`});
     if(r.sp>0){const y1=y(r.sp);s+=`<path d="${topRound(x2,y1,w,y(0)-y1,rad)}" class="isp"/>`}
     g+=`<g class="col" data-i="${i}"${r.partial?' opacity=".75"':''}>${s}</g>`;
-    if(i%step===0)g+=`<text x="${cx}" y="${H-6}" class="tick" text-anchor="middle">${mlabel(r.key)}${yrs&&(i===0||r.key.endsWith('-01'))?' '+r.key.slice(2,4):''}</text>`});
+    if(i%step===0)g+=`<text x="${cx}" y="${H-6}" class="tick" text-anchor="middle">${mlabel(r.key)}${yrs&&(i===0||r.key.endsWith('-01'))?' '+nd(r.key.slice(2,4)):''}</text>`});
   months.forEach((r,i)=>g+=`<rect class="hit" data-i="${i}" x="${L+bw*i}" y="${T}" width="${bw}" height="${ih}"/>`);
   svg.innerHTML=g}
 function hoverIncome(e){const h=e.target.closest('.hit'),svg=$('#ichart');svg.querySelectorAll('.col.on').forEach(n=>n.classList.remove('on'));
@@ -5552,7 +5556,7 @@ function drawShare(hl){const {by,total,ranked}=cache,box=$('#shareviz'),pct=k=>n
   const op=k=>hl&&hl!==k?' style="opacity:.35"':'';
   if(settings.where==='bar'){box.style.height='';
     box.innerHTML=`<div class="sbar">${ranked.map(c=>{const p=by[c.k]/total*100;return `<div class="sseg" data-c="${c.k}" style="flex:${p} 1 0;background:${c.c};color:${inkOn(c.c)}${hl&&hl!==c.k?';opacity:.35':''}">${p>=7?`<span>${pct(c.k)}%</span>`:''}</div>`}).join('')}</div>
-      <div class="saxis"><span>0%</span><span>50%</span><span>100%</span></div>`;return}
+      <div class="saxis"><span>${nd(0)}%</span><span>${nd(50)}%</span><span>${nd(100)}%</span></div>`;return}
   const W=box.clientWidth||500,H=Math.round(Math.min(300,Math.max(200,W*.5)));box.style.height=H+'px';
   const tiles=squarify(ranked.map(c=>({k:c.k,c:c.c,a:by[c.k]/total*W*H})),W,H);
   box.innerHTML=tiles.map(t=>`<div class="tile" data-c="${t.k}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${t.c};color:${inkOn(t.c)}${hl&&hl!==t.k?';opacity:.35':''}" title="${esc(cn(t.k))}: ${m0(by[t.k])}, ${pct(t.k)}%"></div>`).join('');
@@ -5632,7 +5636,7 @@ function table(){
   const sum=rows.reduce((a,t)=>a+t.amt,0);
   $('#txsub').textContent=`${tn(rows.length,'{n} transaction','{n} transactions')}${tc?' '+t('in {c}',{c:cn(tc)}):''}${q?' '+t('matching “{q}”',{q:$('#q').value.trim()}):''}, ${sumH(sum)}. `;
   const opts=CATS.map(c=>c.k),idx=new Map(tx.map((t,i)=>[t,i]));
-  let lastDs='';$('#txt tbody').innerHTML=rows.slice(0,shown).map(t=>{const d=pds(t.ds),grp=t.ds!==lastDs?`<tr class="dgrp"><td colspan="4">${esc(dlabel(d,{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}</td></tr>`:'';lastDs=t.ds;return grp+`<tr><td class="dt"><span class="dl">${esc(dlabel(d,{month:'short',day:'numeric',year:'numeric'}))}</span><span class="ds">${esc(dlabel(d))}</span></td><td class="desc"><button type="button" class="rn" data-rn="${idx.get(t)}" title="${esc(t.desc)}" aria-label="${esc(t_('Rename: {x}',{x:t.desc}))}"><span>${esc(t.desc)}</span>${svgI(ICO.pen)}</button></td><td class="cat"><span class="tcat">${mk(t.cat)}<select data-id="${idx.get(t)}"aria-label="${esc(t_('Category: {k}',{k:cn(t.cat)}))}" title="${esc(cn(t.cat))}">${opts.map(o=>`<option value="${o}"${o===t.cat?' selected':''}>${esc(cn(o))}</option>`).join('')}</select></span></td><td class="amt">${amtH(t)}</td></tr>`}).join('')||`<tr><td colspan="4" class="empty">${t('No transactions')}</td></tr>`;
+  let lastDs='';$('#txt tbody').innerHTML=rows.slice(0,shown).map(t=>{const d=pds(t.ds),grp=t.ds!==lastDs?`<tr class="dgrp"><td colspan="4">${esc(dlabel(d,{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}</td></tr>`:'';lastDs=t.ds;return grp+`<tr><td class="dt"><span class="dl">${esc(dlabel(d,{month:'short',day:'numeric',year:'numeric'}))}</span><span class="ds">${esc(dlabel(d))}</span></td><td class="desc"><button type="button" class="rn" data-rn="${idx.get(t)}" title="${esc(t.desc)}" aria-label="${esc(t_('Rename: {x}',{x:t.desc}))}"><span>${esc(t.desc)}</span>${svgI(ICO.pen)}</button></td><td class="cat"><span class="tcat">${mk(t.cat)}<select data-id="${idx.get(t)}" aria-label="${esc(t_('Category: {k}',{k:cn(t.cat)}))}" title="${esc(cn(t.cat))}">${opts.map(o=>`<option value="${o}"${o===t.cat?' selected':''}>${esc(cn(o))}</option>`).join('')}</select></span></td><td class="amt">${amtH(t)}</td></tr>`}).join('')||`<tr><td colspan="4" class="empty">${t('No transactions')}</td></tr>`;
   $('#more').classList.toggle('hide',rows.length<=shown);$('#more').textContent=t('Show more ({n} left)',{n:rows.length-shown});
 }
 
@@ -5640,7 +5644,7 @@ function table(){
    Matching ignores case, digits and punctuation and starts at a word, so "uber" finds "UBER *TRIP 4471"
    but not "Huber's". Only transactions in the current view and list (spending or income) are changed. */
 const RN_MAX=60,RN_NOISE=new Set(['pos','card','purchase','debit','credit','payment','visa','mastercard','contactless','ref','ach','dd','online','www','com','the']);
-const rnNorm=s=>' '+String(s).toLowerCase().replace(/[^\p{L}]+/gu,' ').trim()+' ';
+const rnNorm=s=>' '+String(s).toLowerCase().replace(/[^\p{L}\p{M}]+/gu,' ').trim()+' ';
 const cleanDesc=s=>String(s||'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,RN_MAX).trim();
 const rnKey=d=>{const w=rnNorm(d).trim().split(' '),i=w.findIndex(x=>x.length>1&&!RN_NOISE.has(x));return i<0?'':w.slice(i,i+2).join(' ')};
 let ren=null,rnUndo=null;
@@ -5651,7 +5655,7 @@ function rnView(){$('#rnlen').textContent=`${nd($('#rnname').value.length)}/${nd
   const hits=rnHits();if(!hits){$('#rncount').textContent=t('Type at least 2 letters to match.');$('#rnex').innerHTML='';return}
   $('#rncount').textContent=tn(hits.length,'This renames {n} transaction.','This renames {n} transactions.');
   const names=new Map();for(const x of hits)names.set(x.desc,(names.get(x.desc)||0)+1);
-  $('#rnex').innerHTML=[...names].slice(0,6).map(([d,n])=>`<li title="${esc(d)}">${esc(d)}${n>1?` <b>×${n}</b>`:''}</li>`).join('')+
+  $('#rnex').innerHTML=[...names].slice(0,6).map(([d,n])=>`<li title="${esc(d)}">${esc(d)}${n>1?` <b>×${nd(n)}</b>`:''}</li>`).join('')+
     (names.size>6?`<li>${esc(tn(names.size-6,'…and {n} other name','…and {n} other names'))}</li>`:'')}
 function openRename(list,x,where){if(!x)return;ren={list,x,where};
   $('#rnorig').textContent=t('Currently: {x}',{x:x.desc});$('#rnname').value=cleanDesc(x.desc);$('#rnerr').textContent='';
@@ -5759,11 +5763,11 @@ $('#cur').onchange=e=>{const c=e.target.value;if(!okCur(c))return;
   save();showView()};
 /* combining accounts in different currencies: everything is shown in MAIN at rates the person enters */
 const otherCurs=()=>[...new Set(accounts.map(a=>a.cur))].filter(c=>c!==MAIN);
-const rateLine=()=>t('Shown in {m}: {r}',{m:MAIN,r:otherCurs().map(c=>{const r=rateTo(c,MAIN);return `1 ${c} = ${r?fmtRate(r):'?'} ${MAIN}`}).join(', ')});
+const rateLine=()=>t('Shown in {m}: {r}',{m:MAIN,r:otherCurs().map(c=>{const r=rateTo(c,MAIN);return `${nd(1)} ${c} = ${r?fmtRate(r):'?'} ${MAIN}`}).join(', ')});
 function openRates(){$('#ratetext').textContent=t('These accounts are in {a}. To show them together, amounts are converted to {m} at the rates you enter. What’s saved in each account doesn’t change.',{a:listOf([MAIN,...otherCurs()]),m:MAIN});
-  $('#raterows').innerHTML=otherCurs().map(c=>{const r=rateTo(c,MAIN);return `<div class="prate"><label><span>1 ${c} =</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="16" data-c="${c}" value="${r?esc(String(+r.toPrecision(6))):''}" aria-label="${esc(t('Rate from {a} to {b}',{a:c,b:MAIN}))}"><span>${MAIN}</span></label><small class="pinv" data-c="${c}"></small></div>`}).join('');
+  $('#raterows').innerHTML=otherCurs().map(c=>{const r=rateTo(c,MAIN);return `<div class="prate"><label><span>${nd(1)} ${c} =</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="16" data-c="${c}" value="${r?esc(String(+r.toPrecision(6))):''}" aria-label="${esc(t('Rate from {a} to {b}',{a:c,b:MAIN}))}"><span>${MAIN}</span></label><small class="pinv" data-c="${c}"></small></div>`}).join('');
   $('#rateok').textContent=merged?t('Save'):t('Combine');$('#rateerr').textContent='';$('#raterows').querySelectorAll('input').forEach(rInv);$('#ratedlg').showModal();($('#raterows input')||$('#rateok')).focus()}
-function rInv(i){const v=parseRate(i.value),s=$('#raterows').querySelector(`.pinv[data-c="${i.dataset.c}"]`);if(s)s.textContent=v>0?`1 ${MAIN} = ${fmtRate(1/v)} ${i.dataset.c}`:''}
+function rInv(i){const v=parseRate(i.value),s=$('#raterows').querySelector(`.pinv[data-c="${i.dataset.c}"]`);if(s)s.textContent=v>0?`${nd(1)} ${MAIN} = ${fmtRate(1/v)} ${i.dataset.c}`:''}
 $('#raterows').oninput=e=>{if(e.target.dataset.c){rInv(e.target);$('#rateerr').textContent=''}};
 $('#ratecancel').onclick=()=>$('#ratedlg').close();
 /* a copy of the viewed account in another currency, at a rate the person enters; the original isn't changed */
@@ -5774,9 +5778,9 @@ function openClone(){const a=acctById(active),s=$('#cloneto');if(!a||accounts.le
   if(!s.querySelector(`option[value="${to}"]`))s.append(new Option(to,to));s.value=to;
   $('#clonetext').textContent=t('Makes a new account with everything in {a} converted at the rate you enter. {a} doesn’t change.',{a:acctName(a)});
   $('#cloneerr').textContent='';cloneTo();$('#clonedlg').showModal();$('#clonerate').focus()}
-function cloneTo(){const a=acctById(active),to=$('#cloneto').value,r=rateTo(a.cur,to);$('#clonefrom').textContent=`1 ${a.cur} =`;$('#clonecode').textContent=to;
+function cloneTo(){const a=acctById(active),to=$('#cloneto').value,r=rateTo(a.cur,to);$('#clonefrom').textContent=`${nd(1)} ${a.cur} =`;$('#clonecode').textContent=to;
   $('#clonerate').value=r?String(+r.toPrecision(6)):'';$('#clonerate').setAttribute('aria-label',t('Rate from {a} to {b}',{a:a.cur,b:to}));cloneInv()}
-function cloneInv(){const a=acctById(active),v=parseRate($('#clonerate').value);$('#cloneinv').textContent=v>0?`1 ${$('#cloneto').value} = ${fmtRate(1/v)} ${a.cur}`:''}
+function cloneInv(){const a=acctById(active),v=parseRate($('#clonerate').value);$('#cloneinv').textContent=v>0?`${nd(1)} ${$('#cloneto').value} = ${fmtRate(1/v)} ${a.cur}`:''}
 $('#cloneto').onchange=()=>{cloneTo();$('#cloneerr').textContent=''};
 $('#clonerate').oninput=()=>{cloneInv();$('#cloneerr').textContent=''};
 $('#clonecancel').onclick=()=>$('#clonedlg').close();
@@ -8304,7 +8308,7 @@ function secMonthly(S){const ks=S.ranked,mx=document.createElement('canvas').get
     R.forEach((r,i)=>{const X=pl+slot*i+(slot-bw)/2,bh=r.total/ax.max*ph;
       if(bh>0){x.save();trr(x,X,pt+ph-bh,bw,bh,4);x.clip();let Y=pt+ph;for(const k of ks){const h=(r.by[k]||0)/ax.max*ph;if(!h)continue;x.fillStyle=ecol(k);x.fillRect(X,Y-h+1,bw,Math.max(h-1,.5));Y-=h}x.restore()}
       if(i%every)return;etx(x,mlabel(r.key),X+bw/2,pt+ph+20,{s:12,c:EP.mute,a:'center'});
-      if(i===0||r.key.endsWith('-01'))etx(x,r.key.slice(0,4),X+bw/2,pt+ph+36,{s:11,c:EP.mute,a:'center'})});
+      if(i===0||r.key.endsWith('-01'))etx(x,nd(r.key.slice(0,4)),X+bw/2,pt+ph+36,{s:11,c:EP.mute,a:'center'})});
     if(settings.minc)eincl(x,R,ax,pl,slot,pt,ph,y);
     const ly0=pt+ph+50;for(const [k,X,Y] of it){x.fillStyle=ecol(k);rr(x,EL+X,ly0+Y+1,12,12,3);x.fill();etx(x,cn(k),EL+X+18,ly0+Y+12,{s:13,c:EP.mute})}}}}
 function secCats(S){const ks=S.ranked;return {h:50+Math.max(ks.length,1)*36,draw(x,y){etitle(x,t('Where it went'),y);
@@ -8367,7 +8371,7 @@ async function toPdf(secs,tabs){const PH=Math.round(EW*297/210),M=44,BOT=PH-M-24
     const fit=Math.max(1,Math.floor((BOT-y-head)/TXR)),part=rows.slice(i,i+fit);put(secTx(part,cols,first&&title));i+=part.length;first=false}}
   const imgs=[],sc=1.5;
   for(const [n,p] of pages.entries()){const [c,x]=ecvs(EW,PH,sc);for(const [s,Y] of p)s.draw(x,Y);
-    etx(x,'Wallet Watch',EL,PH-24,{s:11,c:EP.mute});etx(x,`${n+1} / ${pages.length}`,EL+ECW,PH-24,{s:11,c:EP.mute,a:'right'});
+    etx(x,'Wallet Watch',EL,PH-24,{s:11,c:EP.mute});etx(x,`${nd(n+1)} / ${nd(pages.length)}`,EL+ECW,PH-24,{s:11,c:EP.mute,a:'right'});
     imgs.push({w:c.width,h:c.height,b:await canvasBytes(c,'image/jpeg',.85)});c.width=c.height=0;await tick()}
   return pdfOf(imgs)}
 function pdfOf(imgs){const enc=new TextEncoder(),out=[],offs=[];let len=0;const add=b=>{if(typeof b==='string')b=enc.encode(b);out.push(b);len+=b.length};

@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File tools\faq-to-html.ps1
 
 ## Versions
 
-The version is set in [version.properties](version.properties) and shown at the bottom of Settings. Every change gets a new version, made with `tools/bump-version.ps1`, and [CHANGELOG.md](CHANGELOG.md) lists what changed in each one.
+The version is set in [version.properties](version.properties) and shown at the bottom of Settings. Each release gets a new version, made with `tools/bump-version.ps1` and covering every change since the release before, and [CHANGELOG.md](CHANGELOG.md) lists what changed in each one.
 
 ## Test data
 

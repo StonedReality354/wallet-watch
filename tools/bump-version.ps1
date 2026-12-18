@@ -2,7 +2,7 @@
 #   patch  fixes and small adjustments (layout, wording, styling)
 #   minor  new features or a change in how the app behaves
 #   major  a redesign, or a change older versions can't read
-# Every change gets a new version, and the build number always goes up by one.
+# Each release gets a new version, covering every change since the one before, and the build number always goes up by one.
 #   .\tools\bump-version.ps1 -Part minor -Change 'Refunds offset spending', 'New Refund type'
 param(
   [Parameter(Mandatory)][ValidateSet('patch','minor','major')][string]$Part,

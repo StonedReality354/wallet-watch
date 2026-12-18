@@ -2,6 +2,19 @@
 
 Each version of Wallet Watch and what changed in it, newest first.
 
+## 1.9.1 (build 13) - 2026-12-18
+
+- Fix, amounts in the language's own digits: the amount, budget, goal and exchange-rate boxes now accept the digits of every script the app's languages use. Before, only Arabic-Indic and Persian digits worked, so typing ৫০০ in Bengali, ५०० in Marathi or Hindi, or full-width digits (５００) from a Japanese, Chinese or Korean keyboard was turned down as not an amount. Amounts in imported files are read the same way.
+- Fix, renaming in Hindi, Bengali, Tamil, Thai and similar scripts: Also rename similar transactions now matches whole words. It used to split words at every vowel sign, because those signs are combining marks rather than letters, so किराया was matched as क र य. The suggested match was a fragment, and it could also pick up unrelated transactions that share those letters.
+- Fix, imported dates in other digits: CSV, Excel, QIF and pasted text whose dates are written in another script's digits, such as Arabic-Indic, Persian or Bengali, now import. Before, every row of such a file was dropped as having no date, even where its amounts could be read.
+- Fix, numbers in Bengali, Marathi and Persian: these labels now use the language's own digits, like the rest of the page, instead of Western ones: a yearly budget's period and its history bars, the year marks on the monthly spending and income charts, the year marks on the monthly chart in picture and PDF exports, the PDF page numbers, the 0% / 50% / 100% scale under the Where it went bar, the ×3 counts in the Rename transaction preview, and the "1 EUR =" rate labels in the import review, Combine accounts and Copy in another currency.
+- Fix, FAQ in Bengali, Marathi and Persian: numbered steps now use the language's own digits, like the text around them, instead of 1. and 2.
+- Fix, transaction list: each category menu was missing a space between two of its attributes. Browsers still read it, so nothing looked different, but it wasn't valid HTML.
+- Build tools, FAQ check: the FAQ builder now warns when a language has a different number of questions or sections from the English FAQ, as the README says it does; before, it only listed the counts. A table with only a header row is now built correctly too.
+- Build tools, releases: the release script takes its notes from CHANGELOG.md and attaches LICENSE, so it now also refuses to publish while either has uncommitted changes. Otherwise a release could show notes or a licence that weren't in the pushed commit.
+- README and the version script: both said every change gets a new version. They now say each release gets one, covering every change since the release before.
+- Audit: all of the app was read through: the page's code, the Android code, manifest, build files and strings in all 39 languages, the build, release and FAQ scripts, the FAQ in every language and the README. Every import format, every dashboard button and all 5 export formats were run at phone and desktop widths with no errors. Typed numbers were tested in eight scripts, and the Bengali, Marathi and Persian pages were checked for anything left untranslated.
+
 ## 1.9.0 (build 12) - 2026-12-18
 
 - Languages, 26 more: Urdu, Indonesian, Japanese, Marathi, Telugu, Turkish, Tamil, Vietnamese, Korean, Persian, Swahili, Filipino, Malay, Thai, Gujarati, Punjabi, Polish, Ukrainian, Romanian, Greek, Hungarian, Czech, Hebrew, Danish, Finnish and Norwegian Bokmål, bringing the total to 39. Each covers the whole dashboard, every dialog, message and screen-reader label (all 552 texts), the full FAQ (51 questions in 13 sections) and the Android app's lock, unlock and set-up screens, and has its own flag in Settings.
